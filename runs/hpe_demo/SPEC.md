@@ -9,7 +9,7 @@ Bhanu Swami's words (passed on by Udit, 30 Nov 2026):
 
 Udit: "Get on with it."
 
-documents: 185 (AOS-CX 8100 Release Notes, support.hpe.com doc sd00007250en_us; Enhancements, Resolved Issues and Known Issues page of each of 62 versions, 10.13.0005 to 10.18.1002)
+documents: 185, downloaded by runs/hpe_demo/scripts/fetch.py (python3 -I fetch.py ~/Workspace/local/hpe/demo-hpe-docs; reads raw/toc-8100.json there) (AOS-CX 8100 Release Notes, support.hpe.com doc sd00007250en_us; Enhancements, Resolved Issues and Known Issues page of each of 62 versions, 10.13.0005 to 10.18.1002)
 questions: 8, each needing two Resolved Issues pages (runs/hpe_demo/questions.json); every symptom phrase checked by text search to appear on exactly the pages listed as gold
 setups: Normal RAG top 10; Normal RAG top 100 (same ranked list, cut at 10 or 100)
 chunking: benchmark.split_pages, 256 tokens, overlap 20, page title on every chunk (as Normal RAG)
