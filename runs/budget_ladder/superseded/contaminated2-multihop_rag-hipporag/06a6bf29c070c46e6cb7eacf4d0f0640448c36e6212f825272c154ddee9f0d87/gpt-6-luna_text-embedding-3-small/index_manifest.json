@@ -1,0 +1,56 @@
+{
+  "schema_version": 4,
+  "rag_type": "hipporag",
+  "text_normalization": "unicode_alnum_casefold_v1",
+  "embedding": {
+    "provider": "openai",
+    "model_name": "text-embedding-3-small",
+    "base_url": null,
+    "azure_endpoint": null,
+    "azure_api_version": null,
+    "azure_deployment": null,
+    "normalized": true,
+    "max_sequence_length": 2048,
+    "dtype": "auto",
+    "vector_store_type": "parquet",
+    "vector_store_namespace": null,
+    "vector_store_namespace_fingerprint": null,
+    "vector_store_endpoint_fingerprint": null
+  },
+  "components": {
+    "embedding_model": "hipporag_retrieval.ConfiguredEmbeddings",
+    "extraction_llm": "hipporag_retrieval.ResponsesLLM",
+    "text_preprocessor": "hipporag.preprocessing.TextPreprocessor",
+    "explicit_identity": "recrag-paper-chunks256-overlap20-v1"
+  },
+  "openie": {
+    "identity": {
+      "model_name": "gpt-6-luna",
+      "azure_endpoint": null,
+      "azure_api_version": null,
+      "azure_deployment": null,
+      "temperature": null,
+      "seed": null,
+      "response_format": {
+        "type": "json_object"
+      },
+      "ner_max_tokens": 512,
+      "triple_max_tokens": 2048,
+      "prompt_schema": "hipporag_openie_v1",
+      "text_preprocessor": "hipporag.preprocessing.TextPreprocessor",
+      "explicit_identity": "recrag-paper-chunks256-overlap20-v1"
+    },
+    "producer": {
+      "mode": "online",
+      "class": "hipporag_retrieval.ResponsesLLM",
+      "endpoint": "https://api.openai.com/v1",
+      "region": null
+    }
+  },
+  "graph_construction": {
+    "synonymy_edge_topk": 2047,
+    "synonymy_edge_sim_threshold": 0.8,
+    "synonym_algorithm_schema": "cosine_knn_v1"
+  },
+  "is_directed_graph": false
+}

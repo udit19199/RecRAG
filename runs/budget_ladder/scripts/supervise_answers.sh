@@ -18,6 +18,6 @@ while [ "$attempts" -lt 300 ]; do
   attempts=$((attempts + 1))
   echo "## answer attempt $attempts $(date -u '+%Y-%m-%d %H:%M:%S UTC')" >> runs/budget_ladder/logs/answer.log
   sleep 45
-  PYTHONPATH=. .venv/bin/python runs/budget_ladder/scripts/ladder.py answer --workers 4 >> runs/budget_ladder/logs/answer.log 2>&1
+  PYTHONPATH=. .venv/bin/python runs/budget_ladder/scripts/ladder.py answer --workers "${RECRAG_ANSWER_RUN_WORKERS:-4}" >> runs/budget_ladder/logs/answer.log 2>&1
 done
 exit 1

@@ -428,7 +428,14 @@ def write_status(root: Path, stage: str, progress: str, error: str) -> None:
 def answer(root: Path, workers: int, ks: list[int], cell_paths: list[str] | None) -> None:
     from benchmark import answer_saved
 
-    relay_env()
+    if os.environ.get("RECRAG_DIRECT_API") == "1":
+        load_dotenv(ROOT / ".env", override=True)
+        os.environ.pop("RECRAG_LLM_BASE_URL", None)
+        os.environ.pop("RECRAG_CHAT_BASE_URL", None)
+        os.environ["RECRAG_LLM_API_KEY"] = os.environ["OPENAI_API_KEY"]
+        os.environ["RECRAG_ANSWER_RESUME"] = "1"
+    else:
+        relay_env()
     os.environ["RECRAG_ANSWER_WORKERS"] = str(workers)
     missing: list[str] = []
     if cell_paths:
