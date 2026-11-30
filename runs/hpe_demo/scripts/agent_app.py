@@ -6,6 +6,7 @@ Usage (repo root):
   ...?live=1   run the agent live instead (needs Neo4j and Relay running)
 
 The button replays a run saved in runs/hpe_demo/agent_results.json by agent_run.py.
+The agent picks evidence; unused slots are filled by similarity.
 """
 
 import html
@@ -50,7 +51,7 @@ def default_run() -> int:
 
 
 def hit(result: dict) -> str:
-    where = f'{result["version"]} · {result["section"]}' if result["version"] else "graph row"
+    where = f'{result.get("version")} · {result.get("section")}' if result.get("version") else "graph row"
     return f'{where} {"✅" if result.get("gold") else ""}'
 
 
@@ -83,9 +84,9 @@ def show_run(run: dict, pause: float) -> None:
             st.markdown(f'<div class="search">{"<br>".join(lines)}</div>', unsafe_allow_html=True)
     with right:
         time.sleep(each)
-        st.subheader("The 10 passages it sent")
+        st.subheader("The 10 evidence items sent")
         st.markdown(
-            '<div class="sent">' + "<br>".join(f'{p["rank"]}. {hit(p)}' for p in run["sent"]) + "</div>",
+            '<div class="sent">' + "<br>".join(f'{p["rank"]}. {hit(p)} {"(agent pick)" if p.get("picked_by_agent") else "(fill)"}' for p in run["sent"]) + "</div>",
             unsafe_allow_html=True,
         )
         time.sleep(2 * pause)
@@ -103,7 +104,7 @@ def show_run(run: dict, pause: float) -> None:
 st.title("Agentic Hybrid RAG: the agent on the same question")
 st.markdown(
     '<div class="lead">The same 185 pages, the same answer model. The agent chooses its own searches '
-    "and picks the 10 passages it sends.</div>",
+    "and picks evidence; unused slots are filled by similarity.</div>",
     unsafe_allow_html=True,
 )
 wins = sum(r["right"] for r in runs)

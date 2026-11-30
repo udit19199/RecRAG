@@ -145,10 +145,13 @@ def agent_once(rag: GraphRAG, llm: ResponsesLLM, question, schema: str, settings
         search["n"] = number
         for result in search["results"]:
             result["gold"] = False
-    by_tag = {r["tag"]: r for s in searches for r in s["results"]}
+    by_tag: dict[str, list[dict]] = {}
+    for search in searches:
+        for result in search["results"]:
+            by_tag.setdefault(result["tag"], []).append(result)
     sent_tags = [evidence_id(str(item.content)) for item in found.items]
     pick_step = next((s for s in trace if s["tool"] == "select_evidence"), {"output": ""})
-    picked = list(dict.fromkeys(EVIDENCE_ID.findall(pick_step["output"])))
+    picked = list(dict.fromkeys(tag for tag in EVIDENCE_ID.findall(pick_step["output"]) if tag in sent_tags))
     sent = []
     for rank, (item, tag) in enumerate(zip(found.items, sent_tags), 1):
         content = str(item.content)
@@ -160,8 +163,8 @@ def agent_once(rag: GraphRAG, llm: ResponsesLLM, question, schema: str, settings
             **(label_of(evidence.title) if evidence else {}),
             "gold": bool(evidence) and is_gold(question, text),
         })
-        if tag in by_tag:
-            by_tag[tag]["gold"] = sent[-1]["gold"]
+        for result in by_tag.get(tag, []):
+            result["gold"] = sent[-1]["gold"]
     ranks = gold_ranks(question, passages)
     gold = [
         {"doc": g.doc, "sent": r is not None, "rank_in_sent": r}
@@ -169,12 +172,13 @@ def agent_once(rag: GraphRAG, llm: ResponsesLLM, question, schema: str, settings
     ]
     right = is_right(question, reply)
     outcome = "right" if right else "couldnt_answer" if "insufficient information" in norm(reply) else "wrong"
-    agent_calls = [c for c in cost.calls if c.kind == "responses"]
+    responses = [c for c in cost.calls if c.kind == "responses"]
+    agent_calls = responses[:-1]
     return {
         "question": question.id,
         "searches": searches,
         "picked_tags": picked,
-        "picks_used": min(len(picked), RETRIEVAL_TOP_K),
+        "picks_used": pick_step.get("results", 0),
         "sent": sent,
         "gold": gold,
         "answer": reply,
@@ -209,7 +213,7 @@ def build() -> None:
     pages = load_pages()
     rag = make_rag()
     try:
-        with metering_builds(settings.pricing) as cost:
+        with metering_builds(settings.pricing) as cost, indexing():
             started = time.perf_counter()
             rag.construct(pages, database=HPE_DATABASE)
         schema = graph_schema(rag._driver, HPE_DATABASE, rag._config.graphrag.timeout)
@@ -232,6 +236,20 @@ def build() -> None:
         rag.close()
 
 
+def write_results(runs: list[dict], repeats: int, settings) -> None:
+    build_info = json.loads((WORK / "build.json").read_text())
+    question = next(q for q in load_questions() if q.id == DEMO)
+    RESULTS.write_text(json.dumps({
+        "question": question.id,
+        "model": settings.llm.model, "reasoning_effort": settings.llm.reasoning_effort,
+        "agent": "Agentic Hybrid RAG: vector_search + cypher_search, at most 5 model steps, "
+                 "the agent picks up to 10 results, the rest filled by similarity",
+        "documents": len(load_pages()), "graph": {k: build_info[k] for k in ("database", "nodes", "relationships")},
+        "requested_repeats": repeats, "completed_runs": len(runs),
+        "right": sum(r["right"] for r in runs), "runs": runs,
+    }, indent=1))
+
+
 def run(repeats: int) -> None:
     settings = load_settings()
     question = next(q for q in load_questions() if q.id == DEMO)
@@ -243,21 +261,13 @@ def run(repeats: int) -> None:
         for number in range(1, repeats + 1):
             result = {"run": number, **agent_once(rag, llm, question, schema, settings)}
             runs.append(result)
+            write_results(runs, repeats, settings)
             print(number, result["outcome"], repr(result["answer"][:80]),
                   [(s["tool"], len(s["results"])) for s in result["searches"]],
                   [g["sent"] for g in result["gold"]], result["tokens"], flush=True)
     finally:
         rag.close()
         client.close()
-    build_info = json.loads((WORK / "build.json").read_text())
-    RESULTS.write_text(json.dumps({
-        "question": question.id,
-        "model": settings.llm.model, "reasoning_effort": settings.llm.reasoning_effort,
-        "agent": "Agentic Hybrid RAG: vector_search + cypher_search, at most 5 model steps, "
-                 "the agent picks up to 10 results, the rest filled by similarity",
-        "documents": len(load_pages()), "graph": {k: build_info[k] for k in ("database", "nodes", "relationships")},
-        "repeats": repeats, "right": sum(r["right"] for r in runs), "runs": runs,
-    }, indent=1))
     print("RESULTS", RESULTS)
 
 
