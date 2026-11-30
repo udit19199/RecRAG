@@ -51,7 +51,10 @@ def default_run() -> int:
 
 
 def hit(result: dict) -> str:
-    where = f'{result.get("version")} · {result.get("section")}' if result.get("version") else "graph row"
+    if result.get("version"):
+        where = f'{result.get("version")} · {result.get("section")}'
+    else:
+        where = "passage" if result.get("kind") == "passage" else "graph row"
     return f'{where} {"✅" if result.get("gold") else ""}'
 
 

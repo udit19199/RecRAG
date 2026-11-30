@@ -110,7 +110,7 @@ def is_gold(question, text: str) -> bool:
     )
 
 
-def read_search(step: dict) -> dict:
+def read_search(step: dict, question) -> dict:
     """One tool call from the agent's trace, reduced to labels (no passage text)."""
     results = []
     for tag, content in LINE.findall(step["output"]):
@@ -118,6 +118,7 @@ def read_search(step: dict) -> dict:
         results.append({
             "tag": tag,
             "kind": "passage" if evidence else "graph row",
+            "gold": bool(evidence) and is_gold(question, evidence.text),
             **(label_of(evidence.title) if evidence else {}),
         })
     search = {
@@ -142,11 +143,9 @@ def agent_once(rag: GraphRAG, llm: ResponsesLLM, question, schema: str, settings
         passages = [answer_text(str(item.content)) for item in found.items]
         reply = ask(llm, passages, question.question)
     trace = (found.metadata or {}).get("trace", [])
-    searches = [read_search(step) for step in trace if step["tool"] != "select_evidence"]
+    searches = [read_search(step, question) for step in trace if step["tool"] != "select_evidence"]
     for number, search in enumerate(searches, 1):
         search["n"] = number
-        for result in search["results"]:
-            result["gold"] = False
     by_tag: dict[str, list[dict]] = {}
     for search in searches:
         for result in search["results"]:
@@ -162,11 +161,12 @@ def agent_once(rag: GraphRAG, llm: ResponsesLLM, question, schema: str, settings
         sent.append({
             "rank": rank, "tag": tag, "picked_by_agent": tag in picked,
             "kind": "passage" if evidence else "graph row",
+            "gold": bool(evidence) and is_gold(question, evidence.text),
             **(label_of(evidence.title) if evidence else {}),
             "gold": bool(evidence) and is_gold(question, text),
         })
         for result in by_tag.get(tag, []):
-            result["gold"] = sent[-1]["gold"]
+            result["gold"] = result["gold"] or sent[-1]["gold"]
     ranks = gold_ranks(question, passages)
     gold = [
         {"doc": g.doc, "sent": r is not None, "rank_in_sent": r}
