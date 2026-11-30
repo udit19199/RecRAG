@@ -133,8 +133,8 @@ Content:
   comparison + temporal (four methods), 07 is it the graph, 08 is it the picking, 09 more
   chunks, 10 answer changes, 11 guessing, 12 made-up answers, 13 chunk order and database
   (answered right only), 14 HotpotQA + Natural Questions (four methods beside more
-  chunks, answered right only), 15 what we found. The removed slides are in
-  `~/Workspace/local/hpe-backups/Experiments-before-15-slides-20261129T001343.json`.
+  chunks, answered right only), 15 what we found. Removed slides stay in the scene
+  as frames with `isDeleted: true`; they are not deleted from the scene itself.
 - Business deck (imported into Google Slides): `~/Documents/HPE/meetings/upcoming-deck/build7.py`
   writes `RecRAG-HPE-meeting-v7.pptx`, 10 slides (Udit, 2026-11-28/29). One story: teams add
   graphs and agents to RAG, is it worth it; what we did; demo; simple RAG is as good on most
@@ -245,8 +245,11 @@ Excalidraw MCP quirks:
 5. Multi-line or top-aligned labels can lose their frameId (and survive a frame reset). Use `deckops.unframed_in` when clearing a frame and `deckops.adopt(fid)` after adding labels.
 
 Steps for any deck change:
-1. Back up: `excalidraw scenes content get 5KJVp4wI32J --out
-   ~/Workspace/local/hpe-backups/Experiments-<what>-<timestamp>.json`.
+1. Back up once per working day, not per change: `excalidraw scenes content get
+   5KJVp4wI32J --out ~/Workspace/local/hpe-backups/Experiments-<YYYYMMDD>.json`.
+   If today's file is already there, use it. After a change lands, delete snapshots
+   older than the newest 14. One per day is enough because the scene keeps the
+   slides it no longer shows as `isDeleted: true` frames.
 2. In that backup, note frames with `isDeleted: true`: the user deleted those
    slides, and they stay deleted.
 3. Rebuild each changed slide from a script (`reset`, then draw), not by
