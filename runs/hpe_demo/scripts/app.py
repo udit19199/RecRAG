@@ -1,0 +1,51 @@
+"""Live demo: one question, Normal RAG with 10 and with 100 passages.
+
+Usage (repo root):
+  PYTHONPATH=. .venv/bin/streamlit run runs/hpe_demo/scripts/app.py --client.toolbarMode minimal
+"""
+
+import streamlit as st
+
+import rag_retrieval
+from runs.hpe_demo.scripts.common import LOCAL, TITLE, ask, gold_ranks, is_right, load_questions, load_settings
+
+INDEX = LOCAL / "work/index"
+DEMO = "q7"
+
+st.set_page_config(page_title="10 vs 100 passages", layout="wide")
+st.title("Normal RAG: 10 passages vs 100 passages")
+st.caption("185 pages of HPE AOS-CX 8100 switch release notes, 62 software versions. Same search, same answer model, same prompt.")
+
+if not (INDEX / "index_store.json").exists():
+    st.error(f"No index at {INDEX}. Run runs/hpe_demo/scripts/run.py first.")
+    st.stop()
+
+q = next(x for x in load_questions() if x.id == DEMO)
+st.markdown(f"#### {q.question}?")
+
+if st.button("Ask both", type="primary"):
+    settings = load_settings()
+    with rag_retrieval.setup(settings, INDEX, "hpe_release_notes") as tools:
+        with st.spinner("Searching the release notes"):
+            hits = rag_retrieval.retrieve(
+                documents=[], question=q.question, index_dir=INDEX,
+                embeddings=tools.embeddings, top_k=100,
+            )
+        ranks = gold_ranks(q, hits.passages)
+        for column, k in zip(st.columns(2, gap="large"), (10, 100)):
+            with column:
+                st.subheader(f"{k} passages")
+                with st.spinner("Answering"):
+                    reply = ask(tools.llm, hits.passages[:k], q.question)
+                right = is_right(q, reply)
+                st.markdown(f"## {reply}")
+                (st.success if right else st.error)("Right" if right else f"Wrong. The release notes say {q.answer}.")
+                st.markdown("**Pages the answer needs**")
+                for g, rank in zip(q.gold, ranks):
+                    sent = rank is not None and rank <= k
+                    where = f"search rank {rank}" if rank else "not in the top 100"
+                    st.markdown(f"{'✅' if sent else '❌'} {g.doc}, {where}, {'sent' if sent else 'not sent'}")
+                with st.expander(f"The {k} passages sent"):
+                    for i, p in enumerate(hits.passages[:k], 1):
+                        head, _, body = p.partition("\n")
+                        st.markdown(f"**{i}. {head.removeprefix(TITLE)}** {' '.join(body.split())[:180]}…")

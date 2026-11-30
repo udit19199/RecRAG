@@ -27,3 +27,8 @@ where: Mac (API calls only, one process); index and retrieved passages in ~/Work
 - q7: second gold page (10.13.1020, last_configuration_time) at rank 36. Top 10: 0/3 right ("10.13.1101" once, "Insufficient Information" twice). Top 100: 3/3 "10.13.1020". This is the demo question.
 - q5: second gold page at rank 35, yet 3/3 right at 10: it is a pick-one-of-two question, and the 10.13.1010 page alone settles it. Not a demo candidate.
 Scoring was first run with a hyphen bug ("memory-exhaustion" missed); right was recomputed from the saved answers, no rerun.
+
+## Live demo page (30 Nov 2026)
+
+`PYTHONPATH=. .venv/bin/streamlit run runs/hpe_demo/scripts/app.py --client.toolbarMode minimal`, then click "Ask both". It runs q7 live: one search for the top 100, the answer model on the first 10 and on all 100, and shows the answer, right or wrong, the rank of each page the answer needs, and the passages sent. It reads the index from ~/Workspace/local/hpe/demo-hpe-docs/work/index (run.py with that WORK_DIR builds it). Each click costs about $0.004.
+Recorded run: 10 passages "Insufficient Information", 100 passages "10.13.1020"; the 10.13.1020 page ranked 37 (36 in the batch run: the question embedding is not bit-identical between calls). Video: ~/Workspace/local/hpe/demo-hpe-docs/recording/30-11-2026-hpe-demo-10-vs-100.mp4 (kept off the public repo).
