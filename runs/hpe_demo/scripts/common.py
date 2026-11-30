@@ -29,6 +29,18 @@ class Question(BaseModel):
     gold: list[Gold]
 
 
+class SavedRun(BaseModel):
+    id: str
+    passages: int
+    right: int
+    answers: list[object]
+
+
+def load_runs(question_id: str) -> list[SavedRun]:
+    rows = json.loads((HERE / "results.json").read_text())["results"]
+    return [run for run in map(SavedRun.model_validate, rows) if run.id == question_id]
+
+
 def norm(text: str) -> str:
     return " ".join(text.replace("‐", " ").replace("‑", " ").replace("-", " ").lower().split())
 
