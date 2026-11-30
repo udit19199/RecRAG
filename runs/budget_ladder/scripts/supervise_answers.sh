@@ -10,6 +10,11 @@ while [ "$attempts" -lt 300 ]; do
     sleep 30
     continue
   fi
+  reset=$(sed -n 's/.*reset_seconds[^0-9]*\([0-9][0-9]*\).*/\1/p' "$status" 2>/dev/null | head -1)
+  if [ -n "$reset" ] && [ "$reset" -gt 60 ] 2>/dev/null; then
+    echo "## cooldown: sleeping ${reset}s until usage-limit reset" >> runs/budget_ladder/logs/answer.log
+    sleep "$reset"
+  fi
   attempts=$((attempts + 1))
   echo "## answer attempt $attempts $(date -u '+%Y-%m-%d %H:%M:%S UTC')" >> runs/budget_ladder/logs/answer.log
   sleep 45
