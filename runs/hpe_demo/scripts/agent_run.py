@@ -19,7 +19,7 @@ import sys
 import time
 from pathlib import Path
 
-DOCS = Path.home() / "Workspace/local/hpe/demo-hpe-docs"
+DOCS = Path.home() / "Workspace/HPE/work/demo-hpe-docs"
 RELAY_URL = "http://127.0.0.1:8317/v1"
 RELAY_CONFIG = Path.home() / ".relay/config.yaml"
 HPE_DATABASE = "hpe-demo-aoscx-8100"

@@ -12,7 +12,7 @@ from evals.qa_metrics import benchmark_prompt
 
 ROOT = Path(__file__).resolve().parents[3]
 HERE = ROOT / "runs/hpe_demo"
-LOCAL = Path.home() / "Workspace/local/hpe/demo-hpe-docs"
+LOCAL = Path.home() / "Workspace/HPE/work/demo-hpe-docs"
 TITLE = "AOS-CX 8100 Release Notes, version "
 
 

@@ -119,7 +119,7 @@ Content:
   tested" overview: a title, the setup legend and the charts.
 - No presenter (speaker) notes on any slide (Udit, 2026-11-27); `deckops.call`
   strips any a builder writes. Detail lives in `runs/` and the paper. The
-  notes as of 27 Nov are kept in `~/Workspace/local/hpe/deck_presenter_notes_2026-11-27.json`.
+  notes as of 27 Nov are kept in `~/Workspace/HPE/work/deck_presenter_notes_2026-11-27.json`.
 - A new run joins the slides beside the older runs, whose results stay.
 - Wording: "changes", not "fixes"; "previous run" and "latest run", never
   dates or a timeline. Plain words a non-specialist can follow; explain any
@@ -197,7 +197,7 @@ Charts:
   invisible box). Break lines on purpose: no orphan words, no accidental third
   line, no overlap with other elements.
 
-Helpers in `~/Workspace/local/hpe-diagrams/` (outside the repo):
+Helpers in `~/Workspace/HPE/diagrams/` (outside the repo):
 - `deckops.py`: MCP client (`call`, `send`), `scene()` (live elements),
   `moves()` (moves elements, skipping bound text), `place(order)` (lays frames
   out left to right and renames them), `restore_offsets(backup)` (puts
@@ -246,7 +246,7 @@ Excalidraw MCP quirks:
 
 Steps for any deck change:
 1. Back up once per working day, not per change: `excalidraw scenes content get
-   5KJVp4wI32J --out ~/Workspace/local/hpe-backups/Experiments-<YYYYMMDD>.json`.
+   5KJVp4wI32J --out ~/Workspace/HPE/deck-backups/Experiments-<YYYYMMDD>.json`.
    If today's file is already there, use it. After a change lands, delete snapshots
    older than the newest 14. One per day is enough because the scene keeps the
    slides it no longer shows as `isDeleted: true` frames.

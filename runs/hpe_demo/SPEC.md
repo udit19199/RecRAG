@@ -9,7 +9,7 @@ Bhanu Swami's words (passed on by Udit, 30 Nov 2026):
 
 Udit: "Get on with it."
 
-documents: 185, downloaded by runs/hpe_demo/scripts/fetch.py (python3 -I fetch.py ~/Workspace/local/hpe/demo-hpe-docs; reads raw/toc-8100.json there) (AOS-CX 8100 Release Notes, support.hpe.com doc sd00007250en_us; Enhancements, Resolved Issues and Known Issues page of each of 62 versions, 10.13.0005 to 10.18.1002)
+documents: 185, downloaded by runs/hpe_demo/scripts/fetch.py (python3 -I fetch.py ~/Workspace/HPE/work/demo-hpe-docs; reads raw/toc-8100.json there) (AOS-CX 8100 Release Notes, support.hpe.com doc sd00007250en_us; Enhancements, Resolved Issues and Known Issues page of each of 62 versions, 10.13.0005 to 10.18.1002)
 questions: 8, each needing two Resolved Issues pages (runs/hpe_demo/questions.json); every symptom phrase checked by text search to appear on exactly the pages listed as gold
 setups: Normal RAG top 10; Normal RAG top 100 (same ranked list, cut at 10 or 100)
 chunking: benchmark.split_pages, 256 tokens, overlap 20, page title on every chunk (as Normal RAG)
@@ -18,7 +18,7 @@ answer model: gpt-6-luna, reasoning effort medium, NEWS_QA_INSTRUCTION + benchma
 repeats: 3 answer calls per question and setup
 scoring: right when the answer contains the noted answer text (accept list); every answer read by hand as well. Not the Haiku judge: this is a demo illustration, not a result.
 estimated cost: under $0.20 (about 125k embedding tokens; about 0.75M answer input tokens)
-where: Mac (API calls only, one process); index and retrieved passages in ~/Workspace/local/hpe/demo-hpe-docs/ (HPE text stays off the public repo)
+where: Mac (API calls only, one process); index and retrieved passages in ~/Workspace/HPE/work/demo-hpe-docs/ (HPE text stays off the public repo)
 
 ## Outcome (30 Nov 2026)
 
@@ -30,8 +30,8 @@ Scoring was first run with a hyphen bug ("memory-exhaustion" missed); right was 
 
 ## Live demo page (30 Nov 2026)
 
-`PYTHONPATH=. .venv/bin/streamlit run runs/hpe_demo/scripts/app.py --client.toolbarMode minimal`, then click "Ask both". It runs q7 live: one search for the top 100, the answer model on the first 10 and on all 100, and shows the answer, right or wrong, the rank of each page the answer needs, and the passages sent. It reads the index from ~/Workspace/local/hpe/demo-hpe-docs/work/index (run.py with that WORK_DIR builds it). Each click costs about $0.004.
-Recorded run (re-recorded after review feedback, same day): 10 passages "Insufficient Information" (labelled "Couldn't answer"), 100 passages "10.13.1020"; the 10.13.1020 page ranked 36 (37 in an earlier live run) (36 in the batch run: the question embedding is not bit-identical between calls). Video: ~/Workspace/local/hpe/demo-hpe-docs/recording/30-11-2026-hpe-demo-10-vs-100.mp4 (kept off the public repo).
+`PYTHONPATH=. .venv/bin/streamlit run runs/hpe_demo/scripts/app.py --client.toolbarMode minimal`, then click "Ask both". It runs q7 live: one search for the top 100, the answer model on the first 10 and on all 100, and shows the answer, right or wrong, the rank of each page the answer needs, and the passages sent. It reads the index from ~/Workspace/HPE/work/demo-hpe-docs/work/index (run.py with that WORK_DIR builds it). Each click costs about $0.004.
+Recorded run (re-recorded after review feedback, same day): 10 passages "Insufficient Information" (labelled "Couldn't answer"), 100 passages "10.13.1020"; the 10.13.1020 page ranked 36 (37 in an earlier live run) (36 in the batch run: the question embedding is not bit-identical between calls). Video: ~/Workspace/HPE/work/demo-hpe-docs/recording/30-11-2026-hpe-demo-10-vs-100.mp4 (kept off the public repo).
 
 ## Three more clips (30 Nov 2026)
 
@@ -52,8 +52,8 @@ Launch URLs (port 8501): http://localhost:8501/?q=q7&open=1 (clip 1), http://loc
 
 ## Agentic Hybrid RAG clip (30 Nov 2026)
 
-Same 650 chunks and answer model as the Normal RAG demo. Graph construction used Relay for extraction and OpenAI for embeddings. Neo4j database hpe-demo-aoscx-8100: 3,202 nodes and 10,983 relationships; 184 live extraction calls metered after cache reuse, 369,301 input and 139,325 output tokens, 0 failed calls. Graph artifacts stay in ~/Workspace/local/hpe/demo-hpe-docs/agent/.
+Same 650 chunks and answer model as the Normal RAG demo. Graph construction used Relay for extraction and OpenAI for embeddings. Neo4j database hpe-demo-aoscx-8100: 3,202 nodes and 10,983 relationships; 184 live extraction calls metered after cache reuse, 369,301 input and 139,325 output tokens, 0 failed calls. Graph artifacts stay in ~/Workspace/HPE/work/demo-hpe-docs/agent/.
 
 `runs/hpe_demo/scripts/agent_run.py run 3` made three saved agent runs through Relay. Outcomes: right, right, couldn't answer. Runs 1 and 2 answered 10.13.1020; run 3 answered Insufficient Information after sending only one of the two needed pages. Saved labels and traces: runs/hpe_demo/agent_results.json. The page is `PYTHONPATH=. .venv/bin/streamlit run runs/hpe_demo/scripts/agent_app.py --server.port 8502 --server.headless true --client.toolbarMode minimal`; the button replays a saved run by default, and `?live=1` runs the agent live.
 
-Recorded clip: ~/Workspace/local/hpe/demo-hpe-docs/recording/30-11-2026-hpe-demo-clip2-agentic-hybrid.mp4, 29.4 seconds, no sound, 16:9. It replays run 1 and ends on the answer 10.13.1020.
+Recorded clip: ~/Workspace/HPE/work/demo-hpe-docs/recording/30-11-2026-hpe-demo-clip2-agentic-hybrid.mp4, 29.4 seconds, no sound, 16:9. It replays run 1 and ends on the answer 10.13.1020.
