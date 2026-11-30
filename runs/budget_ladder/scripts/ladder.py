@@ -169,6 +169,7 @@ def retrieve(method: str, dataset: str, limit: int | None, root: Path) -> None:
     settings = Settings.model_validate_json((final500_dirs(dataset, method)[0] / "settings.json").read_text())
     index_dir = loc(base[0].index_dir)
     if method == "hipporag":
+        patch_hipporag_memory()
         index_dir = hipporag_clone(dataset, index_dir)
     os.environ["RECRAG_RAPTOR_TOKEN_CAP"] = "0"
     load_dotenv(ROOT / ".env", override=True)
@@ -317,6 +318,81 @@ def relay_env() -> None:
         config = yaml.safe_load((Path.home() / ".relay/config.yaml").read_text())
         os.environ["RECRAG_LLM_API_KEY"] = config["access"]["api-keys"][0]
     os.environ["RECRAG_ANSWER_RESUME"] = "1"
+
+
+def _replace_method(cls: type, name: str, replacements: list[tuple[str, str]]) -> None:
+    import inspect
+    import textwrap
+
+    source = textwrap.dedent(inspect.getsource(getattr(cls, name)))
+    for old, new in replacements:
+        if old not in source:
+            raise RuntimeError(f"{cls.__name__}.{name}: expected source not found")
+        source = source.replace(old, new)
+    namespace: dict = {}
+    exec(compile(source, inspect.getfile(cls), "exec"), vars(inspect.getmodule(cls)), namespace)
+    setattr(cls, name, namespace[name])
+
+
+def _load_data(self) -> None:
+    import os
+
+    import numpy as np
+    import pandas as pd
+    from hipporag.embedding_store import _validate_embeddings, logger
+
+    sidecar = f"{self.filename}.f32.npy"
+    if os.path.exists(self.filename):
+        if os.path.exists(sidecar):
+            df = pd.read_parquet(self.filename, columns=["hash_id", "content"])
+            self.hash_ids = df["hash_id"].values.tolist()
+            self.texts = df["content"].values.tolist()
+            self.embeddings = np.load(sidecar, mmap_mode="r")
+        else:
+            df = pd.read_parquet(self.filename)
+            self.hash_ids = df["hash_id"].values.tolist()
+            self.texts = df["content"].values.tolist()
+            self.embeddings = _validate_embeddings(df["embedding"].values.tolist(), len(self.hash_ids))
+        if len(set(self.hash_ids)) != len(self.hash_ids):
+            raise ValueError(f"Duplicate hash IDs found in {self.filename}.")
+        if not len(self.hash_ids) == len(self.texts) == len(self.embeddings):
+            raise ValueError(f"Embedding store columns have inconsistent lengths in {self.filename}.")
+        self.hash_id_to_idx = {h: idx for idx, h in enumerate(self.hash_ids)}
+        self.hash_id_to_row = {
+            h: {"hash_id": h, "content": t}
+            for h, t in zip(self.hash_ids, self.texts)
+        }
+        self.hash_id_to_text = {h: self.texts[idx] for idx, h in enumerate(self.hash_ids)}
+        self.text_to_hash_id = {self.texts[idx]: h for idx, h in enumerate(self.hash_ids)}
+        logger.info(f"Loaded {len(self.hash_ids)} records from {self.filename}")
+    else:
+        self.hash_ids = []
+        self.texts = []
+        self.embeddings = []
+        self.hash_id_to_idx = {}
+        self.hash_id_to_row = {}
+        self.hash_id_to_text = {}
+        self.text_to_hash_id = {}
+
+
+def patch_hipporag_memory() -> None:
+    from hipporag.embedding_store import EmbeddingStore
+    from hipporag.HippoRAG import HippoRAG
+
+    EmbeddingStore._load_data = _load_data
+    _replace_method(EmbeddingStore, "get_embeddings", [
+        ("embeddings = np.array(self.embeddings, dtype=dtype)[indices]",
+         "base = self.embeddings if isinstance(self.embeddings, np.ndarray) "
+         "else np.asarray(self.embeddings, dtype=dtype)"),
+        ("return embeddings",
+         "return base if len(indices) == len(base) and (indices == np.arange(len(base))).all() "
+         "else base[indices]"),
+    ])
+    _replace_method(HippoRAG, "prepare_retrieval_objects", [
+        (f"np.array(self.{store}_embedding_store.get_embeddings(self.{keys}_node_keys))",
+         f"np.asarray(self.{store}_embedding_store.get_embeddings(self.{keys}_node_keys))")
+        for store, keys in (("entity", "entity"), ("chunk", "passage"), ("fact", "fact"))
+    ])
 
 
 def progress_of(cell: Path) -> Progress:
