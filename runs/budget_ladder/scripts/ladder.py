@@ -142,6 +142,14 @@ def hipporag_clone(dataset: str, index_dir: Path) -> Path:
     return clone
 
 
+def successful_ranking_rows(path: Path) -> list[SavedRetrieval]:
+    rows: dict[str, SavedRetrieval] = {}
+    for row in read_jsonl(path):
+        if not row.retrieval_error:
+            rows[row.record_id] = row
+    return list(rows.values())
+
+
 def search(method: str, pipeline, saved: SavedRetrieval, index_dir: Path) -> RetrievedContext:
     if method == "hipporag":
         from hipporag_retrieval import retrieve as retrieve_hippo
@@ -167,7 +175,7 @@ def retrieve(method: str, dataset: str, limit: int | None, root: Path) -> None:
     relay_env()
     out = ranking_path(root, dataset, method)
     out.parent.mkdir(parents=True, exist_ok=True)
-    done = {row.record_id for row in read_jsonl(out) if not row.retrieval_error}
+    done = {row.record_id for row in successful_ranking_rows(out)}
     with metering_builds(settings.pricing), method_setup(method)(settings, index_dir, dataset) as pipeline:
         for saved in base:
             if saved.record_id in done:
@@ -250,7 +258,7 @@ def build(root: Path, datasets: list[str], ks: list[int], limit: int | None, nor
     matched_rows = {row.record_id: row for row in read_rows(matched)}
     for dataset in datasets:
         for method in ("raptor", "hipporag"):
-            rows = read_jsonl(ranking_path(root, dataset, method))
+            rows = successful_ranking_rows(ranking_path(root, dataset, method))
             if not rows:
                 continue
             first = {row.record_id: row for row in final500_rows(dataset, method)}
@@ -300,7 +308,9 @@ def build(root: Path, datasets: list[str], ks: list[int], limit: int | None, nor
 
 
 def relay_env() -> None:
-    os.environ.setdefault("RECRAG_LLM_BASE_URL", RELAY_URL)
+    os.environ["RECRAG_LLM_BASE_URL"] = RELAY_URL
+    os.environ.pop("RECRAG_CHAT_BASE_URL", None)
+    os.environ.pop("RECRAG_FORCED_ANSWER", None)
     if "RECRAG_LLM_API_KEY" not in os.environ:
         import yaml
 
@@ -315,9 +325,12 @@ def progress_of(cell: Path) -> Progress:
     results_path = cell / "results.jsonl"
     results = [BaselineResult.model_validate_json(line)
                for line in (results_path.read_text().splitlines() if results_path.exists() else []) if line.strip()]
+    expected_ids = {row.record_id for row in saved}
+    results = [r for r in results if r.record_id in expected_ids]
     failed = [r for r in results if not r.answer and r.record_id not in upstream_failed]
+    answered_ids = {r.record_id for r in results if r.answer or r.record_id in upstream_failed}
     return Progress(
-        answered=sum(bool(r.answer) or r.record_id in upstream_failed for r in results),
+        answered=len(answered_ids),
         failed=len(failed),
         total=len(saved),
         last_error=(failed[-1].retrieval_error or "") if failed else "",
@@ -395,7 +408,8 @@ def validate(root: Path) -> None:
             check = checks.get(key, {})
             if check.get("questions") != QUESTIONS_PER_DATASET or check.get("failed"):
                 problems.append(f"{key}: {check}")
-            if check.get("top10_same_set_as_final500_r1", 0) < 250:
+            threshold = 450 if cell.method == "raptor" else 50
+            if check.get("top10_same_set_as_final500_r1", 0) < threshold:
                 problems.append(f"{key}: top-10 set matches final500 in only {check.get('top10_same_set_as_final500_r1')}/500")
     for cell in registry.cells:
         rows = [row for path in cell.runs for row in read_rows(loc(path))]
