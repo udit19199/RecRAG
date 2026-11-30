@@ -6,7 +6,8 @@ while [ "$attempts" -lt 80 ]; do
   if grep -q '^stage: done' "$status" 2>/dev/null; then
     exit 0
   fi
-  if pgrep -f 'ladder.py retrieve hipporag natural_questions' >/dev/null 2>&1; then
+  if pgrep -f 'ladder.py retrieve hipporag natural_questions' >/dev/null 2>&1 ||
+     pgrep -f 'resume_hipporag_nq.sh' >/dev/null 2>&1; then
     sleep 30
     continue
   fi
