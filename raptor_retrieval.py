@@ -377,11 +377,14 @@ def retrieve(
     vectors = np.asarray([node.embedding for node in tree.nodes])
     distances = cdist([query], vectors, metric="cosine")[0]
     tokenizer = tiktoken.get_encoding("cl100k_base")
+    # RECRAG_RAPTOR_TOKEN_CAP=0 lifts the cap so top_k items reach the answer
+    # model at larger budgets (runs/budget_ladder/SPEC.md).
+    token_cap = int(os.environ.get("RECRAG_RAPTOR_TOKEN_CAP", "3500"))
     selected: list[int] = []
     tokens = 0
     for index in np.argsort(distances)[:top_k].tolist():
         length = len(tokenizer.encode(tree.nodes[index].text))
-        if tokens + length > 3500:
+        if token_cap and tokens + length > token_cap:
             break
         selected.append(index)
         tokens += length

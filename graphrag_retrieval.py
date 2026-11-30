@@ -1253,6 +1253,10 @@ class GraphRAG:
         )
 
         base_url = os.environ.get("RECRAG_CHAT_BASE_URL")
+        # Opt-in proxy for the OpenAI Responses calls (extraction, agent, Cypher
+        # writer, answer). Unset: calls go to api.openai.com as before.
+        responses_url = os.environ.get("RECRAG_RESPONSES_BASE_URL")
+        responses_key = os.environ.get("RECRAG_RESPONSES_API_KEY")
 
         def chat_model(model_name: str, effort: str | None = None) -> ChatOpenAI:
             configured = model_name == config.llm.model
@@ -1260,8 +1264,14 @@ class GraphRAG:
             return ChatOpenAI(
                 model=model_name,
                 timeout=config.llm.timeout,
-                base_url=base_url if local_chat else None,
-                api_key=(SecretStr("ollama") if local_chat else None),
+                base_url=base_url if local_chat else responses_url,
+                api_key=(
+                    SecretStr("ollama")
+                    if local_chat
+                    else SecretStr(responses_key)
+                    if responses_key
+                    else None
+                ),
                 use_responses_api=not local_chat,
                 model_kwargs=(
                     {
@@ -1354,7 +1364,9 @@ class GraphRAG:
         ]
         model = self._construction_llm._model
         original_cache = model.cache
-        cache_root = Path(__file__).resolve().parent / "runs"
+        cache_root = Path(
+            os.environ.get("RECRAG_CACHE_ROOT") or Path(__file__).resolve().parent / "runs"
+        )
         namespace = os.environ.get("RECRAG_RUN_NAMESPACE")
         if namespace:
             cache_root /= namespace

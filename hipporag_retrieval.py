@@ -57,8 +57,10 @@ class ResponsesLLM(BaseLLM):
             max_retries=0,
             base_url=os.environ.get("RECRAG_CHAT_BASE_URL")
             if self.local_chat
-            else None,
-            api_key="ollama" if self.local_chat else None,
+            else os.environ.get("RECRAG_LLM_BASE_URL"),
+            api_key="ollama"
+            if self.local_chat
+            else os.environ.get("RECRAG_LLM_API_KEY"),
             http_client=MeteredClient(timeout=settings.llm.timeout),
         )
 

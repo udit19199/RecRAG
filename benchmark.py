@@ -7,6 +7,7 @@ import logging
 import os
 import tomllib
 from collections.abc import Callable, Sequence
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
 from datetime import UTC, datetime
 from functools import partial
@@ -698,23 +699,51 @@ def answer_saved(retrieval_path: Path) -> Path:
         )
     results_path = run_dir / "results.jsonl"
     tokenizer = tiktoken.get_encoding("cl100k_base")
-    results: list[BaselineResult] = []
     index_dirs = {saved.index_dir for saved in saved_records}
-    with OpenAI(
-        timeout=settings.llm.timeout,
-        max_retries=0,
-        base_url=os.environ.get("RECRAG_CHAT_BASE_URL"),
-        api_key="ollama" if os.environ.get("RECRAG_CHAT_BASE_URL") else None,
-        http_client=MeteredClient(timeout=settings.llm.timeout),
-    ) as client:
-        llm = ResponsesLLM(client, settings)
-        for index, saved in enumerate(saved_records):
+    # RECRAG_ANSWER_RESUME=1 keeps answered rows of results.jsonl and answers the
+    # rest; RECRAG_ANSWER_WORKERS answers that many questions at once. Both are
+    # off by default (runs/budget_ladder/SPEC.md).
+    retrieval_failed = {saved.record_id for saved in saved_records if saved.retrieval_error}
+    results: list[BaselineResult] = (
+        [
+            result
+            for result in map(
+                BaselineResult.model_validate_json,
+                filter(str.strip, results_path.read_text().splitlines()),
+            )
+            if result.answer or result.record_id in retrieval_failed
+        ]
+        if os.environ.get("RECRAG_ANSWER_RESUME") == "1" and results_path.exists()
+        else []
+    )
+    workers = int(os.environ.get("RECRAG_ANSWER_WORKERS", "1"))
+    kept = {result.record_id for result in results}
+    pending = [saved for saved in saved_records if saved.record_id not in kept]
+    if results:
+        results_path.write_text(
+            "".join(result.model_dump_json() + "\n" for result in results)
+        )
+    with (
+        OpenAI(
+            timeout=settings.llm.timeout,
+            max_retries=0,
+            base_url=os.environ.get("RECRAG_CHAT_BASE_URL")
+            or os.environ.get("RECRAG_LLM_BASE_URL"),
+            api_key="ollama"
+            if os.environ.get("RECRAG_CHAT_BASE_URL")
+            else os.environ.get("RECRAG_LLM_API_KEY"),
+            http_client=MeteredClient(timeout=settings.llm.timeout),
+        ) as client,
+        ThreadPoolExecutor(workers) as pool,
+    ):
+
+        def answer_one(saved: SavedRetrieval) -> BaselineResult:
+            llm = ResponsesLLM(client, settings)
             retrieved_context = saved.retrieval.passages
             retrieval_scores = saved.retrieval.scores
             construction_seconds = saved.retrieval.construction_seconds
             retrieval_seconds = saved.retrieval.retrieval_seconds
             storage_mb = saved.storage_mb
-            usage_start = len(llm.usage)
             context = "\n\n".join(retrieved_context)
             prompt = benchmark_prompt(context, saved.question)
             answer_started_at = datetime.now(UTC)
@@ -817,7 +846,7 @@ def answer_saved(retrieval_path: Path) -> Path:
                 retrieval_seconds=retrieval_seconds,
                 answer_seconds=answer_seconds,
                 retrieval_and_answer_seconds=retrieval_seconds + answer_seconds,
-                llm_usage=saved.llm_usage + llm.usage[usage_start:],
+                llm_usage=saved.llm_usage + llm.usage,
                 question_cost=question_cost,
                 estimated_question_cost_usd=question_cost.estimated_usd
                 if question_cost is not None
@@ -843,6 +872,14 @@ def answer_saved(retrieval_path: Path) -> Path:
                 answer_started_at=answer_started_at,
                 concurrency=saved.concurrency,
             )
+            return result
+
+        answered = (
+            map(answer_one, pending)
+            if workers == 1
+            else pool.map(answer_one, pending)
+        )
+        for index, result in enumerate(answered, start=len(results)):
             results.append(result)
             with results_path.open(
                 "w" if index == 0 else "a", encoding="utf-8"

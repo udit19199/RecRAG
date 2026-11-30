@@ -114,7 +114,7 @@ def setup(settings: Settings, index_dir: Path, dataset: str):
             timeout=settings.llm.timeout,
             max_retries=0,
             base_url=os.environ.get("RECRAG_CHAT_BASE_URL"),
-            api_key="ollama" if os.environ.get("RECRAG_CHAT_BASE_URL") else None,
+            api_key=os.environ.get("RECRAG_CHAT_API_KEY", "ollama") if os.environ.get("RECRAG_CHAT_BASE_URL") else None,
             http_client=MeteredClient(timeout=settings.llm.timeout),
         ) as llm_client,
         OpenAI(
