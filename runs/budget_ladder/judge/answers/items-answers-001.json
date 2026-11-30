@@ -1,0 +1,906 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "5749e13b54e4b518",
+   "kind": "answer",
+   "question": "What type of diet does the author of Eat to Live: The Amazing Nutrient-Rich Program for Fast and Sustained Weight Loss advocate?",
+   "gold_answers": [
+    "micronutrient-rich"
+   ],
+   "model_answer": "A micronutrient-rich diet\n"
+  },
+  {
+   "id": "f35abd7c9f2d1bdc",
+   "kind": "answer",
+   "question": "Which filmmaker was known for animation, Lev Yilmaz or Pamela B. Green?",
+   "gold_answers": [
+    "Levni Yilmaz"
+   ],
+   "model_answer": "Lev Yilmaz"
+  },
+  {
+   "id": "2dca05647bf62b40",
+   "kind": "answer",
+   "question": "Are Mauritz Stiller and Johannes Grenzfurthner both of the same nationality?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No, they have different nationalities."
+  },
+  {
+   "id": "a15340964ea92964",
+   "kind": "answer",
+   "question": "Who was born first, Samantha Cristoforetti or Jean-Loup Chrétien",
+   "gold_answers": [
+    "Jean-Loup Jacques Marie Chrétien"
+   ],
+   "model_answer": "Jean-Loup Chrétien"
+  },
+  {
+   "id": "9a7cada6093b41da",
+   "kind": "answer",
+   "question": "What profession does Matt Thiessen and George Thorogood have in common?",
+   "gold_answers": [
+    "musician"
+   ],
+   "model_answer": "Musician, singer, and songwriter"
+  },
+  {
+   "id": "4e680aa77631a967",
+   "kind": "answer",
+   "question": "Which is larger, Garajonay National Park or Guadarrama National Park?",
+   "gold_answers": [
+    "Sierra de Guadarrama National Park"
+   ],
+   "model_answer": "Guadarrama National Park"
+  },
+  {
+   "id": "9103530389f1e51f",
+   "kind": "answer",
+   "question": "Which musician, Ciaran Gribbin or Brett Scallions, is a member of the post-grunge band Fuel?",
+   "gold_answers": [
+    "Brett Allen Scallions"
+   ],
+   "model_answer": "Brett Scallions"
+  },
+  {
+   "id": "ad3a754b91d62245",
+   "kind": "answer",
+   "question": "Who was born first D. Ross Lederman or Stefan Ruzowitzky?",
+   "gold_answers": [
+    "David Ross Lederman"
+   ],
+   "model_answer": "D. Ross Lederman"
+  },
+  {
+   "id": "cd8625ff78c2f1f0",
+   "kind": "answer",
+   "question": "What profession is shared by both Monty Banks and George Seaton?",
+   "gold_answers": [
+    "film director"
+   ],
+   "model_answer": "Film directors"
+  },
+  {
+   "id": "92f8c9fdf9f6624c",
+   "kind": "answer",
+   "question": "Which Walt Disney film was released earlier, The Rescuers or The Muppets?",
+   "gold_answers": [
+    "The Muppets"
+   ],
+   "model_answer": "The Rescuers"
+  },
+  {
+   "id": "556440e9af95a889",
+   "kind": "answer",
+   "question": "Are the 1908 Ex parte Young and 1948 McCollum v. Board of Education United States Supreme Court cases related to each other in any way?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No stated relationship."
+  },
+  {
+   "id": "a7ac6d56234235a2",
+   "kind": "answer",
+   "question": "Between two bands, Mastodon and Hole, which one has more members?",
+   "gold_answers": [
+    "Mastodon"
+   ],
+   "model_answer": "Hole"
+  },
+  {
+   "id": "fd1be6b878ce8d17",
+   "kind": "answer",
+   "question": "What do the Church of St. Mary of the Spring and Hagia Irene have in common?",
+   "gold_answers": [
+    "Greek Eastern Orthodox church"
+   ],
+   "model_answer": "Both are Eastern Orthodox churches in Istanbul, Turkey."
+  },
+  {
+   "id": "a671883244adf832",
+   "kind": "answer",
+   "question": "Are Yucca and Rodgersia both perennials?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, both are perennials."
+  },
+  {
+   "id": "38065843c4c39b25",
+   "kind": "answer",
+   "question": "Are Colocasia and Coronilla both flowering plants?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, both are flowering plants."
+  },
+  {
+   "id": "d1f18b19fba9ae10",
+   "kind": "answer",
+   "question": "Who starred in more films Margaret Landon or Elizabeth Taylor?",
+   "gold_answers": [
+    "Dame Elizabeth Rosemond Taylor"
+   ],
+   "model_answer": "Elizabeth Taylor"
+  },
+  {
+   "id": "9a3558c76c208cac",
+   "kind": "answer",
+   "question": "Do both Adventist World and Girls' Life have a headquarter or editor based in Maryland?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, both."
+  },
+  {
+   "id": "e5b5c4d9b566007d",
+   "kind": "answer",
+   "question": "Tritonia and Phyteuma are both names for a what of plants?",
+   "gold_answers": [
+    "genus"
+   ],
+   "model_answer": "genus of flowering plants"
+  },
+  {
+   "id": "f8ae5477dd5fe379",
+   "kind": "answer",
+   "question": "Did Qionghai or Suining  have a population of 658,798 in 2002? ",
+   "gold_answers": [
+    "In 2002, Suining had a population of 658,798."
+   ],
+   "model_answer": "Suining"
+  },
+  {
+   "id": "0a187b92a6179c65",
+   "kind": "answer",
+   "question": "Are Eryngium and Arnebia in the same kingdom of life forms?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, both are in the plant kingdom."
+  },
+  {
+   "id": "26bec485c8d745ee",
+   "kind": "answer",
+   "question": "What do Victor Salva and Emilio Fernández have in common?",
+   "gold_answers": [
+    "director and screenwriter."
+   ],
+   "model_answer": "Film directors and screenwriters"
+  },
+  {
+   "id": "4fbc86fa0adc862a",
+   "kind": "answer",
+   "question": "Are Dogo Cubano and the Dutch Shepherd both breeds of dog?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, both are dog breeds."
+  },
+  {
+   "id": "8a87eee34084473f",
+   "kind": "answer",
+   "question": "Martin Flavin and Peter Benchley both did what occupation?",
+   "gold_answers": [
+    "novelist"
+   ],
+   "model_answer": "Novelists"
+  },
+  {
+   "id": "fbcb18563e9c660d",
+   "kind": "answer",
+   "question": "Were Rosario Castellanos and Lucy Maud Montgomery both authors?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, both were authors."
+  },
+  {
+   "id": "0e31927f3a79ecf2",
+   "kind": "answer",
+   "question": "Who was born first, British novelist Doris Lessing or American writer Philip K. Dick?",
+   "gold_answers": [
+    "Doris May Lessing"
+   ],
+   "model_answer": "Doris Lessing"
+  },
+  {
+   "id": "b202b84b17e08d7b",
+   "kind": "answer",
+   "question": "Worker: What professional title to both Christopher Nolan and Paul Schrader boast?",
+   "gold_answers": [
+    "screenwriter"
+   ],
+   "model_answer": "Film director"
+  },
+  {
+   "id": "20f3134af3df3799",
+   "kind": "answer",
+   "question": "Which play is set in one act, Bluebeard's Castle or Agrippina?",
+   "gold_answers": [
+    "Bluebeard's Castle"
+   ],
+   "model_answer": "Bluebeard’s Castle"
+  },
+  {
+   "id": "d27341caa20deb5c",
+   "kind": "answer",
+   "question": "Who had more pen names, George Orwell or Nelson DeMille?",
+   "gold_answers": [
+    "Nelson Richard DeMille"
+   ],
+   "model_answer": "Nelson DeMille"
+  },
+  {
+   "id": "c01089c4424a5b81",
+   "kind": "answer",
+   "question": "In which city are the headquarters of the American research and scientific development company where Ravi Sethi worked as computer scientist located?",
+   "gold_answers": [
+    "Murray Hill"
+   ],
+   "model_answer": "Murray Hill, New Jersey"
+  },
+  {
+   "id": "8ef3859dbdcc8aef",
+   "kind": "answer",
+   "question": "What Kentucky county has a population of 60,316 and features the Lake Louisvilla neighborhood?",
+   "gold_answers": [
+    "Oldham County"
+   ],
+   "model_answer": "Oldham County, Kentucky"
+  },
+  {
+   "id": "97d2c006ad6e4bf8",
+   "kind": "answer",
+   "question": "Fantasy Records is know for recordings of comedian Lenny Bruce, Creedence Clearwater Revival, and what American jazz pianist who composed the music for the animated television adaptations of the \"Peanuts\" comic strip?",
+   "gold_answers": [
+    "Vincent Anthony Guaraldi"
+   ],
+   "model_answer": "Vince Guaraldi"
+  },
+  {
+   "id": "7c0300d142234cf2",
+   "kind": "answer",
+   "question": "Electronic Attack Squadron 138 is a type of which American carrier-based electronic warfare aircraft, a specialized version of the two-seat F/A-18F Super Hornet?",
+   "gold_answers": [
+    "Boeing EA-18G Growler"
+   ],
+   "model_answer": "EA-18G Growler"
+  },
+  {
+   "id": "264acab91731e632",
+   "kind": "answer",
+   "question": "The House of Hanover held the British throne until after Victoria's death, when it was past to the dynasty that ruled which duchy?",
+   "gold_answers": [
+    "Ernestine"
+   ],
+   "model_answer": "Duchy of Saxe-Coburg and Gotha"
+  },
+  {
+   "id": "6f33774c8e5366e8",
+   "kind": "answer",
+   "question": "Which film does \"Naked Weapon\" follow in the \"Naked\" series?",
+   "gold_answers": [
+    "\"Naked Killer\""
+   ],
+   "model_answer": "Naked Killer (1992)"
+  },
+  {
+   "id": "1631c40dbe0eb806",
+   "kind": "answer",
+   "question": "In what movie did the male star of a movie about a widowed 37-year-old woman also star in in the year 1993?",
+   "gold_answers": [
+    "\"Red Rock West\""
+   ],
+   "model_answer": "Deadfall (1993)"
+  },
+  {
+   "id": "6e2d7976be465e4c",
+   "kind": "answer",
+   "question": "How many seasons has a popular tv show had, in which one of the episodes is called Moho House?",
+   "gold_answers": [
+    "28"
+   ],
+   "model_answer": "28 seasons"
+  },
+  {
+   "id": "9f954d75914d98e1",
+   "kind": "answer",
+   "question": "Crash is similar to what 16th century British card game in the sense that there is no betting?",
+   "gold_answers": [
+    "In Crash, there is no betting, as in Brag"
+   ],
+   "model_answer": "Three-card brag"
+  },
+  {
+   "id": "57481aec1c54b979",
+   "kind": "answer",
+   "question": "What are some other areas that share a common deer species with the forests of Mara and Mondrem?",
+   "gold_answers": [
+    "New Zealand, Canada, the United States, the Falkland Islands, and Peru."
+   ],
+   "model_answer": "Europe and western Eurasia"
+  },
+  {
+   "id": "372112ed00f5e91d",
+   "kind": "answer",
+   "question": "Who voices Chef Mung Daal in the American animated television series created by C. H. Greenblatt?",
+   "gold_answers": [
+    "William Dwight Schultz"
+   ],
+   "model_answer": "Dwight Schultz"
+  },
+  {
+   "id": "1d2b36360b9d7f15",
+   "kind": "answer",
+   "question": "Was Suzanne Chun Oakland a member of the upper of lower chamber of the Hawaii State Legislature?",
+   "gold_answers": [
+    "lower chamber"
+   ],
+   "model_answer": "Upper chamber\n"
+  },
+  {
+   "id": "a0d84e5098e34690",
+   "kind": "answer",
+   "question": "Come from the Heart:was first recorded by an artist that sang what genre of music?",
+   "gold_answers": [
+    "country"
+   ],
+   "model_answer": "Country music"
+  },
+  {
+   "id": "704fd48acdbb885b",
+   "kind": "answer",
+   "question": "What country is the singer from, who duets with Dave Hemingway on the song \"A Little Time\"?",
+   "gold_answers": [
+    "Northern Irish"
+   ],
+   "model_answer": "Northern Ireland"
+  },
+  {
+   "id": "d548ab34bcb94c16",
+   "kind": "answer",
+   "question": "Pirates Plunge, at the Grace O'Malley-inspired Pirates Adventure Park in Westport, holds which notable record?",
+   "gold_answers": [
+    "first flume ride in Ireland"
+   ],
+   "model_answer": "Ireland’s first flume ride\n"
+  },
+  {
+   "id": "d96c4f40afc4d716",
+   "kind": "answer",
+   "question": "Myron F. Diduryk's exploits were described in a book by an author holding what military rank?",
+   "gold_answers": [
+    "lieutenant general"
+   ],
+   "model_answer": "United States Army lieutenant general"
+  },
+  {
+   "id": "7385d559668bcf58",
+   "kind": "answer",
+   "question": "The company that created the Data Universal Numbering System has a database that contains how many business records?",
+   "gold_answers": [
+    "265 million"
+   ],
+   "model_answer": "More than 265 million business records"
+  },
+  {
+   "id": "a6f2c911ba90a7ff",
+   "kind": "answer",
+   "question": "What country of origin does  Dana Ivey and Two Weeks Notice have in common?",
+   "gold_answers": [
+    "American"
+   ],
+   "model_answer": "United States of America"
+  },
+  {
+   "id": "fe37733bbab13b15",
+   "kind": "answer",
+   "question": "What city does Paul Clyne and David Soares have in common?",
+   "gold_answers": [
+    "New York"
+   ],
+   "model_answer": "Albany, New York"
+  },
+  {
+   "id": "a7af8ee456414624",
+   "kind": "answer",
+   "question": "What is a luxury goods company long Northern Boulevard in the Miracle Mile?",
+   "gold_answers": [
+    "Gucci"
+   ],
+   "model_answer": "Hermès"
+  },
+  {
+   "id": "b54b54ea5fc07fed",
+   "kind": "answer",
+   "question": "What type of group does Pablo Carballo and Argentine Air Force have in common?",
+   "gold_answers": [
+    "military"
+   ],
+   "model_answer": "Argentine Air Force personnel and organization"
+  },
+  {
+   "id": "d2a7d1bdeb23f7a3",
+   "kind": "answer",
+   "question": "What star if the Burbs was Canadian?",
+   "gold_answers": [
+    "Richard \"Rick\" Ducommun"
+   ],
+   "model_answer": "Rick Ducommun"
+  },
+  {
+   "id": "3339dd9896d8c293",
+   "kind": "answer",
+   "question": "What episode did Mona Penelope Simpson  on the animated show \"The Simpsons\"die?",
+   "gold_answers": [
+    "\"Mona Leaves-a\""
+   ],
+   "model_answer": "“Mona Leaves-a”"
+  },
+  {
+   "id": "8ab46d01d55ebaeb",
+   "kind": "answer",
+   "question": "What is the subsidiary of the record company who released \"Love Incredible?\"",
+   "gold_answers": [
+    "Vivendi S.A."
+   ],
+   "model_answer": "Universal Music Group"
+  },
+  {
+   "id": "5226c5c533f3b2bc",
+   "kind": "answer",
+   "question": "Who voices Homer Simpson's character on the animated television series? ",
+   "gold_answers": [
+    "Daniel Louis Castellaneta"
+   ],
+   "model_answer": "Dan Castellaneta"
+  },
+  {
+   "id": "2de18da1fcae8a4c",
+   "kind": "answer",
+   "question": "Adam Fox was one of the first members of an informal literary discussion group associated with what University?",
+   "gold_answers": [
+    "University of Oxford, England"
+   ],
+   "model_answer": "University of Oxford"
+  },
+  {
+   "id": "f13c861d70944386",
+   "kind": "answer",
+   "question": "What kind of group does Pinhead Gunpowder and Billie Joe Armstrong have in common?",
+   "gold_answers": [
+    "band"
+   ],
+   "model_answer": "Punk rock band"
+  },
+  {
+   "id": "51d94e6b3e198e2a",
+   "kind": "answer",
+   "question": "Which \"Blackzilians\" fighter is currently competing in the Middleweight division of Ultimate Fighting Championship?",
+   "gold_answers": [
+    "Vitor Belfort"
+   ],
+   "model_answer": "Rashad Evans and Vitor Belfort"
+  },
+  {
+   "id": "a28884a9744eb608",
+   "kind": "answer",
+   "question": "Who is one other client that is represented by the same person that also represents a barrister at Doughty Street Chambers?",
+   "gold_answers": [
+    "Angelina Jolie"
+   ],
+   "model_answer": "Julian Assange"
+  },
+  {
+   "id": "5b0acc41444a33ab",
+   "kind": "answer",
+   "question": "The brother of Ferdinand Alfred Friedrich Jodl served as what position in World War II?",
+   "gold_answers": [
+    "Chief of the Operations Staff of the Armed Forces High Command"
+   ],
+   "model_answer": "Chief of the Operations Staff of the Armed Forces High Command (OKW)"
+  },
+  {
+   "id": "aae306cff3421b7c",
+   "kind": "answer",
+   "question": "Was Atom Egoyans biggest commercial success on stage or on film?",
+   "gold_answers": [
+    "erotic thriller film"
+   ],
+   "model_answer": "On film"
+  },
+  {
+   "id": "32040c60380fdde1",
+   "kind": "answer",
+   "question": "What city is the women's Vans Triple Crown of Surfing event hosted at?",
+   "gold_answers": [
+    "City and County of Honolulu"
+   ],
+   "model_answer": "Haleiwa, Hawaii"
+  },
+  {
+   "id": "008d7ac0842b8bc7",
+   "kind": "answer",
+   "question": "Who is the American actress that stars in the movie \"Innocesnce\" and is best known for her role as Alexandra Cabot in a long-running NBC series?",
+   "gold_answers": [
+    "Stephanie Caroline March"
+   ],
+   "model_answer": "Stephanie March"
+  },
+  {
+   "id": "50d4823f839cc670",
+   "kind": "answer",
+   "question": "Dan Hurley is the brother of which head coach of Arizona State's men's basketball team?",
+   "gold_answers": [
+    "Robert Matthew Hurley"
+   ],
+   "model_answer": "Bobby Hurley"
+  },
+  {
+   "id": "def35c31e899baed",
+   "kind": "answer",
+   "question": "McLemore Avenue is to Booker T. & the M.G.s as what road in the city of Westminster in London is to the Beatles?",
+   "gold_answers": [
+    "This road is best known for the Abbey Road Studios and the 1969 album, \"Abbey Road\", by The Beatles."
+   ],
+   "model_answer": "Abbey Road"
+  },
+  {
+   "id": "d0978edf71368213",
+   "kind": "answer",
+   "question": "What is the given name of the character depicted as Juliet Hulme in Heavenly Creatures?",
+   "gold_answers": [
+    "Anne Perry"
+   ],
+   "model_answer": "Kate"
+  },
+  {
+   "id": "7a29e59f10bf65c4",
+   "kind": "answer",
+   "question": "In what county did Michael Ola attend high school?",
+   "gold_answers": [
+    "Clayton County, Georgia, United States"
+   ],
+   "model_answer": "Clayton County, Georgia"
+  },
+  {
+   "id": "d419debf1025a06a",
+   "kind": "answer",
+   "question": "What man won an Academy Award for his work on a drama based on the life of Rocky Graziano?",
+   "gold_answers": [
+    "Francis Keogh Gleason"
+   ],
+   "model_answer": "Joseph Ruttenberg"
+  },
+  {
+   "id": "33c5abbddbb7636f",
+   "kind": "answer",
+   "question": "Which region of Ghana was the city where Akrofuom is located? ",
+   "gold_answers": [
+    "Ashanti Region of Ghana"
+   ],
+   "model_answer": "Ashanti Region"
+  },
+  {
+   "id": "089d8399b3735420",
+   "kind": "answer",
+   "question": "Midland F1 Racing was a racing team that, in 2007, competed under what name for sponsorship reasons?",
+   "gold_answers": [
+    "Spyker F1"
+   ],
+   "model_answer": "Etihad Aldar Spyker F1 Team"
+  },
+  {
+   "id": "d92ab1b5610ff8a4",
+   "kind": "answer",
+   "question": "Japanese Weekend School of New York has offices in the entertainment complex in what section of New Rochelle?",
+   "gold_answers": [
+    "Downtown"
+   ],
+   "model_answer": "Downtown section of New Rochelle"
+  },
+  {
+   "id": "84996f3df6508a75",
+   "kind": "answer",
+   "question": "Which was fought earlier in our nation's history, the Seven Days Battles or the Battle of Manila?",
+   "gold_answers": [
+    "The Seven Days Battles"
+   ],
+   "model_answer": "Battle of Manila (1574)"
+  },
+  {
+   "id": "abc0a9eb414656a3",
+   "kind": "answer",
+   "question": "\"A Summer in the Cage\" and \"American Hardcore\" are both what kind of film?",
+   "gold_answers": [
+    "documentary"
+   ],
+   "model_answer": "Documentary films"
+  },
+  {
+   "id": "bc2499cbe3d86cd6",
+   "kind": "answer",
+   "question": "Both Ralph Bakshi and Béla Gaál had what roll in film making?",
+   "gold_answers": [
+    "film director"
+   ],
+   "model_answer": "Film directors"
+  },
+  {
+   "id": "e6c29ee36c004d78",
+   "kind": "answer",
+   "question": "What is in both the Lithocarpus and Duranta species?",
+   "gold_answers": [
+    "trees"
+   ],
+   "model_answer": "China"
+  },
+  {
+   "id": "bc5650ee22b9a286",
+   "kind": "answer",
+   "question": "How many more singles titles did Kim Warwick win than Jorge Lozano?",
+   "gold_answers": [
+    "three singles titles"
+   ],
+   "model_answer": "3 titles"
+  },
+  {
+   "id": "8640259a7de86407",
+   "kind": "answer",
+   "question": "are Tinto Brass and Baltasar Kormákur both from the same country ?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No, they are from different countries."
+  },
+  {
+   "id": "def962840495c12a",
+   "kind": "answer",
+   "question": "What occupation have Carly Gullickson and Francesca Schiavone both held?",
+   "gold_answers": [
+    "professional tennis player."
+   ],
+   "model_answer": "Professional tennis players"
+  },
+  {
+   "id": "b946185f5ba5ba4c",
+   "kind": "answer",
+   "question": "Have filmmakers Enrico Cocozza and Mira Nair both been nominated for awards for their work?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "No."
+  },
+  {
+   "id": "96f31339b8de11e7",
+   "kind": "answer",
+   "question": "Are Jeff Ragsdale and Millard Webb both authors?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Yes."
+  },
+  {
+   "id": "53485184ad69ca5a",
+   "kind": "answer",
+   "question": "Where are Catcha Lake and Hedley Mascot Mine located?",
+   "gold_answers": [
+    "British Columbia, Canada"
+   ],
+   "model_answer": "Catcha Lake: Halifax Regional Municipality, Nova Scotia; Hedley Mascot Mine: Hedley, British Columbia."
+  },
+  {
+   "id": "983716a466ac253f",
+   "kind": "answer",
+   "question": "What genre of composers were both Claudio Monteverdi and Georges Bizet? ",
+   "gold_answers": [
+    "opera"
+   ],
+   "model_answer": "Opera composers"
+  },
+  {
+   "id": "1c56b2218b200624",
+   "kind": "answer",
+   "question": "In what year did both Orson Scott Card's novel \"Ender's Game\" and Keri Hulme's \"The Bone People\" come out?",
+   "gold_answers": [
+    "1985"
+   ],
+   "model_answer": "1985 and 1984"
+  },
+  {
+   "id": "b6147665ab9fc2b9",
+   "kind": "answer",
+   "question": " Both Vitas Gerulaitis and Heather Watson play what sport?",
+   "gold_answers": [
+    "tennis player"
+   ],
+   "model_answer": "Tennis"
+  },
+  {
+   "id": "041f5e32d607b632",
+   "kind": "answer",
+   "question": "Which occupations did Ralph Smart and Trey Parker have in common?",
+   "gold_answers": [
+    "producer, director, and writer"
+   ],
+   "model_answer": "Writer, director, and producer"
+  },
+  {
+   "id": "616e510f40e243b1",
+   "kind": "answer",
+   "question": "Which astronaut, Jean-François Clervoy or Ulrich Walter, was born first?",
+   "gold_answers": [
+    "Prof. Dr. Ulrich Hans Walter"
+   ],
+   "model_answer": "Ulrich Walter"
+  },
+  {
+   "id": "87f2fe3ffc944d6f",
+   "kind": "answer",
+   "question": "What does Age of Chance and Vector share in common? ",
+   "gold_answers": [
+    "was a rock band"
+   ],
+   "model_answer": "Rock bands"
+  },
+  {
+   "id": "b5ee6d7a7d1f7e73",
+   "kind": "answer",
+   "question": "Who was most well-known as a radio personality and disc jockey, John Garabedian or Charles A. Agemian?",
+   "gold_answers": [
+    "John H. Garabedian"
+   ],
+   "model_answer": "John Garabedian"
+  },
+  {
+   "id": "62d906409a2ccf14",
+   "kind": "answer",
+   "question": "Which film was released first, Summer Magic or Around the World in 80 Days?",
+   "gold_answers": [
+    "Summer Magic"
+   ],
+   "model_answer": "Around the World in 80 Days (1956 film)"
+  },
+  {
+   "id": "e28ea4cc45794e13",
+   "kind": "answer",
+   "question": "Did Billy Corgan's band The Smashing Pumpkins or Greek Fire originate in a more southern location?",
+   "gold_answers": [
+    "Greek Fire"
+   ],
+   "model_answer": "Greek Fire (St. Louis)"
+  },
+  {
+   "id": "1a670c48982db73f",
+   "kind": "answer",
+   "question": "Between Pine and Butea, which genus has the greatest number of species?",
+   "gold_answers": [
+    "\"Pinus\""
+   ],
+   "model_answer": "Pine"
+  },
+  {
+   "id": "72d907683b8b7dc9",
+   "kind": "answer",
+   "question": "What type of art does The Consul and Arlecchino have in common?",
+   "gold_answers": [
+    "music"
+   ],
+   "model_answer": "Opera"
+  },
+  {
+   "id": "f1acb03d157aaec6",
+   "kind": "answer",
+   "question": "What are the professions of Tom Johnston and Daryl Palumbo?",
+   "gold_answers": [
+    "American musician"
+   ],
+   "model_answer": "Musicians; Tom Johnston is also a guitarist, vocalist, founder, and songwriter."
+  },
+  {
+   "id": "4c89e48877334d35",
+   "kind": "answer",
+   "question": "Who was born more recent.y,Gunnar Nelson or Florence Welch?",
+   "gold_answers": [
+    "Florence Leontine Mary Welch"
+   ],
+   "model_answer": "Florence Welch"
+  },
+  {
+   "id": "ccf89988b6c818fe",
+   "kind": "answer",
+   "question": "What film genre links Baghdad ER and Olympia?",
+   "gold_answers": [
+    "documentary"
+   ],
+   "model_answer": "Documentary films"
+  },
+  {
+   "id": "27d6712cafec6ed7",
+   "kind": "answer",
+   "question": "Did Nicholas Hytner and Maya Deren work in the same role in the film industry?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Yes, both worked as film directors."
+  },
+  {
+   "id": "352fdfd10759fa7f",
+   "kind": "answer",
+   "question": "Which became a Cathedral first St Chad's Cathedral, Birmingham or Chelmsford Cathedral?",
+   "gold_answers": [
+    "Metropolitan Cathedral Church and Basilica of Saint Chad"
+   ],
+   "model_answer": "St Chad’s Cathedral, Birmingham"
+  },
+  {
+   "id": "3f43db0d2bb7cc4a",
+   "kind": "answer",
+   "question": "Both Andrew and Jeremy Get Married and The Last Lions are what type of films?",
+   "gold_answers": [
+    "documentary film"
+   ],
+   "model_answer": "Documentary films"
+  },
+  {
+   "id": "0fa3b4d576378f99",
+   "kind": "answer",
+   "question": "Who was born first Edward Keonjian or Aram Saroyan?",
+   "gold_answers": [
+    "Dr. Edward Keonjian"
+   ],
+   "model_answer": "Edward Keonjian"
+  },
+  {
+   "id": "cb2f41551e859f00",
+   "kind": "answer",
+   "question": "What profession did Willi Forst and Elmer Clifton share?",
+   "gold_answers": [
+    "actor"
+   ],
+   "model_answer": "Actor and film director"
+  },
+  {
+   "id": "00b76eb38aa15854",
+   "kind": "answer",
+   "question": "Between Joe Orton and Henry James, which author is the adjective \"Ortonesque\" used to refer to his work?",
+   "gold_answers": [
+    "John Kingsley \"Joe\" Orton"
+   ],
+   "model_answer": "Joe Orton"
+  },
+  {
+   "id": "30b868ffa46fb02b",
+   "kind": "answer",
+   "question": "That Darn Cat and Honey, I Blew Up the Kid are both what?",
+   "gold_answers": [
+    "comedy"
+   ],
+   "model_answer": "Disney films"
+  }
+ ],
+ "evidence": []
+}

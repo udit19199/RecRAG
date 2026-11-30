@@ -1,0 +1,906 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "851f3e773bf31092",
+   "kind": "answer",
+   "question": "What is Rachelle Amy Beinart's role in the film that follows a group of rebels on a mission?",
+   "gold_answers": [
+    "stunt performances"
+   ],
+   "model_answer": "Stunt performer in Rogue One"
+  },
+  {
+   "id": "f67b309f41232bc3",
+   "kind": "answer",
+   "question": "Edmund Robert Harris is the principal benefactor of a museum located where ?",
+   "gold_answers": [
+    "Preston"
+   ],
+   "model_answer": "Preston, Lancashire, England"
+  },
+  {
+   "id": "a2d34a46202681fb",
+   "kind": "answer",
+   "question": " Pramod Bhasin was the former CEO of a company that provided what kind of services?",
+   "gold_answers": [
+    "IT"
+   ],
+   "model_answer": "Business process outsourcing (BPO) services"
+  },
+  {
+   "id": "4fecac565f1479a5",
+   "kind": "answer",
+   "question": "Which Western action-adventure video game by Rockstar did Tyler Bunch act for?",
+   "gold_answers": [
+    "Red Dead Redemption"
+   ],
+   "model_answer": "Red Dead Redemption and Red Dead Revolver"
+  },
+  {
+   "id": "1b67cb1e8902cb37",
+   "kind": "answer",
+   "question": "Which character did Tamzin Outhwaite play first: Connie (on \"Inside No. 9\") or Melanie Owen (\"EastEnders\")?",
+   "gold_answers": [
+    "Melanie Owen"
+   ],
+   "model_answer": "Melanie Owen (EastEnders)"
+  },
+  {
+   "id": "3729a36f3839e7b1",
+   "kind": "answer",
+   "question": "In what movie did the male star of a movie about a widowed 37-year-old woman also star in in the year 1993?",
+   "gold_answers": [
+    "\"Red Rock West\""
+   ],
+   "model_answer": "Deadfall\n"
+  },
+  {
+   "id": "d558a18034444260",
+   "kind": "answer",
+   "question": "What was the companion piece that Poe's brother published?",
+   "gold_answers": [
+    "\"The Whalestoe Letters\""
+   ],
+   "model_answer": "House of Leaves"
+  },
+  {
+   "id": "1f5baca57ecb2344",
+   "kind": "answer",
+   "question": "What are some other areas that share a common deer species with the forests of Mara and Mondrem?",
+   "gold_answers": [
+    "New Zealand, Canada, the United States, the Falkland Islands, and Peru."
+   ],
+   "model_answer": "Australia, New Zealand, Canada, and the United States."
+  },
+  {
+   "id": "eb55eb4ab4fd4613",
+   "kind": "answer",
+   "question": "What was the Volvo S70 essentially modeled after and was the first all wheel drive Volvo?",
+   "gold_answers": [
+    "Volvo 850"
+   ],
+   "model_answer": "A facelifted 850 saloon; the 850 AWD was Volvo’s first all-wheel-drive model."
+  },
+  {
+   "id": "49feee15684ced92",
+   "kind": "answer",
+   "question": "Was Suzanne Chun Oakland a member of the upper of lower chamber of the Hawaii State Legislature?",
+   "gold_answers": [
+    "lower chamber"
+   ],
+   "model_answer": "Upper chamber (Hawaii Senate)"
+  },
+  {
+   "id": "4a4c4e2f1ea64920",
+   "kind": "answer",
+   "question": "In what city does a Christian minister who won the singles title with Jan Kodes in the 1970 French Open currently reside?",
+   "gold_answers": [
+    "Perth, Western Australia"
+   ],
+   "model_answer": "Perth"
+  },
+  {
+   "id": "3b1ae7bf7be9d97b",
+   "kind": "answer",
+   "question": "The Ronkonkama railroad station and the town of Islip, New York are near?",
+   "gold_answers": [
+    "Long Island"
+   ],
+   "model_answer": "Ronkonkoma, in the Town of Islip, New York."
+  },
+  {
+   "id": "a67ac49534585ca9",
+   "kind": "answer",
+   "question": " What type of television show did Dylan Everett star in, in 2015?",
+   "gold_answers": [
+    "American-Canadian mystery-drama"
+   ],
+   "model_answer": "Mystery-drama television series"
+  },
+  {
+   "id": "e14fbca861b69c2a",
+   "kind": "answer",
+   "question": "Mr. Wilson's Cabinet of Wonder: Pronged Ants, Horned Humans, Mice on Toast, and Other Marvels of Jurassic Technology is a book about a museum that is located in which city ?",
+   "gold_answers": [
+    "Los Angeles"
+   ],
+   "model_answer": "Los Angeles, California"
+  },
+  {
+   "id": "5bed14ba909d0870",
+   "kind": "answer",
+   "question": "Where was the air-cooled version of a weapon system used on the HMAS \"Narani\" found?",
+   "gold_answers": [
+    "World War I fighter aircraft."
+   ],
+   "model_answer": "Many Allied World War I fighter aircraft"
+  },
+  {
+   "id": "763ec801706121bf",
+   "kind": "answer",
+   "question": "Not Richard, But Dick was an album by the band formed in what city?",
+   "gold_answers": [
+    "Philadelphia"
+   ],
+   "model_answer": "Philadelphia, Pennsylvania"
+  },
+  {
+   "id": "f47c081b9af8b444",
+   "kind": "answer",
+   "question": "Sinimole Paulose's favorite events are the 800 metres and another event that has been a contest at the Summer Olympics begining in what year?",
+   "gold_answers": [
+    "1896"
+   ],
+   "model_answer": "1896 (1500 metres)"
+  },
+  {
+   "id": "f2e0d309917e9816",
+   "kind": "answer",
+   "question": "The Sanders-Brown Center on Aging was funded by a grant from a businessman known for what restaurant chain?",
+   "gold_answers": [
+    "Kentucky Fried Chicken (KFC)"
+   ],
+   "model_answer": "KFC (Kentucky Fried Chicken)"
+  },
+  {
+   "id": "075e6d4875ca11e4",
+   "kind": "answer",
+   "question": "What is a luxury goods company long Northern Boulevard in the Miracle Mile?",
+   "gold_answers": [
+    "Gucci"
+   ],
+   "model_answer": "Christian Dior SE"
+  },
+  {
+   "id": "66114a2c6763ad9c",
+   "kind": "answer",
+   "question": "What time did the show, in which Gordon Burns was the host, usually air on Monday?",
+   "gold_answers": [
+    "7pm"
+   ],
+   "model_answer": "7 p.m."
+  },
+  {
+   "id": "9c3508ee4024a1dd",
+   "kind": "answer",
+   "question": "What type of group does Pablo Carballo and Argentine Air Force have in common?",
+   "gold_answers": [
+    "military"
+   ],
+   "model_answer": "Armed forces personnel\n"
+  },
+  {
+   "id": "52d75d7ad6281412",
+   "kind": "answer",
+   "question": "What nationality was the Jaguar R2 driver, Eddie Irvine?",
+   "gold_answers": [
+    "British racing driver"
+   ],
+   "model_answer": "British Northern Irish"
+  },
+  {
+   "id": "56d401b16aa9f0f5",
+   "kind": "answer",
+   "question": "Which terrorist group was the cause of the battle in which Mark E. Michell won an award for his actions?",
+   "gold_answers": [
+    "al-Qaeda"
+   ],
+   "model_answer": "Taliban\n"
+  },
+  {
+   "id": "78cc70e4b1576545",
+   "kind": "answer",
+   "question": "What kind of group does Pinhead Gunpowder and Billie Joe Armstrong have in common?",
+   "gold_answers": [
+    "band"
+   ],
+   "model_answer": "Punk rock group"
+  },
+  {
+   "id": "f8a8779783530a3b",
+   "kind": "answer",
+   "question": "Which \"Blackzilians\" fighter is currently competing in the Middleweight division of Ultimate Fighting Championship?",
+   "gold_answers": [
+    "Vitor Belfort"
+   ],
+   "model_answer": "Vitor Belfort and Rashad Evans"
+  },
+  {
+   "id": "9bd254fd9fe4da8f",
+   "kind": "answer",
+   "question": "Nicole Gordon won a silver medal with Sara Petersen int he women's doubles at a competition held in what city?",
+   "gold_answers": [
+    "Manchester"
+   ],
+   "model_answer": "Manchester, England"
+  },
+  {
+   "id": "6abe2b37d3e8103c",
+   "kind": "answer",
+   "question": "The \"unofficial national anthem\" of Australia is the basis for the nickname of what soccer team?",
+   "gold_answers": [
+    "Australian women's national soccer team"
+   ],
+   "model_answer": "Australia women's national soccer team (the Matildas)"
+  },
+  {
+   "id": "adc58a425e93141a",
+   "kind": "answer",
+   "question": "What American politician from Tennessee born December 13, 1943 is related to former United States Congressman Harold Ford Jr. as well as former Congressman Harold Ford Sr.",
+   "gold_answers": [
+    "Emmitt H. Ford"
+   ],
+   "model_answer": "Emmitt Ford"
+  },
+  {
+   "id": "b4b66328b29e794c",
+   "kind": "answer",
+   "question": "Kresy, which roughly was a part of the land beyond the so-called Curson Line, was drawn for what reason?",
+   "gold_answers": [
+    "demarcation line between the newly emerging states, the Second Polish Republic, and the Soviet Union"
+   ],
+   "model_answer": "To demarcate the border between Poland and the Soviet Union."
+  },
+  {
+   "id": "7e148b45a507effd",
+   "kind": "answer",
+   "question": "What city is the the Iranian Airlines involved in the 1993 Tehran mid-air collision based out of?",
+   "gold_answers": [
+    "Tehran, Iran"
+   ],
+   "model_answer": "Tehran"
+  },
+  {
+   "id": "726218af1749252e",
+   "kind": "answer",
+   "question": "What movies has Juno Temple starred in?",
+   "gold_answers": [
+    "She has appeared in films such as \" Black Mass\", \"The Other Boleyn Girl\", \"Wild Child\", \"Atonement\", \"Maleficent\", \"The Three Musketeers\" and \"The Dark Knight Rises\"."
+   ],
+   "model_answer": "Black Mass, The Other Boleyn Girl, Wild Child, Atonement, Maleficent, The Three Musketeers, The Dark Knight Rises, Dirty Girl, Jack & Diane, Cracks, Magic Magic, One Percent More Humid, Small Apartments, Lovelace, and Wonder Wheel."
+  },
+  {
+   "id": "df7b43798c5ae867",
+   "kind": "answer",
+   "question": "What made the man who abolished the Consell in 1718 resume the throne?",
+   "gold_answers": [
+    "upon his son's death"
+   ],
+   "model_answer": "His son’s death"
+  },
+  {
+   "id": "e56c50622d8289b0",
+   "kind": "answer",
+   "question": "What is the given name of the character depicted as Juliet Hulme in Heavenly Creatures?",
+   "gold_answers": [
+    "Anne Perry"
+   ],
+   "model_answer": "Juliet"
+  },
+  {
+   "id": "37291ea8a5e38df5",
+   "kind": "answer",
+   "question": " Kenneth Anderson served under the General who was which President of the United States?",
+   "gold_answers": [
+    "34th"
+   ],
+   "model_answer": "Dwight D. Eisenhower"
+  },
+  {
+   "id": "cb385e0379c6a0f5",
+   "kind": "answer",
+   "question": "What man won an Academy Award for his work on a drama based on the life of Rocky Graziano?",
+   "gold_answers": [
+    "Francis Keogh Gleason"
+   ],
+   "model_answer": "F. Keogh Gleason"
+  },
+  {
+   "id": "23daf79cf64694ed",
+   "kind": "answer",
+   "question": "What is the population of the city where the Akademisches Kunstmuseum is?",
+   "gold_answers": [
+    "300,000"
+   ],
+   "model_answer": "Over 300,000\n"
+  },
+  {
+   "id": "eb27bbe38580ac10",
+   "kind": "answer",
+   "question": "At what theater is the composer and lyricist for the musical Big Fish a residential artist?",
+   "gold_answers": [
+    "Ars Nova Theater"
+   ],
+   "model_answer": "Ars Nova Theater, New York City"
+  },
+  {
+   "id": "fdf84294c0a5c50f",
+   "kind": "answer",
+   "question": "Japanese Weekend School of New York has offices in the entertainment complex in what section of New Rochelle?",
+   "gold_answers": [
+    "Downtown"
+   ],
+   "model_answer": "Downtown New Rochelle"
+  },
+  {
+   "id": "41149c331ed85608",
+   "kind": "answer",
+   "question": "Where is the county seat for people living in Henderson Point, Mississippi?",
+   "gold_answers": [
+    "Gulfport, Biloxi"
+   ],
+   "model_answer": "Biloxi, Mississippi"
+  },
+  {
+   "id": "c2f37f71b67b7fab",
+   "kind": "answer",
+   "question": "When Copsi was made earl of Northumbria he went back to reside in a town at the confluence of which two rivers?",
+   "gold_answers": [
+    "Ouse and Foss"
+   ],
+   "model_answer": "The rivers Ouse and Foss"
+  },
+  {
+   "id": "37e67c5f470b3113",
+   "kind": "answer",
+   "question": "Are both Dictyosperma, and Huernia described as a genus?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, both are genera."
+  },
+  {
+   "id": "f908157bdf4cd3b1",
+   "kind": "answer",
+   "question": "Where are Teide National Park and Garajonay National Park located?",
+   "gold_answers": [
+    "Canary Islands, Spain"
+   ],
+   "model_answer": "The Canary Islands, Spain—Teide on Tenerife and Garajonay on La Gomera."
+  },
+  {
+   "id": "fc3578f3f77120a2",
+   "kind": "answer",
+   "question": "Are Distortion Mirrors and OK Go both considered rock bands?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, both are rock bands."
+  },
+  {
+   "id": "e6a3f82d164def91",
+   "kind": "answer",
+   "question": "What profession does Matt Thiessen and George Thorogood have in common?",
+   "gold_answers": [
+    "musician"
+   ],
+   "model_answer": "Musicians, singers, and songwriters"
+  },
+  {
+   "id": "97b296d378a48609",
+   "kind": "answer",
+   "question": "What is in both the Lithocarpus and Duranta species?",
+   "gold_answers": [
+    "trees"
+   ],
+   "model_answer": "Flowering plants"
+  },
+  {
+   "id": "7ebb8da7908472a8",
+   "kind": "answer",
+   "question": "Do both Changle District and Longkou face water?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, both face water."
+  },
+  {
+   "id": "22ba7800955ea1de",
+   "kind": "answer",
+   "question": "Where are Catcha Lake and Hedley Mascot Mine located?",
+   "gold_answers": [
+    "British Columbia, Canada"
+   ],
+   "model_answer": "Catcha Lake is in Halifax Regional Municipality, Nova Scotia; Hedley Mascot Mine is in Hedley, British Columbia."
+  },
+  {
+   "id": "a25fd93505cb3332",
+   "kind": "answer",
+   "question": "Are both the Wire Fox Terrier and West Siberian Laika dog breeds?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, both are dog breeds."
+  },
+  {
+   "id": "b2650a83eeca1e49",
+   "kind": "answer",
+   "question": "Is Edison Sault Power Canal somehow linked with or used with the Cayuga–Seneca Canal?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No stated connection."
+  },
+  {
+   "id": "97f87e5448ec9180",
+   "kind": "answer",
+   "question": "Are the 1908 Ex parte Young and 1948 McCollum v. Board of Education United States Supreme Court cases related to each other in any way?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Both are U.S. Supreme Court cases."
+  },
+  {
+   "id": "a5aa2509086aaabd",
+   "kind": "answer",
+   "question": "Between two bands, Mastodon and Hole, which one has more members?",
+   "gold_answers": [
+    "Mastodon"
+   ],
+   "model_answer": "Hole (5 members)"
+  },
+  {
+   "id": "6a12206c6341fcb4",
+   "kind": "answer",
+   "question": "Are York Minster and Brentwood Cathedral in the same country?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, both are in England."
+  },
+  {
+   "id": "afbba610d2425a0f",
+   "kind": "answer",
+   "question": "Was Talking Heads and Man or Astro-man? formed further north?",
+   "gold_answers": [
+    "Talking Heads"
+   ],
+   "model_answer": "Yes—Talking Heads."
+  },
+  {
+   "id": "20aa8073b1446ae3",
+   "kind": "answer",
+   "question": "What do the Church of St. Mary of the Spring and Hagia Irene have in common?",
+   "gold_answers": [
+    "Greek Eastern Orthodox church"
+   ],
+   "model_answer": "Greek Orthodox churches in Istanbul, Turkey."
+  },
+  {
+   "id": "77fa9bbff5e39581",
+   "kind": "answer",
+   "question": "Both Mulled wine and Blue Lagoon are considered primarily alcoholic or non-alcoholic?",
+   "gold_answers": [
+    "alcoholic"
+   ],
+   "model_answer": "Alcoholic Afghani"
+  },
+  {
+   "id": "2953b40676884af4",
+   "kind": "answer",
+   "question": "Does Linzhou, Henan have a larger population than Xingcheng?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, Linzhou has a larger population."
+  },
+  {
+   "id": "086f91096606921f",
+   "kind": "answer",
+   "question": "Tritonia and Phyteuma are both names for a what of plants?",
+   "gold_answers": [
+    "genus"
+   ],
+   "model_answer": "flowering plant genera"
+  },
+  {
+   "id": "76b0b1ff168c1639",
+   "kind": "answer",
+   "question": "Javier Frana and Thomaz Koch both share what occupation?",
+   "gold_answers": [
+    "tennis player"
+   ],
+   "model_answer": "Tennis players"
+  },
+  {
+   "id": "9b133a8cd8260032",
+   "kind": "answer",
+   "question": "What aspect of the board game Diplomacy is not found in the board game Uncle Wiggily?",
+   "gold_answers": [
+    "negotiation phases"
+   ],
+   "model_answer": "Negotiation phases and alliance-forming\n"
+  },
+  {
+   "id": "a8c12a88aecfb3e2",
+   "kind": "answer",
+   "question": "Are Eryngium and Arnebia in the same kingdom of life forms?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, Plantae"
+  },
+  {
+   "id": "55c341618e64e37f",
+   "kind": "answer",
+   "question": "What do Victor Salva and Emilio Fernández have in common?",
+   "gold_answers": [
+    "director and screenwriter."
+   ],
+   "model_answer": "Film directors\n"
+  },
+  {
+   "id": "f81057517e71132b",
+   "kind": "answer",
+   "question": "What are the professions of Tom Johnston and Daryl Palumbo?",
+   "gold_answers": [
+    "American musician"
+   ],
+   "model_answer": "Musicians"
+  },
+  {
+   "id": "49404c3c8c956eb4",
+   "kind": "answer",
+   "question": "Which airport Albany International Airport and Dane County Regional Airport is nearer its local town ?",
+   "gold_answers": [
+    "Dane County Regional Airport"
+   ],
+   "model_answer": "Dane County Regional Airport (6 miles from Madison)"
+  },
+  {
+   "id": "8d429435e126b9aa",
+   "kind": "answer",
+   "question": "Martin Flavin and Peter Benchley both did what occupation?",
+   "gold_answers": [
+    "novelist"
+   ],
+   "model_answer": "Writers"
+  },
+  {
+   "id": "7ba746558f4b486b",
+   "kind": "answer",
+   "question": "What film genre links Baghdad ER and Olympia?",
+   "gold_answers": [
+    "documentary"
+   ],
+   "model_answer": "Documentary film"
+  },
+  {
+   "id": "bbfcf51e4a61da85",
+   "kind": "answer",
+   "question": "What studio helped produce both Return to Never Land and McFarland, USA?",
+   "gold_answers": [
+    "Walt Disney Pictures"
+   ],
+   "model_answer": "Walt Disney studios"
+  },
+  {
+   "id": "ceb4b029a07fe4df",
+   "kind": "answer",
+   "question": "What profession did Willi Forst and Elmer Clifton share?",
+   "gold_answers": [
+    "actor"
+   ],
+   "model_answer": "Film directors"
+  },
+  {
+   "id": "bc0474808e334e1b",
+   "kind": "answer",
+   "question": "Which restaurant was founded first, Papa Murphy's or Gino's Pizza and Spaghetti?",
+   "gold_answers": [
+    "Gino's Pizza and Spaghetti"
+   ],
+   "model_answer": "Gino’s Pizza and Spaghetti"
+  },
+  {
+   "id": "a6f0656b78e1143a",
+   "kind": "answer",
+   "question": "Are Kim Dong-jun and Charlie Harper both singers?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, both are singers."
+  },
+  {
+   "id": "b85b557c12d7e0ef",
+   "kind": "answer",
+   "question": "Worker: What professional title to both Christopher Nolan and Paul Schrader boast?",
+   "gold_answers": [
+    "screenwriter"
+   ],
+   "model_answer": "Film directors"
+  },
+  {
+   "id": "b0afa42a88ab4e4b",
+   "kind": "answer",
+   "question": "Is Awolnation an American alternative rock band and This Mortal Coil was a music collective",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, both."
+  },
+  {
+   "id": "35df6ceac62721e4",
+   "kind": "answer",
+   "question": "Who was known by his stage name Aladin and helped organizations improve their performance as a consultant?",
+   "gold_answers": [
+    "Eenasul Fateh"
+   ],
+   "model_answer": "Eenasul Fateh (Aladin)"
+  },
+  {
+   "id": "829097e21f4e2843",
+   "kind": "answer",
+   "question": "What was the profession of the one who wrote a song on a 2005 album he collaborated on with Marc Predka?",
+   "gold_answers": [
+    "professional wrestler, actor, and hip hop musician"
+   ],
+   "model_answer": "WWE wrestler"
+  },
+  {
+   "id": "26e015a7922a7c9d",
+   "kind": "answer",
+   "question": "What was the Volvo S70 essentially modeled after and was the first all wheel drive Volvo?",
+   "gold_answers": [
+    "Volvo 850"
+   ],
+   "model_answer": "A facelifted Volvo 850 saloon; the 850 was Volvo’s first all-wheel-drive model."
+  },
+  {
+   "id": "07ef03332eb852cc",
+   "kind": "answer",
+   "question": "Christopher I of Denmark succeeded his brother, who was king during what period?",
+   "gold_answers": [
+    "1241 until his death in 1250"
+   ],
+   "model_answer": "1250–1252"
+  },
+  {
+   "id": "2688d9c7efc11435",
+   "kind": "answer",
+   "question": "What movies has Juno Temple starred in?",
+   "gold_answers": [
+    "She has appeared in films such as \" Black Mass\", \"The Other Boleyn Girl\", \"Wild Child\", \"Atonement\", \"Maleficent\", \"The Three Musketeers\" and \"The Dark Knight Rises\"."
+   ],
+   "model_answer": "Black Mass, The Other Boleyn Girl, Wild Child, Atonement, Maleficent, The Three Musketeers, The Dark Knight Rises, Dirty Girl, Cracks, Jack & Diane, Magic Magic, Lovelace, Small Apartments, Wonder Wheel, and One Percent More Humid."
+  },
+  {
+   "id": "18e673862c63ed1c",
+   "kind": "answer",
+   "question": "When Copsi was made earl of Northumbria he went back to reside in a town at the confluence of which two rivers?",
+   "gold_answers": [
+    "Ouse and Foss"
+   ],
+   "model_answer": "The Ouse and Foss Rivers"
+  },
+  {
+   "id": "baf5018457311c79",
+   "kind": "answer",
+   "question": "Are Random House Tower and 888 7th Avenue both used for real estate?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Yes, both are used for commercial real estate."
+  },
+  {
+   "id": "7d086e9e6eb59eac",
+   "kind": "answer",
+   "question": "Which board game, Attack! or Can't Stop, was published first?",
+   "gold_answers": [
+    "Can't Stop"
+   ],
+   "model_answer": "Can't Stop (1980)"
+  },
+  {
+   "id": "5b29cc1deccb7129",
+   "kind": "answer",
+   "question": "What aspect of the board game Diplomacy is not found in the board game Uncle Wiggily?",
+   "gold_answers": [
+    "negotiation phases"
+   ],
+   "model_answer": "Negotiation and strategic alliance-building\n"
+  },
+  {
+   "id": "62d8f49af6e98dbb",
+   "kind": "answer",
+   "question": "Are both Miltoniopsis and Strobilanthes examples of a genus?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, both are genera."
+  },
+  {
+   "id": "c6aae6179fbf2ce5",
+   "kind": "answer",
+   "question": "Suicide's 1977 released album features a song based on what brand's comic character?",
+   "gold_answers": [
+    "Marvel"
+   ],
+   "model_answer": "Ghost Rider"
+  },
+  {
+   "id": "feecbdd8efcd23c3",
+   "kind": "answer",
+   "question": "What band is a tribute to a band originally known as the Grizzly River Boys?",
+   "gold_answers": [
+    "Nashville Tribute Band"
+   ],
+   "model_answer": "Diamond Rio"
+  },
+  {
+   "id": "7fafbe78aaa95ed6",
+   "kind": "answer",
+   "question": "Kresy, which roughly was a part of the land beyond the so-called Curson Line, was drawn for what reason?",
+   "gold_answers": [
+    "demarcation line between the newly emerging states, the Second Polish Republic, and the Soviet Union"
+   ],
+   "model_answer": "As a demarcation line between Poland and the Soviet Union."
+  },
+  {
+   "id": "87a84bae5ce15628",
+   "kind": "answer",
+   "question": "What made the man who abolished the Consell in 1718 resume the throne?",
+   "gold_answers": [
+    "upon his son's death"
+   ],
+   "model_answer": "His son Louis’s death."
+  },
+  {
+   "id": "88a98e5118efff9f",
+   "kind": "answer",
+   "question": "What other things did  blind Arab philosopher who is also  Abd Allah ibn al-Fadl teacher do ",
+   "gold_answers": [
+    "poet, and writer"
+   ],
+   "model_answer": "He was also a poet and writer."
+  },
+  {
+   "id": "e8f20ac100afd818",
+   "kind": "answer",
+   "question": "Are Giuseppe Verdi and Ambroise Thomas both Opera composers ?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, both are opera composers."
+  },
+  {
+   "id": "88a71084916aa28d",
+   "kind": "answer",
+   "question": "Are Ruggero Deodato from Italy, and Mexican Alejandro Springall, both film directors?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, both are film directors."
+  },
+  {
+   "id": "7ec2ce60a75fc78f",
+   "kind": "answer",
+   "question": "Is Edison Sault Power Canal somehow linked with or used with the Cayuga–Seneca Canal?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No, they are unrelated."
+  },
+  {
+   "id": "c4bb01fe26070253",
+   "kind": "answer",
+   "question": "Are the 1908 Ex parte Young and 1948 McCollum v. Board of Education United States Supreme Court cases related to each other in any way?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No direct connection is stated."
+  },
+  {
+   "id": "57612877cd4b20e3",
+   "kind": "answer",
+   "question": "What do the Church of St. Mary of the Spring and Hagia Irene have in common?",
+   "gold_answers": [
+    "Greek Eastern Orthodox church"
+   ],
+   "model_answer": "Eastern Orthodox churches in Istanbul, Turkey."
+  },
+  {
+   "id": "3f2104d393f43eff",
+   "kind": "answer",
+   "question": "Are both Stephen R. Donaldson and Michael Moorcock science fiction writers?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, both are science fiction writers."
+  },
+  {
+   "id": "eaab15ad4f8ea7ab",
+   "kind": "answer",
+   "question": "Do both Adventist World and Girls' Life have a headquarter or editor based in Maryland?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, both have a presence in Maryland."
+  },
+  {
+   "id": "e89bcb82458891cd",
+   "kind": "answer",
+   "question": "Have Marc Rosset and Max Mirnyi both been professional tennis players?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, both were professional tennis players."
+  },
+  {
+   "id": "3080cbd48cfe362e",
+   "kind": "answer",
+   "question": "What do Victor Salva and Emilio Fernández have in common?",
+   "gold_answers": [
+    "director and screenwriter."
+   ],
+   "model_answer": "Both are film directors and screenwriters."
+  },
+  {
+   "id": "f0acd7633c911dff",
+   "kind": "answer",
+   "question": "Have singers Yang Yo-seob and Kim Tae-yeon both appeared in group bands?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, both have."
+  },
+  {
+   "id": "947bf5cf4837c9c3",
+   "kind": "answer",
+   "question": "Martin Flavin and Peter Benchley both did what occupation?",
+   "gold_answers": [
+    "novelist"
+   ],
+   "model_answer": "Authors\n"
+  },
+  {
+   "id": "504fc75165574de0",
+   "kind": "answer",
+   "question": "Which American comedian born on March 21, 1962, appeared in the movie \"Sleepless in Seattle?\"",
+   "gold_answers": [
+    "Rosie O'Donnell"
+   ],
+   "model_answer": "Rosie O’Donnell"
+  },
+  {
+   "id": "257c95d4b40ad102",
+   "kind": "answer",
+   "question": "What country of origin does  Dana Ivey and Two Weeks Notice have in common?",
+   "gold_answers": [
+    "American"
+   ],
+   "model_answer": "United States\n"
+  },
+  {
+   "id": "387af412855d542b",
+   "kind": "answer",
+   "question": "What is a luxury goods company long Northern Boulevard in the Miracle Mile?",
+   "gold_answers": [
+    "Gucci"
+   ],
+   "model_answer": "Dior"
+  }
+ ],
+ "evidence": []
+}

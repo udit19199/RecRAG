@@ -1,0 +1,906 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "b95c52c61e555828",
+   "kind": "answer",
+   "question": "Robert Suettinger was the national intelligence officer under which former Governor of Arkansas?",
+   "gold_answers": [
+    "William Jefferson Clinton"
+   ],
+   "model_answer": "Bill Clinton"
+  },
+  {
+   "id": "adf6b3dcd428bc99",
+   "kind": "answer",
+   "question": "Who was Chamberlain and Colonel of the military staff of The Merrie Monarch?",
+   "gold_answers": [
+    "Colonel Charles Hastings Judd"
+   ],
+   "model_answer": "Charles Hastings Judd"
+  },
+  {
+   "id": "7213b9a78f852354",
+   "kind": "answer",
+   "question": "The Church of the Guanche People was founded in the city that is on the most populated island of what larger area?",
+   "gold_answers": [
+    "Macaronesia"
+   ],
+   "model_answer": "Canary Islands"
+  },
+  {
+   "id": "768c14409af2cea9",
+   "kind": "answer",
+   "question": "What is the international football competition for women that Liu Ailing played in the 1991,1995, 1999 editions?",
+   "gold_answers": [
+    "international football competition"
+   ],
+   "model_answer": "FIFA Women's World Cup"
+  },
+  {
+   "id": "b397fe94f7740348",
+   "kind": "answer",
+   "question": "Which American cable news and talk radio host was the former GOP representative",
+   "gold_answers": [
+    "Charles Joseph"
+   ],
+   "model_answer": "Joe Scarborough"
+  },
+  {
+   "id": "062b75e3d3daae01",
+   "kind": "answer",
+   "question": "What is Rachelle Amy Beinart's role in the film that follows a group of rebels on a mission?",
+   "gold_answers": [
+    "stunt performances"
+   ],
+   "model_answer": "Stunt performer"
+  },
+  {
+   "id": "eba36532d70980b9",
+   "kind": "answer",
+   "question": "Edmund Robert Harris is the principal benefactor of a museum located where ?",
+   "gold_answers": [
+    "Preston"
+   ],
+   "model_answer": "Preston, Lancashire, UK"
+  },
+  {
+   "id": "d5f0f421b8dc4ab7",
+   "kind": "answer",
+   "question": "Albanians in Montenegro which make up 4.91 of the county's total population could be members of the Albanian Coalation Perspect which is a what? ",
+   "gold_answers": [
+    "Albanian political party in Montenegro"
+   ],
+   "model_answer": "Albanian political party"
+  },
+  {
+   "id": "d72a74d0e75f93e7",
+   "kind": "answer",
+   "question": "What was the profession of the one who wrote a song on a 2005 album he collaborated on with Marc Predka?",
+   "gold_answers": [
+    "professional wrestler, actor, and hip hop musician"
+   ],
+   "model_answer": "Professional wrestler, actor, and hip-hop musician"
+  },
+  {
+   "id": "5d5ac55de231fc80",
+   "kind": "answer",
+   "question": "Where is the transportation company that owns Talbot based in?",
+   "gold_answers": [
+    "Montreal"
+   ],
+   "model_answer": "Montreal, Quebec, Canada"
+  },
+  {
+   "id": "7df1966ae8af7441",
+   "kind": "answer",
+   "question": "What location is shared by both Great Neck School District and Saddle Rock Elementary School?",
+   "gold_answers": [
+    "New York, United States"
+   ],
+   "model_answer": "Great Neck, New York"
+  },
+  {
+   "id": "5712b1ab3c610a78",
+   "kind": "answer",
+   "question": "During which period the sedan variant of the Volvo V50 car was manufactured?",
+   "gold_answers": [
+    "1995 to 2012"
+   ],
+   "model_answer": "1995–2012"
+  },
+  {
+   "id": "48c222598ba23cdb",
+   "kind": "answer",
+   "question": "The twenty-first season of South Park was entitled \"White People Renovating Houses\" is which episode of the series overall?",
+   "gold_answers": [
+    "278th episode"
+   ],
+   "model_answer": "278th episode overall"
+  },
+  {
+   "id": "c08bc7cebb67834c",
+   "kind": "answer",
+   "question": "George Reed was, along with which Drake University player, one of the greatest running backs in CFL history?",
+   "gold_answers": [
+    "Johnny D. Bright"
+   ],
+   "model_answer": "Johnny Bright"
+  },
+  {
+   "id": "f9e00b5aec38b65b",
+   "kind": "answer",
+   "question": "What was the Volvo S70 essentially modeled after and was the first all wheel drive Volvo?",
+   "gold_answers": [
+    "Volvo 850"
+   ],
+   "model_answer": "Volvo 850 saloon (the 850 was Volvo’s first all-wheel-drive model)"
+  },
+  {
+   "id": "2d88d4e321a868bb",
+   "kind": "answer",
+   "question": "Bandit was built in 1988 by which Japanese amusement ride company that built roller coasters, giant wheels, carousels, flumes, dark rides, sky cycles and other amusement rides?",
+   "gold_answers": [
+    "TOGO company"
+   ],
+   "model_answer": "TOGO"
+  },
+  {
+   "id": "b2f8c37b96d981bf",
+   "kind": "answer",
+   "question": "OU812 was the second album to feature a vocalist that also played what instrument in \"Finish What Ya Started\"?",
+   "gold_answers": [
+    "rhythm guitar"
+   ],
+   "model_answer": "Acoustic guitar"
+  },
+  {
+   "id": "58cdae5f0038822b",
+   "kind": "answer",
+   "question": "Which  American chain of bakery-café fast casual restaurants sponsored Bill Steers Men's 4-Miler",
+   "gold_answers": [
+    "Panera Bread Company"
+   ],
+   "model_answer": "Panera Bread"
+  },
+  {
+   "id": "6543bb02a5902c9c",
+   "kind": "answer",
+   "question": "The Ronkonkama railroad station and the town of Islip, New York are near?",
+   "gold_answers": [
+    "Long Island"
+   ],
+   "model_answer": "Ronkonkoma, New York"
+  },
+  {
+   "id": "a7710f9f0d3ffbfb",
+   "kind": "answer",
+   "question": "What is another name, in Swedish, for a seductive forest creature found in Scandinavian folklore?",
+   "gold_answers": [
+    "Rå"
+   ],
+   "model_answer": "Skogsrå\n"
+  },
+  {
+   "id": "87af583b713d879b",
+   "kind": "answer",
+   "question": "Where was the air-cooled version of a weapon system used on the HMAS \"Narani\" found?",
+   "gold_answers": [
+    "World War I fighter aircraft."
+   ],
+   "model_answer": "On many Allied World War I fighter aircraft\n"
+  },
+  {
+   "id": "8afbb918d93d24d0",
+   "kind": "answer",
+   "question": "What phone series serves as the successor to phones officially unveiled at the \"Samsung Unpacked 2015\" event?",
+   "gold_answers": [
+    "The S7 series"
+   ],
+   "model_answer": "Samsung Galaxy S7 series"
+  },
+  {
+   "id": "ebea2086680bb72c",
+   "kind": "answer",
+   "question": "Dean Mills Reservoir is on the slopes of the hill located in what town?",
+   "gold_answers": [
+    "Rivington Moor"
+   ],
+   "model_answer": "Bolton"
+  },
+  {
+   "id": "db7d6144a0c2dea0",
+   "kind": "answer",
+   "question": "Which American sketch comedy television series starring John C. Reilly was produced by Abso Lutely Productions?",
+   "gold_answers": [
+    "Check It Out!"
+   ],
+   "model_answer": "Check It Out! with Dr. Steve Brule"
+  },
+  {
+   "id": "b8c6d389a0852eac",
+   "kind": "answer",
+   "question": "What nationality was the Jaguar R2 driver, Eddie Irvine?",
+   "gold_answers": [
+    "British racing driver"
+   ],
+   "model_answer": "British"
+  },
+  {
+   "id": "77674d201c5216d7",
+   "kind": "answer",
+   "question": "Which terrorist group was the cause of the battle in which Mark E. Michell won an award for his actions?",
+   "gold_answers": [
+    "al-Qaeda"
+   ],
+   "model_answer": "Taliban prisoners of war"
+  },
+  {
+   "id": "05152ac5ce095615",
+   "kind": "answer",
+   "question": "The \"unofficial national anthem\" of Australia is the basis for the nickname of what soccer team?",
+   "gold_answers": [
+    "Australian women's national soccer team"
+   ],
+   "model_answer": "The Australian women's national soccer team (the Matildas)"
+  },
+  {
+   "id": "480ccb35e38cb64a",
+   "kind": "answer",
+   "question": "What is the name of the person that named Moltke Nunatak after the Chief of the German General staff that served from 1906 to 1914?",
+   "gold_answers": [
+    "Second German Antarctic Expedition of 1911–12 under Wilhelm Filchner."
+   ],
+   "model_answer": "Wilhelm Filchner"
+  },
+  {
+   "id": "f1ace1727cc3747e",
+   "kind": "answer",
+   "question": "What movies has Juno Temple starred in?",
+   "gold_answers": [
+    "She has appeared in films such as \" Black Mass\", \"The Other Boleyn Girl\", \"Wild Child\", \"Atonement\", \"Maleficent\", \"The Three Musketeers\" and \"The Dark Knight Rises\"."
+   ],
+   "model_answer": "Black Mass, The Other Boleyn Girl, Wild Child, Atonement, Maleficent, The Three Musketeers, The Dark Knight Rises, Dirty Girl, Cracks, Jack & Diane, Lovelace, Magic Magic, Small Apartments, and One Percent More Humid."
+  },
+  {
+   "id": "a7e010bc6f691b8d",
+   "kind": "answer",
+   "question": "The Cat in the Hat was a comedy film directed by which production designer and director?",
+   "gold_answers": [
+    "Robert W. \"Bo\" Welch III"
+   ],
+   "model_answer": "Bo Welch"
+  },
+  {
+   "id": "480030dd29cd9292",
+   "kind": "answer",
+   "question": "What is the population of the city where the Akademisches Kunstmuseum is?",
+   "gold_answers": [
+    "300,000"
+   ],
+   "model_answer": "Over 300,000 people"
+  },
+  {
+   "id": "ba2863bb85d43a44",
+   "kind": "answer",
+   "question": "The music magazine launched by Rob Stone and Jon Cohen that interviewed CupcakKe about her album Audacious in September was the first print publication to be released where?",
+   "gold_answers": [
+    "on iTunes."
+   ],
+   "model_answer": "iTunes\n"
+  },
+  {
+   "id": "879e20eab1d60753",
+   "kind": "answer",
+   "question": "At what theater is the composer and lyricist for the musical Big Fish a residential artist?",
+   "gold_answers": [
+    "Ars Nova Theater"
+   ],
+   "model_answer": "Ars Nova Theater in New York City"
+  },
+  {
+   "id": "15f4a50594442d9f",
+   "kind": "answer",
+   "question": "While at the University of Michigan, Louis Smith played with what American jazz trumpeter, bandleader, and composer?",
+   "gold_answers": [
+    "Miles Dewey Davis III"
+   ],
+   "model_answer": "Miles Davis"
+  },
+  {
+   "id": "3d9cb8b164b808f0",
+   "kind": "answer",
+   "question": "The university where Rolf Martin Theodor Dahlgren worked as a professor has how many employees?",
+   "gold_answers": [
+    "9,000"
+   ],
+   "model_answer": "Over 9,000 employees"
+  },
+  {
+   "id": "b5c4828eb8e8a561",
+   "kind": "answer",
+   "question": "What russian Marxist revolutionary born in 1875 was part of the Vpered organization?",
+   "gold_answers": [
+    "Anatoly Vasilyevich Lunacharsky"
+   ],
+   "model_answer": "Anatoly Lunacharsky"
+  },
+  {
+   "id": "c15a522244d90836",
+   "kind": "answer",
+   "question": "This annual event held in several major cities in Finland is one of many all-night arts festival whose name is given to areas of high latitude in the weeks around what?",
+   "gold_answers": [
+    "the summer solstice"
+   ],
+   "model_answer": "The summer solstice in June"
+  },
+  {
+   "id": "2dc3fb62012a3fcc",
+   "kind": "answer",
+   "question": "Where is the county seat for people living in Henderson Point, Mississippi?",
+   "gold_answers": [
+    "Gulfport, Biloxi"
+   ],
+   "model_answer": "Biloxi and Gulfport, Mississippi"
+  },
+  {
+   "id": "4683cb08a16cce6d",
+   "kind": "answer",
+   "question": "Are Random House Tower and 888 7th Avenue both used for real estate?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Yes."
+  },
+  {
+   "id": "9fb89452b14532e8",
+   "kind": "answer",
+   "question": "Where are Teide National Park and Garajonay National Park located?",
+   "gold_answers": [
+    "Canary Islands, Spain"
+   ],
+   "model_answer": "Tenerife and La Gomera, Canary Islands, Spain."
+  },
+  {
+   "id": "3f462cd3d0c137c2",
+   "kind": "answer",
+   "question": "Which band formed in England, Of Montreal or Vib Gyor?",
+   "gold_answers": [
+    "Vib Gyor was a band that was formed in Leeds, England."
+   ],
+   "model_answer": "Vib Gyor"
+  },
+  {
+   "id": "28703bc331338b7a",
+   "kind": "answer",
+   "question": "Are Pterostyrax and Dregea both native to Asia?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, both are native to Asia."
+  },
+  {
+   "id": "d2e6ebc68609d1b2",
+   "kind": "answer",
+   "question": "Which American film director is an advisor for Disney, Rick Ray or John Lasseter?",
+   "gold_answers": [
+    "John Alan Lasseter"
+   ],
+   "model_answer": "John Lasseter"
+  },
+  {
+   "id": "f08e59aef32de044",
+   "kind": "answer",
+   "question": "Which is a record producer, Zach Bogosian or Daron Malakian?",
+   "gold_answers": [
+    "Daron Vartan Malakian"
+   ],
+   "model_answer": "Daron Malakian"
+  },
+  {
+   "id": "49c7ab2580d4bd85",
+   "kind": "answer",
+   "question": "Was Cars 2 released by the same company which used songs written by Lin-Manuel Miranda in another of its movies?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, Walt Disney Pictures."
+  },
+  {
+   "id": "02d86bb1902af45a",
+   "kind": "answer",
+   "question": "Are Black and New Found Glory from the same country?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No, Black is from Bangladesh and New Found Glory is from the United States."
+  },
+  {
+   "id": "7ca797b21d1d1df1",
+   "kind": "answer",
+   "question": "Cherie Currie and Steve Augeri were both what?",
+   "gold_answers": [
+    "American musician"
+   ],
+   "model_answer": "American rock singers"
+  },
+  {
+   "id": "272b66a692b25edd",
+   "kind": "answer",
+   "question": "Are Prológica CP-400 and Atari ST both personal computers?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, both are personal computers."
+  },
+  {
+   "id": "fe6e8c73431891aa",
+   "kind": "answer",
+   "question": "Did the playwrights Eugène Ionesco and Paul Scott live during the same time period?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, they lived during the same time period."
+  },
+  {
+   "id": "433a36d5ec958a87",
+   "kind": "answer",
+   "question": "Which film was directed by Wayne Coles-Janess, Tender Fictions or Bougainville – Our Island Our Fight?",
+   "gold_answers": [
+    "Bougainville"
+   ],
+   "model_answer": "Bougainville – Our Island Our Fight"
+  },
+  {
+   "id": "23a1e42f0a305e2d",
+   "kind": "answer",
+   "question": "What profession did Alan Crosland and Kurt Voss both hold?",
+   "gold_answers": [
+    "film director"
+   ],
+   "model_answer": "Film directors"
+  },
+  {
+   "id": "cd67e2837c9edcd0",
+   "kind": "answer",
+   "question": "Between two scientists Ernst Messerschmid and Philippe Perrin, who is older?",
+   "gold_answers": [
+    "Ernst Willi Messerschmid"
+   ],
+   "model_answer": "Ernst Messerschmid"
+  },
+  {
+   "id": "56238f33e6bb8895",
+   "kind": "answer",
+   "question": "Which American filmmaker has directed more films, Jon Paul Puno or Ken Kwapis?",
+   "gold_answers": [
+    "Kenneth William \"Ken\" Kwapis"
+   ],
+   "model_answer": "Ken Kwapis"
+  },
+  {
+   "id": "fe7452e95f9ea935",
+   "kind": "answer",
+   "question": "Who died last Vladimir Arnold or Georg Cantor?",
+   "gold_answers": [
+    "Vladimir Igorevich Arnold"
+   ],
+   "model_answer": "Vladimir Arnold"
+  },
+  {
+   "id": "ef731de433c771f2",
+   "kind": "answer",
+   "question": "Are Alice Munro and Lillian Hellman both writers?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, both are writers."
+  },
+  {
+   "id": "dde725da390e4895",
+   "kind": "answer",
+   "question": "Are Benjamin Britten and Béla Bartók from the same country?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No, Britten was English and Bartók was Hungarian."
+  },
+  {
+   "id": "ec0ed2ca7fd5b395",
+   "kind": "answer",
+   "question": "Nikolay Mitrofanovich Krylov and Anatoly Fomenko both held what academic title?",
+   "gold_answers": [
+    "mathematician"
+   ],
+   "model_answer": "Mathematicians"
+  },
+  {
+   "id": "4db3be4241e66b26",
+   "kind": "answer",
+   "question": "What two occupations did Scott Weiland and Richard Hawley have in common?",
+   "gold_answers": [
+    "singer and songwriter"
+   ],
+   "model_answer": "Musician and singer-songwriter"
+  },
+  {
+   "id": "8441a1d3f7ae3d05",
+   "kind": "answer",
+   "question": "What aspect of the board game Diplomacy is not found in the board game Uncle Wiggily?",
+   "gold_answers": [
+    "negotiation phases"
+   ],
+   "model_answer": "Negotiation and alliance-forming phases"
+  },
+  {
+   "id": "ee859b0c554ef0e1",
+   "kind": "answer",
+   "question": "Which field of studies did Semyon Aranovich Gershgorin and Anatoly Maltsev work in?",
+   "gold_answers": [
+    "He was a mathematician"
+   ],
+   "model_answer": "Mathematics"
+  },
+  {
+   "id": "1985f2bb8e598e9c",
+   "kind": "answer",
+   "question": "Are Tímea Babos and Jack Sock tennis players?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, both are tennis players."
+  },
+  {
+   "id": "908f5f2babf13393",
+   "kind": "answer",
+   "question": "Who was born first David Draiman or Terry Kath?",
+   "gold_answers": [
+    "David Michael Draiman"
+   ],
+   "model_answer": "Terry Kath"
+  },
+  {
+   "id": "eb0b2fa02331ff19",
+   "kind": "answer",
+   "question": "What kind of film are  The Silent Historian and The Betrayal – Nerakhoon?",
+   "gold_answers": [
+    "documentary film"
+   ],
+   "model_answer": "Documentary films"
+  },
+  {
+   "id": "b3e35674d781945a",
+   "kind": "answer",
+   "question": " Are Isaac Asimov and Michael Cunningham both American writers?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Yes."
+  },
+  {
+   "id": "41cfbc1e5ec6d9a6",
+   "kind": "answer",
+   "question": "Which body of water required more intensive man made barriers the Dundee Canal or Lake Worth Lagoon?",
+   "gold_answers": [
+    "The Dundee Canal"
+   ],
+   "model_answer": "Lake Worth Lagoon"
+  },
+  {
+   "id": "551ac2cd0f7a2b8f",
+   "kind": "answer",
+   "question": "Who had a longer film career, Harry Sweet or John Biddle?",
+   "gold_answers": [
+    "John Scott Biddle"
+   ],
+   "model_answer": "John Biddle"
+  },
+  {
+   "id": "502300027867d486",
+   "kind": "answer",
+   "question": "Who has a longer middle name, Alice Walker or Michael Herr?",
+   "gold_answers": [
+    "Walker"
+   ],
+   "model_answer": "Alice Walker"
+  },
+  {
+   "id": "6ec3c2f4546a6403",
+   "kind": "answer",
+   "question": "Suicide's 1977 released album features a song based on what brand's comic character?",
+   "gold_answers": [
+    "Marvel"
+   ],
+   "model_answer": "Marvel Comics\n"
+  },
+  {
+   "id": "a427dfe0b70bafcb",
+   "kind": "answer",
+   "question": "How many days did it take the Best New Artist of 2009 to sell 2 million copies of an album in the UK and break a twenty year old record?",
+   "gold_answers": [
+    "29"
+   ],
+   "model_answer": "29 days"
+  },
+  {
+   "id": "30c7c28d4af93e84",
+   "kind": "answer",
+   "question": "Which English actor, comedian and singer is featured in Chalk and Cheese?",
+   "gold_answers": [
+    "Michael Patrick Smith"
+   ],
+   "model_answer": "Michael Crawford"
+  },
+  {
+   "id": "a057e2646ea29d83",
+   "kind": "answer",
+   "question": "Which \"Mirrors\" actress made her film debut in the 2005 comedy film \"Hitch\"?",
+   "gold_answers": [
+    "Paula Maxine Patton"
+   ],
+   "model_answer": "Paula Patton"
+  },
+  {
+   "id": "f5c6207212d3f0fa",
+   "kind": "answer",
+   "question": " Pramod Bhasin was the former CEO of a company that provided what kind of services?",
+   "gold_answers": [
+    "IT"
+   ],
+   "model_answer": "Business process outsourcing services"
+  },
+  {
+   "id": "98877f9c44d0dab8",
+   "kind": "answer",
+   "question": "What organization does Rosyth Dockyard and Queen Elizabeth-class aircraft carrier have in common?",
+   "gold_answers": [
+    "Navy"
+   ],
+   "model_answer": "Royal Navy"
+  },
+  {
+   "id": "e69412c3df2e589d",
+   "kind": "answer",
+   "question": "What did the second First Lady to be born outside the United States or areas that would become part of the United States do before marrying?",
+   "gold_answers": [
+    "fashion model"
+   ],
+   "model_answer": "Worked as a fashion model"
+  },
+  {
+   "id": "61b67cc3d40b90e0",
+   "kind": "answer",
+   "question": "Which former Republican won the presidential nomination at the 2012 United States Libertarian National Convention? ",
+   "gold_answers": [
+    "Gary Earl Johnson"
+   ],
+   "model_answer": "Gary Johnson"
+  },
+  {
+   "id": "d8276bfaa43d45cf",
+   "kind": "answer",
+   "question": "What is the name of the so-called reform opera for Vienna that came before the one first performed in Vienna in the presence of Empress Maria Theresa?",
+   "gold_answers": [
+    "\"Alceste\""
+   ],
+   "model_answer": "None; it was the first."
+  },
+  {
+   "id": "b94be6023985bee8",
+   "kind": "answer",
+   "question": "What was the companion piece that Poe's brother published?",
+   "gold_answers": [
+    "\"The Whalestoe Letters\""
+   ],
+   "model_answer": "How to Write a Blackwood Article"
+  },
+  {
+   "id": "d0675a3e8b9fdb3c",
+   "kind": "answer",
+   "question": "How many Academy Awards did the film, in which Jimmy Bryant provided the singing voice for the character Tony, win ?",
+   "gold_answers": [
+    "10"
+   ],
+   "model_answer": "10 Academy Awards"
+  },
+  {
+   "id": "c9ad1df2546237ea",
+   "kind": "answer",
+   "question": "What's the familiar short name of Polyethylene terephthalate, a material used by bottle makers such as Ecopack of Pakistan?",
+   "gold_answers": [
+    "PET"
+   ],
+   "model_answer": "PET (PETE)"
+  },
+  {
+   "id": "7cdee1567ecf1174",
+   "kind": "answer",
+   "question": "What city did the name come from for the Polish truck manufacturer who sold to various countries, including more than the socialist states of Central and Eastern Europe?",
+   "gold_answers": [
+    "City of Starachowice"
+   ],
+   "model_answer": "Starachowice"
+  },
+  {
+   "id": "e648c23713c74cb2",
+   "kind": "answer",
+   "question": "Which dialect spoken in the province of Scania calls Spettekaka, \"spiddekaga\"?",
+   "gold_answers": [
+    "Scanian dialects"
+   ],
+   "model_answer": "Scanian dialect"
+  },
+  {
+   "id": "6a78fc19384bf17f",
+   "kind": "answer",
+   "question": " What type of television show did Dylan Everett star in, in 2015?",
+   "gold_answers": [
+    "American-Canadian mystery-drama"
+   ],
+   "model_answer": "Mystery-drama series"
+  },
+  {
+   "id": "e4dae044e2b7a06d",
+   "kind": "answer",
+   "question": "What is the scentific name of the butterfly that is widespread in the seventh-largest country in the world?",
+   "gold_answers": [
+    "I. helicon"
+   ],
+   "model_answer": "Ionolyce helicon"
+  },
+  {
+   "id": "350790ef40aa3363",
+   "kind": "answer",
+   "question": "What day of the week does the Korean cooking-variety program featuring the owner of \"Dear. bread\" air?",
+   "gold_answers": [
+    "Mondays"
+   ],
+   "model_answer": "Monday"
+  },
+  {
+   "id": "4f7dd5f4fb723f04",
+   "kind": "answer",
+   "question": "When did the party inspired by Cacareco begin in Canada?",
+   "gold_answers": [
+    "1960s"
+   ],
+   "model_answer": "1963"
+  },
+  {
+   "id": "2c81a684bf55ff6f",
+   "kind": "answer",
+   "question": "Which town is named after the developers of Monmouth Heights at Manalapan?",
+   "gold_answers": [
+    "Levittown"
+   ],
+   "model_answer": "Levittown, New York"
+  },
+  {
+   "id": "92fdbdc0bb477bf9",
+   "kind": "answer",
+   "question": "William James \"Count\" Basie has an album that is a collection of musical pieces from what movie series?",
+   "gold_answers": [
+    "James Bond"
+   ],
+   "model_answer": "James Bond series"
+  },
+  {
+   "id": "f6a149dc841b91c2",
+   "kind": "answer",
+   "question": "The primary jockey of Binocular was Champion Jockey how many consecutive times?",
+   "gold_answers": [
+    "20"
+   ],
+   "model_answer": "20 consecutive times"
+  },
+  {
+   "id": "4dcff3c56e92ce73",
+   "kind": "answer",
+   "question": "Live Acoustic America features a cover of a Beatles song that peaked at what number in the United Kingdom?",
+   "gold_answers": [
+    "4"
+   ],
+   "model_answer": "No. 4"
+  },
+  {
+   "id": "157ce8d99859f442",
+   "kind": "answer",
+   "question": "What is the name for plastic water-filled barriers that you might find along the MacArthur Road highway in Pennsylvania?",
+   "gold_answers": [
+    "Jersey barrier"
+   ],
+   "model_answer": "Jersey barriers"
+  },
+  {
+   "id": "84410cf89f94eb9b",
+   "kind": "answer",
+   "question": "What country does Haringey Heartlands and The Mall Wood Green have in common?",
+   "gold_answers": [
+    "London"
+   ],
+   "model_answer": "England"
+  },
+  {
+   "id": "ad0f85707fc5f650",
+   "kind": "answer",
+   "question": "Kresy, which roughly was a part of the land beyond the so-called Curson Line, was drawn for what reason?",
+   "gold_answers": [
+    "demarcation line between the newly emerging states, the Second Polish Republic, and the Soviet Union"
+   ],
+   "model_answer": "As a proposed eastern border between Poland and the Soviet Union."
+  },
+  {
+   "id": "8f4adf920162dfce",
+   "kind": "answer",
+   "question": "What award won by only twelve people has a man who Ted Kooshian has performed with won?",
+   "gold_answers": [
+    "EGOT"
+   ],
+   "model_answer": "EGOT (Emmy, Grammy, Oscar, and Tony Awards)"
+  },
+  {
+   "id": "1f2ce0afe980e595",
+   "kind": "answer",
+   "question": "What made the man who abolished the Consell in 1718 resume the throne?",
+   "gold_answers": [
+    "upon his son's death"
+   ],
+   "model_answer": "His son Louis’s death in 1724."
+  },
+  {
+   "id": "161786a55d5c694f",
+   "kind": "answer",
+   "question": " Kenneth Anderson served under the General who was which President of the United States?",
+   "gold_answers": [
+    "34th"
+   ],
+   "model_answer": "34th President Dwight D. Eisenhower"
+  },
+  {
+   "id": "7030f180713d7849",
+   "kind": "answer",
+   "question": "What is the title of the person who is Head of the Department of Biological Sciences at the University of Lincoln",
+   "gold_answers": [
+    "Doctor"
+   ],
+   "model_answer": "Professor of Veterinary Behavioural Medicine"
+  },
+  {
+   "id": "3e615067b21c6ca7",
+   "kind": "answer",
+   "question": "What two singers who worked together on the song I Would Like to See You Again also performed as part of a country music group which was active between 1985 and 1995?",
+   "gold_answers": [
+    "Johnny Cash, Waylon Jennings"
+   ],
+   "model_answer": "Johnny Cash and Waylon Jennings"
+  },
+  {
+   "id": "5d68951fd7a9f50d",
+   "kind": "answer",
+   "question": "A Wind in the Door is part of a series written by who?",
+   "gold_answers": [
+    "Madeleine L'Engle"
+   ],
+   "model_answer": "Madeleine L’Engle"
+  },
+  {
+   "id": "5d4508457a720991",
+   "kind": "answer",
+   "question": "What other things did  blind Arab philosopher who is also  Abd Allah ibn al-Fadl teacher do ",
+   "gold_answers": [
+    "poet, and writer"
+   ],
+   "model_answer": "He was a poet and writer who expressed an irreligious worldview."
+  },
+  {
+   "id": "42b680451ef9013f",
+   "kind": "answer",
+   "question": "Who is the grandfather to Frederick II and was the Holy Roman Emperor until death?",
+   "gold_answers": [
+    "Frederick I"
+   ],
+   "model_answer": "Frederick Barbarossa"
+  }
+ ],
+ "evidence": []
+}

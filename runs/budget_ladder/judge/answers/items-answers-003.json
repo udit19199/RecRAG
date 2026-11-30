@@ -1,0 +1,906 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "e4d74e6181e384ea",
+   "kind": "answer",
+   "question": "What type of group does Pablo Carballo and Argentine Air Force have in common?",
+   "gold_answers": [
+    "military"
+   ],
+   "model_answer": "Argentine Air Force"
+  },
+  {
+   "id": "9745c98f35e24c7a",
+   "kind": "answer",
+   "question": "What city is the women's Vans Triple Crown of Surfing event hosted at?",
+   "gold_answers": [
+    "City and County of Honolulu"
+   ],
+   "model_answer": "Haleiwa, Sunset Beach, and Honolua Bay, Maui"
+  },
+  {
+   "id": "c447c275bcb585a6",
+   "kind": "answer",
+   "question": "are Tinto Brass and Baltasar Kormákur both from the same country ?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No. Tinto Brass is Italian, and Baltasar Kormákur is Icelandic."
+  },
+  {
+   "id": "86bbbbdef3240b74",
+   "kind": "answer",
+   "question": "Pravda and Stiffelio are both operas?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No—only Stiffelio is an opera."
+  },
+  {
+   "id": "4c1ca6e40d0b8184",
+   "kind": "answer",
+   "question": "What does Age of Chance and Vector share in common? ",
+   "gold_answers": [
+    "was a rock band"
+   ],
+   "model_answer": "Both are rock bands."
+  },
+  {
+   "id": "2c82e32b63d650b5",
+   "kind": "answer",
+   "question": "Which film was released first, Summer Magic or Around the World in 80 Days?",
+   "gold_answers": [
+    "Summer Magic"
+   ],
+   "model_answer": "Around the World in 80 Days (1956)"
+  },
+  {
+   "id": "0e3ab302c31ae592",
+   "kind": "answer",
+   "question": "Were either Hou Hsiao-hsien or Kenny Ortega winners of an Academy Award?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Neither is identified as an Academy Award winner."
+  },
+  {
+   "id": "d6ebee214d762af9",
+   "kind": "answer",
+   "question": "Are Pago Pago International Airport and Hoonah Airport both on American territory?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, both are in U.S. territory."
+  },
+  {
+   "id": "67461ebae2bef7df",
+   "kind": "answer",
+   "question": " Pramod Bhasin was the former CEO of a company that provided what kind of services?",
+   "gold_answers": [
+    "IT"
+   ],
+   "model_answer": "Business process management and IT services"
+  },
+  {
+   "id": "b34801f32e70a27a",
+   "kind": "answer",
+   "question": "Why is Minister Pool important to Black Country and the West Midlands in England?",
+   "gold_answers": [
+    "defence of the Cathedral"
+   ],
+   "model_answer": "It historically helped defend Lichfield Cathedral Close and remains a public amenity."
+  },
+  {
+   "id": "588e659ba34f9d7e",
+   "kind": "answer",
+   "question": "In addition to the best known comic servant from Commedia dell'arte, who else is featured in La Surprise de l'amour?",
+   "gold_answers": [
+    "Columbine"
+   ],
+   "model_answer": "Columbine (Colombina)"
+  },
+  {
+   "id": "893e4e8fc0d055b3",
+   "kind": "answer",
+   "question": "What are some other areas that share a common deer species with the forests of Mara and Mondrem?",
+   "gold_answers": [
+    "New Zealand, Canada, the United States, the Falkland Islands, and Peru."
+   ],
+   "model_answer": "Europe, the Caucasus, and western Eurasia"
+  },
+  {
+   "id": "5487c7fe98565526",
+   "kind": "answer",
+   "question": "Was Suzanne Chun Oakland a member of the upper of lower chamber of the Hawaii State Legislature?",
+   "gold_answers": [
+    "lower chamber"
+   ],
+   "model_answer": "Upper chamber (Hawaii State Senate)"
+  },
+  {
+   "id": "a623def3aa3e1f93",
+   "kind": "answer",
+   "question": "What type of group does Pablo Carballo and Argentine Air Force have in common?",
+   "gold_answers": [
+    "military"
+   ],
+   "model_answer": "Military organization"
+  },
+  {
+   "id": "591fa81296aeb188",
+   "kind": "answer",
+   "question": "Operalia, The World Opera Competition helped launch the career of an operatic soprano of what nationality?",
+   "gold_answers": [
+    "Bulgarian"
+   ],
+   "model_answer": "American"
+  },
+  {
+   "id": "d6a5d31fad026c47",
+   "kind": "answer",
+   "question": "What nationality was the Jaguar R2 driver, Eddie Irvine?",
+   "gold_answers": [
+    "British racing driver"
+   ],
+   "model_answer": "Northern Irish"
+  },
+  {
+   "id": "e702d1ec758dfccd",
+   "kind": "answer",
+   "question": "What movies has Juno Temple starred in?",
+   "gold_answers": [
+    "She has appeared in films such as \" Black Mass\", \"The Other Boleyn Girl\", \"Wild Child\", \"Atonement\", \"Maleficent\", \"The Three Musketeers\" and \"The Dark Knight Rises\"."
+   ],
+   "model_answer": "*Black Mass*, *The Other Boleyn Girl*, *Wild Child*, *Atonement*, *Maleficent*, *The Three Musketeers*, *The Dark Knight Rises*, *Dirty Girl*, *Cracks*, *Jack & Diane*, *Magic Magic*, *Lovelace*, *Small Apartments*, *One Percent More Humid*, and *Wonder Wheel*."
+  },
+  {
+   "id": "e5d215816379c467",
+   "kind": "answer",
+   "question": "What made the man who abolished the Consell in 1718 resume the throne?",
+   "gold_answers": [
+    "upon his son's death"
+   ],
+   "model_answer": "The death of his son Louis in 1724"
+  },
+  {
+   "id": "43d68ca3ee3cc6ac",
+   "kind": "answer",
+   "question": "Japanese Weekend School of New York has offices in the entertainment complex in what section of New Rochelle?",
+   "gold_answers": [
+    "Downtown"
+   ],
+   "model_answer": "Downtown section"
+  },
+  {
+   "id": "6e6f275895245043",
+   "kind": "answer",
+   "question": "Who is the grandfather to Frederick II and was the Holy Roman Emperor until death?",
+   "gold_answers": [
+    "Frederick I"
+   ],
+   "model_answer": "Frederick Barbarossa (Frederick I)"
+  },
+  {
+   "id": "c132b9107a20fe8b",
+   "kind": "answer",
+   "question": "Are Buried Country and South of the Border both films turned into stage performances?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No—only Buried Country is described as a stage show."
+  },
+  {
+   "id": "7cc150bae982ae40",
+   "kind": "answer",
+   "question": "What profession does H. L. Mencken and Albert Camus have in common?",
+   "gold_answers": [
+    "journalist"
+   ],
+   "model_answer": "Journalists"
+  },
+  {
+   "id": "32eb964081c5b4bc",
+   "kind": "answer",
+   "question": "Is the building located at 200 West Street taller than the one at 888 7th Avenue?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, 200 West Street is taller."
+  },
+  {
+   "id": "5bf00dabfee08b16",
+   "kind": "answer",
+   "question": "Are both Aloinopsis and Eriogonum ice plants?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No—only Aloinopsis is an ice plant."
+  },
+  {
+   "id": "bcf82e4958a3903d",
+   "kind": "answer",
+   "question": "Cherie Currie and Steve Augeri were both what?",
+   "gold_answers": [
+    "American musician"
+   ],
+   "model_answer": "American musicians"
+  },
+  {
+   "id": "cf835114bba9183d",
+   "kind": "answer",
+   "question": "Are San Antonio International Airport and Yakutat Airport in the same country?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, both are in the United States."
+  },
+  {
+   "id": "1a200b42b3d52e8f",
+   "kind": "answer",
+   "question": "Which magazine was founded first, Diva or Elle?",
+   "gold_answers": [
+    "Elle"
+   ],
+   "model_answer": "Elle (1945)"
+  },
+  {
+   "id": "8f7e344d9e5b9f51",
+   "kind": "answer",
+   "question": "Where are Catcha Lake and Hedley Mascot Mine located?",
+   "gold_answers": [
+    "British Columbia, Canada"
+   ],
+   "model_answer": "Catcha Lake is in Halifax Regional Municipality, Nova Scotia; Hedley Mascot Mine is in Hedley, British Columbia, Canada."
+  },
+  {
+   "id": "a103f1bfcb9b0854",
+   "kind": "answer",
+   "question": "Are the 1908 Ex parte Young and 1948 McCollum v. Board of Education United States Supreme Court cases related to each other in any way?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Only in that both are U.S. Supreme Court cases."
+  },
+  {
+   "id": "2f88a7bd6f0305c4",
+   "kind": "answer",
+   "question": "Between two bands, Mastodon and Hole, which one has more members?",
+   "gold_answers": [
+    "Mastodon"
+   ],
+   "model_answer": "Hole (band)"
+  },
+  {
+   "id": "843586baba9bd84c",
+   "kind": "answer",
+   "question": "Pravda and Stiffelio are both operas?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No—Stiffelio is an opera; Pravda is a newspaper."
+  },
+  {
+   "id": "9d94d323b8b63756",
+   "kind": "answer",
+   "question": "Who has more productions under their belt Ridley Scott or Elmer Clifton?",
+   "gold_answers": [
+    "Ridley Scott"
+   ],
+   "model_answer": "Elmer Clifton"
+  },
+  {
+   "id": "6442c8a6c60618ed",
+   "kind": "answer",
+   "question": "Did Billy Corgan's band The Smashing Pumpkins or Greek Fire originate in a more southern location?",
+   "gold_answers": [
+    "Greek Fire"
+   ],
+   "model_answer": "Greek Fire, from St. Louis."
+  },
+  {
+   "id": "8a62da8db327d1c5",
+   "kind": "answer",
+   "question": "Are Pago Pago International Airport and Hoonah Airport both on American territory?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "No."
+  },
+  {
+   "id": "c608a2e61afde6ae",
+   "kind": "answer",
+   "question": "What aspect of the board game Diplomacy is not found in the board game Uncle Wiggily?",
+   "gold_answers": [
+    "negotiation phases"
+   ],
+   "model_answer": "Negotiation and alliance-forming strategy\n"
+  },
+  {
+   "id": "d75ad5b7e71d0778",
+   "kind": "answer",
+   "question": "Which airport Albany International Airport and Dane County Regional Airport is nearer its local town ?",
+   "gold_answers": [
+    "Dane County Regional Airport"
+   ],
+   "model_answer": "Dane County Regional Airport (6 miles)\n"
+  },
+  {
+   "id": "0ed8fac33bc0491b",
+   "kind": "answer",
+   "question": "Are Grant Nicholas and Danny Shirley both American singers?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No. Danny Shirley is American; Grant Nicholas is Welsh."
+  },
+  {
+   "id": "f94e8c6919e82aad",
+   "kind": "answer",
+   "question": "Considering an article from The New York Times discussing Ron DeSantis's stance on education policy and another from The Washington Post detailing his potential strategies for the 2024 presidential race, what is the first letter of the state that DeSantis governs?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "F"
+  },
+  {
+   "id": "813e3e0399972fde",
+   "kind": "answer",
+   "question": "Does the TechCrunch article discussing Google's spending to become the default search engine on various platforms report the same amount of $26.3 billion in 2021 as the claim made in another TechCrunch article covering the US v Google trial, or do they report different amounts?",
+   "gold_answers": [
+    "Same"
+   ],
+   "model_answer": "Same amount: $26.3 billion."
+  },
+  {
+   "id": "5c88b9508e1814fe",
+   "kind": "answer",
+   "question": "Does the TechCrunch article on Uber's third-quarter financial performance report a different amount of operating and net income compared to the claim about Uber's profitability in the same period?",
+   "gold_answers": [
+    "No"
+   ],
+   "model_answer": "Yes"
+  },
+  {
+   "id": "0c790147889db0be",
+   "kind": "answer",
+   "question": "Does the Polygon article suggest that Valve has made multiple physical upgrades to the Steam Deck, while The Verge article indicates that Valve's focus is solely on games for their store, and does the Engadget article confirm that Valve will launch the Steam Deck OLED on a specific date with immediate availability, unlike the other two sources which do not mention a launch date?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "No"
+  },
+  {
+   "id": "a5820e854aa08896",
+   "kind": "answer",
+   "question": "Does the article from Fortune suggest that Generation Z experiences distress primarily due to climate change, while the article from Eos: Earth And Space Science News calls for a deeper understanding of sea surface temperature patterns as a significant climate driver?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "No"
+  },
+  {
+   "id": "bf056a713f95fd88",
+   "kind": "answer",
+   "question": "Does the TechCrunch article that discusses the expected debut of DeepMind's next-generation chatbot Gemini by the end of the year align with the TechCrunch article mentioning Google's release of only the \"lite\" version known as Gemini Pro, or do they refer to different stages or versions of the Gemini project?",
+   "gold_answers": [
+    "Different stages or versions"
+   ],
+   "model_answer": "Yes."
+  },
+  {
+   "id": "40c66191ee604164",
+   "kind": "answer",
+   "question": "Does the TechCrunch article suggest that Sam Bankman-Fried's actions were motivated by altruism, while The Verge article focuses on the specific use of FTX customer funds by Sam Bankman-Fried?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Yes"
+  },
+  {
+   "id": "f22b366aea41a58c",
+   "kind": "answer",
+   "question": "Did the article from Fortune reporting on the lawsuit's impact on Rogers Communications Inc. indicate an increase in the company's stock price, and did the article from The Sydney Morning Herald discussing the antitrust lawsuit against Amazon indicate a decrease in Amazon's stock price?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No; yes."
+  },
+  {
+   "id": "c923b0a002ed091d",
+   "kind": "answer",
+   "question": "Does the Cnbc | World Business News Leader article suggest that Sam Bankman-Fried had a different approach to the composition of FTX's board compared to the TechCrunch articles' portrayal of his actions regarding the misuse of customer funds and committing fraud for personal gain?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "No"
+  },
+  {
+   "id": "b76f83c2e3199d14",
+   "kind": "answer",
+   "question": "Considering the information from an article by The New York Times and another by The Wall Street Journal on Steven Paul Jobs, which single letter represents the first name of the individual who co-founded Apple Inc. and also introduced the iPhone to the world?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "S"
+  },
+  {
+   "id": "6618b9af9b717036",
+   "kind": "answer",
+   "question": "Considering the information from a BBC article detailing recent escalations and a Reuters report on diplomatic efforts, which country, involved in mediating the conflict between Israel and Hamas according to Reuters, also hosted a summit that was mentioned in the BBC article as a platform where concerns about the escalation were raised?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Egypt"
+  },
+  {
+   "id": "01065a55fdc620c5",
+   "kind": "answer",
+   "question": "What team, which has players like Steve Smith and Aaron Finch contributing to a score of 328 for 7 wickets in a 2015 World Cup semi-final and also won a match against India by just one run, recently experienced their first four-day game loss since January 2014 during a tour of India, as reported by 'The Roar | Sports Writers Blog' and 'Zee Business'?",
+   "gold_answers": [
+    "Australia's cricket team"
+   ],
+   "model_answer": "Australiaяда"
+  },
+  {
+   "id": "d5a339d4f344339c",
+   "kind": "answer",
+   "question": "Between the TechCrunch report on Sam Bankman-Fried published on October 2, 2023, and the TechCrunch report on Sam Bankman-Fried published on October 7, 2023, was there consistency in the portrayal of Sam Bankman-Fried's alleged actions?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "No"
+  },
+  {
+   "id": "f00aab450d2c309f",
+   "kind": "answer",
+   "question": "Which two public figures, linked by rumors of a romance covered by 'CBSSports.com' and 'The Independent - Life and Style', have been seen enjoying time together and showing affection, with one being spotted wearing a themed bracelet and the other cheering enthusiastically from box seats at a sporting event?",
+   "gold_answers": [
+    "Taylor Swift and Travis Kelce"
+   ],
+   "model_answer": "Travis Kelce and Taylor Swift"
+  },
+  {
+   "id": "ed5bc089ef4b56f7",
+   "kind": "answer",
+   "question": "Between the report from Cnbc | World Business News Leader on Sam Bankman-Fried's intentions for FTX's board composition and the report from The Verge on Sam Bankman-Fried's denial regarding financial discrepancies, was there a change in the narrative concerning Sam Bankman-Fried's awareness and management decisions?\n\nBetween the allegations reported by TechCrunch in favor of Sam Bankman-Fried and the subsequent report from The Verge, is there consistency in the portrayal of Sam Bankman-Fried's knowledge of the financial issues?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Yes"
+  },
+  {
+   "id": "cc5cfac5d773ba2e",
+   "kind": "answer",
+   "question": "After Sporting News reported on Johnny Cardoso's inclusion in the USMNT squad post-injury on October 4, 2023, and CBSSports.com announced De'Von Achane's move to Injured Reserve on October 12, 2023, which player's status changed between the two reports, Johnny Cardoso or De'Von Achane?",
+   "gold_answers": [
+    "Johnny Cardoso"
+   ],
+   "model_answer": "De’Von Achane"
+  },
+  {
+   "id": "2a0e7f483c07d111",
+   "kind": "answer",
+   "question": "Who is the individual facing a criminal trial on multiple counts of fraud and conspiracy, once likened to a prominent investor but not by TechCrunch, and has also entered a not-guilty plea, according to allegations reported by TechCrunch?",
+   "gold_answers": [
+    "Sam Bankman-Fried"
+   ],
+   "model_answer": "Sam Bankman-Fried (SBF)"
+  },
+  {
+   "id": "229d72f83d8a99fa",
+   "kind": "answer",
+   "question": "According to Fortune, has the perspective on 'Housing affordability' in the housing market changed between the article published on October 6, 2023, which mentioned that affordability would improve as inflation fades and the Federal Reserve cuts interest rates, and the article published on October 20, 2023, which reported that housing affordability is worse now than during the Great Financial Crisis?",
+   "gold_answers": [
+    "No"
+   ],
+   "model_answer": "Yes."
+  },
+  {
+   "id": "ac9e59eb266a46bc",
+   "kind": "answer",
+   "question": "Who is the individual implicated in instructing Caroline Ellison to use $14 billion of customer funds to repay debts, as reported by TechCrunch, and is also alleged by the prosecution to have committed fraud for personal gain, according to another article from TechCrunch?",
+   "gold_answers": [
+    "Sam Bankman-Fried"
+   ],
+   "model_answer": "Sam Bankman-Fried (SBF)"
+  },
+  {
+   "id": "4b4ad4d0b50228b5",
+   "kind": "answer",
+   "question": "Who is the individual that, despite once being compared to Warren Buffet and hailed as the white horse of crypto (but not by TechCrunch), is accused by the prosecution of committing fraud for wealth, power, and influence, and is also alleged to have directed the misappropriation of $14 billion from a thriving crypto exchange's customers to cover debts, according to reports by Fortune and TechCrunch?",
+   "gold_answers": [
+    "Sam Bankman-Fried"
+   ],
+   "model_answer": "Sam Bankman-Fried (SBF)"
+  },
+  {
+   "id": "63178bf2bac37846",
+   "kind": "answer",
+   "question": "Which institution, highlighted in articles from 'The Sydney Morning Herald', is considered to have significant influence on global financial markets and is anticipated to potentially alter its interest rate policy based on incoming economic data, leading to a change in market conditions and affecting the outlook of Wall Street?",
+   "gold_answers": [
+    "The Federal Reserve"
+   ],
+   "model_answer": "The Federal Reserve (Fed)"
+  },
+  {
+   "id": "47f469df3fb66a60",
+   "kind": "answer",
+   "question": "What is the name of the rugby team that suffered home defeats to Ireland, South Africa, and Argentina, faced a numerical disadvantage but tried to capitalize by kicking for the corner, and was previously beaten by Argentina for the first time in Sydney before losing again in Christchurch, as discussed in articles from 'The Independent - Sports' and 'The Roar | Sports Writers Blog'?",
+   "gold_answers": [
+    "The All Blacks (New Zealand national rugby team)"
+   ],
+   "model_answer": "The All Blacks"
+  },
+  {
+   "id": "b9c57083988b0f87",
+   "kind": "answer",
+   "question": "Was there inconsistency in the portrayal of Sam Bankman-Fried's actions related to the FTX collapse after the TechCrunch report published on October 6, 2023, or the subsequent TechCrunch report on Sam Bankman-Fried published on October 7, 2023?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Yes"
+  },
+  {
+   "id": "059b24b0e54e4e38",
+   "kind": "answer",
+   "question": "Considering the information from a Bloomberg article detailing Microsoft's latest cloud computing advancements and a Wall Street Journal report on Microsoft's strategic acquisitions, which division within Microsoft, represented by a single letter, is responsible for integrating the new cloud technologies and also played a key role in the recent acquisition of a major gaming company?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "X (Xbox)"
+  },
+  {
+   "id": "eb67f7e410433f3a",
+   "kind": "answer",
+   "question": "Considering the information from a Bloomberg article discussing Visa Inc.'s financial performance in the last quarter and a Reuters report on Visa Inc.'s strategic partnerships formed within the same period, which single letter represents the credit card network's stock symbol on the New York Stock Exchange?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "V"
+  },
+  {
+   "id": "fb5c47c3598e06ba",
+   "kind": "answer",
+   "question": "Does the 'Business World' article suggesting that the 'Philippines government' could hinder private investment due to rising national debt align with the concern over the 'Philippines' debt-to-GDP ratio' expressed in another 'Business World' article, or do they present differing implications for the country's economy?",
+   "gold_answers": [
+    "Align"
+   ],
+   "model_answer": "Yes"
+  },
+  {
+   "id": "ea1402676b02d8c5",
+   "kind": "answer",
+   "question": "Does the Fortune article suggest that Sam Bankman-Fried's actions were the primary cause of FTX's success being built on lies, while the TechCrunch article implies that comments by Changpeng Zhao were a contributing factor to the collapse of FTX?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "No"
+  },
+  {
+   "id": "8feac9e87077a580",
+   "kind": "answer",
+   "question": "Considering the information from an article by The Verge about the iPad Air's new processor and another article by CNET discussing the device's compatibility with a specific accessory, which generation of iPad Air, represented by a single numeral, is the first to incorporate the mentioned processor and also supports the accessory discussed in the CNET article?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "5"
+  },
+  {
+   "id": "3c8331f50e1f2819",
+   "kind": "answer",
+   "question": "Considering the information from an ESPN article detailing the performance of a cricket team at the DY Patil Sports Academy and a Cricbuzz report on the same team's historical achievements, which team, known for its blue jersey, won a significant match at the DY Patil Sports Academy and also secured a championship title in an ICC event held in 2011?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "India"
+  },
+  {
+   "id": "47079bb2b6f90eee",
+   "kind": "answer",
+   "question": "Does the article from The Verge suggest that Sam Bankman-Fried set withdrawal permissions based on FTX's trading revenue, while the Cnbc | World Business News Leader article discusses his intentions for FTX's board composition, and the TechCrunch article alleges that Sam Bankman-Fried committed fraud for personal gain, indicating different aspects of his professional conduct?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "No"
+  },
+  {
+   "id": "cb491f4486ccb155",
+   "kind": "answer",
+   "question": "Do the articles from The Roar | Sports Writers Blog discussing The All Blacks' actions in the Rugby World Cup final and their previous encounters with Argentina both present The All Blacks as having faced challenges in their gameplay, or do they portray different situations regarding The All Blacks' performance?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "They portray different situations regarding the All Blacks’ performance."
+  },
+  {
+   "id": "8323b52df478a0fe",
+   "kind": "answer",
+   "question": "Considering the information from a New York Times article discussing Meta Platforms' financial performance and a Wall Street Journal report on the company's strategic shifts, which single letter represents both the beginning of the CEO's first name and the first letter of the product that Meta is heavily investing in as part of its future growth strategy?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "M"
+  },
+  {
+   "id": "b7e65b56ad4d9c10",
+   "kind": "answer",
+   "question": "Does the article from The Verge discussing the Microsoft Elite Series 2 “Core” version mention an increase in features compared to the standard model, and does the article from The Verge on MacBook Pros indicate a reduction in prices for the new models?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No. Yes."
+  },
+  {
+   "id": "0ebc2f61ebe28da4",
+   "kind": "answer",
+   "question": "Does the Sporting News article that discusses Michigan's performance against Penn State without Jim Harbaugh suggest a different involvement of Harbaugh during the game compared to the Sporting News article regarding the sign-stealing scandal and his suspension?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "No"
+  },
+  {
+   "id": "9b7a844aac3dc04c",
+   "kind": "answer",
+   "question": "Does the Sporting News article rank Tyreek Hill as the top wide receiver for Week 14, aligning with his leading receiver status mentioned in the same source, while the CBSSports.com article focuses on his challenge to average a certain number of yards per game to fail to reach a seasonal goal, and the second Sporting News piece discusses the difficulty of achieving a specific receiving yards milestone due to upcoming opponents' defenses?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Yes"
+  },
+  {
+   "id": "bac30dd2ef0800be",
+   "kind": "answer",
+   "question": "Considering the information from a BBC News article and a Reuters report on the situation in Donbas, which country, accused of aggression by the former and facing economic sanctions as per the latter, is a permanent member of the United Nations Security Council?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Russia"
+  },
+  {
+   "id": "90e1de2537ea8404",
+   "kind": "answer",
+   "question": "Does the TechCrunch article suggest that Sam Bankman-Fried's intentions for his wealth were different from the portrayal of his actions in the Fortune article, and do both these characterizations align with the allegations of fraud mentioned in another TechCrunch article?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes; no."
+  },
+  {
+   "id": "7122a6c4d9978b3d",
+   "kind": "answer",
+   "question": "Between the TechCrunch report on Google's AI demo involving the Gemini Ultra model and the TechCrunch report on the antitrust suit filed against Google, was there a change in the nature of the issues reported concerning Google's practices?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes—from misleading AI demonstrations to alleged anticompetitive practices harming publishers."
+  },
+  {
+   "id": "43cebe55c4e17d21",
+   "kind": "answer",
+   "question": "Which company, recently compared for its product's performance with OpenAI's GPT-3.5 by TechCrunch, is also accused by The Age of manipulating its primary service to maximize ad revenue and is the subject of a class-action antitrust suit reported by TechCrunch for harming news publishers' bottom lines through anticompetitive practices?",
+   "gold_answers": [
+    "Google"
+   ],
+   "model_answer": "Google (Alphabet)"
+  },
+  {
+   "id": "d380925947d33faa",
+   "kind": "answer",
+   "question": "Did Mashable report on the Echelon Connect Sport being on sale for less than $400 off during Black Friday before Fortune mentioned that Delta SkyMiles® Gold Business American Express Card cardholders receive a 20% statement credit on eligible in-flight purchases with Delta?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Yes"
+  },
+  {
+   "id": "de68c3ea3b33d821",
+   "kind": "answer",
+   "question": "Between the report by Cnbc | World Business News Leader on Sam Bankman-Fried's intentions for FTX's board composition before and the allegations reported by TechCrunch regarding Sam Bankman-Fried's fraudulent activities, was there a change in the narrative surrounding Sam Bankman-Fried's professional conduct?",
+   "gold_answers": [
+    "No"
+   ],
+   "model_answer": "Yes"
+  },
+  {
+   "id": "e0b62eb9b2ca7295",
+   "kind": "answer",
+   "question": "Between the Sporting News report on the Michigan sign-stealing scandal involving Jim Harbaugh published on November 6, 2023, and the Sporting News report on Michigan's game against Penn State with Jim Harbaugh on November 11, 2023, was the reporting on Jim Harbaugh's absence from the team consistent?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Yes"
+  },
+  {
+   "id": "cd0c8484b7601505",
+   "kind": "answer",
+   "question": "Between the TechCrunch report on Meta's moderation issues published on October 19, 2023, and the TechCrunch report on Meta's legislative proposal regarding teen app downloads published on November 15, 2023, was there a change in the type of challenges Meta is addressing in the public sphere, moderation bias or parental control over app downloads?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes—from moderation bias to parental control over teen app downloads."
+  },
+  {
+   "id": "00454a447a9c7d23",
+   "kind": "answer",
+   "question": "Who is the individual under 30, previously known for their wealth and intention to save humanity from extinction, that is currently facing legal scrutiny with contrasting stories presented by their legal representatives and the government's lawyers, as covered by both Fortune and TechCrunch?",
+   "gold_answers": [
+    "Sam Bankman-Fried"
+   ],
+   "model_answer": "Sam Bankman-Fried (SBF)"
+  },
+  {
+   "id": "a2f26282737e83eb",
+   "kind": "answer",
+   "question": "Who is the individual under 30 who became the richest in the world, reportedly with the intention of using their wealth for the preservation of humanity, but is now facing allegations of fraud and deceit regarding the operations of a crypto exchange, as reported by Fortune, The Verge, and TechCrunch?",
+   "gold_answers": [
+    "Sam Bankman-Fried"
+   ],
+   "model_answer": "Sam Bankman-Fried (SBF)"
+  },
+  {
+   "id": "011f607c74cefe04",
+   "kind": "answer",
+   "question": "Which national rugby team, highlighted in articles from 'The Independent - Sports' and 'The Roar | Sports Writers Blog', suffered defeats in their home country as well as in Sydney and Christchurch, against opponents including Ireland, South Africa, and Argentina?",
+   "gold_answers": [
+    "New Zealand All Blacks"
+   ],
+   "model_answer": "The All Blacks (New Zealand)"
+  },
+  {
+   "id": "cbf193ca8eb7b8f5",
+   "kind": "answer",
+   "question": "Which country, according to a Peace Studies scholar, faces a starvation risk in a region under its blockade, has previously reached understandings to cease hostilities and return life to normal, and is considered to have experienced a massive intelligence failure due to a surprise attack, as reported by sources including 'Fortune', 'Globes English | Israel Business Arena', and 'Business Today | Latest Stock Market And Economy News India'?",
+   "gold_answers": [
+    "Gaza"
+   ],
+   "model_answer": "Israel"
+  },
+  {
+   "id": "3efa784ca91d8e66",
+   "kind": "answer",
+   "question": "Between the report from The Verge on Apple's defense of its Google Search deal published on September 26, 2023, and the class action antitrust suit against Google reported by TechCrunch, was there a change in the portrayal of Google's business practices related to competition and market dominance?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes—the portrayal broadened from Google’s default-search deals to alleged anticompetitive practices harming publishers and competition."
+  },
+  {
+   "id": "c1d298cbccc5a5fc",
+   "kind": "answer",
+   "question": "Who is the individual facing a criminal trial on charges of fraud and conspiracy, as reported by TechCrunch, and is the same person who, according to a Cnbc | World Business News Leader article, expressed intentions to establish a board with experts for a company but resisted having investors as directors, and is also accused by the prosecution of committing fraud for personal gain?",
+   "gold_answers": [
+    "Sam Bankman-Fried"
+   ],
+   "model_answer": "Sam Bankman-Fried (SBF)"
+  },
+  {
+   "id": "99a5b2ad50873fd0",
+   "kind": "answer",
+   "question": "After the TechCrunch report on November 18, 2023, suggesting that Sam Altman was not being fully truthful with the board, and the subsequent Fortune article on the same day accusing the board of going rogue in firing Altman, did the TechCrunch report published later on November 18, 2023, maintain consistency in the narrative regarding Sam Altman's future plans?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "No"
+  },
+  {
+   "id": "30e5152bb7c36f2e",
+   "kind": "answer",
+   "question": "Does the 'Fortune' article suggest that Israel's actions are aggressive by mentioning a warning to Gaza residents to relocate due to a potential ground invasion, while the 'Business Today | Latest Stock Market And Economy News India' article implies that Israel was caught off-guard by a Hamas attack, indicating a lack of intelligence support?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Yes"
+  },
+  {
+   "id": "5e49d0175de2f827",
+   "kind": "answer",
+   "question": "Does the Sporting News article attribute the Minnesota Vikings' improved performance after a 1-4 start to Danielle Hunter's high-level performance, while the CBSSports.com article credits the Vikings' defense, specifically their ability to limit downfield shots against tight ends, for the team's success?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "No"
+  },
+  {
+   "id": "08751079a025d1f9",
+   "kind": "answer",
+   "question": "Considering the information from an article by The Verge and another by Search Engine Land on Danny Sullivan, which letter represents both the first initial of the search engine company he joined after retiring from his publication and the first letter of the feature he helped to introduce that allows public figures to post directly on the search results page?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "G"
+  },
+  {
+   "id": "867b211ada908931",
+   "kind": "answer",
+   "question": "Considering the legislative focus discussed in a New York Times article and the budgetary concerns highlighted by a Washington Post report, which single letter represents the initial of a US Senator who has been vocal in both pieces about the need for fiscal responsibility in upcoming bills?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "C"
+  },
+  {
+   "id": "e9d36286dd373600",
+   "kind": "answer",
+   "question": "Does the Queensland Rugby Union's stance on maintaining control over their high-performance model, as reported by The Roar | Sports Writers Blog, align with Rugby Australia's efforts to centralize high-performance programs across Super Rugby teams, or are their approaches different?",
+   "gold_answers": [
+    "Different"
+   ],
+   "model_answer": "It aligns on high-performance centralisation; the QRU only insists on retaining control of its commercial and corporate functions."
+  },
+  {
+   "id": "5d81c5abb792067c",
+   "kind": "answer",
+   "question": "Considering the information from an article on Forbes about the latest software analytics tools added to Microsoft Azure Marketplace and another article from The Verge detailing a new partnership between Microsoft Azure and a major data visualization company, which letter represents the first initial of the CEO who oversaw both the expansion of the Marketplace's offerings and the initiation of this new partnership?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "S"
+  },
+  {
+   "id": "90718935c797915f",
+   "kind": "answer",
+   "question": "Does the TechCrunch article suggest that Sam Bankman-Fried's use of wealth was primarily for altruistic purposes, while The Verge article focuses on his challenges in managing FTX and Alameda Research, and the second TechCrunch article alleges that his actions were driven by a desire for personal gain?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "No"
+  },
+  {
+   "id": "bf47c8aef89a2739",
+   "kind": "answer",
+   "question": "Did the article from The Roar | Sports Writers Blog attribute the Tasmania JackJumpers' game-high lead over the Sydney Kings to player losses, while the Sporting News article reported a lead for the Texas Rangers without mentioning player losses?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "No"
+  },
+  {
+   "id": "6197bd40157c6f64",
+   "kind": "answer",
+   "question": "Does the TechCrunch article suggest that Sam Bankman-Fried offered a financial incentive to influence political decisions, while The Verge article focuses on his awareness of financial discrepancies, and does the second TechCrunch article claim that his actions were motivated by personal gain?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "No"
+  },
+  {
+   "id": "ea8e8f2614096ed7",
+   "kind": "answer",
+   "question": "Does the article from Fortune suggest that Sam Bankman-Fried had secret access to FTX customers' money through Alameda Research, while the report from Cnbc | World Business News Leader indicates that there was a concern about the risk to FTX customers' funds without specifying secret access?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "No"
+  },
+  {
+   "id": "f34372f6c67ccadb",
+   "kind": "answer",
+   "question": "Between the TechCrunch report on Sam Bankman-Fried's legal situation published after October 2, 2023, and The Verge's coverage of Sam Bankman-Fried's testimony, was there a change in the narrative regarding his ability to manage FTX and Alameda Research?",
+   "gold_answers": [
+    "No"
+   ],
+   "model_answer": "Yes"
+  },
+  {
+   "id": "72a3b143d032cc63",
+   "kind": "answer",
+   "question": "Between the report by The Verge on November 7, 2023, portraying Google as the antagonist in the Epic v. Google trial, and the report by TechCrunch on December 9, 2023, regarding Google's release of only a \"lite\" version of their AI model, was there a change in the portrayal of Google's actions from the perspective of these news sources? \n\nBetween the report by TechCrunch on December 9, 2023, about Google releasing only a \"lite\" version of their AI model, and the report by TechCrunch on December 15, 2023, filing a class action antitrust suit against Google, was the consistency in reporting Google's competitive practices by TechCrunch maintained?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes.  \nNo."
+  },
+  {
+   "id": "81a3cfd577f819cc",
+   "kind": "answer",
+   "question": "What entities, as reported by Sporting News, are known to modify their point spread, moneyline, and NBA Rookie of the Year betting lines in response to news, betting patterns, liability, and events such as injuries or roster changes?",
+   "gold_answers": [
+    "Sportsbooks"
+   ],
+   "model_answer": "Sportsbooks (bookmakers)."
+  }
+ ],
+ "evidence": []
+}
