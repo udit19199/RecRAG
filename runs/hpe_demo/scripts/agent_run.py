@@ -29,7 +29,9 @@ WORK = DOCS / "agent"
 
 
 def use_relay() -> None:
-    key = RELAY_CONFIG.read_text().splitlines()[9].strip().removeprefix("-").strip().strip('"')
+    import yaml
+
+    key = yaml.safe_load(RELAY_CONFIG.read_text())["access"]["api-keys"][0]
     os.environ["RECRAG_RESPONSES_BASE_URL"] = RELAY_URL
     os.environ["RECRAG_RESPONSES_API_KEY"] = key
     os.environ["RECRAG_CACHE_ROOT"] = str(WORK / "cache")
@@ -81,7 +83,7 @@ def make_rag() -> GraphRAG:
     WORK.mkdir(parents=True, exist_ok=True)
     config = (Path(__file__).resolve().parents[3] / "config.toml").read_text()
     config = re.sub(r"(?m)^extraction_concurrency = \d+", f"extraction_concurrency = {EXTRACTION_CONCURRENCY}", config)
-    config = re.sub(r"(?m)^timeout = \d+", "timeout = 600", config, count=1)
+    config = re.sub(r"(?ms)(\[llm\].*?^timeout = )\d+", r"\g<1>600", config, count=1)
     local = WORK / "config.toml"
     local.write_text(config)
     return GraphRAG.from_config(local, dataset="hpe_release_notes")
