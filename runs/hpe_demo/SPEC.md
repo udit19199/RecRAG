@@ -49,3 +49,11 @@ Runs: `run.py DOCS WORK q9 q10` style (question ids after the two paths); only t
 
 Page: `?q=<id>` picks the question (default q7); `&open=1` opens both "passages sent" lists. In those lists the gold pages' passages are green rows with the rank and a check mark. The "Pages the answer needs" block is hidden when there are no gold pages. For q10, an answer other than Insufficient Information shows "Answered, but the release notes don't cover this."
 Launch URLs (port 8501): http://localhost:8501/?q=q7&open=1 (clip 1), http://localhost:8501/?q=q9 (clip 3), http://localhost:8501/?q=q10 (clip 4).
+
+## Agentic Hybrid RAG clip (30 Nov 2026)
+
+Same 650 chunks and answer model as the Normal RAG demo. Graph construction used Relay for extraction and OpenAI for embeddings. Neo4j database hpe-demo-aoscx-8100: 3,202 nodes and 10,983 relationships; 184 live extraction calls metered after cache reuse, 369,301 input and 139,325 output tokens, 0 failed calls. Graph artifacts stay in ~/Workspace/local/hpe/demo-hpe-docs/agent/.
+
+`runs/hpe_demo/scripts/agent_run.py run 3` made three saved agent runs through Relay. Outcomes: right, right, couldn't answer. Runs 1 and 2 answered 10.13.1020; run 3 answered Insufficient Information after sending only one of the two needed pages. Saved labels and traces: runs/hpe_demo/agent_results.json. The page is `PYTHONPATH=. .venv/bin/streamlit run runs/hpe_demo/scripts/agent_app.py --server.port 8502 --server.headless true --client.toolbarMode minimal`; the button replays a saved run by default, and `?live=1` runs the agent live.
+
+Recorded clip: ~/Workspace/local/hpe/demo-hpe-docs/recording/30-11-2026-hpe-demo-clip2-agentic-hybrid.mp4, 29.4 seconds, no sound, 16:9. It replays run 1 and ends on the answer 10.13.1020.

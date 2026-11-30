@@ -1,0 +1,1064 @@
+{
+ "question": "q7",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "agent": "Agentic Hybrid RAG: vector_search + cypher_search, at most 5 model steps, the agent picks up to 10 results, the rest filled by similarity",
+ "documents": 185,
+ "graph": {
+  "database": "hpe-demo-aoscx-8100",
+  "nodes": 3202,
+  "relationships": 10983
+ },
+ "requested_repeats": 3,
+ "completed_runs": 3,
+ "right": 2,
+ "runs": [
+  {
+   "run": 1,
+   "question": "q7",
+   "searches": [
+    {
+     "tool": "vector_search",
+     "query": "AOS-CX 10.13.1000 VSX root switch initiates STP re-convergence causing MAC flush traffic loss last_configuration_time not updated NetEdit failure state earliest 10.13 release fixes both",
+     "status": "success",
+     "results": [
+      {
+       "tag": "E61904f",
+       "kind": "passage",
+       "gold": true,
+       "version": "10.13.1010",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E23574a",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.15.1060",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Eb12592",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1140",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E8589e0",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1140",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E93c2f6",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1170",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Efe16b1",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1020",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Ed49073",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1000",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Ebf9d63",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.17.0001",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Ea66880",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.15.1020",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E742bda",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1140",
+       "section": "Resolved Issues"
+      }
+     ],
+     "n": 1
+    },
+    {
+     "tool": "cypher_search",
+     "query": "AOS-CX 10.13.1010 issue 289568 VSX root switch STP re-convergence MAC flush, and issue last_configuration_time not updated NetEdit failure state; identify earliest fixed release versions and related issue IDs",
+     "status": "error",
+     "results": [],
+     "n": 2
+    },
+    {
+     "tool": "vector_search",
+     "query": "AOS-CX 10.13 release notes resolved issue last_configuration_time not updated after configuration causing NetEdit to show failure state; which version fixes it",
+     "status": "success",
+     "results": [
+      {
+       "tag": "E4b5b79",
+       "kind": "passage",
+       "gold": true,
+       "version": "10.13.1020",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Ea1839c",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.15.1005",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Ea2504b",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1031",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E6b6a5e",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1161",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Ec8be9e",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1160",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Efd5449",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.16.1010",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Ea50b93",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.15.1020",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E46590b",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.15.1060",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E53c500",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1080",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Edf4763",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.14.1061",
+       "section": "Resolved Issues"
+      }
+     ],
+     "n": 3
+    },
+    {
+     "tool": "cypher_search",
+     "query": "Find named bug entities 289568 and 306746 and their release versions / AOS-CX release notes relationships",
+     "status": "success",
+     "results": [
+      {
+       "tag": "E87fe9b",
+       "kind": "graph row",
+       "gold": false
+      },
+      {
+       "tag": "E6df6e5",
+       "kind": "graph row",
+       "gold": false
+      }
+     ],
+     "cypher": "MATCH (bug:__Entity__)-[r]-(release:Work)\nWHERE (toLower(bug.name) CONTAINS '289568' OR any(alias IN coalesce(bug.aliases, []) WHERE toLower(alias) CONTAINS '289568')\n   OR toLower(bug.name) CONTAINS '306746' OR any(alias IN coalesce(bug.aliases, []) WHERE toLower(alias) CONTAINS '306746'))\nRETURN bug.name AS bug, type(r) AS relationship, release.name AS releaseNotes, release.version AS releaseVersion, release.date AS releaseDate\nLIMIT 10",
+     "n": 4
+    }
+   ],
+   "picked_tags": [
+    "E61904f",
+    "E4b5b79",
+    "E87fe9b",
+    "E6df6e5"
+   ],
+   "picks_used": 4,
+   "sent": [
+    {
+     "rank": 1,
+     "tag": "E61904f",
+     "picked_by_agent": true,
+     "kind": "passage",
+     "gold": true,
+     "version": "10.13.1010",
+     "section": "Resolved Issues"
+    },
+    {
+     "rank": 2,
+     "tag": "E4b5b79",
+     "picked_by_agent": true,
+     "kind": "passage",
+     "gold": true,
+     "version": "10.13.1020",
+     "section": "Resolved Issues"
+    },
+    {
+     "rank": 3,
+     "tag": "E87fe9b",
+     "picked_by_agent": true,
+     "kind": "graph row",
+     "gold": false
+    },
+    {
+     "rank": 4,
+     "tag": "E6df6e5",
+     "picked_by_agent": true,
+     "kind": "graph row",
+     "gold": false
+    },
+    {
+     "rank": 5,
+     "tag": "E23574a",
+     "picked_by_agent": false,
+     "kind": "passage",
+     "gold": false,
+     "version": "10.15.1060",
+     "section": "Resolved Issues"
+    },
+    {
+     "rank": 6,
+     "tag": "Eb12592",
+     "picked_by_agent": false,
+     "kind": "passage",
+     "gold": false,
+     "version": "10.13.1140",
+     "section": "Resolved Issues"
+    },
+    {
+     "rank": 7,
+     "tag": "E8589e0",
+     "picked_by_agent": false,
+     "kind": "passage",
+     "gold": false,
+     "version": "10.13.1140",
+     "section": "Resolved Issues"
+    },
+    {
+     "rank": 8,
+     "tag": "E93c2f6",
+     "picked_by_agent": false,
+     "kind": "passage",
+     "gold": false,
+     "version": "10.13.1170",
+     "section": "Resolved Issues"
+    },
+    {
+     "rank": 9,
+     "tag": "Efe16b1",
+     "picked_by_agent": false,
+     "kind": "passage",
+     "gold": false,
+     "version": "10.13.1020",
+     "section": "Resolved Issues"
+    },
+    {
+     "rank": 10,
+     "tag": "Ed49073",
+     "picked_by_agent": false,
+     "kind": "passage",
+     "gold": false,
+     "version": "10.13.1000",
+     "section": "Resolved Issues"
+    }
+   ],
+   "gold": [
+    {
+     "doc": "10.13.1010: Resolved Issues",
+     "sent": true,
+     "rank_in_sent": 1
+    },
+    {
+     "doc": "10.13.1020: Resolved Issues",
+     "sent": true,
+     "rank_in_sent": 2
+    }
+   ],
+   "answer": "10.13.1020",
+   "right": true,
+   "outcome": "right",
+   "tokens": {
+    "agent_and_cypher_calls": 7,
+    "model_input": 24934,
+    "model_output": 1095,
+    "answer_input": 2065,
+    "answer_output": 97
+   },
+   "seconds": 33.5
+  },
+  {
+   "run": 2,
+   "question": "q7",
+   "searches": [
+    {
+     "tool": "vector_search",
+     "query": "AOS-CX 10.13.1000 VSX root switch initiates STP re-convergence causing MAC flush traffic loss last_configuration_time not updated NetEdit failure state earliest 10.13 release fixes both",
+     "status": "success",
+     "results": [
+      {
+       "tag": "E61904f",
+       "kind": "passage",
+       "gold": true,
+       "version": "10.13.1010",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E23574a",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.15.1060",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Eb12592",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1140",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E8589e0",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1140",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E93c2f6",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1170",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Efe16b1",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1020",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Ed49073",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1000",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Ebf9d63",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.17.0001",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Ea66880",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.15.1020",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E742bda",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1140",
+       "section": "Resolved Issues"
+      }
+     ],
+     "n": 1
+    },
+    {
+     "tool": "cypher_search",
+     "query": "AOS-CX 10.13 release notes issues 289568 root switch STP reconvergence MAC flush and last_configuration_time not updated NetEdit failure state; identify earliest release fixes both",
+     "status": "success",
+     "results": [],
+     "cypher": "MATCH (anchor:Work)\nWHERE toLower(anchor.name) CONTAINS 'aos-cx 10.13'\n   OR toLower(coalesce(anchor.version, '')) CONTAINS 'aos-cx 10.13'\nMATCH (issue1:Thing)-[:FROM_CHUNK]-(chunk1:Chunk)-[:FROM_DOCUMENT]-(doc1:Document)\nWHERE toLower(coalesce(issue1.name, '')) CONTAINS 'stp reconvergence'\n   OR toLower(coalesce(issue1.issue, '')) CONTAINS 'stp reconvergence'\n   OR toLower(coalesce(issue1.description, '')) CONTAINS 'stp reconvergence'\nWITH anchor, issue1\nMATCH (issue2:Thing)-[:FROM_CHUNK]-(chunk2:Chunk)-[:FROM_DOCUMENT]-(doc2:Document)\nWHERE toLower(coalesce(issue2.name, '')) CONTAINS 'last_configuration_time'\n   OR toLower(coalesce(issue2.issue, '')) CONTAINS 'last_configuration_time'\n   OR toLower(coalesce(issue2.description, '')) CONTAINS 'last_configuration_time'\nMATCH (candidate:Work)-[:RELATED_TO|PART_OF]-(issue1)\nMATCH (candidate)-[:RELATED_TO|PART_OF]-(issue2)\nWHERE candidate <> anchor\nRETURN candidate.name AS release, candidate.version AS version, candidate.date AS date\nORDER BY candidate.date ASC\nLIMIT 10",
+     "n": 2
+    },
+    {
+     "tool": "vector_search",
+     "query": "AOS-CX 10.13 release notes resolved issue last_configuration_time not updated NetEdit shows failure state configuration timestamp fix release",
+     "status": "success",
+     "results": [
+      {
+       "tag": "E4b5b79",
+       "kind": "passage",
+       "gold": true,
+       "version": "10.13.1020",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Ea2504b",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1031",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E6b6a5e",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1161",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Ec8be9e",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1160",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Efd5449",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.16.1010",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E46590b",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.15.1060",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Ea1839c",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.15.1005",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E53c500",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1080",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E9a10c0",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1090",
+       "section": "Enhancements"
+      },
+      {
+       "tag": "Ebd61de",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1030",
+       "section": "Enhancements"
+      }
+     ],
+     "n": 3
+    },
+    {
+     "tool": "vector_search",
+     "query": "AOS-CX 8100 Release Notes version after 10.13.1020 fixed issue 289568 root switch initiates STP re-convergence MAC flush traffic loss resolved issue VSX",
+     "status": "success",
+     "results": [
+      {
+       "tag": "E61904f",
+       "kind": "passage",
+       "gold": true,
+       "version": "10.13.1010",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E93c2f6",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1170",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E8589e0",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1140",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E23574a",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.15.1060",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Ebf9d63",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.17.0001",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Ea66880",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.15.1020",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Ed74a9d",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.16.1040",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Ebe835c",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.17.1010",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Eb12592",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1140",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Edd4a5c",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.17.1010",
+       "section": "Resolved Issues"
+      }
+     ],
+     "n": 4
+    }
+   ],
+   "picked_tags": [
+    "E4b5b79",
+    "E61904f"
+   ],
+   "picks_used": 2,
+   "sent": [
+    {
+     "rank": 1,
+     "tag": "E4b5b79",
+     "picked_by_agent": true,
+     "kind": "passage",
+     "gold": true,
+     "version": "10.13.1020",
+     "section": "Resolved Issues"
+    },
+    {
+     "rank": 2,
+     "tag": "E61904f",
+     "picked_by_agent": true,
+     "kind": "passage",
+     "gold": true,
+     "version": "10.13.1010",
+     "section": "Resolved Issues"
+    },
+    {
+     "rank": 3,
+     "tag": "E93c2f6",
+     "picked_by_agent": false,
+     "kind": "passage",
+     "gold": false,
+     "version": "10.13.1170",
+     "section": "Resolved Issues"
+    },
+    {
+     "rank": 4,
+     "tag": "E8589e0",
+     "picked_by_agent": false,
+     "kind": "passage",
+     "gold": false,
+     "version": "10.13.1140",
+     "section": "Resolved Issues"
+    },
+    {
+     "rank": 5,
+     "tag": "E23574a",
+     "picked_by_agent": false,
+     "kind": "passage",
+     "gold": false,
+     "version": "10.15.1060",
+     "section": "Resolved Issues"
+    },
+    {
+     "rank": 6,
+     "tag": "Ebf9d63",
+     "picked_by_agent": false,
+     "kind": "passage",
+     "gold": false,
+     "version": "10.17.0001",
+     "section": "Resolved Issues"
+    },
+    {
+     "rank": 7,
+     "tag": "Ea66880",
+     "picked_by_agent": false,
+     "kind": "passage",
+     "gold": false,
+     "version": "10.15.1020",
+     "section": "Resolved Issues"
+    },
+    {
+     "rank": 8,
+     "tag": "Ed74a9d",
+     "picked_by_agent": false,
+     "kind": "passage",
+     "gold": false,
+     "version": "10.16.1040",
+     "section": "Resolved Issues"
+    },
+    {
+     "rank": 9,
+     "tag": "Ebe835c",
+     "picked_by_agent": false,
+     "kind": "passage",
+     "gold": false,
+     "version": "10.17.1010",
+     "section": "Resolved Issues"
+    },
+    {
+     "rank": 10,
+     "tag": "Eb12592",
+     "picked_by_agent": false,
+     "kind": "passage",
+     "gold": false,
+     "version": "10.13.1140",
+     "section": "Resolved Issues"
+    }
+   ],
+   "gold": [
+    {
+     "doc": "10.13.1010: Resolved Issues",
+     "sent": true,
+     "rank_in_sent": 2
+    },
+    {
+     "doc": "10.13.1020: Resolved Issues",
+     "sent": true,
+     "rank_in_sent": 1
+    }
+   ],
+   "answer": "10.13.1020",
+   "right": true,
+   "outcome": "right",
+   "tokens": {
+    "agent_and_cypher_calls": 6,
+    "model_input": 26688,
+    "model_output": 910,
+    "answer_input": 2232,
+    "answer_output": 65
+   },
+   "seconds": 30.1
+  },
+  {
+   "run": 3,
+   "question": "q7",
+   "searches": [
+    {
+     "tool": "vector_search",
+     "query": "AOS-CX 10.13.1000 VSX root switch initiates STP re-convergence causing MAC flush traffic loss last_configuration_time not updated NetEdit failure state earliest 10.13 release fixes both",
+     "status": "success",
+     "results": [
+      {
+       "tag": "E61904f",
+       "kind": "passage",
+       "gold": true,
+       "version": "10.13.1010",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E23574a",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.15.1060",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Eb12592",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1140",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E8589e0",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1140",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E93c2f6",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1170",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Efe16b1",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1020",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Ed49073",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1000",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Ebf9d63",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.17.0001",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Ea66880",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.15.1020",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E742bda",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1140",
+       "section": "Resolved Issues"
+      }
+     ],
+     "n": 1
+    },
+    {
+     "tool": "cypher_search",
+     "query": "AOS-CX 10.13.1010 issue 289568 VSX root switch STP re-convergence; locate issue about last_configuration_time not updated and NetEdit failure state, and fixes/release versions",
+     "status": "success",
+     "results": [],
+     "cypher": "MATCH (i:Thing)\nWHERE toLower(i.name) CONTAINS '289568'\n   OR toLower(coalesce(i.issue, '')) CONTAINS '289568'\n   OR toLower(coalesce(i.description, '')) CONTAINS 'last_configuration_time'\n   OR toLower(coalesce(i.description, '')) CONTAINS 'netedit'\nOPTIONAL MATCH (i)-[r:RELATED_TO|PART_OF]-(w:Work)\nRETURN i.name AS issue, i.issue AS issue_detail, type(r) AS relationship, w.name AS related_work, w.version AS version, w.date AS date\nLIMIT 10",
+     "n": 2
+    },
+    {
+     "tool": "vector_search",
+     "query": "last_configuration_time does not get updated NetEdit shows failure state AOS-CX 10.13 resolved issue release",
+     "status": "success",
+     "results": [
+      {
+       "tag": "E4b5b79",
+       "kind": "passage",
+       "gold": true,
+       "version": "10.13.1020",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Ea1839c",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.15.1005",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E1274e9",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1190",
+       "section": "Known Issues"
+      },
+      {
+       "tag": "E329f9c",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.14.0001",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Efd5449",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.16.1010",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Ea50b93",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.15.1020",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Eac94b4",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1190",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E46590b",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.15.1060",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E53c500",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1080",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Ed119c2",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.15.1010",
+       "section": "Resolved Issues"
+      }
+     ],
+     "n": 3
+    },
+    {
+     "tool": "cypher_search",
+     "query": "Issues 289568 and 306746, release notes versions 10.13.1010 and 10.13.1020; identify release work connections",
+     "status": "success",
+     "results": [],
+     "cypher": "MATCH (release:Work)-[r:RELATED_TO|PART_OF]-(connected:__Entity__)\nWHERE (toLower(coalesce(release.version, '')) CONTAINS '10.13.1010' OR toLower(coalesce(release.version, '')) CONTAINS '10.13.1020')\n  AND (\n    toLower(coalesce(connected.issue, '')) CONTAINS '289568'\n    OR toLower(coalesce(connected.issue, '')) CONTAINS '306746'\n    OR toLower(connected.name) CONTAINS '289568'\n    OR toLower(connected.name) CONTAINS '306746'\n  )\nRETURN release.name AS release, release.version AS version, connected.name AS issue, connected.issue AS issue_number, type(r) AS relationship\nLIMIT 10",
+     "n": 4
+    },
+    {
+     "tool": "vector_search",
+     "query": "AOS-CX 10.13.1010 issue 289568 resolved STP root switch VSX; 10.13.1020 issue 306746 last_configuration_time NetEdit resolved; earliest release containing both fixes",
+     "status": "success",
+     "results": [
+      {
+       "tag": "E61904f",
+       "kind": "passage",
+       "gold": true,
+       "version": "10.13.1010",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E742bda",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1140",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Ea2504b",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1031",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E9e5527",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.15.0001",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E750fb9",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.15.0005",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E93c2f6",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1170",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E6b6a5e",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1161",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Ec8be9e",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1160",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "E2237aa",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.15.1060",
+       "section": "Resolved Issues"
+      },
+      {
+       "tag": "Ea1cddc",
+       "kind": "passage",
+       "gold": false,
+       "version": "10.13.1170",
+       "section": "Known Issues"
+      }
+     ],
+     "n": 5
+    }
+   ],
+   "picked_tags": [],
+   "picks_used": 0,
+   "sent": [
+    {
+     "rank": 1,
+     "tag": "E61904f",
+     "picked_by_agent": false,
+     "kind": "passage",
+     "gold": true,
+     "version": "10.13.1010",
+     "section": "Resolved Issues"
+    },
+    {
+     "rank": 2,
+     "tag": "E742bda",
+     "picked_by_agent": false,
+     "kind": "passage",
+     "gold": false,
+     "version": "10.13.1140",
+     "section": "Resolved Issues"
+    },
+    {
+     "rank": 3,
+     "tag": "Ea2504b",
+     "picked_by_agent": false,
+     "kind": "passage",
+     "gold": false,
+     "version": "10.13.1031",
+     "section": "Resolved Issues"
+    },
+    {
+     "rank": 4,
+     "tag": "E9e5527",
+     "picked_by_agent": false,
+     "kind": "passage",
+     "gold": false,
+     "version": "10.15.0001",
+     "section": "Resolved Issues"
+    },
+    {
+     "rank": 5,
+     "tag": "E750fb9",
+     "picked_by_agent": false,
+     "kind": "passage",
+     "gold": false,
+     "version": "10.15.0005",
+     "section": "Resolved Issues"
+    },
+    {
+     "rank": 6,
+     "tag": "E93c2f6",
+     "picked_by_agent": false,
+     "kind": "passage",
+     "gold": false,
+     "version": "10.13.1170",
+     "section": "Resolved Issues"
+    },
+    {
+     "rank": 7,
+     "tag": "E23574a",
+     "picked_by_agent": false,
+     "kind": "passage",
+     "gold": false,
+     "version": "10.15.1060",
+     "section": "Resolved Issues"
+    },
+    {
+     "rank": 8,
+     "tag": "E6b6a5e",
+     "picked_by_agent": false,
+     "kind": "passage",
+     "gold": false,
+     "version": "10.13.1161",
+     "section": "Resolved Issues"
+    },
+    {
+     "rank": 9,
+     "tag": "Ec8be9e",
+     "picked_by_agent": false,
+     "kind": "passage",
+     "gold": false,
+     "version": "10.13.1160",
+     "section": "Resolved Issues"
+    },
+    {
+     "rank": 10,
+     "tag": "Eb12592",
+     "picked_by_agent": false,
+     "kind": "passage",
+     "gold": false,
+     "version": "10.13.1140",
+     "section": "Resolved Issues"
+    }
+   ],
+   "gold": [
+    {
+     "doc": "10.13.1010: Resolved Issues",
+     "sent": true,
+     "rank_in_sent": 1
+    },
+    {
+     "doc": "10.13.1020: Resolved Issues",
+     "sent": false,
+     "rank_in_sent": null
+    }
+   ],
+   "answer": "Insufficient Information",
+   "right": false,
+   "outcome": "couldnt_answer",
+   "tokens": {
+    "agent_and_cypher_calls": 7,
+    "model_input": 26000,
+    "model_output": 1366,
+    "answer_input": 1829,
+    "answer_output": 52
+   },
+   "seconds": 41.0
+  }
+ ]
+}
