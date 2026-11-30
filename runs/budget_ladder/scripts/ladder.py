@@ -238,17 +238,21 @@ def at_k(row: SavedRetrieval, passages: list[str], scores: list[float], k: int, 
     })
 
 
-def agent_fill(agent: SavedRetrieval, normal: SavedRetrieval, k: int) -> SavedRetrieval:
+def agent_fill(agent: SavedRetrieval, normal: SavedRetrieval, k: int,
+               extra: SavedRetrieval | None = None) -> SavedRetrieval:
     passages = list(agent.retrieval.passages)
     scores = [0.0] * len(passages)
     seen = set(passages)
-    for passage, score in zip(normal.retrieval.passages, normal.retrieval.scores, strict=True):
-        if len(passages) == k:
-            break
-        if passage not in seen:
-            passages.append(passage)
-            scores.append(score)
-            seen.add(passage)
+    for pool in (normal, extra):
+        if pool is None or len(passages) == k:
+            continue
+        for passage, score in zip(pool.retrieval.passages, pool.retrieval.scores, strict=True):
+            if len(passages) == k:
+                break
+            if passage not in seen:
+                passages.append(passage)
+                scores.append(score)
+                seen.add(passage)
     return at_k(agent, passages, scores, k, f"agent_r1_then_top{k}_fill")
 
 
@@ -278,6 +282,7 @@ def build(root: Path, datasets: list[str], ks: list[int], limit: int | None, nor
                     at_k(r, r.retrieval.passages[:k], r.retrieval.scores[:k], k, f"{method}_top{k}") for r in rows])
                 cells.append(Cell(dataset=dataset, method=method, k=k, runs=[rel(path)], new=rel(path)))
         agents = final500_rows(dataset, "graphrag")[:limit]
+        deep = {row.record_id: row for d in normal_dirs(dataset, RANKING_K) for row in read_rows(d)}
         for k in ks:
             normal = {row.record_id: row for d in normal_dirs(dataset, k) for row in read_rows(d)}
             if normal_cells:
@@ -288,7 +293,8 @@ def build(root: Path, datasets: list[str], ks: list[int], limit: int | None, nor
                 cells.append(Cell(dataset=dataset, method="rag", k=k, runs=[rel(path)], new=rel(path)))
             else:
                 cells.append(Cell(dataset=dataset, method="rag", k=k, runs=[rel(d) for d in normal_dirs(dataset, k)]))
-            built = [agent_fill(agent, normal[agent.record_id], k) for agent in agents]
+            built = [agent_fill(agent, normal[agent.record_id], k,
+                                None if k == RANKING_K else deep.get(agent.record_id)) for agent in agents]
             reused: list[str] = []
             if dataset == "multihop_rag" and k == 100 and limit is None:
                 same = [row for row in built if row.record_id in matched_rows
@@ -496,9 +502,14 @@ def validate(root: Path) -> None:
         failed = sum(bool(row.retrieval_error) for row in rows)
         if failed:
             problems.append(f"{name}: {failed} retrieval errors")
-        short = sum(len(row.retrieval.passages) < cell.k for row in rows if not row.retrieval_error)
+        short = [row for row in rows if len(row.retrieval.passages) < cell.k and not row.retrieval_error]
+        if short and cell.method == "graphrag":
+            pool = {row.record_id: len(set(row.retrieval.passages))
+                    for d in normal_dirs(cell.dataset, RANKING_K) for row in read_rows(d)}
+            short = [row for row in short
+                     if len(row.retrieval.passages) != min(cell.k, pool.get(row.record_id, 0))]
         if short:
-            problems.append(f"{name}: {short} rows with fewer than {cell.k} passages")
+            problems.append(f"{name}: {len(short)} rows with fewer than {cell.k} passages")
     for dataset in DATASETS:
         reference: set[str] | None = None
         reference_name = ""
