@@ -408,17 +408,33 @@ def validate(root: Path) -> None:
             check = checks.get(key, {})
             if check.get("questions") != QUESTIONS_PER_DATASET or check.get("failed"):
                 problems.append(f"{key}: {check}")
-            threshold = 450 if cell.method == "raptor" else 50
+            threshold = 450 if method == "raptor" else 50
             if check.get("top10_same_set_as_final500_r1", 0) < threshold:
                 problems.append(f"{key}: top-10 set matches final500 in only {check.get('top10_same_set_as_final500_r1')}/500")
     for cell in registry.cells:
         rows = [row for path in cell.runs for row in read_rows(loc(path))]
         ids = [row.record_id for row in rows]
+        name = f"{cell.dataset}/{cell.method}/k{cell.k}"
         if len(ids) != QUESTIONS_PER_DATASET or len(set(ids)) != len(ids):
-            problems.append(f"{cell.dataset}/{cell.method}/k{cell.k}: {len(ids)} rows, {len(set(ids))} unique")
+            problems.append(f"{name}: {len(ids)} rows, {len(set(ids))} unique")
         failed = sum(bool(row.retrieval_error) for row in rows)
         if failed:
-            problems.append(f"{cell.dataset}/{cell.method}/k{cell.k}: {failed} retrieval errors")
+            problems.append(f"{name}: {failed} retrieval errors")
+        short = sum(len(row.retrieval.passages) < cell.k for row in rows if not row.retrieval_error)
+        if short:
+            problems.append(f"{name}: {short} rows with fewer than {cell.k} passages")
+    for dataset in DATASETS:
+        reference: set[str] | None = None
+        reference_name = ""
+        for cell in sorted((c for c in registry.cells if c.dataset == dataset), key=lambda c: (c.method, c.k)):
+            rows = [row for path in cell.runs for row in read_rows(loc(path))]
+            ids = {row.record_id for row in rows}
+            name = f"{cell.dataset}/{cell.method}/k{cell.k}"
+            if reference is None:
+                reference = ids
+                reference_name = name
+            elif ids != reference:
+                problems.append(f"{name}: question ids differ from {reference_name}")
     report = {"cells": len(found), "problems": problems}
     (root / "validation.json").write_text(json.dumps(report, indent=1))
     print(json.dumps(report, indent=1))
