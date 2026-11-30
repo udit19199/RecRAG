@@ -14,7 +14,7 @@ build: no model calls. Writes cells/<dataset>/<method>/k<k>/retrieval.jsonl for 
   HippoRAG (top k of the ranking) and Agentic Hybrid RAG (final500 repeat 1 items as sent, then
   Normal RAG top k of that k's repeat-1 run, skipping duplicates, to k items), plus
   registry.json (each cell's run folders; Normal RAG cells point at the existing runs) and
-  checks.json. --normal-cells also writes Normal RAG cells (smoke test only).
+  checks.json. --normal-cells also writes Normal RAG cells. Use it for the real run: the Relay bridge showed Relay answers differ enough from saved direct-API answers that every side of this comparison must be answered through Relay.
 answer: benchmark.answer_saved on each cell in SPEC order through Relay, resumable, --workers
   questions in flight; rewrites STATUS.md every minute; stops at 5 failed answers in one cell.
 """
@@ -60,6 +60,8 @@ RANKING_K = 200
 QUESTIONS_PER_DATASET = 500
 REPEATS = 1
 JUDGE = "skipped"
+NORMAL_CELLS_SPEC = "enabled"
+REUSE_EXISTING_ANSWERS_SPEC = "none"
 RELAY_URL = "http://127.0.0.1:8317/v1"
 ANSWER_API_SPEC = "http://127.0.0.1:8317/v1"
 FAILED_ANSWERS_TO_STOP = 5
@@ -129,6 +131,14 @@ def hipporag_clone(dataset: str, index_dir: Path) -> Path:
     if not clone.exists():
         clone.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(["cp", "-cR", str(index_dir), str(clone)], check=True)
+        inherited = clone / "responses_cache"
+        if inherited.exists():
+            target = LADDER / "superseded" / f"inherited-{dataset}-responses_cache"
+            suffix = 1
+            while target.exists():
+                target = LADDER / "superseded" / f"inherited-{dataset}-responses_cache-{suffix}"
+                suffix += 1
+            inherited.rename(target)
     return clone
 
 
@@ -154,6 +164,7 @@ def retrieve(method: str, dataset: str, limit: int | None, root: Path) -> None:
         index_dir = hipporag_clone(dataset, index_dir)
     os.environ["RECRAG_RAPTOR_TOKEN_CAP"] = "0"
     load_dotenv(ROOT / ".env", override=True)
+    relay_env()
     out = ranking_path(root, dataset, method)
     out.parent.mkdir(parents=True, exist_ok=True)
     done = {row.record_id for row in read_jsonl(out) if not row.retrieval_error}
@@ -275,9 +286,6 @@ def build(root: Path, datasets: list[str], ks: list[int], limit: int | None, nor
                         and matched_rows[row.record_id].retrieval.passages == row.retrieval.passages]
                 checks["multihop_rag/graphrag/k100/AGENT_FILL100_r1"] = {
                     "questions": len(matched_rows), "identical_context": len(same)}
-                if len(same) == len(matched_rows):
-                    reused = [rel(matched)]
-                    built = [row for row in built if row.record_id not in matched_rows]
             checks[f"{dataset}/graphrag/k{k}"] = {
                 "questions": len(built),
                 "agent_failed": sum(bool(row.retrieval_error) for row in built),
@@ -294,8 +302,10 @@ def build(root: Path, datasets: list[str], ks: list[int], limit: int | None, nor
 def relay_env() -> None:
     os.environ.setdefault("RECRAG_LLM_BASE_URL", RELAY_URL)
     if "RECRAG_LLM_API_KEY" not in os.environ:
-        line = (Path.home() / ".relay/config.yaml").read_text().splitlines()[9]
-        os.environ["RECRAG_LLM_API_KEY"] = line.split('"')[1]
+        import yaml
+
+        config = yaml.safe_load((Path.home() / ".relay/config.yaml").read_text())
+        os.environ["RECRAG_LLM_API_KEY"] = config["access"]["api-keys"][0]
     os.environ["RECRAG_ANSWER_RESUME"] = "1"
 
 
@@ -332,8 +342,8 @@ def answer(root: Path, workers: int, ks: list[int], cell_paths: list[str] | None
         registry = Registry.model_validate_json((root / "registry.json").read_text())
         plan = [loc(cell.new) for k in ks for dataset in DATASETS for method in METHODS for cell in registry.cells
                 if (cell.k, cell.dataset, cell.method) == (k, dataset, method) and cell.new]
-        missing = [f"{d}/{m}/k{k}" for k in ks for d in DATASETS for m in METHODS if m != "rag"
-                   and not any((c.k, c.dataset, c.method) == (k, d, m) for c in registry.cells)]
+        missing = [f"{d}/{m}/k{k}" for k in ks for d in DATASETS for m in METHODS
+                   if not any((c.k, c.dataset, c.method) == (k, d, m) for c in registry.cells)]
     current: list[Path] = []
     stop = threading.Event()
 
@@ -369,6 +379,74 @@ def answer(root: Path, workers: int, ks: list[int], cell_paths: list[str] | None
     stop.set()
     complete = all(progress_of(path).answered == progress_of(path).total for path in plan)
     write_status(root, "done" if complete and not missing and not cell_paths else "partial", summary(), "")
+
+
+def validate(root: Path) -> None:
+    registry = Registry.model_validate_json((root / "registry.json").read_text())
+    expected = {(d, m, k) for d in DATASETS for m in METHODS for k in K_ORDER}
+    found = {(c.dataset, c.method, c.k) for c in registry.cells}
+    problems = []
+    if found != expected:
+        problems.append(f"cells {len(found)}/{len(expected)}; missing {sorted(expected - found)}")
+    checks = json.loads((root / "checks.json").read_text())
+    for dataset in DATASETS:
+        for method in ("raptor", "hipporag"):
+            key = f"{dataset}/{method}/top{RANKING_K}"
+            check = checks.get(key, {})
+            if check.get("questions") != QUESTIONS_PER_DATASET or check.get("failed"):
+                problems.append(f"{key}: {check}")
+            if check.get("top10_same_set_as_final500_r1", 0) < 250:
+                problems.append(f"{key}: top-10 set matches final500 in only {check.get('top10_same_set_as_final500_r1')}/500")
+    for cell in registry.cells:
+        rows = [row for path in cell.runs for row in read_rows(loc(path))]
+        ids = [row.record_id for row in rows]
+        if len(ids) != QUESTIONS_PER_DATASET or len(set(ids)) != len(ids):
+            problems.append(f"{cell.dataset}/{cell.method}/k{cell.k}: {len(ids)} rows, {len(set(ids))} unique")
+        failed = sum(bool(row.retrieval_error) for row in rows)
+        if failed:
+            problems.append(f"{cell.dataset}/{cell.method}/k{cell.k}: {failed} retrieval errors")
+    report = {"cells": len(found), "problems": problems}
+    (root / "validation.json").write_text(json.dumps(report, indent=1))
+    print(json.dumps(report, indent=1))
+    if problems:
+        raise SystemExit(1)
+
+
+def summarize(root: Path) -> None:
+    registry = Registry.model_validate_json((root / "registry.json").read_text())
+    summary: dict[str, dict[str, dict[str, dict]]] = {}
+    for cell in registry.cells:
+        rows = [r for path in cell.runs for r in results_of([loc(path)]).values()]
+        by_type: dict[str, list[BaselineResult]] = {}
+        for row in rows:
+            by_type.setdefault(row.question_type or "all", []).append(row)
+        types = {}
+        for question_type, group in sorted(by_type.items()):
+            exact = [r.exact_match for r in group if r.exact_match is not None]
+            overlap = [r.overlap_accuracy for r in group if r.overlap_accuracy is not None]
+            costs = [r.list_question_cost_usd for r in group if r.list_question_cost_usd is not None]
+            tokens = [sum(u.total_tokens for u in r.llm_usage) for r in group]
+            types[question_type] = {
+                "questions": len(group),
+                "answered": sum(bool(r.answer) for r in group),
+                "answer_failures": sum(not r.answer and not r.retrieval_error for r in group),
+                "exact_match": round(100 * sum(exact) / len(exact), 1) if exact else None,
+                "overlap_accuracy": round(100 * sum(overlap) / len(overlap), 1) if overlap else None,
+                "mean_list_usd_per_1000": round(1000 * sum(costs) / len(costs), 2) if costs else None,
+                "mean_tokens": round(sum(tokens) / len(tokens)) if tokens else None,
+            }
+        summary.setdefault(cell.dataset, {}).setdefault(cell.method, {})[f"k{cell.k}"] = types
+    out = root / "summary.json"
+    out.write_text(json.dumps(summary, indent=1))
+    for dataset in DATASETS:
+        for method in METHODS:
+            line = [f"{dataset}/{method}"]
+            for k in K_ORDER:
+                types = summary.get(dataset, {}).get(method, {}).get(f"k{k}", {})
+                values = [str(types[t].get("exact_match")) for t in sorted(types)]
+                line.append(f"k{k}:" + "/".join(values))
+            print(" ".join(line))
+    print("SUMMARY", out)
 
 
 def bridge_build(root: Path) -> None:
@@ -411,7 +489,7 @@ def bridge_compare(root: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["retrieve", "build", "answer", "bridge-build", "bridge-compare"])
+    parser.add_argument("command", choices=["retrieve", "build", "validate", "answer", "summarize", "bridge-build", "bridge-compare"])
     parser.add_argument("args", nargs="*")
     parser.add_argument("--root", type=Path, default=LADDER)
     parser.add_argument("--limit", type=int)
@@ -427,8 +505,12 @@ def main() -> None:
         retrieve(args.args[0], args.args[1], args.limit, root)
     elif args.command == "build":
         build(root, args.datasets.split(","), ks, args.limit, args.normal_cells)
+    elif args.command == "validate":
+        validate(root)
     elif args.command == "answer":
         answer(root, args.workers, ks, args.cells.split(",") if args.cells else None)
+    elif args.command == "summarize":
+        summarize(root)
     elif args.command == "bridge-build":
         bridge_build(root)
     else:

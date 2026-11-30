@@ -16,3 +16,9 @@ reasoning_effort: medium
 answer_api: http://127.0.0.1:8317/v1
 embedding_model: text-embedding-3-small
 judge: skipped
+normal_cells: enabled
+reuse_existing_answers: none
+
+# Method note, 30 Nov 2026: the Relay bridge answered the same 250 Normal RAG questions at top 10 and top 100. Exact-match answers differed from the saved direct-API rows by more than ordinary direct-API repeat variation, so no saved direct-API answer rows are reused in this ladder. Normal RAG retrieval rows are reused because retrieval is embedding-only; Agentic Hybrid RAG reuses its saved agent searches and graph as Udit asked, then fills the remaining passage budget from Normal RAG. That last part is a passage-budget counterfactual, not a fresh Relay agent-search rerun.
+
+# HippoRAG response cache: inherited query-time response caches are set aside when the index is cloned, so live retrieval-time reranking calls are made through Relay. Construction graph/index content is reused as Udit asked.
