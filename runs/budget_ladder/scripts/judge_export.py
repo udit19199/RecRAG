@@ -11,6 +11,7 @@ Usage:
 """
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -28,6 +29,13 @@ def main() -> None:
     out_dir, run_dirs = Path(args[0]), [Path(p) for p in args[1:]]
     items: list[AnswerItem] = []
     seen: set[str] = set()
+    reuse = os.environ.get("RECRAG_JUDGE_REUSE_DIR")
+    if reuse:
+        for path in Path(reuse).glob("verdicts-answers-*.json"):
+            for verdict in json.loads(path.read_text()):
+                if type(verdict["correct"]) is not bool:
+                    raise ValueError(f"Invalid verdict in {path}")
+                seen.add(verdict["id"])
     per_cell: dict[str, int] = {}
     for run_dir in run_dirs:
         path = run_dir / "results.jsonl"
