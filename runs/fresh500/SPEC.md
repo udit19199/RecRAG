@@ -76,3 +76,4 @@ flex_cost_meter: the sum of question_cost / build cost `estimated_usd` for calls
 flex_cells: only cells not yet started; a cell started on Relay finishes on Relay; every K=20 cell stays on Relay medium
 flex_caps_usd: slice 1 (RAPTOR k10/k50/k100, Normal RAG k10) 1.20; slice 2 (HippoRAG k10/k50 retrieval and answers) 0.80; slice 3 (agent fill cells k50/k100 answers) 1.00; MuSiQue graph and index build 4.50; MuSiQue Normal RAG k10/k50/k100 answers and live agent 2.50; total 10.00
 flex_stop_rule: each job checks its own flex total at least every 25 answers or 100 build chunks and stops before passing its cap; caps are not moved between jobs without the lead
+slice6_restart_2dec: after the Mac overload stop, resume from saved rows only; start after slice3 is done; 3 retrieval shards and 3 answer workers; never above 3; processes stay under 2 GB RAM total; Relay cooldown is respected through reset_seconds.

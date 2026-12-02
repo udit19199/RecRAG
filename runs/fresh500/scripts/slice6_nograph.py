@@ -29,9 +29,8 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from slice4_common import (  # noqa: E402
+from slice4_common import (
     FRESH,
-    ROOT as COMMON_ROOT,
     embedding_credits_exhausted,
     patch_graph_index_for_existing_medium_index,
     prepare_relay_high,
@@ -142,7 +141,7 @@ def retrieve(cell: str, shard: int, shards: int, limit: int | None) -> None:
     os.environ["RECRAG_CONCURRENCY"] = str(shards)
 
     import benchmark
-    from cost import metering_builds, measure, unmetered
+    from cost import measure, metering_builds, unmetered
     from dataset import get_source
 
     indices = indices_for(cell)[shard::shards]
@@ -160,6 +159,10 @@ def retrieve(cell: str, shard: int, shards: int, limit: int | None) -> None:
     status_path = out / "status.json"
     done = {row.record_id for row in read_saved(retrieval_path)}
     shard_status(status_path, "running", f"{len(done)}/{len(indices)} resumed")
+    if len(done) == len(indices):
+        shard_status(status_path, "done", f"{len(done)}/{len(indices)} resumed")
+        print("RETRIEVAL", retrieval_path, flush=True)
+        return
 
     source = get_source(DATASET)
     selected = [source.load_record(index) for index in indices]
@@ -179,105 +182,107 @@ def retrieve(cell: str, shard: int, shards: int, limit: int | None) -> None:
 
     attempts = int(os.environ.get("RECRAG_QUESTION_ATTEMPTS", benchmark.QUESTION_ATTEMPTS))
     consecutive_failures = 0
-    with metering_builds(settings.pricing) as build_cost:
-        with benchmark.method_setup(METHOD)(settings, index_dir, DATASET) as pipeline:
-            search = partial(
-                benchmark.search_method,
-                method=METHOD,
-                pipeline=pipeline,
-                documents=documents,
-                pages=pages,
-                corpus_key=corpus_key,
-                indexed_corpora=set(),
-                index_dir=index_dir,
-                top_k=settings.retrieval.top_k,
-            )
-            if os.environ.get("RECRAG_WARMUP", "1") != "0":
-                with unmetered():
-                    search(benchmark.WARMUP_QUESTION)
-            for position, record in enumerate(selected, start=1):
-                if record.id in done:
-                    continue
-                started_at = datetime.now(UTC)
-                failures: list[benchmark.FailedAttempt] = []
-                retrieval = None
-                steps = []
-                with measure(settings.pricing) as question_cost:
-                    attempt = 0
-                    while attempt < attempts:
-                        started = time.perf_counter()
-                        try:
-                            retrieval = search(record.question)
-                            steps = benchmark.refine_retrieval(
-                                record.question,
-                                retrieval,
-                                search,
-                                pipeline.llm,
-                                settings.retrieval,
-                                None,
-                            )
-                        except Exception as exc:  # noqa: BLE001 - benchmark records non-transient failures
-                            if embedding_credits_exhausted(exc):
-                                shard_status(status_path, "failed", f"{position}/{len(indices)}", "OpenAI embedding credits exhausted")
-                                raise
-                            cooldown = relay_reset_seconds(exc)
-                            if cooldown is not None:
-                                shard_status(status_path, "running", f"{len(done)}/{len(indices)}; Relay cooldown {cooldown}s")
-                                print(f"Relay cooldown: sleeping {cooldown}s before retrying {record.id}", flush=True)
-                                time.sleep(cooldown)
-                                continue
-                            failures.append(
-                                benchmark.FailedAttempt(error=repr(exc)[:500], seconds=time.perf_counter() - started)
-                            )
-                            retrieval = None
-                            attempt += 1
-                            continue
-                        retrieval.retrieval_seconds = time.perf_counter() - started - retrieval.construction_seconds
-                        break
-                failed = retrieval is None
-                consecutive_failures = consecutive_failures + 1 if failed else 0
-                saved = benchmark.SavedRetrieval(
-                    method=METHOD,
-                    dataset=DATASET,
-                    record_id=record.id,
-                    question_type=getattr(record, "question_type", None),
-                    question=record.question,
-                    canonical_answer=record.answer,
-                    expected_answers=list(record.answer_aliases()),
-                    supporting_sentences=list(record.supporting_sentences()),
-                    retrieval=retrieval
-                    or benchmark.RetrievedContext(passages=[], scores=[], construction_seconds=0, retrieval_seconds=0),
-                    index_dir=index_dir,
-                    storage_mb=benchmark.index_size_mb(index_dir),
-                    llm_usage=[
-                        benchmark.Usage(
-                            prompt_tokens=call.input_tokens,
-                            completion_tokens=call.output_tokens,
-                            total_tokens=call.input_tokens + call.output_tokens,
+    with (
+        metering_builds(settings.pricing) as build_cost,
+        benchmark.method_setup(METHOD)(settings, index_dir, DATASET) as pipeline,
+    ):
+        search = partial(
+            benchmark.search_method,
+            method=METHOD,
+            pipeline=pipeline,
+            documents=documents,
+            pages=pages,
+            corpus_key=corpus_key,
+            indexed_corpora=set(),
+            index_dir=index_dir,
+            top_k=settings.retrieval.top_k,
+        )
+        if os.environ.get("RECRAG_WARMUP", "1") != "0":
+            with unmetered():
+                search(benchmark.WARMUP_QUESTION)
+        for position, record in enumerate(selected, start=1):
+            if record.id in done:
+                continue
+            started_at = datetime.now(UTC)
+            failures: list[benchmark.FailedAttempt] = []
+            retrieval = None
+            steps = []
+            with measure(settings.pricing) as question_cost:
+                attempt = 0
+                while attempt < attempts:
+                    started = time.perf_counter()
+                    try:
+                        retrieval = search(record.question)
+                        steps = benchmark.refine_retrieval(
+                            record.question,
+                            retrieval,
+                            search,
+                            pipeline.llm,
+                            settings.retrieval,
+                            None,
                         )
-                        for call in question_cost.calls
-                        if call.kind == "responses"
-                    ],
-                    question_cost=question_cost,
-                    reasoning_steps=steps,
-                    options=settings.retrieval,
-                    complexity=getattr(record, "complexity", None),
-                    corpus_sha256=corpus_key,
-                    retrieval_error=failures[-1].error if failed else None,
-                    failed_attempts=failures,
-                    started_at=started_at,
-                    concurrency=shards,
-                )
-                with retrieval_path.open("a", encoding="utf-8") as file:
-                    file.write(saved.model_dump_json() + "\n")
-                done.add(record.id)
-                shard_status(status_path, "running", f"{len(done)}/{len(indices)}")
-                print(f"graphoff {cell} shard {shard}: saved retrieval for {record.id}", flush=True)
-                if consecutive_failures >= benchmark.MAX_CONSECUTIVE_FAILURES:
-                    shard_status(status_path, "failed", f"{len(done)}/{len(indices)}", saved.retrieval_error or "repeated failures")
-                    raise RuntimeError(
-                        f"{consecutive_failures} questions failed in a row; last error: {saved.retrieval_error}"
+                    except Exception as exc:
+                        if embedding_credits_exhausted(exc):
+                            shard_status(status_path, "failed", f"{position}/{len(indices)}", "OpenAI embedding credits exhausted")
+                            raise
+                        cooldown = relay_reset_seconds(exc)
+                        if cooldown is not None:
+                            shard_status(status_path, "running", f"{len(done)}/{len(indices)}; Relay cooldown {cooldown}s")
+                            print(f"Relay cooldown: sleeping {cooldown}s before retrying {record.id}", flush=True)
+                            time.sleep(cooldown)
+                            continue
+                        failures.append(
+                            benchmark.FailedAttempt(error=repr(exc)[:500], seconds=time.perf_counter() - started)
+                        )
+                        retrieval = None
+                        attempt += 1
+                        continue
+                    retrieval.retrieval_seconds = time.perf_counter() - started - retrieval.construction_seconds
+                    break
+            failed = retrieval is None
+            consecutive_failures = consecutive_failures + 1 if failed else 0
+            saved = benchmark.SavedRetrieval(
+                method=METHOD,
+                dataset=DATASET,
+                record_id=record.id,
+                question_type=getattr(record, "question_type", None),
+                question=record.question,
+                canonical_answer=record.answer,
+                expected_answers=list(record.answer_aliases()),
+                supporting_sentences=list(record.supporting_sentences()),
+                retrieval=retrieval
+                or benchmark.RetrievedContext(passages=[], scores=[], construction_seconds=0, retrieval_seconds=0),
+                index_dir=index_dir,
+                storage_mb=benchmark.index_size_mb(index_dir),
+                llm_usage=[
+                    benchmark.Usage(
+                        prompt_tokens=call.input_tokens,
+                        completion_tokens=call.output_tokens,
+                        total_tokens=call.input_tokens + call.output_tokens,
                     )
+                    for call in question_cost.calls
+                    if call.kind == "responses"
+                ],
+                question_cost=question_cost,
+                reasoning_steps=steps,
+                options=settings.retrieval,
+                complexity=getattr(record, "complexity", None),
+                corpus_sha256=corpus_key,
+                retrieval_error=failures[-1].error if failed else None,
+                failed_attempts=failures,
+                started_at=started_at,
+                concurrency=shards,
+            )
+            with retrieval_path.open("a", encoding="utf-8") as file:
+                file.write(saved.model_dump_json() + "\n")
+            done.add(record.id)
+            shard_status(status_path, "running", f"{len(done)}/{len(indices)}")
+            print(f"graphoff {cell} shard {shard}: saved retrieval for {record.id}", flush=True)
+            if consecutive_failures >= benchmark.MAX_CONSECUTIVE_FAILURES:
+                shard_status(status_path, "failed", f"{len(done)}/{len(indices)}", saved.retrieval_error or "repeated failures")
+                raise RuntimeError(
+                    f"{consecutive_failures} questions failed in a row; last error: {saved.retrieval_error}"
+                )
     (out / "build_cost.json").write_text(
         benchmark.BuildCostReport(
             cost=build_cost,
@@ -302,7 +307,7 @@ def merge(cell: str, shards: int) -> None:
     shard_paths = []
     for shard in range(shards):
         path = work_dir(cell, shard, shards) / "retrieval.jsonl"
-        shard_paths.append(str(path.relative_to(COMMON_ROOT)))
+        shard_paths.append(str(path.relative_to(ROOT)))
         rows.extend(read_saved(path))
     by_id = {}
     for row in rows:
@@ -333,6 +338,38 @@ def merge(cell: str, shards: int) -> None:
         "relay": True,
     }, indent=1))
     print("MERGED", retrieval_path, len(ordered), flush=True)
+
+
+def migrate6(cell: str) -> None:
+    """Seed the three-way resume layout from rows already finished in six-way shards."""
+    marker_path = SHARD_ROOT / f"{cell}-migration6.json"
+    if marker_path.exists():
+        print("MIGRATED", marker_path, "already present", flush=True)
+        return
+    indices = indices_for(cell)
+    source = source_records()
+    id_for = {index: source.load_record(index).id for index in indices}
+    rows = {}
+    for shard in range(6):
+        for row in read_saved(work_dir(cell, shard, 6) / "retrieval.jsonl"):
+            if row.record_id in rows:
+                raise SystemExit(f"duplicate saved row for {row.record_id} in the six-way shards")
+            rows[row.record_id] = row
+    for shard3 in range(3):
+        path = work_dir(cell, shard3, 3) / "retrieval.jsonl"
+        if path.exists():
+            raise SystemExit(f"{path} already exists; refusing to overwrite resumable rows")
+    counts = []
+    for shard3 in range(3):
+        shard_ids = [id_for[index] for index in indices[shard3::3]]
+        shard_rows = [rows[record_id] for record_id in shard_ids if record_id in rows]
+        out = work_dir(cell, shard3, 3)
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "retrieval.jsonl").write_text("".join(row.model_dump_json() + "\n" for row in shard_rows))
+        counts.append(len(shard_rows))
+    report = {"cell": cell, "rows": sum(counts), "shards": counts, "source_shards": 6, "target_shards": 3}
+    marker_path.write_text(json.dumps(report, indent=1))
+    print("MIGRATED", json.dumps(report), flush=True)
 
 
 def answer(cell: str) -> None:
@@ -444,20 +481,17 @@ def answer_progress(cell: str, total: int):
     return progress
 
 
-def run_retrieval(cell: str, total: int, shards: int = 6) -> None:
-    """Run retrieval shards, cutting concurrency to three after repeated Relay cooldowns."""
+def run_retrieval(cell: str, total: int, shards: int = 3) -> None:
+    """Run at most three resumable retrieval shards."""
     progress_fn = retrieval_progress(cell, total, shards)
     pending = list(range(shards))
     active: dict[int, tuple[subprocess.Popen, Path]] = {}
-    stopped: set[int] = set()
-    max_active = shards
-    throttled = False
     write_status("running", progress_fn())
     try:
         while pending or active:
-            while pending and len(active) < max_active:
+            while pending and len(active) < shards:
                 shard = pending.pop(0)
-                log = LOGS / f"graphoff-{cell}-s{shard}.log"
+                log = LOGS / f"graphoff-{cell}-s{shard}-of-{shards}.log"
                 active[shard] = (launch(["retrieve", cell, str(shard), str(shards)], log), log)
             time.sleep(20)
             finished = []
@@ -467,33 +501,11 @@ def run_retrieval(cell: str, total: int, shards: int = 6) -> None:
                     continue
                 finished.append(shard)
                 if code:
-                    if shard in stopped:
-                        stopped.remove(shard)
-                        pending.insert(0, shard)
-                        continue
                     raise RuntimeError(f"retrieval shard {shard} failed with exit {code}: {log_tail(log)}")
             for shard in finished:
                 active.pop(shard, None)
-            cooldowns = sum(
-                (LOGS / f"graphoff-{cell}-s{shard}.log").read_text(errors="replace").count("Relay cooldown")
-                for shard in range(shards)
-                if (LOGS / f"graphoff-{cell}-s{shard}.log").exists()
-            )
-            if not throttled and cooldowns >= 6 and len(active) > 3:
-                throttled = True
-                max_active = 3
-                victims = sorted(active)[3:]
-                for shard in victims:
-                    process, _ = active[shard]
-                    process.terminate()
-                    stopped.add(shard)
-                write_status(
-                    "running",
-                    f"{progress_fn()}; repeated Relay cooldowns ({cooldowns}), dropping retrieval concurrency to 3",
-                )
-            else:
-                pids = ",".join(str(process.pid) for process, _ in active.values())
-                write_status("running", f"{progress_fn()}; pids {pids}; Relay cooldowns {cooldowns}")
+            pids = ",".join(str(process.pid) for process, _ in active.values())
+            write_status("running", f"{progress_fn()}; pids {pids}")
     except Exception:
         for process, _ in active.values():
             if process.poll() is None:
@@ -579,7 +591,11 @@ def precheck() -> dict:
         raise RuntimeError(f"precheck rows contain {cypher} cypher_search traces")
     (smoke / "retrieval.jsonl").write_text("".join(line + "\n" for line in rows))
     (smoke / "settings.json").write_text((inputs[0] / "settings.json").read_text())
-    return reasoning_report(smoke)
+    run_one(["precheck-answer"], "precheck-answer", lambda: "reasoning precheck: answering 5 smoke rows")
+    report = json.loads((FRESH / "status/slice6_reasoning_check.json").read_text())
+    if not report.get("passed"):
+        raise RuntimeError(f"Relay-high reasoning precheck failed: {report}")
+    return report
 
 
 def drive() -> dict:
@@ -587,10 +603,10 @@ def drive() -> dict:
     precheck_report = precheck()
     reports = {}
     for cell, total in (("new500", 500), ("earlier250", 250)):
-        run_retrieval(cell, total, 6)
-        run_one(["merge", cell, "6"], f"graphoff-{cell}-merge", lambda: f"graph-off {cell}: merging shards")
+        run_retrieval(cell, total, 3)
+        run_one(["merge", cell, "3"], f"graphoff-{cell}-merge", lambda cell=cell: f"graph-off {cell}: merging shards")
         run_one(["answer", cell], f"graphoff-{cell}-answer", answer_progress(cell, total))
-        run_one(["verify", cell], f"graphoff-{cell}-verify", lambda: f"graph-off {cell}: verifying")
+        run_one(["verify", cell], f"graphoff-{cell}-verify", lambda cell=cell: f"graph-off {cell}: verifying")
         reports[cell] = json.loads((cell_dir(cell) / "slice6_verify.json").read_text())
     final = {
         "precheck": precheck_report,
@@ -608,8 +624,15 @@ def main() -> None:
     if len(sys.argv) > 1 and sys.argv[1] == "drive":
         try:
             drive()
-        except Exception as exc:  # noqa: BLE001 - status must name the failure
+        except Exception as exc:
             write_status("failed", "slice 6 driver stopped", repr(exc)[:500])
+            raise
+        return
+    if len(sys.argv) > 1 and sys.argv[1] == "precheck-answer":
+        try:
+            reasoning_report(SHARD_ROOT / "reasoning-precheck")
+        except Exception as exc:
+            write_status("failed", "slice6 graphoff precheck answer", repr(exc)[:400])
             raise
         return
     command = sys.argv[1]
@@ -619,13 +642,15 @@ def main() -> None:
             retrieve(cell, int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]) if len(sys.argv) > 5 else None)
         elif command == "merge":
             merge(cell, int(sys.argv[3]))
+        elif command == "migrate6":
+            migrate6(cell)
         elif command == "answer":
             answer(cell)
         elif command == "verify":
             verify(cell)
         else:
             raise SystemExit(f"unknown command {command}")
-    except Exception as exc:  # noqa: BLE001 - status must name the failure
+    except Exception as exc:
         write_status("failed", f"slice6 graphoff {command} {cell}", repr(exc)[:400])
         raise
 
