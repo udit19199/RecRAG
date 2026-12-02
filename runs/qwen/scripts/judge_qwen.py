@@ -71,10 +71,10 @@ def exported() -> set[str]:
     }
 
 
-def export() -> None:
-    folder = OUT / "answers"
+def export(fresh: bool = False, folder_name: str = "answers") -> None:
+    folder = OUT / folder_name
     folder.mkdir(parents=True, exist_ok=True)
-    verdicts, already = load_verdicts(), exported()
+    verdicts, already = ({} if fresh else load_verdicts()), (set() if fresh else exported())
     items, seen = [], set()
     for cell in cells():
         for line in (cell / "results.jsonl").read_text().splitlines():
@@ -148,7 +148,7 @@ def score() -> None:
 if __name__ == "__main__":
     command = sys.argv[1] if len(sys.argv) > 1 else ""
     if command == "export":
-        export()
+        export("--fresh" in sys.argv, "answers_fair" if "--fresh" in sys.argv else "answers")
     elif command == "score":
         score()
     else:
