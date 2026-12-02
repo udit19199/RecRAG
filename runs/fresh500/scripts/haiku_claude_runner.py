@@ -62,7 +62,8 @@ def relay_key() -> str:
 def item_files(stage: str) -> list[Path]:
     folder = JUDGE / stage
     pattern = "items-answers-*.json" if stage == "answers" else "items-*.json"
-    return sorted(path for path in folder.glob(pattern) if path.name.count("-") in (1, 2))
+    paths = [path for path in folder.glob(pattern) if path.name.count("-") in (1, 2)]
+    return sorted(paths, key=number_of)
 
 
 def number_of(path: Path) -> int:
