@@ -178,17 +178,16 @@ def export_facts(run_dirs: list[Path]) -> None:
     pending_folder.mkdir(parents=True, exist_ok=True)
     links_path = central_folder / "links.jsonl"
     old_links = links_path.read_text().splitlines() if links_path.exists() else []
-    linked = {
-        (json.loads(line)["run"], json.loads(line)["record_id"])
-        for line in old_links
-    }
+    linked_rows = [json.loads(line) for line in old_links if line.strip()]
+    linked = {(row["run"], row["record_id"]) for row in linked_rows}
     existing = {**read_tasks(pending_folder), **read_central_tasks()}
+    missing_linked_tasks = {row["task"] for row in linked_rows} - set(existing)
     tasks: dict[str, JudgeTask] = {}
     links = []
     for run_dir in run_dirs:
         for saved in load_run(run_dir):
             key = (relpath(run_dir), saved.record_id)
-            if not saved.supporting_sentences or key in linked:
+            if not saved.supporting_sentences:
                 continue
             facts = claims[saved.record_id]
             gold = [
@@ -200,22 +199,22 @@ def export_facts(run_dirs: list[Path]) -> None:
             ]
             items = fact_answer_items(saved)
             task_id = _hash(saved.record_id, json.dumps(gold), *items)
+            already_linked = key in linked
+            if already_linked and task_id not in missing_linked_tasks:
+                continue
             if task_id not in existing:
                 tasks.setdefault(task_id, JudgeTask(id=task_id, gold=gold, items=items))
-            links.append(
-                {
-                    "run": relpath(run_dir),
-                    "method": saved.method,
-                    "record_id": saved.record_id,
-                    "question_type": saved.question_type,
-                    "task": task_id,
-                }
-            )
+            if not already_linked:
+                links.append(
+                    {
+                        "run": relpath(run_dir),
+                        "method": saved.method,
+                        "record_id": saved.record_id,
+                        "question_type": saved.question_type,
+                        "task": task_id,
+                    }
+                )
     new_tasks = list(tasks.values())
-    links_path.write_text(
-        "".join(line + "\n" for line in old_links)
-        + "".join(json.dumps(link) + "\n" for link in links)
-    )
 
     covered = covered_fact_tasks()
     already_pending = read_pending_tasks()
@@ -256,6 +255,10 @@ def export_facts(run_dirs: list[Path]) -> None:
         (int(p.stem.split("-")[1]) for p in pending_folder.glob("items-*.json")), default=-1
     )
     _write_judge_batches(pending_folder, pending, 60000, first_pending)
+    links_path.write_text(
+        "".join(line + "\n" for line in old_links)
+        + "".join(json.dumps(link) + "\n" for link in links)
+    )
     print(
         json.dumps(
             {
