@@ -419,6 +419,45 @@ def estimate_cell_flex_usd(method: str, k: int) -> float:
     return list_usd * 0.5
 
 
+def calibrated_cell_flex_usd(method: str, k: int) -> float:
+    """Estimate a pending cell from exact input tokens and observed flex rows."""
+    import tiktoken
+
+    encoding = tiktoken.get_encoding("cl100k_base")
+    pricing = settings().pricing
+    rows = pending_retrieval_rows(method, k)
+    input_tokens = 0
+    for row in rows:
+        input_tokens += len(encoding.encode("\n\n".join(row.retrieval.passages)))
+        input_tokens += len(encoding.encode(row.question)) + 150
+
+    observed = []
+    for observed_method, observed_k in FLEX_CELLS:
+        for result in result_rows(cell_path(observed_method, observed_k)):
+            for call in (result.get("question_cost") or {}).get("calls", []):
+                if call.get("kind") == "responses" and call.get("service_tier") == "flex":
+                    observed.append(call)
+    if len(observed) >= 5:
+        output_per_row = statistics.mean(call.get("output_tokens", 0) for call in observed) * 1.1
+    else:
+        output_per_row = 160
+    uncached = 0.5 * (
+        input_tokens * pricing.input_per_million
+        + output_per_row * len(rows) * pricing.output_per_million
+    ) / 1_000_000
+    if len(observed) < 5:
+        return uncached
+    ratios = []
+    for call in observed:
+        call_uncached = 0.5 * (
+            call.get("input_tokens", 0) * pricing.input_per_million
+            + call.get("output_tokens", 0) * pricing.output_per_million
+        ) / 1_000_000
+        if call_uncached and call.get("estimated_usd") is not None:
+            ratios.append(min(1.0, call["estimated_usd"] / call_uncached))
+    return uncached * statistics.mean(ratios) * 1.05 if ratios else uncached
+
+
 def direct_flex_env() -> None:
     for name in (
         "RECRAG_LLM_BASE_URL",
@@ -456,11 +495,9 @@ def patch_flex_budget(start_spent: float) -> None:
         output_estimate = min(max_output_tokens, 160)
         estimate = price(input_estimate, output_estimate)
         with lock:
-            if state["spent"] + estimate > FLEX_CAP_USD:
-                raise FlexCapExceeded(
-                    f"slice 1 flex cap would pass USD {FLEX_CAP_USD:.2f}: "
-                    f"spent estimate {state['spent']:.4f}, next answer estimate {estimate:.4f}"
-                )
+            if state["spent"] + estimate > FLEX_CAP_USD and not state.get("cap_warned"):
+                state["cap_warned"] = True
+                print("flex cap estimate passed inside an already-started cell; finishing that cell", flush=True)
         result = original(self, messages, max_output_tokens=max_output_tokens)
         usage = self.usage[-1]
         actual = price(usage.prompt_tokens, usage.completion_tokens)
@@ -520,30 +557,10 @@ def answer(workers: int, cells: list[tuple[str, int]], route: str = "relay") -> 
     os.environ["RECRAG_ANSWER_RESUME"] = "1"
     overflow: list[tuple[str, int]] = []
     estimates: dict[str, float] = {}
+    selected: list[tuple[str, int]] = []
     if route == "flex":
         direct_flex_env()
-        selected = []
-        reserved = flex_spent()
-        for method, k in cells:
-            path = cell_path(method, k)
-            progress = ladder.progress_of(path)
-            if progress.answered == progress.total:
-                continue
-            estimate = estimate_cell_flex_usd(method, k)
-            estimates[cell_name(method, k)] = round(estimate, 4)
-            started = count_lines(path / "results.jsonl") > 0
-            if started or reserved + estimate <= FLEX_CAP_USD:
-                selected.append((method, k))
-                reserved += estimate
-            else:
-                overflow.append((method, k))
         write_flex_status(selected, overflow, estimates)
-        if overflow:
-            write_status("waiting", "flex overflow cells wait for Relay: " + ", ".join(cell_name(*cell) for cell in overflow))
-        cells = selected
-        if not cells:
-            print("no flex cells fit the remaining cap", flush=True)
-            return
         patch_flex_budget(flex_spent())
     elif route == "relay":
         os.environ.pop("RECRAG_QUESTION_SERVICE_TIER", None)
@@ -553,15 +570,27 @@ def answer(workers: int, cells: list[tuple[str, int]], route: str = "relay") -> 
         raise ValueError("route must be relay or flex")
     from benchmark import answer_saved
 
-    plan = [cell_path(method, k) for method, k in cells]
     try:
-        for path in plan:
+        for method, k in cells:
+            path = cell_path(method, k)
             if not (path / "retrieval.jsonl").exists():
                 write_status("failed", f"missing {path.relative_to(ROOT)}")
                 raise SystemExit(f"missing {path}")
             progress = ladder.progress_of(path)
             if progress.answered == progress.total:
                 continue
+            started = count_lines(path / "results.jsonl") > 0
+            if route == "flex" and not started:
+                estimate = calibrated_cell_flex_usd(method, k)
+                estimates[cell_name(method, k)] = round(estimate, 4)
+                if flex_spent() + estimate > FLEX_CAP_USD:
+                    overflow.append((method, k))
+                    write_flex_status(selected, overflow, estimates)
+                    write_status("waiting", f"{cell_name(method, k)} moved to Relay because it does not fit the remaining flex cap")
+                    continue
+            selected.append((method, k))
+            if route == "flex":
+                write_flex_status(selected, overflow, estimates)
             mark_settings_medium(path)
             write_status("running", f"answering {path.relative_to(ROOT)} on {route}: {progress.answered}/{progress.total}")
             answer_saved(path / "retrieval.jsonl")
@@ -570,7 +599,10 @@ def answer(workers: int, cells: list[tuple[str, int]], route: str = "relay") -> 
                 write_status("failed", f"{path.relative_to(ROOT)} answered {progress.answered}/{progress.total}", progress.last_error)
                 raise SystemExit(1)
             write_status("running", f"answered {path.relative_to(ROOT)} on {route}: {progress.answered}/{progress.total}")
-        write_status("done", f"answered {route} cells: {', '.join(f'{m}/k{k}' for m, k in cells)}")
+        done_cells = selected if route == "flex" else cells
+        if route == "flex":
+            write_flex_status(selected, overflow, estimates)
+        write_status("done", f"answered {route} cells: {', '.join(f'{m}/k{k}' for m, k in done_cells)}")
     except FlexCapExceeded as exc:
         write_status("failed", "slice 1 flex cap reached", str(exc)[:500])
         raise
