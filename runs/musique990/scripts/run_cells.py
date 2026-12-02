@@ -538,9 +538,14 @@ def retrieve_agent(variant: str, shard: int, shards: int, limit: int | None) -> 
             status_path, "failed", f"{len(done)}/{len(selected)}", repr(exc)[:500]
         )
         raise
-    if len(done) != len(selected):
+    final_rows = read_saved(retrieval_path)
+    failed_rows = sum(row.retrieval_error is not None for row in final_rows)
+    if len(done) != len(selected) or failed_rows:
         shard_status(
-            status_path, "failed", f"{len(done)}/{len(selected)}", "incomplete shard"
+            status_path,
+            "failed",
+            f"{len(done)}/{len(selected)}",
+            f"incomplete shard or {failed_rows} failed retrieval rows",
         )
         raise SystemExit(1)
     shard_status(status_path, "done", f"{len(done)}/{len(selected)}")
