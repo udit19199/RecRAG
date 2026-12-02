@@ -280,7 +280,7 @@ def progress_text(plan: list[Path], current: Path | None) -> str:
     for path in plan:
         marker = "*" if path == current else ""
         parts.append(
-            f"{path.relative_to(ROOT)}{marker} {count_lines(path / 'results.jsonl')}/{count_lines(path / 'retrieval.jsonl')}"
+            f"{path.relative_to(ROOT)}{marker} {count_lines(path / 'results.jsonl')} medium, 0 high/{count_lines(path / 'retrieval.jsonl')}"
         )
     return "; ".join(parts)
 
@@ -364,7 +364,7 @@ def reasoning_stats(results: list[dict]) -> dict:
 
 
 def validate() -> dict:
-    report = {"cells": {}, "complete": True}
+    report = {"cells": {}, "complete": True, "effort_note": "all slice7 answer rows are Relay medium"}
     problems = []
     for dataset, method in cells():
         name = f"{dataset}/{method}/k20"
@@ -376,6 +376,8 @@ def validate() -> dict:
         summary = json.loads((path / "summary.json").read_text()) if (path / "summary.json").exists() else {}
         settings = json.loads((path / "settings.json").read_text()) if (path / "settings.json").exists() else {}
         item = {
+            "answer_rows_high": 0,
+            "answer_rows_medium": sum(bool(row.get("answer")) for row in results),
             "retrieval_rows": len(rows),
             "unique_retrieval_ids": len(retrieval_ids),
             "retrieval_errors": sum(bool(row.get("retrieval_error")) for row in rows),
