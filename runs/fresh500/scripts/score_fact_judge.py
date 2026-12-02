@@ -69,6 +69,10 @@ def main() -> None:
             continue
         facts = per_task[link["task"]]
         rows.append({**link, "share": sum(f["found"] for f in facts) / len(facts), "facts": facts})
+    keys = Counter((row["run"], row["record_id"]) for row in rows)
+    duplicated = sorted(key for key, count in keys.items() if count > 1)
+    if duplicated:
+        raise ValueError(f"duplicate scored question links: {duplicated[:3]}")
     (OUT / "per_question.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows))
     by_run = {}
     for row in rows:
