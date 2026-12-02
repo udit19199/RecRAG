@@ -134,6 +134,13 @@ def output_details(response):
 
 
 def check_reasoning() -> dict:
+    if REASONING_CHECK.exists():
+        saved = json.loads(REASONING_CHECK.read_text())
+        if saved.get("questions") == 5 and saved.get("effort") == "medium":
+            print(json.dumps(
+                {key: value for key, value in saved.items() if key != "rows"}, indent=1
+            ))
+            return saved
     from openai import OpenAI
 
     from benchmark import Message, QA_INSTRUCTION
@@ -141,9 +148,7 @@ def check_reasoning() -> dict:
 
     ladder.relay_env()
     rows = []
-    grouped = []
-    for path, saved in sample_rows():
-        grouped.append((path, saved))
+    grouped = sample_rows()
     client = OpenAI(
         base_url=ladder.RELAY_URL,
         api_key=os.environ["RECRAG_LLM_API_KEY"],
@@ -194,22 +199,18 @@ def check_reasoning() -> dict:
 
 
 def relay_reset_text(text: str) -> int | None:
-    class Marker(Exception):
-        pass
-
-    return ladder_relay_reset(Marker(text))
-
-
-def ladder_relay_reset(exc: BaseException) -> int | None:
     import re
 
-    text = str(exc)
     if "429" not in text and "cooldown" not in text and "rate_limit" not in text:
         return None
     match = re.search(r"reset_seconds[^0-9]*(\d+)", text)
     if not match:
         return 30
     return max(5, int(match.group(1)) + 5)
+
+
+def ladder_relay_reset(exc: BaseException) -> int | None:
+    return relay_reset_text(str(exc))
 
 
 def patch_answer_cooldown() -> None:
@@ -362,6 +363,7 @@ def validate() -> dict:
             and item["wrong_passage_count"] == 0
             and item["settings_reasoning"] == "medium"
             and item["answered_nonempty"] == EXPECTED_ROWS
+            and item["result_rows"] == EXPECTED_ROWS
             and item["unique_result_ids"] == EXPECTED_ROWS
             and item["missing_result_ids"] == 0
             and item["summary_count"] == EXPECTED_ROWS
