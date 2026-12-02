@@ -61,3 +61,7 @@ fresh500_claims: 375 non-null new questions, 38 files, 2,947 facts in 994 gold s
 
 # Slice 1 retrieval decision, 2 Dec 2026
 separate_search_per_k: Normal RAG and RAPTOR each make one retrieval call per question per K, asking for exactly K passages; K cells are not cut from the top-100 ranking, and the run records how often each K exactly matches the first K passages of the K=100 search
+
+# Slice 6 graph-off, 2 Dec 2026
+
+slice6_graph_off: RECRAG_AGENT_NO_GRAPH=1; cells runs/fresh500/cells/multihop_rag/graphrag_nograph/new500 (500 questions) and earlier250 (250 inference/null questions); 6 retrieval shards, at most 3 answer workers, retrieval concurrency drops to 3 after repeated Relay 429 cooldowns; reasoning effort high.
