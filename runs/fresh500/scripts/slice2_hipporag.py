@@ -6,7 +6,7 @@ Usage (repo root):
   PYTHONPATH=. .venv-hipporag/bin/python runs/fresh500/scripts/slice2_hipporag.py build
   PYTHONPATH=. .venv-hipporag/bin/python runs/fresh500/scripts/slice2_hipporag.py check-reasoning
   PYTHONPATH=. .venv-hipporag/bin/python runs/fresh500/scripts/slice2_hipporag.py check-k10
-  PYTHONPATH=. .venv-hipporag/bin/python runs/fresh500/scripts/slice2_hipporag.py answer --workers 3
+  PYTHONPATH=. .venv-hipporag/bin/python runs/fresh500/scripts/slice2_hipporag.py answer --workers 6
   PYTHONPATH=. .venv-hipporag/bin/python runs/fresh500/scripts/slice2_hipporag.py validate
 """
 
@@ -438,8 +438,8 @@ def reset_seconds(error: str) -> int | None:
 
 
 def answer(workers: int) -> None:
-    if workers > 3:
-        raise ValueError("at most 3 answer workers")
+    if workers > 6:
+        raise ValueError("at most 6 answer workers")
     if not REASONING_CHECK.exists() or not json.loads(REASONING_CHECK.read_text()).get(
         "passed"
     ):
@@ -624,7 +624,7 @@ def main() -> None:
         ],
     )
     parser.add_argument("--limit", type=int)
-    parser.add_argument("--workers", type=int, default=3)
+    parser.add_argument("--workers", type=int, default=6)
     args = parser.parse_args()
     if args.command == "run":
         run(args.workers)
