@@ -254,32 +254,32 @@ def cell_value(parts):
     return f"{100 * (earlier['count'] + new['count']) / 250:.1f}"
 
 
-def table(series, measure, rows):
+def type_table(series, measure, kind):
     lines = [
-        f"### {measure}",
+        f"### {measure}, {TYPE_LABELS[kind]} questions",
         "",
-        "| Row | comparison | temporal | inference | null |",
+        "| Row | Normal RAG | Agentic Hybrid RAG | RAPTOR | HippoRAG |",
         "|---|---:|---:|---:|---:|",
     ]
-    for row in rows:
+    for level in LEVELS:
         values = []
-        for kind in TYPES:
-            if measure != "Answered right" and kind == "null_query":
-                values.append("—")
-            else:
-                values.append(cell_value(series[measure].get((row, kind), {})))
-        lines.append(f"| {row} | " + " | ".join(values) + " |")
+        for method in METHODS:
+            row = f"{METHOD_LABELS[method]} K={level}"
+            values.append(cell_value(series[measure].get((row, kind), {})))
+        lines.append(f"| K={level} | " + " | ".join(values) + " |")
+    values = []
+    for method in METHODS:
+        if method == "graphrag":
+            values.append(cell_value(series[measure].get(("Agentic Hybrid RAG graph-off", kind), {})))
+        else:
+            values.append("—")
+    lines.append("| agent graph-off | " + " | ".join(values) + " |")
     lines.append("")
     return lines
 
 
 def main():
     series = build_series()
-    rows = []
-    for method in METHODS:
-        rows.extend(f"{METHOD_LABELS[method]} K={k}" for k in LEVELS)
-        if method == "graphrag":
-            rows.append("Agentic Hybrid RAG graph-off")
     lines = [
         "# Fresh 500: 1000-question MultiHop-RAG summary",
         "",
@@ -296,7 +296,11 @@ def main():
         "",
     ]
     for measure in MEASURES:
-        lines.extend(table(series, measure, rows))
+        lines.extend(["", f"## {measure}", ""])
+        for kind in TYPES:
+            if measure != "Answered right" and kind == "null_query":
+                continue
+            lines.extend(type_table(series, measure, kind))
     OUT.write_text("\n".join(lines))
     print(OUT)
 
