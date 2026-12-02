@@ -341,7 +341,7 @@ the reported results.
 | --- | --- |
 | `runs/final500/` | The latest run: MultiHop-RAG, HotpotQA and Natural Questions, 500 questions each, 4 methods, 3 repeats. `SPEC.md`, `DECISIONS.md`, `run_registry.json` (which run folders belong to it), `report.json`. |
 | `runs/heldout400/` | The previous run: 400 MultiHop-RAG questions, 3 repeats. See its `README.md`. |
-| `runs/agentic_tune/`, `runs/nq100/` | Agentic Hybrid RAG tuning runs on MultiHop-RAG and the first 100 Natural Questions, before the latest run. Each has a `README.md`. |
+| `runs/agentic_tune/` | Agentic Hybrid RAG tuning runs on MultiHop-RAG, before the latest run. It has a `README.md`. |
 | `runs/hotpotqa100/` | Per-type scores rebuilt for an older HotpotQA 100-question run whose run folders were deleted. |
 | `runs/nograph/` | Graph ablation: Agentic Hybrid RAG with the graph switched off (`RECRAG_AGENT_NO_GRAPH=1`), on the latest run's 250 MultiHop-RAG comparison and temporal questions, 3 repeats. `SPEC.md`, `run_registry.json`, `slide_data.json` (slides 09-10), `graph_audit.json`. |
 | `runs/rag/`, `runs/raptor/`, `runs/hipporag/`, `runs/graphrag/` | Per-method run folders, including the latest run's MultiHop-RAG runs and the graph-ablation runs. |
