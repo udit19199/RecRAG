@@ -658,10 +658,16 @@ def prepare_answers(workers: int, route: str) -> None:
 
 
 def rows_json(path: Path) -> list[dict]:
+    return list(iter_rows_json(path))
+
+
+def iter_rows_json(path: Path):
     if not path.exists():
-        return []
+        return
     with path.open(encoding="utf-8") as file:
-        return [json.loads(line) for line in file if line.strip()]
+        for line in file:
+            if line.strip():
+                yield json.loads(line)
 
 
 def response_calls(row: dict) -> list[dict]:
@@ -845,51 +851,60 @@ def validate() -> dict:
     for spec in CELLS:
         path = cell_path(spec.method, spec.setup)
         name = f"{spec.method}/{spec.setup}"
-        retrieval = rows_json(path / "retrieval.jsonl")
-        results = rows_json(path / "results.jsonl")
+        retrieval_rows = 0
+        retrieval_ids = []
+        retrieval_errors = 0
+        wrong_passage_count = 0
+        cypher = 0
+        for row in iter_rows_json(path / "retrieval.jsonl"):
+            retrieval_rows += 1
+            retrieval_ids.append(row["record_id"])
+            retrieval_errors += bool(row.get("retrieval_error"))
+            wrong_passage_count += (
+                len(row.get("retrieval", {}).get("passages", [])) != spec.top_k
+            )
+            cypher += sum(
+                1
+                for step in row.get("retrieval", {}).get("trace", [])
+                if step.get("tool") == "cypher_search"
+            )
+        result_rows = 0
+        answered_nonempty = 0
+        answer_failures = 0
+        reasoning = []
+        response_tiers = set()
+        cell_flex_cost = 0.0
+        for row in iter_rows_json(path / "results.jsonl"):
+            result_rows += 1
+            answered_nonempty += bool(row.get("answer"))
+            answer_failures += not row.get("answer") and not row.get("retrieval_error")
+            if row.get("answer"):
+                reasoning.append(answer_reasoning(row))
+            response_tiers.update(
+                str(call.get("service_tier")) for call in response_calls(row)
+            )
+            cell_flex_cost += flex_cost(row)
         settings_reasoning = None
         if (path / "settings.json").exists():
             settings_reasoning = json.loads((path / "settings.json").read_text())[
                 "llm"
             ]["reasoning_effort"]
-        reasoning = [answer_reasoning(row) for row in results if row.get("answer")]
-        response_tiers = sorted(
-            {
-                str(call.get("service_tier"))
-                for row in results
-                for call in response_calls(row)
-            }
-        )
         route_path = path / "answer_route.json"
         answer_route = (
             json.loads(route_path.read_text()).get("route")
             if route_path.exists()
             else "relay"
         )
-        cell_flex_cost = sum(flex_cost(row) for row in results)
-        cypher = sum(
-            1
-            for row in retrieval
-            for step in row.get("retrieval", {}).get("trace", [])
-            if step.get("tool") == "cypher_search"
-        )
+        response_tiers = sorted(response_tiers)
         item = {
-            "retrieval_rows": len(retrieval),
-            "unique_retrieval_ids": len({row["record_id"] for row in retrieval}),
-            "id_order_exact": [row["record_id"] for row in retrieval] == expected,
-            "retrieval_errors": sum(
-                bool(row.get("retrieval_error")) for row in retrieval
-            ),
-            "wrong_passage_count": sum(
-                len(row.get("retrieval", {}).get("passages", [])) != spec.top_k
-                for row in retrieval
-            ),
-            "result_rows": len(results),
-            "answered_nonempty": sum(bool(row.get("answer")) for row in results),
-            "answer_failures": sum(
-                not row.get("answer") and not row.get("retrieval_error")
-                for row in results
-            ),
+            "retrieval_rows": retrieval_rows,
+            "unique_retrieval_ids": len(set(retrieval_ids)),
+            "id_order_exact": retrieval_ids == expected,
+            "retrieval_errors": retrieval_errors,
+            "wrong_passage_count": wrong_passage_count,
+            "result_rows": result_rows,
+            "answered_nonempty": answered_nonempty,
+            "answer_failures": answer_failures,
             "settings_reasoning": settings_reasoning,
             "answer_route": answer_route,
             "response_service_tiers": response_tiers,
@@ -936,34 +951,36 @@ def summarize() -> dict:
     for spec in CELLS:
         path = cell_path(spec.method, spec.setup)
         name = f"{spec.method}/{spec.setup}"
-        rows = rows_json(path / "results.jsonl")
-        by_hop = {}
-        for row in rows:
-            hop = row.get("question_type") or "unknown"
-            by_hop.setdefault(hop, []).append(row)
         hops = {}
-        for hop, group in sorted(by_hop.items()):
-            exact = [
-                row.get("exact_match")
-                for row in group
-                if row.get("exact_match") is not None
-            ]
-            hops[hop] = {
-                "questions": len(group),
-                "answered": sum(bool(row.get("answer")) for row in group),
-                "exact_match": sum(exact),
-                "exact_match_percent": round(100 * sum(exact) / len(exact), 1)
-                if exact
-                else None,
-            }
+        questions = 0
+        answered = 0
+        answer_failures = 0
+        exact_total = 0.0
+        for row in iter_rows_json(path / "results.jsonl"):
+            questions += 1
+            answered += bool(row.get("answer"))
+            answer_failures += not row.get("answer") and not row.get("retrieval_error")
+            exact = row.get("exact_match") or 0
+            exact_total += exact
+            hop = row.get("question_type") or "unknown"
+            bucket = hops.setdefault(
+                hop, {"questions": 0, "answered": 0, "exact_match": 0.0, "scored": 0}
+            )
+            bucket["questions"] += 1
+            bucket["answered"] += bool(row.get("answer"))
+            bucket["exact_match"] += exact
+            bucket["scored"] += row.get("exact_match") is not None
+        for bucket in hops.values():
+            scored = bucket.pop("scored")
+            bucket["exact_match_percent"] = (
+                round(100 * bucket["exact_match"] / scored, 1) if scored else None
+            )
         summary["cells"][name] = {
-            "questions": len(rows),
-            "answered": sum(bool(row.get("answer")) for row in rows),
-            "answer_failures": sum(
-                not row.get("answer") and not row.get("retrieval_error") for row in rows
-            ),
-            "exact_match": sum(row.get("exact_match") or 0 for row in rows),
-            "by_hop": hops,
+            "questions": questions,
+            "answered": answered,
+            "answer_failures": answer_failures,
+            "exact_match": exact_total,
+            "by_hop": dict(sorted(hops.items())),
         }
     (MUSIQUE / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     print(json.dumps(summary, indent=1), flush=True)
