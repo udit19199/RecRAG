@@ -187,7 +187,24 @@ def retrieve(shard: int, shards: int, limit: int | None) -> None:
         )
         if os.environ.get("RECRAG_WARMUP", "1") != "0":
             with unmetered():
-                search(benchmark.WARMUP_QUESTION)
+                while True:
+                    try:
+                        search(benchmark.WARMUP_QUESTION)
+                        break
+                    except Exception as exc:
+                        cooldown = relay_reset_seconds(exc)
+                        if cooldown is None:
+                            raise
+                        shard_status(
+                            status_path,
+                            "running",
+                            f"{len(done)}/{len(indices)}; warmup Relay cooldown {cooldown}s",
+                        )
+                        print(
+                            f"Relay cooldown: sleeping {cooldown}s before warmup",
+                            flush=True,
+                        )
+                        time.sleep(cooldown)
         for position, record in enumerate(selected, start=1):
             if record.id in done:
                 continue
@@ -725,22 +742,32 @@ def drive() -> None:
     shards = 3
     logs = SHARD_ROOT / "logs"
     logs.mkdir(parents=True, exist_ok=True)
-    processes = []
-    for shard in range(shards):
+
+    def launch_shard(shard: int, restarts: int = 0) -> dict:
         log = logs / f"retrieve-s{shard}.log"
         output = log.open("a")
-        process = subprocess.Popen(
-            command(["retrieve", str(shard), str(shards)]),
-            cwd=ROOT,
-            stdout=output,
-            stderr=subprocess.STDOUT,
-            env={**os.environ, "PYTHONPATH": "."},
-        )
-        processes.append((process, output, log, shard))
+        try:
+            process = subprocess.Popen(
+                command(["retrieve", str(shard), str(shards)]),
+                cwd=ROOT,
+                stdout=output,
+                stderr=subprocess.STDOUT,
+                env={**os.environ, "PYTHONPATH": "."},
+            )
+        finally:
+            output.close()
+        return {
+            "process": process,
+            "log": log,
+            "shard": shard,
+            "restarts": restarts,
+        }
+
+    states = [launch_shard(shard) for shard in range(shards)]
     write_status(
         "running", f"live Agentic Hybrid RAG retrieval: {shards} shards launched"
     )
-    while any(process.poll() is None for process, _, _, _ in processes):
+    while True:
         counts = [
             lines(work_dir(shard, shards) / "retrieval.jsonl")
             for shard in range(shards)
@@ -749,10 +776,38 @@ def drive() -> None:
             "running",
             f"live retrieval {'+'.join(map(str, counts))} = {sum(counts)}/500",
         )
-        time.sleep(60)
-    for process, output, log, shard in processes:
-        output.close()
-        if process.returncode:
+        active = False
+        failure = None
+        for index, state in enumerate(states):
+            returncode = state["process"].poll()
+            if returncode is None:
+                active = True
+                continue
+            shard = state["shard"]
+            expected = len(QUESTION_IDS[shard::shards])
+            if counts[shard] == expected:
+                continue
+            if returncode and state["restarts"] < 2:
+                state["restarts"] += 1
+                write_status(
+                    "running",
+                    f"retrieval shard {shard} exited {returncode}; "
+                    f"restarting from {counts[shard]}/{expected} saved rows",
+                )
+                states[index] = launch_shard(shard, state["restarts"])
+                active = True
+                continue
+            failure = (state, returncode)
+        if failure:
+            state, returncode = failure
+            for other in states:
+                if other["process"].poll() is None:
+                    other["process"].terminate()
+            time.sleep(2)
+            for other in states:
+                if other["process"].poll() is None:
+                    other["process"].kill()
+            log = state["log"]
             tail = (
                 "\n".join(log.read_text(errors="replace").splitlines()[-8:])[:1000]
                 if log.exists()
@@ -760,10 +815,13 @@ def drive() -> None:
             )
             write_status(
                 "failed",
-                f"retrieval shard {shard} failed",
-                tail or f"exit {process.returncode}",
+                f"retrieval shard {state['shard']} failed",
+                tail or f"exit {returncode}",
             )
             raise SystemExit(1)
+        if not active:
+            break
+        time.sleep(60)
     write_status("running", "live retrieval complete; merging")
     subprocess.run(
         command(["merge", str(shards)]),
