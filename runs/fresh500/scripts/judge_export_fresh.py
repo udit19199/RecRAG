@@ -327,15 +327,17 @@ def export_facts(run_dirs: list[Path]) -> None:
                 "signature": signature(task),
             }
             found = reuse_index.get(descriptor["signature"])
-            if task.id in covered or task.id in seen_reused:
+            if task.id in covered:
                 continue
-            if found:
-                verdict = adapt_verdict(task, found)
-                reused.append(verdict.model_dump())
-                seen_reused.add(task.id)
-                provenance[task.id] = found["source"]
+            already_reused = task.id in seen_reused
+            if already_reused or found:
+                if not already_reused:
+                    verdict = adapt_verdict(task, found)
+                    reused.append(verdict.model_dump())
+                    seen_reused.add(task.id)
+                    provenance[task.id] = found["source"]
+                    reused_new += 1
                 reused_descriptors.append(descriptor)
-                reused_new += 1
             else:
                 pending_descriptors.append(descriptor)
 
@@ -350,6 +352,8 @@ def export_facts(run_dirs: list[Path]) -> None:
         saved = SavedRetrieval.model_validate_json(handle.readline())
         return saved_task(saved, claims)
 
+    reused_path.write_text(json.dumps(reused, indent=1))
+    provenance_path.write_text(json.dumps(provenance, indent=1))
     random.Random(20261113).shuffle(reused_descriptors)
     reused_writer = FactBatchWriter(central_folder, first_item_number(central_folder), 60000)
     for descriptor in reused_descriptors:
@@ -364,8 +368,6 @@ def export_facts(run_dirs: list[Path]) -> None:
     for handle in handles.values():
         handle.close()
 
-    reused_path.write_text(json.dumps(reused, indent=1))
-    provenance_path.write_text(json.dumps(provenance, indent=1))
     links_path.write_text(
         "".join(line + "\n" for line in old_links)
         + "".join(json.dumps(link) + "\n" for link in links)
