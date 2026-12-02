@@ -211,9 +211,16 @@ def saved_rows_with_offsets(path: Path):
                 yield offset, line
 
 
+def write_text_atomic(path: Path, text: str) -> None:
+    temporary = path.with_name(f".{path.name}.tmp")
+    temporary.write_text(text)
+    temporary.replace(path)
+
+
 def write_fact_batch(folder: Path, number: int, batch: list[JudgeTask]) -> None:
     name = f"items-{number:03d}"
-    (folder / f"{name}.json").write_text(
+    write_text_atomic(
+        folder / f"{name}.json",
         json.dumps(
             {
                 "prompt_version": PROMPT_VERSION,
@@ -222,12 +229,13 @@ def write_fact_batch(folder: Path, number: int, batch: list[JudgeTask]) -> None:
             },
             ensure_ascii=False,
             indent=1,
-        )
+        ),
     )
-    (folder / f"{name}.md").write_text(
+    write_text_atomic(
+        folder / f"{name}.md",
         f"Prompt version {PROMPT_VERSION}\n\n{JUDGE_GUIDE}\n\n"
         f"This file has {len(batch)} items.\n\n"
-        + "\n".join(render_task(task) for task in batch)
+        + "\n".join(render_task(task) for task in batch),
     )
 
 
@@ -352,8 +360,8 @@ def export_facts(run_dirs: list[Path]) -> None:
         saved = SavedRetrieval.model_validate_json(handle.readline())
         return saved_task(saved, claims)
 
-    reused_path.write_text(json.dumps(reused, indent=1))
-    provenance_path.write_text(json.dumps(provenance, indent=1))
+    write_text_atomic(reused_path, json.dumps(reused, indent=1))
+    write_text_atomic(provenance_path, json.dumps(provenance, indent=1))
     random.Random(20261113).shuffle(reused_descriptors)
     reused_writer = FactBatchWriter(central_folder, first_item_number(central_folder), 60000)
     for descriptor in reused_descriptors:
@@ -368,9 +376,10 @@ def export_facts(run_dirs: list[Path]) -> None:
     for handle in handles.values():
         handle.close()
 
-    links_path.write_text(
+    write_text_atomic(
+        links_path,
         "".join(line + "\n" for line in old_links)
-        + "".join(json.dumps(link) + "\n" for link in links)
+        + "".join(json.dumps(link) + "\n" for link in links),
     )
     print(
         json.dumps(
@@ -451,8 +460,9 @@ def export_answers(run_dirs: list[Path]) -> None:
 
     for number, start in enumerate(range(0, len(items), 60), start=first):
         chunk = [AnswerItem.model_validate(item) for item in items[start : start + 60]]
-        (folder / f"items-answers-{number:03d}.json").write_text(
-            JudgeItems(answers=chunk, evidence=[]).model_dump_json(indent=1)
+        write_text_atomic(
+            folder / f"items-answers-{number:03d}.json",
+            JudgeItems(answers=chunk, evidence=[]).model_dump_json(indent=1),
         )
     print(json.dumps({"answer_items_exported": len(items), "first_file": first if items else None}, indent=1))
 
