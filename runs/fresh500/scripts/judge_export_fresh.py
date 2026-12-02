@@ -32,10 +32,13 @@ FACT_SOURCES = [
     ROOT / "runs/final500/judge/judge",
     ROOT / "runs/nograph/judge/judge",
     ROOT / "runs/heldout400/haiku_rejudge_agentic/judge",
+    ROOT / "runs/budget_ladder/judge/gaps-agent-fill100/judge",
+    ROOT / "runs/budget_ladder/judge/gaps-top200/judge",
 ]
 ANSWER_SOURCES = [
     ROOT / "runs/final500/judge/answers",
     ROOT / "runs/budget_ladder/judge/answers",
+    ROOT / "runs/nograph/judge/answers",
 ]
 
 
@@ -68,15 +71,18 @@ def read_central_tasks() -> dict[str, JudgeTask]:
     }
 
 
-def read_pending_tasks() -> set[str]:
-    folder = OUT / "judge_pending"
+def read_tasks(folder: Path) -> dict[str, JudgeTask]:
     if not folder.exists():
-        return set()
+        return {}
     return {
-        item["id"]
+        item["id"]: JudgeTask.model_validate(item)
         for path in sorted(folder.glob("items-*.json"))
         for item in json.loads(path.read_text())["items"]
     }
+
+
+def read_pending_tasks() -> set[str]:
+    return set(read_tasks(OUT / "judge_pending"))
 
 
 def verdict_rows(folder: Path, pattern: str):
@@ -168,7 +174,7 @@ def export_facts(run_dirs: list[Path]) -> None:
         (json.loads(line)["run"], json.loads(line)["record_id"])
         for line in old_links
     }
-    existing = read_central_tasks()
+    existing = {**read_tasks(pending_folder), **read_central_tasks()}
     tasks: dict[str, JudgeTask] = {}
     links = []
     for run_dir in run_dirs:
@@ -198,15 +204,11 @@ def export_facts(run_dirs: list[Path]) -> None:
                 }
             )
     new_tasks = list(tasks.values())
-    random.Random(20261113).shuffle(new_tasks)
-    first = 1 + max((int(p.stem.split("-")[1]) for p in central_folder.glob("items-*.json")), default=-1)
-    _write_judge_batches(central_folder, new_tasks, 60000, first)
     links_path.write_text(
         "".join(line + "\n" for line in old_links)
         + "".join(json.dumps(link) + "\n" for link in links)
     )
 
-    all_tasks = read_central_tasks()
     covered = covered_fact_tasks()
     already_pending = read_pending_tasks()
     reuse_index = fact_reuse_index()
@@ -220,8 +222,10 @@ def export_facts(run_dirs: list[Path]) -> None:
     provenance_path = central_folder / "reuse-provenance.json"
     provenance = json.loads(provenance_path.read_text()) if provenance_path.exists() else {}
     pending: list[JudgeTask] = []
+    reused_tasks: list[JudgeTask] = []
     reused_new = 0
-    for task_id, task in sorted(all_tasks.items()):
+    for task in new_tasks:
+        task_id = task.id
         if task_id in covered or task_id in seen_reused or task_id in already_pending:
             continue
         found = reuse_index.get(signature(task))
@@ -230,11 +234,15 @@ def export_facts(run_dirs: list[Path]) -> None:
             reused.append(verdict.model_dump())
             seen_reused.add(task_id)
             provenance[task_id] = found["source"]
+            reused_tasks.append(task)
             reused_new += 1
         else:
             pending.append(task)
     reused_path.write_text(json.dumps(reused, indent=1))
     provenance_path.write_text(json.dumps(provenance, indent=1))
+    random.Random(20261113).shuffle(reused_tasks)
+    first_reused = 1 + max((int(p.stem.split("-")[1]) for p in central_folder.glob("items-*.json")), default=-1)
+    _write_judge_batches(central_folder, reused_tasks, 60000, first_reused)
     random.Random(20261113).shuffle(pending)
     first_pending = 1 + max(
         (int(p.stem.split("-")[1]) for p in pending_folder.glob("items-*.json")), default=-1
