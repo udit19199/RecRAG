@@ -13,6 +13,12 @@ from evals.haiku_fact_judge import JudgeTask, JudgeVerdict, _verified  # noqa: E
 OUT = ROOT / "runs/fresh500/judge"
 
 
+
+def write_text_atomic(path: Path, text: str) -> None:
+    temporary = path.with_name(f".{path.name}.tmp")
+    temporary.write_text(text)
+    temporary.replace(path)
+
 def verdict_files(folder: Path):
     if not folder.exists():
         return
@@ -106,7 +112,7 @@ def main() -> None:
     duplicated = sorted(key for key, count in keys.items() if count > 1)
     if duplicated:
         raise ValueError(f"duplicate scored question links: {duplicated[:3]}")
-    (OUT / "per_question.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows))
+    write_text_atomic(OUT / "per_question.jsonl", "".join(json.dumps(row) + "\n" for row in rows))
     by_run = {}
     for row in rows:
         by_run.setdefault((row["run"], row["question_type"]), []).append(row["share"])

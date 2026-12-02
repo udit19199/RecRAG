@@ -33,6 +33,12 @@ MEASURES = ["Answered right", "Gold facts ≥50%", "Gold facts ≥75%", "Gold fa
 LEVELS = [10, 20, 50, 100]
 
 
+
+def write_text_atomic(path: Path, text: str) -> None:
+    temporary = path.with_name(f".{path.name}.tmp")
+    temporary.write_text(text)
+    temporary.replace(path)
+
 def ids_and_types(path: Path, key: str):
     ids = json.loads(path.read_text())["multihop_rag"][key]
     by_type = {kind: set() for kind in TYPES}
@@ -306,7 +312,7 @@ def main():
             if measure != "Answered right" and kind == "null_query":
                 continue
             lines.extend(type_table(series, measure, kind))
-    OUT.write_text("\n".join(lines))
+    write_text_atomic(OUT, "\n".join(lines))
     print(OUT)
 
 

@@ -18,6 +18,12 @@ SOURCES = [
 ]
 
 
+
+def write_text_atomic(path: Path, text: str) -> None:
+    temporary = path.with_name(f".{path.name}.tmp")
+    temporary.write_text(text)
+    temporary.replace(path)
+
 def load_verdicts() -> dict[str, bool]:
     verdicts = {}
     for source in SOURCES:
@@ -75,7 +81,7 @@ def score_dirs(run_dirs: list[Path]) -> dict:
             cell["missing_verdicts"] = len(missing)
         out[str(run_dir)] = cell
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "scored.json").write_text(json.dumps(out, indent=1))
+    write_text_atomic(OUT / "scored.json", json.dumps(out, indent=1))
     return out
 
 
