@@ -158,6 +158,10 @@ def cooldown_error(text: str) -> bool:
     return any(marker in lowered for marker in COOLDOWN_MARKERS)
 
 
+def flex_unavailable_error(text: str) -> bool:
+    return "flex_unavailable" in text.lower()
+
+
 def relay_reset_seconds(exc_or_text: object) -> int | None:
     text = str(exc_or_text)
     lowered = text.lower()
@@ -428,6 +432,7 @@ def retrieve_one_k(
         with measure(run_settings.pricing) as cost:
             attempts = 0
             cooldowns = 0
+            flex_waits = 0
             while attempts < QUESTION_ATTEMPTS:
                 started = time.perf_counter()
                 try:
@@ -452,6 +457,34 @@ def retrieve_one_k(
                         break
                     context = None
                     error = rerank_failure.error[:500]
+                    if (
+                        route == "flex"
+                        and flex_unavailable_error(error)
+                        and flex_waits < 5
+                    ):
+                        flex_waits += 1
+                        wait = 60 * flex_waits
+                        write_status(
+                            "running",
+                            f"OpenAI flex capacity wait {wait}s during k{k} retrieval at {len(done)}/{len(records)}; last {record.id}",
+                            error,
+                        )
+                        time.sleep(wait)
+                        continue
+                    if (
+                        route == "flex"
+                        and flex_unavailable_error(error)
+                        and flex_waits < 5
+                    ):
+                        flex_waits += 1
+                        wait = 60 * flex_waits
+                        write_status(
+                            "running",
+                            f"OpenAI flex capacity wait {wait}s during k{k} retrieval at {len(done)}/{len(records)}; last {record.id}",
+                            error,
+                        )
+                        time.sleep(wait)
+                        continue
                     wait = relay_reset_seconds(error)
                     if wait is not None and cooldowns < 30:
                         cooldowns += 1
