@@ -73,8 +73,8 @@ Split every result by question type. The older-500 and new-500 split is retired
 
 - Normal RAG at 10 / 20 / 50 / 100 passages: `runs/musique990/cells/rag/k<N>`,
   990 answers each, one repeat.
-- Agent and agent with the graph off: not built yet; they wait on the graph
-  (`runs/musique990/graphrag`, 10,187 chunks).
+- Agent and agent with the graph off: the graph is built (`runs/musique990/graphrag`,
+  10,182 chunks); the 1,980 answers are deferred until the machines are free.
 - Answer verdicts: `runs/answer_verdicts/other/answers`.
 - Gold-fact verdicts: none yet.
 - Shareable per-question files: `runs/musique990/cells/rag/k*/results_compact.csv`
