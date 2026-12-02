@@ -52,22 +52,25 @@ def score_dirs(run_dirs: list[Path]) -> dict:
     verdicts = load_verdicts()
     out = {}
     for run_dir in run_dirs:
-        rows = [json.loads(line) for line in (run_dir / "results.jsonl").read_text().splitlines() if line.strip()]
         missing = []
         types = {}
-        for row in rows:
-            kind = row.get("question_type") or "all"
-            try:
-                hit = right(row, verdicts)
-            except KeyError as exc:
-                missing.append(str(exc))
-                hit = False
-            types.setdefault(kind, {"questions": 0, "right": 0})
-            types[kind]["questions"] += 1
-            types[kind]["right"] += int(hit)
+        count = 0
+        with (run_dir / "results.jsonl").open() as handle:
+            rows = (json.loads(line) for line in handle if line.strip())
+            for row in rows:
+                count += 1
+                kind = row.get("question_type") or "all"
+                try:
+                    hit = right(row, verdicts)
+                except KeyError as exc:
+                    missing.append(str(exc))
+                    hit = False
+                types.setdefault(kind, {"questions": 0, "right": 0})
+                types[kind]["questions"] += 1
+                types[kind]["right"] += int(hit)
         for values in types.values():
             values["pct"] = round(100 * values["right"] / values["questions"], 1)
-        cell = {"questions": len(rows), "types": types}
+        cell = {"questions": count, "types": types}
         if missing:
             cell["missing_verdicts"] = len(missing)
         out[str(run_dir)] = cell
