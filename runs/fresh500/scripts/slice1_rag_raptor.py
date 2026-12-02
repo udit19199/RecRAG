@@ -362,9 +362,10 @@ def parse_cells(text: str | None) -> list[tuple[str, int]]:
     cells = []
     for item in text.split(","):
         method, k_text = item.strip().split("/")
-        if method not in METHODS or int(k_text) not in K_LEVELS:
+        k = int(k_text.removeprefix("k"))
+        if method not in METHODS or k not in K_LEVELS:
             raise ValueError(f"bad cell {item!r}")
-        cells.append((method, int(k_text)))
+        cells.append((method, k))
     return cells
 
 
