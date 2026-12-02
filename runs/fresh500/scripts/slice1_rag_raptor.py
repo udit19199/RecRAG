@@ -5,7 +5,7 @@ Usage (repo root):
   PYTHONPATH=. .venv/bin/python runs/fresh500/scripts/slice1_rag_raptor.py retrieve raptor
   PYTHONPATH=. .venv/bin/python runs/fresh500/scripts/slice1_rag_raptor.py build
   PYTHONPATH=. .venv/bin/python runs/fresh500/scripts/slice1_rag_raptor.py check-reasoning
-  PYTHONPATH=. .venv/bin/python runs/fresh500/scripts/slice1_rag_raptor.py answer --workers 3
+  PYTHONPATH=. .venv/bin/python runs/fresh500/scripts/slice1_rag_raptor.py answer --workers 6
   PYTHONPATH=. .venv/bin/python runs/fresh500/scripts/slice1_rag_raptor.py validate
 
 Retrieval uses the existing MultiHop-RAG indexes only. It embeds each new question
@@ -325,8 +325,8 @@ def count_lines(path: Path) -> int:
 
 
 def answer(workers: int) -> None:
-    if workers > 3:
-        raise ValueError("at most 3 answer workers")
+    if workers > 6:
+        raise ValueError("at most 6 answer workers")
     if not REASONING_CHECK.exists() or not json.loads(REASONING_CHECK.read_text()).get("passed"):
         raise RuntimeError("run check-reasoning first and do not answer cells until it passes")
     allow_high_reasoning_in_this_process()
@@ -429,7 +429,7 @@ def main() -> None:
     parser.add_argument("command", choices=["retrieve", "build", "check-reasoning", "answer", "validate"])
     parser.add_argument("method", nargs="?", choices=METHODS)
     parser.add_argument("--limit", type=int)
-    parser.add_argument("--workers", type=int, default=3)
+    parser.add_argument("--workers", type=int, default=6)
     args = parser.parse_args()
     if args.command == "retrieve":
         if not args.method:
