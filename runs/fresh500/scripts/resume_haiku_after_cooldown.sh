@@ -38,6 +38,7 @@ if result.get('is_error') or 'claude-haiku-5-5' not in usage:
 PY
   then
     PYTHONPATH=. .venv/bin/python runs/fresh500/scripts/judge_available.py >> $JUDGE/judge_available.log 2>&1
+    PYTHONPATH=. .venv/bin/python runs/fresh500/scripts/haiku_claude_runner.py answers --workers 1 >> $JUDGE/answers/runner.log 2>&1
     if [ -f "$PENDING/runner.pid" ] && kill -0 "$(cat "$PENDING/runner.pid")" 2>/dev/null; then
       echo "runner already running" >> $JUDGE/cooldown-resume.log
     else
