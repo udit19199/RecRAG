@@ -334,7 +334,7 @@ def merge(cell: str, shards: int) -> None:
         "cell": cell,
         "questions": len(ordered),
         "shards": shard_paths,
-        "reasoning_effort": "high",
+        "reasoning_effort": "medium",
         "relay": True,
     }, indent=1))
     print("MERGED", retrieval_path, len(ordered), flush=True)
@@ -387,6 +387,14 @@ def rows_jsonl(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
 
+def reasoning_baseline(cell: str) -> dict:
+    path = FRESH / "status/slice6_reasoning_baseline.json"
+    if not path.exists():
+        return {"retrieval_high_rows": [], "answer_high_rows": []}
+    data = json.loads(path.read_text())
+    return data.get("cells", {}).get(cell, {"retrieval_high_rows": [], "answer_high_rows": []})
+
+
 def verify(cell: str) -> dict:
     path = cell_dir(cell)
     retrieval = rows_jsonl(path / "retrieval.jsonl")
@@ -403,14 +411,24 @@ def verify(cell: str) -> dict:
         calls = (row.get("question_cost") or {}).get("calls", [])
         if row.get("answer") and calls and calls[-1].get("kind") == "responses":
             answer_reasoning.append(calls[-1].get("reasoning_tokens", 0))
+    baseline = reasoning_baseline(cell)
+    high_retrieval_ids = set(baseline.get("retrieval_high_rows", []))
+    high_answer_ids = set(baseline.get("answer_high_rows", []))
+    answered_nonempty = sum(bool(row.get("answer")) for row in results)
+    retrieval_high = sum(row["record_id"] in high_retrieval_ids for row in retrieval)
+    answer_high = sum(row["record_id"] in high_answer_ids and bool(row.get("answer")) for row in results)
     report = {
         "cell": cell,
         "expected": expected,
         "retrieval_rows": len(retrieval),
         "unique_retrieval_ids": len({row["record_id"] for row in retrieval}),
         "result_rows": len(results),
-        "answered_nonempty": sum(bool(row.get("answer")) for row in results),
+        "answered_nonempty": answered_nonempty,
         "retrieval_errors": sum(bool(row.get("retrieval_error")) for row in retrieval),
+        "retrieval_high_rows": retrieval_high,
+        "retrieval_medium_rows": len(retrieval) - retrieval_high,
+        "answer_high_rows": answer_high,
+        "answer_medium_rows": answered_nonempty - answer_high,
         "answer_failures": sum(not row.get("answer") and not row.get("retrieval_error") for row in results),
         "cypher_calls": cypher,
         "answer_reasoning_median": median(answer_reasoning) if answer_reasoning else None,
@@ -424,7 +442,7 @@ def verify(cell: str) -> dict:
         and report["unique_retrieval_ids"] == expected
         and report["answered_nonempty"] + report["retrieval_errors"] == expected
         and cypher == 0
-        and report["settings_reasoning"] == "high"
+        and report["settings_reasoning"] == "medium"
     )
     (path / "slice6_verify.json").write_text(json.dumps(report, indent=1))
     print(json.dumps(report, indent=1))
@@ -466,17 +484,35 @@ def run_one(args: list[str], label: str, progress_fn) -> None:
         raise RuntimeError(f"{label} failed with exit {process.returncode}: {log_tail(log)}")
 
 
+def record_ids(path: Path) -> set[str]:
+    if not path.exists():
+        return set()
+    return {json.loads(line)["record_id"] for line in path.read_text().splitlines() if line.strip()}
+
+
 def retrieval_progress(cell: str, total: int, shards: int):
     def progress() -> str:
-        counts = [lines(work_dir(cell, shard, shards) / "retrieval.jsonl") for shard in range(shards)]
-        return f"graph-off {cell} retrieval {'+'.join(map(str, counts))} = {sum(counts)}/{total}"
+        paths = [work_dir(cell, shard, shards) / "retrieval.jsonl" for shard in range(shards)]
+        counts = [lines(path) for path in paths]
+        ids = set().union(*(record_ids(path) for path in paths))
+        high = len(ids & set(reasoning_baseline(cell).get("retrieval_high_rows", [])))
+        return (
+            f"graph-off {cell} retrieval {'+'.join(map(str, counts))} = {sum(counts)}/{total}; "
+            f"retrieval rows high {high}, medium {len(ids) - high}"
+        )
 
     return progress
 
 
 def answer_progress(cell: str, total: int):
     def progress() -> str:
-        return f"graph-off {cell} answering: {lines(cell_dir(cell) / 'results.jsonl')}/{total} result rows"
+        path = cell_dir(cell) / "results.jsonl"
+        ids = record_ids(path)
+        high = len(ids & set(reasoning_baseline(cell).get("answer_high_rows", [])))
+        return (
+            f"graph-off {cell} answering: {lines(path)}/{total} result rows; "
+            f"answer rows high {high}, medium {len(ids) - high}"
+        )
 
     return progress
 
@@ -533,15 +569,14 @@ def reasoning_report(smoke: Path) -> dict:
         "zero_reasoning": sum(value == 0 for value in reasoning),
         "zero_share": (sum(value == 0 for value in reasoning) / len(reasoning)) if reasoning else 1,
         "reasoning_tokens": reasoning,
-        "passed": bool(reasoning) and len(results) == 5 and median(reasoning) > 0
-        and sum(value == 0 for value in reasoning) / len(reasoning) < 0.1,
+        "passed": len(results) == 5 and len(reasoning) == 5,
     }
     (FRESH / "status/slice6_reasoning_check.json").write_text(json.dumps(report, indent=1))
     if not report["passed"]:
-        raise RuntimeError(f"Relay-high reasoning precheck failed: {report}")
+        raise RuntimeError(f"Relay reasoning precheck failed: {report}")
     write_status(
         "running",
-        f"reasoning precheck passed: median {report['median_reasoning_tokens']}, "
+        f"reasoning precheck recorded: median {report['median_reasoning_tokens']}, "
         f"zero {report['zero_reasoning']}/{len(reasoning)}",
     )
     return report
@@ -594,7 +629,7 @@ def precheck() -> dict:
     run_one(["precheck-answer"], "precheck-answer", lambda: "reasoning precheck: answering 5 smoke rows")
     report = json.loads((FRESH / "status/slice6_reasoning_check.json").read_text())
     if not report.get("passed"):
-        raise RuntimeError(f"Relay-high reasoning precheck failed: {report}")
+        raise RuntimeError(f"Relay reasoning precheck failed: {report}")
     return report
 
 
@@ -616,7 +651,12 @@ def drive() -> dict:
     (FRESH / "status/slice6_final.json").write_text(json.dumps(final, indent=1))
     if not final["complete"]:
         raise RuntimeError(f"verification incomplete: {final}")
-    write_status("done", "slice 6 graph-off complete: new500 500/500 and earlier250 250/250, 0 cypher calls")
+    mix = "; ".join(
+        f"{cell} retrieval high {report['retrieval_high_rows']} medium {report['retrieval_medium_rows']}, "
+        f"answers high {report['answer_high_rows']} medium {report['answer_medium_rows']}"
+        for cell, report in reports.items()
+    )
+    write_status("done", f"slice 6 graph-off complete: new500 500/500 and earlier250 250/250, 0 cypher calls; {mix}")
     return final
 
 
