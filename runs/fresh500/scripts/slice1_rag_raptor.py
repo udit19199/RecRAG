@@ -571,6 +571,9 @@ def answer(workers: int, cells: list[tuple[str, int]], route: str = "relay") -> 
                 raise SystemExit(1)
             write_status("running", f"answered {path.relative_to(ROOT)} on {route}: {progress.answered}/{progress.total}")
         write_status("done", f"answered {route} cells: {', '.join(f'{m}/k{k}' for m, k in cells)}")
+    except FlexCapExceeded as exc:
+        write_status("failed", "slice 1 flex cap reached", str(exc)[:500])
+        raise
     except Exception as exc:
         write_status("failed", f"{route} answer command stopped", repr(exc)[:500])
         raise
