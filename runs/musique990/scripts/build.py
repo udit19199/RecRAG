@@ -205,7 +205,7 @@ with metering_builds(settings.pricing) as build_cost:
             if (
                 attempt + 1 == ATTEMPTS
                 or "cost cap" in text
-                or "cooldown" in text
+                or ("cooldown" in text and route == "default")
                 or ("429" in text and route == "default")
                 or ("rate limit" in text and route == "default")
             ):
