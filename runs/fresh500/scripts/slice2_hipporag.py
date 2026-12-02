@@ -16,6 +16,7 @@ import json
 import os
 import re
 import statistics
+import subprocess
 import sys
 import threading
 import time
@@ -685,10 +686,15 @@ def run(workers: int) -> None:
             REASONING_CHECK.read_text()
         ).get("passed"):
             check_reasoning()
-        retrieve(None)
-        build()
-        answer(workers)
-        validate()
+        script = str(Path(__file__).resolve())
+        phases = [
+            [sys.executable, script, "retrieve"],
+            [sys.executable, script, "build"],
+            [sys.executable, script, "answer", "--workers", str(workers)],
+            [sys.executable, script, "validate"],
+        ]
+        for phase in phases:
+            subprocess.run(phase, cwd=ROOT, check=True)
         write_status(
             "done",
             "separate retrieval, variation report, answers and validation complete",
