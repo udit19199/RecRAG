@@ -288,7 +288,7 @@ def main():
         "- Earlier 500, K=20: `runs/budget_ladder/cells/multihop_rag/*/k20`, kept as they are under the 2 Dec decision.",
         "- Earlier 500, K=50 and K=100: `runs/budget_ladder/cells/multihop_rag/*/k50` and `k100`.",
         "- New 500, every K: `runs/fresh500/cells/multihop_rag/*/k10`, `k20`, `k50` and `k100`. New answering is reasoning effort medium; rows already answered at Relay high before that decision stay in those cells.",
-        "- Agent graph-off: `runs/nograph` repeat 1 for earlier comparison and temporal questions; slice 4's `graphrag_nograph/earlier250` for earlier inference and null questions; slice 4's `graphrag_nograph/new500` for the new 500.",
+        "- Agent graph-off: `runs/nograph` repeat 1 for earlier comparison and temporal questions; slice 6's `graphrag_nograph/earlier250` for earlier inference and null questions; slice 6's `graphrag_nograph/new500` for the new 500.",
         "- Answer judging: exact match first, then Claude Haiku answer verdicts. Gold facts use the frozen Claude Haiku claims and quote-checked fact verdicts.",
         "",
     ]
