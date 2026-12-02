@@ -28,6 +28,8 @@ def main() -> None:
         if not folder.exists():
             continue
         for path in sorted(folder.glob("verdict-*.json")):
+            if path.name == "verdict-reused.json":
+                continue
             try:
                 rows = json.loads(path.read_text())
             except json.JSONDecodeError:
