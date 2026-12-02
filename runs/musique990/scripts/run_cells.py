@@ -49,6 +49,7 @@ FLEX_RAG_SETUPS = {"k10", "k50", "k100"}
 RELAY_NOT_BEFORE = datetime(2026, 12, 2, 12, 45, tzinfo=UTC)
 os.environ["RECRAG_MUSIQUE_ROWS"] = str(ROWS_FILE)
 os.environ["RECRAG_CONFIG"] = str(RELAY_CONFIG)
+os.environ["RECRAG_MEMMAP_RAG"] = "1"
 
 
 @dataclass(frozen=True, slots=True)
@@ -173,11 +174,9 @@ def retrieve_rag(workers: int, limit: int | None) -> None:
         raise ValueError("Normal RAG retrieval uses at most 3 workers on the Mac")
     load_dotenv(ROOT / ".env", override=True)
     settings = load_settings()
-    pages, documents, key = corpus_parts()
-    del pages, documents
-    index_dir = (
-        MUSIQUE / "rag" / "indexes" / benchmark.index_key("rag", DATASET, key, settings)
-    )
+    build_record = json.loads((MUSIQUE / "rag/build/build.json").read_text())
+    key = build_record["corpus_sha256"]
+    index_dir = Path(build_record["index_dir"])
     if not (index_dir / "index_store.json").exists():
         write_status("failed", "checking the Normal RAG index", f"missing {index_dir}")
         raise SystemExit(f"missing Normal RAG index {index_dir}")
