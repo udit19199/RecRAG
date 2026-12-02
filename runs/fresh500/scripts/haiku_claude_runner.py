@@ -245,6 +245,7 @@ def run_stage(stage: str, workers: int, only: set[int] | None = None) -> bool:
             if number in known:
                 continue
             known.add(number)
+            numbers.append(number)
             try:
                 validate(stage, number)
                 valid.add(number)
