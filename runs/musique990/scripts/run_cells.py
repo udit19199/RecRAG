@@ -384,8 +384,11 @@ def retrieve_agent(variant: str, shard: int, shards: int, limit: int | None) -> 
     rows = kept_rows
     done = {row.record_id for row in rows}
     shard_status(status_path, "running", f"{len(done)}/{len(selected)} resumed")
-    pages, documents, key = corpus_parts()
-    index_dir = agent_index(settings, key)
+    build_record = json.loads((MUSIQUE / "graphrag/build/build.json").read_text())
+    key = build_record["corpus_sha256"]
+    index_dir = Path(build_record["index_dir"])
+    pages = []
+    documents = []
     if not (index_dir / "graph.complete").exists():
         shard_status(
             status_path, "failed", "checking graph", "graph.complete is missing"
