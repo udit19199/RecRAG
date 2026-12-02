@@ -862,6 +862,8 @@ def answer(workers: int, ks: list[int], route: str) -> None:
                     f"answering {path.relative_to(ROOT)} with {workers} workers: {progress.answered}/{progress.total}",
                 )
                 answer_saved(path / "retrieval.jsonl")
+                if route == "flex":
+                    sync_flex_ledger()
                 progress = ladder.progress_of(path)
                 if progress.answered == progress.total:
                     break
@@ -961,8 +963,47 @@ def validate(ks: list[int]) -> None:
             "results_rows": len(results),
             "answered": progress.answered if progress else 0,
             "answer_failures": progress.failed if progress else 0,
+            "answer_rows_high": 0,
+            "answer_rows_medium": progress.answered if progress else 0,
             "summary_exists": (path / "summary.json").exists(),
         }
+        if k in FLEX_KS:
+            cutoff = flex_started_at() if FLEX_MARKER.exists() else None
+            flex_ranking_rows = [
+                row
+                for row in rows
+                if cutoff is not None
+                and row.started_at is not None
+                and row.started_at >= cutoff
+            ]
+            answer_rows_with_flex = 0
+            for result in results:
+                saved_row = by_id.get(result.record_id)
+                if saved_row is None or result.question_cost is None:
+                    continue
+                prefix = len(saved_row.question_cost.calls)
+                if any(
+                    call.kind == "responses" and call.service_tier == "flex"
+                    for call in result.question_cost.calls[prefix:]
+                ):
+                    answer_rows_with_flex += 1
+            checks[name].update(
+                {
+                    "flex_retrieval_rows": len(flex_ranking_rows),
+                    "flex_retrieval_rows_with_flex_call": sum(
+                        any(
+                            call.kind == "responses" and call.service_tier == "flex"
+                            for call in row.question_cost.calls
+                        )
+                        for row in flex_ranking_rows
+                        if row.question_cost is not None
+                    ),
+                    "flex_answer_rows_with_flex_call": answer_rows_with_flex,
+                    "flex_spend_usd": flex_spend() if FLEX_LEDGER.exists() else 0.0,
+                }
+            )
+            if progress and progress.answered != answer_rows_with_flex:
+                problems.append(f"{name}: answered rows without recorded flex calls")
         if len(rows) != len(expected_ids) or not checks[name]["id_order_exact"]:
             problems.append(f"{name}: row count or question order differs")
         if checks[name]["exact_separate_search"] != len(expected_ids):
@@ -979,6 +1020,16 @@ def validate(ks: list[int]) -> None:
         checks["hipporag/k_variation"] = json.loads(VARIATION.read_text())
     elif set(ks) == set(K_LEVELS):
         problems.append("missing k variation report")
+    reasoning_counts = {
+        f"k{k}": {
+            "high": checks[f"hipporag/k{k}"]["answer_rows_high"],
+            "medium": checks[f"hipporag/k{k}"]["answer_rows_medium"],
+        }
+        for k in ks
+    }
+    (FRESH / "status/slice2_reasoning_counts.json").write_text(
+        json.dumps(reasoning_counts, indent=1) + "\n"
+    )
     report = {"checks": checks, "problems": problems}
     VALIDATION.parent.mkdir(parents=True, exist_ok=True)
     VALIDATION.write_text(json.dumps(report, indent=1) + "\n")
