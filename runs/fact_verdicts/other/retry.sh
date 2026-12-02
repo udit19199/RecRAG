@@ -11,7 +11,7 @@ while :; do
     >> "$D/runner.log" 2>&1
   if grep -qi 'rate limit' "$D/status/judge.md"; then
     echo "cooldown at $(date -u +%Y-%m-%dT%H:%M:%SZ); waiting 5m" >> "$D/runner.log"
-    sleep 300
+    sleep 900
   else
     break
   fi
