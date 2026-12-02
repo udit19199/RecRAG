@@ -44,7 +44,7 @@ def complete(path: Path, expected: int) -> bool:
 
 def main() -> None:
     fact_dirs = [BUDGET / method / f"k{k}" for method in METHODS for k in (20, 50, 100)]
-    answer_dirs = [BUDGET / method / f"k{k}" for method in METHODS for k in (50, 100)]
+    answer_dirs = [BUDGET / method / f"k{k}" for method in METHODS for k in (20, 50, 100)]
     fresh_fact_dirs = []
     fresh_answer_dirs = []
     for method in METHODS:
@@ -54,9 +54,6 @@ def main() -> None:
                 fresh_fact_dirs.append(path)
             if complete(path, 500):
                 fresh_answer_dirs.append(path)
-        earlier = FRESH / "cells/multihop_rag_earlier" / method / "k20"
-        if complete(earlier, 500):
-            fresh_answer_dirs.append(earlier)
     for cell, expected in [("new500", 500), ("earlier250", 250)]:
         path = FRESH / "cells/multihop_rag/graphrag_nograph" / cell
         if retrieval_complete(path, expected):
