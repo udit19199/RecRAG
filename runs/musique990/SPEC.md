@@ -53,3 +53,10 @@ answer_route: K=10/50/100 on flex within the shared answer cap; K=20, live agent
 judging: later by another agent; do not judge here
 resume: saved rows only; never redo finished rows
 git: commit logical steps by named paths only; do not push
+
+## Extraction concurrency, 2 Dec 2026
+
+extraction_concurrency_deviation: 8, not 3. At 3 the build averaged 8 chunks a minute
+(about 16 hours left); at 8 it averages 35-40 with the process at 116 MB, far under the
+2 GB Mac limit. Reason: Udit's standing instruction is maximum parallel work. The memory
+budget and every other setting are unchanged.
