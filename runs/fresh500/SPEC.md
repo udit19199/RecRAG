@@ -31,3 +31,22 @@ Relay "high" reproduces the direct-API "medium" level (17 of 20 answers identica
 gpt-6-luna call in this run is sent through Relay with reasoning effort "high". Relay "medium"
 under-reasons; the four MultiHop-RAG K=20 cells in runs/budget_ladder were answered that way and are
 re-answered here at Relay "high".
+
+# Judge setup
+
+Established from runs/final500/judge, runs/final500/judge_prompts.json, evals/haiku_fact_judge.py,
+evals/subagent_judge.py and runs/budget_ladder/scripts/reuse_fact_verdicts.py on 2 Dec 2026.
+
+model: Claude Haiku, Claude Code `model: haiku`; canonical model in Claude Code output: `claude-haiku-5-5`
+route_final500: Claude Code Agent tool, `subagent_type: general-purpose`, one fresh Haiku subagent per file; batch coordinators only launched files, checked them and relaunched a failed file once; no verdict edited by hand
+prompt_version: `2026-11-10.haiku.2`
+claims_guide_sha256: `8aeb5cb593d53ee716d7bd6789251a83ad1c26d9a342c8f69b6cbc92b50cc4a1`
+fact_judge_guide_sha256: `6029cd3a6883695510e0d248b572e5d0051e126c10c973c1b0481d07d1c914b3`
+answer_judge_guide_sha256: `59bda1244425f4293afce69542c3b20b53a0f682e23f73211b8778e32a9110a9`
+claims_task_template_sha256: `ce51354ae80916d5d0068ac8a337bb170cffbc82519e7c908ec13e609dd487c4` (N is the three-digit file number)
+fact_judge_task_template_sha256: `7cc9fdebd4ff33bf2c6e5223ddb67fdcb822952370cf0c987086244e3374cd7a` (N is the three-digit file number)
+answer_judge_task_template_sha256: `4e774cc90e22d522cb232b2b38bdda82cb35e943c270d83b89c3a176f2468854` (N is the three-digit file number)
+settings_final500: claims 10 questions per file; fact-judge files about 60,000 characters of retrieved text; answer-judge files 60 answers; items shuffled with seed 20261113; retrieved items de-duplicated and shuffled per question with the fixed seed in `answer_items`; identical question+gold+retrieved-text tasks judged once; exact match before the answer judge; abstentions are not answer-judged
+judge_code_sha256: `evals/haiku_fact_judge.py` `6e7110aa10972ae64edc03b12f4dc962aa83f05506ec966dd754117ec65940bb`; `evals/subagent_judge.py` `dd7a5dede92faf11d9ddf0a328c659348f8cec4aa4f1e43dc57d6144bccebf3c`
+frozen_gold_facts_final500: `runs/final500/judge/claims/verdict-*.json`, 124 files, 1,233 questions, 22,109 facts; manifest sha256 over sorted file names and file sha256s `4777dec2b31513d96bce3bfb36e5d201968c764365fe096681f1c7cb58bd8ded`; answer verdicts manifest for reuse only `225371ae9a69d4514a0e2a0ea84b01a904022ab14e86bc4e45c0e71804de3ac2` (66 files)
+reachability_check_2dec: the original Claude Code OAuth route failed on one tiny `claude -p --model haiku` call with HTTP 403 `oauth_not_allowed_for_organization` ("payment is past due" in the CLI message). A tiny Claude Code CLI call using `--bare --model haiku` with Relay as its Anthropic backend (`ANTHROPIC_BASE_URL=http://127.0.0.1:8317`) succeeded and resolved to canonical `claude-haiku-5-5`; this proves the exact model is reachable through Relay-backed Claude Code, but not through the original OAuth route.
