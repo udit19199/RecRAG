@@ -403,6 +403,34 @@ def row_has_degraded_rerank(row: SavedRetrieval) -> bool:
     )
 
 
+def scan_ranking_metadata(k: int, route: str) -> dict[str, dict]:
+    path = ranking_path(k)
+    latest = {}
+    if not path.exists():
+        return latest
+    cutoff = flex_started_at() if route == "flex" and FLEX_MARKER.exists() else None
+    for line in iter_lines(path):
+        row = json.loads(line)
+        started_at = parse_time(row.get("started_at"))
+        latest[row["record_id"]] = {
+            "retrieval_error": bool(row.get("retrieval_error")),
+            "degraded": degraded_rerank_data(row),
+            "started_at": started_at,
+            "route_current": route != "flex"
+            or (started_at is not None and cutoff is not None and started_at >= cutoff),
+        }
+    return latest
+
+
+def ranking_progress_state(k: int, route: str) -> tuple[int, int]:
+    latest = scan_ranking_metadata(k, route)
+    good = sum(
+        not row["retrieval_error"] and not row["degraded"] and row["route_current"]
+        for row in latest.values()
+    )
+    return len(latest), good
+
+
 def retrieve_one_k(
     k: int,
     records,
@@ -412,28 +440,28 @@ def retrieve_one_k(
     limit: int | None,
     retrieve_hippo,
     route: str,
+    max_new: int | None,
 ) -> None:
     out = ranking_path(k)
     out.parent.mkdir(parents=True, exist_ok=True)
-    latest: dict[str, SavedRetrieval] = {}
-    for row in ladder.read_jsonl(out):
-        latest[row.record_id] = row
+    latest = scan_ranking_metadata(k, route)
     flex_cutoff = flex_started_at() if route == "flex" else None
     done = {
         rid
         for rid, row in latest.items()
-        if not row.retrieval_error
-        and not row_has_degraded_rerank(row)
+        if not row["retrieval_error"]
+        and not row["degraded"]
         and (
             route != "flex"
             or (
-                row.started_at is not None
+                row["started_at"] is not None
                 and flex_cutoff is not None
-                and row.started_at >= flex_cutoff
+                and row["started_at"] >= flex_cutoff
             )
         )
     }
     write_status("running", f"hipporag k{k} retrieval {len(done)}/{len(records)}")
+    processed = 0
     for record in records:
         if record.id in done:
             continue
@@ -571,7 +599,10 @@ def retrieve_one_k(
             f"hipporag k{k} {record.id}: {len(row.retrieval.passages)} passages",
             flush=True,
         )
-    if limit is None:
+        processed += 1
+        if max_new is not None and processed >= max_new:
+            break
+    if limit is None and max_new is None:
         rows = ranking_rows(k)
         expected = len(source_records())
         failed = sum(
@@ -591,7 +622,9 @@ def pipeline_index_dir(pipeline) -> Path:
     return Path(pipeline.config.save_dir)
 
 
-def retrieve(limit: int | None, ks: list[int], route: str) -> None:
+def retrieve_worker(
+    limit: int | None, ks: list[int], route: str, max_new: int | None
+) -> None:
     load_dotenv(ROOT / ".env", override=True)
     route_env(route)
     run_settings = settings()
@@ -616,12 +649,54 @@ def retrieve(limit: int | None, ks: list[int], route: str) -> None:
                     limit,
                     retrieve_hippo,
                     route,
+                    max_new,
                 )
     except FatalRetrievalError as exc:
         write_status("blocked", "hipporag retrieval stopped", str(exc))
         raise
     if limit is None:
-        write_status("running", f"separate HippoRAG searches complete for {ks}")
+        write_status("running", f"HippoRAG retrieval worker finished for {ks}")
+
+
+def retrieve(limit: int | None, ks: list[int], route: str, max_new: int | None) -> None:
+    if limit is not None:
+        retrieve_worker(limit, ks, route, max_new)
+        return
+    script = str(Path(__file__).resolve())
+    batch_size = max_new or 20
+    for k in ks:
+        no_progress = 0
+        while True:
+            total, good = ranking_progress_state(k, route)
+            expected = len(QUESTION_IDS)
+            if total == expected and good == expected:
+                break
+            child(
+                script,
+                "retrieve-worker",
+                "--ks",
+                str(k),
+                "--route",
+                route,
+                "--max-new",
+                str(batch_size),
+            )
+            new_total, new_good = ranking_progress_state(k, route)
+            if new_total == expected and new_good == expected:
+                break
+            if new_good <= good and new_total <= total:
+                no_progress += 1
+            else:
+                no_progress = 0
+            if no_progress >= 3:
+                write_status(
+                    "failed",
+                    f"hipporag k{k} retrieval made no progress for 3 batches: {new_good}/{expected}",
+                )
+                raise SystemExit(1)
+        write_status(
+            "running", f"hipporag k{k} retrieval complete: {expected}/{expected}"
+        )
 
 
 def mark_settings_reasoning(path: Path, k: int) -> None:
@@ -632,41 +707,127 @@ def mark_settings_reasoning(path: Path, k: int) -> None:
     settings_path.write_text(json.dumps(data, indent=2) + "\n")
 
 
+def latest_row_offsets(k: int) -> dict[str, int]:
+    offsets = {}
+    path = ranking_path(k)
+    if not path.exists():
+        return offsets
+    pattern = re.compile(rb'"record_id"\s*:\s*"([^"]+)"')
+    with path.open("rb") as file:
+        while True:
+            offset = file.tell()
+            line = file.readline()
+            if not line:
+                break
+            if not line.strip():
+                continue
+            match = pattern.search(line)
+            if match:
+                offsets[match.group(1).decode()] = offset
+    return offsets
+
+
+def iter_latest_rows_in_order(k: int):
+    offsets = latest_row_offsets(k)
+    with ranking_path(k).open("rb") as file:
+        for index in QUESTION_IDS:
+            rid = record_id(index)
+            if rid not in offsets:
+                continue
+            file.seek(offsets[rid])
+            yield json.loads(file.readline())
+
+
+def file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as file:
+        for chunk in iter(lambda: file.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def write_cell_streaming(k: int) -> None:
+    metadata = scan_ranking_metadata(k, "relay")
+    if len(metadata) != len(QUESTION_IDS):
+        raise RuntimeError(
+            f"hipporag k{k} search has {len(metadata)}/{len(QUESTION_IDS)} questions"
+        )
+    if any(row["retrieval_error"] or row["degraded"] for row in metadata.values()):
+        raise RuntimeError(f"hipporag k{k} search has retrieval errors")
+    offsets = latest_row_offsets(k)
+    path = cell_path(k)
+    path.mkdir(parents=True, exist_ok=True)
+    (path / "settings.json").write_text(
+        (ladder.final500_dirs(DATASET, METHOD)[0] / "settings.json").read_text()
+    )
+    temporary = path / "retrieval.jsonl.slice2tmp"
+    with ranking_path(k).open("rb") as source, temporary.open("wb") as out:
+        for index in QUESTION_IDS:
+            rid = record_id(index)
+            source.seek(offsets[rid])
+            out.write(source.readline())
+    target = path / "retrieval.jsonl"
+    if target.exists():
+        if file_sha256(target) != file_sha256(temporary):
+            temporary.unlink()
+            raise RuntimeError(
+                f"{target.relative_to(ROOT)} exists with other content; refusing to overwrite"
+            )
+        temporary.unlink()
+    else:
+        temporary.replace(target)
+    mark_settings_reasoning(path, k)
+    print(f"wrote {path.relative_to(ROOT)}: {len(offsets)} rows", flush=True)
+
+
 def write_cells(ks: list[int] | tuple[int, ...]) -> None:
     for k in ks:
-        rows = ranking_rows(k)
-        if len(rows) != len(QUESTION_IDS):
-            raise RuntimeError(
-                f"hipporag k{k} search has {len(rows)}/{len(QUESTION_IDS)} questions"
-            )
-        if any(row.retrieval_error for row in rows):
-            raise RuntimeError(f"hipporag k{k} search has retrieval errors")
-        path = cell_path(k)
-        ladder.write_cell(path, ladder.final500_dirs(DATASET, METHOD)[0], rows)
-        mark_settings_reasoning(path, k)
-        print(f"wrote {path.relative_to(ROOT)}: {len(rows)} rows", flush=True)
+        write_cell_streaming(k)
+
+
+def passage_order_hash(passages: list[str]) -> str:
+    return hashlib.sha256(
+        json.dumps(passages, ensure_ascii=False, separators=(",", ":")).encode()
+    ).hexdigest()
+
+
+def passage_set_hash(passages: list[str]) -> str:
+    return hashlib.sha256(
+        json.dumps(sorted(passages), ensure_ascii=False, separators=(",", ":")).encode()
+    ).hexdigest()
 
 
 def write_variation() -> dict:
-    reference_rows = ranking_rows(100)
-    if len(reference_rows) != len(QUESTION_IDS):
+    if len(scan_ranking_metadata(100, "relay")) != len(QUESTION_IDS):
         print("top-100 search is incomplete; skipping the variation report")
         return {}
-    reference = {row.record_id: row for row in reference_rows}
+    reference = {}
+    for row in iter_latest_rows_in_order(100):
+        passages = row["retrieval"]["passages"]
+        reference[row["record_id"]] = {
+            k: {
+                "order": passage_order_hash(passages[:k]),
+                "set": passage_set_hash(passages[:k]),
+            }
+            for k in K_LEVELS
+        }
+    if len(reference) != len(QUESTION_IDS):
+        print("top-100 search is incomplete; skipping the variation report")
+        return {}
     report: dict[str, dict] = {}
     for k in K_LEVELS:
-        rows = ranking_rows(k)
         entries = []
-        for row in rows:
-            first_k = reference[row.record_id].retrieval.passages[:k]
+        for row in iter_latest_rows_in_order(k):
+            passages = row["retrieval"]["passages"]
+            expected = reference[row["record_id"]][k]
             entries.append(
                 {
-                    "record_id": row.record_id,
-                    "question_type": row.question_type,
-                    "same_order_as_first_k_of_top100": row.retrieval.passages
-                    == first_k,
-                    "same_set_as_first_k_of_top100": set(row.retrieval.passages)
-                    == set(first_k),
+                    "record_id": row["record_id"],
+                    "question_type": row["question_type"],
+                    "same_order_as_first_k_of_top100": passage_order_hash(passages)
+                    == expected["order"],
+                    "same_set_as_first_k_of_top100": passage_set_hash(passages)
+                    == expected["set"],
                 }
             )
         report[f"k{k}"] = {
@@ -1483,6 +1644,7 @@ def main() -> None:
         choices=[
             "run",
             "retrieve",
+            "retrieve-worker",
             "build",
             "check-reasoning",
             "check-flex",
@@ -1497,12 +1659,15 @@ def main() -> None:
     parser.add_argument("--route", choices=["relay", "flex"], default="relay")
     parser.add_argument("--smoke-k", type=int, default=50)
     parser.add_argument("--batch-dir", type=Path)
+    parser.add_argument("--max-new", type=int)
     args = parser.parse_args()
     ks = parse_ks(args.ks)
     if args.command == "run":
         run(args.workers, ks, args.route)
     elif args.command == "retrieve":
-        retrieve(args.limit, ks, args.route)
+        retrieve(args.limit, ks, args.route, args.max_new)
+    elif args.command == "retrieve-worker":
+        retrieve_worker(args.limit, ks, args.route, args.max_new)
     elif args.command == "build":
         build(ks)
     elif args.command == "check-reasoning":
