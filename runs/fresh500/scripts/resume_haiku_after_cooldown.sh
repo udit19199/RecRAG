@@ -49,7 +49,7 @@ PY
     if [ -f "$PENDING/waitrun.pid" ] && kill -0 "$(cat "$PENDING/waitrun.pid")" 2>/dev/null; then
       echo "waitrun already running" >> $JUDGE/cooldown-resume.log
     else
-      nohup "$HOME/.agents/skills/long-runs/scripts/waitrun" "$PENDING" 12 > $JUDGE/waitrun.out 2>&1 &
+      nohup "$HOME/.agents/skills/long-runs/scripts/waitrun" "$PENDING" 48 > $JUDGE/waitrun.out 2>&1 &
       echo $! > "$PENDING/waitrun.pid"
     fi
     echo "probe succeeded on attempt $attempt; runner resumed at $(date -u +%Y-%m-%dT%H:%M:%SZ)" > $JUDGE/cooldown-resume.log
