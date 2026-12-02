@@ -65,3 +65,14 @@ separate_search_per_k: Normal RAG and RAPTOR each make one retrieval call per qu
 # Slice 6 graph-off, 2 Dec 2026
 
 slice6_graph_off: RECRAG_AGENT_NO_GRAPH=1; cells runs/fresh500/cells/multihop_rag/graphrag_nograph/new500 (500 questions) and earlier250 (250 inference/null questions); 6 retrieval shards, at most 3 answer workers, retrieval concurrency drops to 3 after repeated Relay 429 cooldowns; reasoning effort high.
+
+# Flex budget, 2 Dec 2026
+
+> use 10 dollars worth of luna from flex pricing. Nothing more.
+
+flex_route: direct OpenAI API (key in .env), no RECRAG_LLM_BASE_URL / RECRAG_RESPONSES_BASE_URL, RECRAG_QUESTION_SERVICE_TIER=flex for question calls and RECRAG_BUILD_SERVICE_TIER=flex for builds (cost.py adds service_tier; a flex 429 never falls back to the default tier for question calls)
+flex_reasoning: medium (the direct-API setting every earlier direct run used; Relay high was only the stand-in for it)
+flex_cost_meter: the sum of question_cost / build cost `estimated_usd` for calls with service_tier flex (cost.py prices flex at half the list rate)
+flex_cells: only cells not yet started; a cell started on Relay finishes on Relay; every K=20 cell stays on Relay medium
+flex_caps_usd: slice 1 (RAPTOR k10/k50/k100, Normal RAG k10) 1.20; slice 2 (HippoRAG k10/k50 retrieval and answers) 0.80; slice 3 (agent fill cells k50/k100 answers) 1.00; MuSiQue graph and index build 4.50; MuSiQue Normal RAG k10/k50/k100 answers and live agent 2.50; total 10.00
+flex_stop_rule: each job checks its own flex total at least every 25 answers or 100 build chunks and stops before passing its cap; caps are not moved between jobs without the lead
