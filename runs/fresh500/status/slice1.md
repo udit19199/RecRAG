@@ -1,4 +1,4 @@
 stage: blocked
-progress: driver written; Relay reasoning check passed (5 answers, median 20 reasoning tokens, 0 zero); retrieval and answering not started because every new query needs a text-embedding-3-small query embedding and the direct OpenAI embedding key has no credits
-last error: OpenAI embeddings 429 credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API.
-updated: 2026-12-02 09:34:24 UTC
+progress: retrieval complete for all 8 cells (500/500 each); answering complete for rag/k100 (500/500), partial for rag/k50 (421/500), not started for rag/k10, rag/k20, raptor/k10, raptor/k20, raptor/k50, raptor/k100
+last error: Relay gpt-6-luna 429 quota cooldown: the only codex auth is in cooldown for about 1h45m (reset about 18:03 IST); answering stopped rather than retrying in a loop
+updated: 2026-12-02 10:48:59 UTC
