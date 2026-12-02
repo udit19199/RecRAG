@@ -1,0 +1,40 @@
+{
+ "note": "Exit 143 was the controlled SIGTERM used to change worker counts; the Modal server stayed up, so these are continuous-H100 wall minutes, not separate server restarts.",
+ "runs": [
+  {
+   "run": "w32_ready",
+   "started": "2026-12-02T12:36:43Z",
+   "finished": "2026-12-02T12:38:27Z",
+   "exit_code": 143,
+   "gpu_minutes": 1.73,
+   "why_killed": "32 workers: KV cache pressure and preemptions; backed off"
+  },
+  {
+   "run": "w24",
+   "started": "2026-12-02T12:38:38Z",
+   "finished": "2026-12-02T12:39:58Z",
+   "exit_code": 143,
+   "gpu_minutes": 1.33,
+   "why_killed": "24 workers: preemptions continued; backed off"
+  },
+  {
+   "run": "w16_first",
+   "started": "2026-12-02T12:40:11Z",
+   "finished": "2026-12-02T12:43:57Z",
+   "exit_code": 143,
+   "gpu_minutes": 3.77,
+   "why_killed": "16 workers: stable, then deliberately stepped up once to test 20 while no preemptions were visible"
+  },
+  {
+   "run": "w20",
+   "started": "2026-12-02T12:44:10Z",
+   "finished": "2026-12-02T12:49:11Z",
+   "exit_code": 143,
+   "gpu_minutes": 5.02,
+   "why_killed": "20 workers: preemptions resumed and rose from 35 to 52; backed off to 16"
+  }
+ ],
+ "asked_runs_total_gpu_minutes": 10.12,
+ "all_listed_gpu_minutes": 11.85,
+ "current_rule": "Do not restart the server or VM run again unless it fails; keep the current w16 run going."
+}

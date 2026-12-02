@@ -78,3 +78,4 @@ prompt_length_check: exact Qwen tokenizer for every ready prompt; maximum input 
 parallel_requests_first_wave: 32
 parallelism_calculation: real mix is mostly below 32768 tokens; the measured K=10/K=100 first-run medians and exact K=20/K=50/K=100 maxima give roughly 20 concurrent sequences in 262144 KV tokens for the planned mix, and 1.5x is about 30, so the first wave uses 32 rather than 64
 parallelism_test: 32 produced KV cache use above 90% and preemptions; 24 still preempted; 20 also preempted after a short stable period; 16 is the first steady setting with no new preemptions, so the production wave uses 16
+restart_analysis: runs/qwen/restart_analysis1000.json; w24, first w16 and w20 exited 143 from controlled SIGTERM worker-count changes and used 10.12 continuous-H100 wall minutes together (11.85 including the first w32 probe); the server itself was not restarted, and the current final w16 run must not be restarted unless it fails
