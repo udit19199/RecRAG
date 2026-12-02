@@ -114,7 +114,7 @@ def relay_retry_seconds(exc: BaseException) -> int | None:
     cooldown = relay_reset_seconds(exc)
     if cooldown is not None:
         return cooldown
-    return 60 if infrastructure_error(str(exc)) else None
+    return 600 if infrastructure_error(str(exc)) else None
 
 
 def completed_count(path: Path) -> int:
