@@ -349,8 +349,8 @@ def main() -> None:
     parser.add_argument("--only", help="comma-separated three-digit file numbers")
     args = parser.parse_args()
     only = {int(part) for part in args.only.split(",")} if args.only else None
-    if args.workers < 1 or args.workers > 4:
-        raise SystemExit("workers must be 1-4")
+    if args.workers < 1 or args.workers > 8:
+        raise SystemExit("workers must be 1-8")
     ok = run_stage(args.stage, args.workers, only)
     print(("done" if ok else "failed"), args.stage, counts, "last error:", last_error)
     sys.exit(0 if ok else 1)
