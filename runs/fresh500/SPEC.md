@@ -28,9 +28,15 @@ the direct OpenAI API), sent again through Relay. Reasoning tokens per answer:
 | Relay, xhigh | 74 | 0 of 20 |
 
 Relay "high" reproduces the direct-API "medium" level (17 of 20 answers identical), so every
-gpt-6-luna call in this run is sent through Relay with reasoning effort "high". Relay "medium"
-under-reasons; the four MultiHop-RAG K=20 cells in runs/budget_ladder were answered that way and are
-re-answered here at Relay "high".
+gpt-6-luna call in this run is sent through Relay with reasoning effort "high", except K=20.
+Udit, 2 Dec 2026: the earlier K=20 answers (Relay "medium") are kept, not re-answered ("just because
+the model barely thought, doesn't discount them"), so every new K=20 cell is also answered at Relay
+"medium" and all K=20 numbers share one setting. K=10, K=50, K=100, the live agent and graph-off use
+Relay "high".
+
+retrieval_per_k: Udit, 2 Dec 2026: "Separate searches." Normal RAG, RAPTOR and HippoRAG on the new 500
+run one retrieval call per K (10, 20, 50, 100). The agent's K=20/50/100 cells stay picks then Normal
+RAG fill, because the agent's hand-off count is written into its prompt.
 
 # Judge setup
 
