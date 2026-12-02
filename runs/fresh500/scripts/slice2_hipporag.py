@@ -1198,27 +1198,70 @@ def answer(workers: int, ks: list[int], route: str) -> None:
         stop.set()
 
 
+def parse_time(value: str | None) -> datetime | None:
+    if not value:
+        return None
+    return datetime.fromisoformat(value)
+
+
+def retrieval_fingerprint(row: dict) -> str:
+    payload = json.dumps(
+        [row["retrieval"]["passages"], row["retrieval"]["scores"]],
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+    return hashlib.sha256(payload.encode()).hexdigest()
+
+
+def degraded_rerank_data(row: dict) -> bool:
+    cost = row.get("question_cost") or {}
+    return any(
+        call.get("kind") == "responses" for call in cost.get("failed_calls", [])
+    ) and not any(call.get("kind") == "responses" for call in cost.get("calls", []))
+
+
 def validate(ks: list[int]) -> None:
     expected_ids = [record_id(index) for index in QUESTION_IDS]
+    expected_set = set(expected_ids)
     problems: list[str] = []
     checks: dict[str, dict] = {}
-    rankings = {k: ranking_rows(k) for k in ks}
-    for k, ranking in rankings.items():
+    rankings: dict[int, dict[str, dict]] = {}
+    for k in ks:
+        latest = {}
+        path = ranking_path(k)
+        if path.exists():
+            for line in iter_lines(path):
+                row = json.loads(line)
+                latest[row["record_id"]] = row
+        ranking = {}
+        for rid, row in latest.items():
+            ranking[rid] = {
+                "fingerprint": retrieval_fingerprint(row),
+                "top_k": (row.get("options") or {}).get("top_k"),
+                "passages": len(row["retrieval"]["passages"]),
+                "retrieval_error": bool(row.get("retrieval_error")),
+                "degraded": degraded_rerank_data(row),
+                "started_at": parse_time(row.get("started_at")),
+                "cost_calls": len((row.get("question_cost") or {}).get("calls", [])),
+                "has_flex_call": any(
+                    call.get("kind") == "responses"
+                    and call.get("service_tier") == "flex"
+                    for call in (row.get("question_cost") or {}).get("calls", [])
+                ),
+            }
+        rankings[k] = ranking
         checks[f"hipporag/top{k}_search"] = {
             "questions": len(ranking),
-            "id_order_exact": [row.record_id for row in ranking] == expected_ids,
-            "retrieval_errors": sum(bool(row.retrieval_error) for row in ranking),
+            "id_order_exact": set(ranking) == expected_set,
+            "retrieval_errors": sum(row["retrieval_error"] for row in ranking.values()),
             "degraded_rerank_failures": sum(
-                row_has_degraded_rerank(row) for row in ranking
+                row["degraded"] for row in ranking.values()
             ),
             "fewer_than_k_passages": sum(
-                len(row.retrieval.passages) < k for row in ranking
+                row["passages"] < k for row in ranking.values()
             ),
         }
-        if (
-            len(ranking) != len(expected_ids)
-            or not checks[f"hipporag/top{k}_search"]["id_order_exact"]
-        ):
+        if len(ranking) != len(expected_ids) or set(ranking) != expected_set:
             problems.append(f"top{k}: row count or question order differs")
         if checks[f"hipporag/top{k}_search"]["retrieval_errors"]:
             problems.append(f"top{k}: retrieval errors")
@@ -1227,101 +1270,105 @@ def validate(ks: list[int]) -> None:
     for k in ks:
         name = f"hipporag/k{k}"
         path = cell_path(k)
-        rows = ladder.read_rows(path)
-        by_id = {row.record_id: row for row in rankings[k]}
+        by_id = rankings[k]
+        cell_ids = []
+        exact_separate = 0
+        retrieval_errors = 0
+        cost_calls = {}
+        upstream_failed = set()
+        if (path / "retrieval.jsonl").exists():
+            for line in iter_lines(path / "retrieval.jsonl"):
+                row = json.loads(line)
+                rid = row["record_id"]
+                cell_ids.append(rid)
+                if row.get("retrieval_error"):
+                    retrieval_errors += 1
+                    upstream_failed.add(rid)
+                cost_calls[rid] = len((row.get("question_cost") or {}).get("calls", []))
+                ranking_row = by_id.get(rid)
+                if (
+                    ranking_row is not None
+                    and retrieval_fingerprint(row) == ranking_row["fingerprint"]
+                    and (row.get("options") or {}).get("top_k") == k
+                    and ranking_row["top_k"] == k
+                ):
+                    exact_separate += 1
+        results_rows = 0
+        answered_ids = set()
+        failures = 0
+        answer_rows_with_flex = 0
         results_path = path / "results.jsonl"
-        results = []
         if results_path.exists():
-            from benchmark import BaselineResult
-
-            results = [
-                BaselineResult.model_validate_json(line)
-                for line in results_path.read_text().splitlines()
-                if line.strip()
-            ]
-        progress = (
-            ladder.progress_of(path) if (path / "retrieval.jsonl").exists() else None
-        )
+            for line in iter_lines(results_path):
+                row = json.loads(line)
+                rid = row["record_id"]
+                results_rows += 1
+                if row.get("answer") or rid in upstream_failed:
+                    answered_ids.add(rid)
+                elif rid not in upstream_failed:
+                    failures += 1
+                prefix = cost_calls.get(rid, 0)
+                if any(
+                    call.get("kind") == "responses"
+                    and call.get("service_tier") == "flex"
+                    for call in (row.get("question_cost") or {}).get("calls", [])[
+                        prefix:
+                    ]
+                ):
+                    answer_rows_with_flex += 1
         settings_reasoning = None
         settings_top_k = None
         if (path / "settings.json").exists():
             cell_settings = json.loads((path / "settings.json").read_text())
             settings_reasoning = cell_settings["llm"]["reasoning_effort"]
             settings_top_k = cell_settings["retrieval"]["top_k"]
-        expected_reasoning = "medium"
         checks[name] = {
-            "questions": len(rows),
-            "id_order_exact": [row.record_id for row in rows] == expected_ids,
-            "retrieval_errors": sum(bool(row.retrieval_error) for row in rows),
-            "exact_separate_search": sum(
-                row.record_id in by_id
-                and row.retrieval.passages == by_id[row.record_id].retrieval.passages
-                and row.retrieval.scores == by_id[row.record_id].retrieval.scores
-                and row.options.top_k == k
-                for row in rows
-            ),
+            "questions": len(cell_ids),
+            "id_order_exact": cell_ids == expected_ids,
+            "retrieval_errors": retrieval_errors,
+            "exact_separate_search": exact_separate,
             "settings_reasoning": settings_reasoning,
             "settings_top_k": settings_top_k,
-            "results_rows": len(results),
-            "answered": progress.answered if progress else 0,
-            "answer_failures": progress.failed if progress else 0,
+            "results_rows": results_rows,
+            "answered": len(answered_ids),
+            "answer_failures": failures,
             "answer_rows_high": 0,
-            "answer_rows_medium": progress.answered if progress else 0,
+            "answer_rows_medium": len(answered_ids),
             "summary_exists": (path / "summary.json").exists(),
         }
+        if len(cell_ids) != len(expected_ids) or cell_ids != expected_ids:
+            problems.append(f"{name}: row count or question order differs")
+        if exact_separate != len(expected_ids):
+            problems.append(f"{name}: rows differ from the separate top-{k} search")
+        if settings_reasoning != "medium":
+            problems.append(
+                f"{name}: settings.json requests {settings_reasoning}, not medium"
+            )
+        if settings_top_k != k:
+            problems.append(f"{name}: settings.json retrieval top_k is not {k}")
+        if len(answered_ids) != len(expected_ids) or failures:
+            problems.append(f"{name}: answers are incomplete")
         if k in FLEX_KS:
             cutoff = flex_started_at() if FLEX_MARKER.exists() else None
             flex_ranking_rows = [
                 row
-                for row in rows
+                for row in by_id.values()
                 if cutoff is not None
-                and row.started_at is not None
-                and row.started_at >= cutoff
+                and row["started_at"] is not None
+                and row["started_at"] >= cutoff
             ]
-            answer_rows_with_flex = 0
-            for result in results:
-                saved_row = by_id.get(result.record_id)
-                if saved_row is None or result.question_cost is None:
-                    continue
-                prefix = len(saved_row.question_cost.calls)
-                if any(
-                    call.kind == "responses" and call.service_tier == "flex"
-                    for call in result.question_cost.calls[prefix:]
-                ):
-                    answer_rows_with_flex += 1
             checks[name].update(
                 {
                     "flex_retrieval_rows": len(flex_ranking_rows),
                     "flex_retrieval_rows_with_flex_call": sum(
-                        any(
-                            call.kind == "responses" and call.service_tier == "flex"
-                            for call in row.question_cost.calls
-                        )
-                        for row in flex_ranking_rows
-                        if row.question_cost is not None
+                        row["has_flex_call"] for row in flex_ranking_rows
                     ),
                     "flex_answer_rows_with_flex_call": answer_rows_with_flex,
                     "flex_spend_usd": flex_spend() if FLEX_LEDGER.exists() else 0.0,
                 }
             )
-            if progress and progress.answered != answer_rows_with_flex:
+            if len(answered_ids) != answer_rows_with_flex:
                 problems.append(f"{name}: answered rows without recorded flex calls")
-        if len(rows) != len(expected_ids) or not checks[name]["id_order_exact"]:
-            problems.append(f"{name}: row count or question order differs")
-        if checks[name]["exact_separate_search"] != len(expected_ids):
-            problems.append(f"{name}: rows differ from the separate top-{k} search")
-        if settings_reasoning != expected_reasoning:
-            problems.append(
-                f"{name}: settings.json requests {settings_reasoning}, not {expected_reasoning}"
-            )
-        if settings_top_k != k:
-            problems.append(f"{name}: settings.json retrieval top_k is not {k}")
-        if not progress or progress.answered != len(expected_ids) or progress.failed:
-            problems.append(f"{name}: answers are incomplete")
-    if VARIATION.exists():
-        checks["hipporag/k_variation"] = json.loads(VARIATION.read_text())
-    elif set(ks) == set(K_LEVELS):
-        problems.append("missing k variation report")
     reasoning_counts = {
         f"k{k}": {
             "high": checks[f"hipporag/k{k}"]["answer_rows_high"],
@@ -1332,6 +1379,10 @@ def validate(ks: list[int]) -> None:
     (FRESH / "status/slice2_reasoning_counts.json").write_text(
         json.dumps(reasoning_counts, indent=1) + "\n"
     )
+    if VARIATION.exists():
+        checks["hipporag/k_variation"] = json.loads(VARIATION.read_text())
+    elif set(ks) == set(K_LEVELS):
+        problems.append("missing k variation report")
     report = {"checks": checks, "problems": problems}
     VALIDATION.parent.mkdir(parents=True, exist_ok=True)
     VALIDATION.write_text(json.dumps(report, indent=1) + "\n")
