@@ -37,6 +37,7 @@ MAX_ATTEMPTS = 2
 state_lock = threading.Lock()
 counts = {"done": 0, "failed": 0, "running": 0, "pending": 0, "total": 0}
 last_error = "none"
+file_digests = {}
 
 
 def write_status(stage: str, phase: str) -> None:
@@ -70,7 +71,11 @@ def item_files(stage: str) -> list[Path]:
     unique = []
     seen = set()
     for path in paths:
-        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        stat = path.stat()
+        cache_key = (stat.st_size, stat.st_mtime_ns)
+        if path not in file_digests or file_digests[path][0] != cache_key:
+            file_digests[path] = (cache_key, hashlib.sha256(path.read_bytes()).hexdigest())
+        digest = file_digests[path][1]
         if digest in seen:
             continue
         seen.add(digest)
