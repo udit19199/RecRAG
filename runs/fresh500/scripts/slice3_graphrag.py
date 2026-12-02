@@ -519,7 +519,7 @@ def progress(path: Path) -> tuple[int, int, int]:
 
 def answer() -> None:
     prepare_live_agent()
-    os.environ["RECRAG_ANSWER_WORKERS"] = "6"
+    os.environ["RECRAG_ANSWER_WORKERS"] = "3"
     import benchmark
 
     for k in CELL_KS:
@@ -701,7 +701,7 @@ def precheck() -> dict:
 
 def drive() -> None:
     precheck()
-    shards = 6
+    shards = 3
     logs = SHARD_ROOT / "logs"
     logs.mkdir(parents=True, exist_ok=True)
     processes = []
