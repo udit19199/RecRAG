@@ -129,6 +129,70 @@ def _hotpot_record(row) -> HotpotRecord:
 
 
 @dataclass(slots=True, frozen=True)
+class MusiqueRecord:
+    id: str
+    question: str
+    pages: list[SourcePage]
+    question_type: str
+    answer: str
+    aliases: list[str]
+    evidence: list[str]
+
+    def answer_aliases(self) -> list[str]:
+        return [self.answer] + self.aliases
+
+    def supporting_sentences(self) -> list[str]:
+        return self.evidence
+
+
+def load_musique_record(index: int) -> MusiqueRecord:
+    return _musique_record(_musique_table()[index])
+
+
+@cache
+def load_musique_corpus() -> list[SourcePage]:
+    pages: list[SourcePage] = []
+    seen: set[str] = set()
+    for row in _musique_table():
+        for page in _musique_record(row).pages:
+            text = page.title + "\n" + "\n".join(page.passages)
+            key = sha256(text.encode()).hexdigest()
+            if key not in seen:
+                pages.append(page)
+                seen.add(key)
+    return pages
+
+
+@cache
+def _musique_table():
+    chosen = os.environ.get("RECRAG_MUSIQUE_ROWS")
+    if not chosen:
+        raise ValueError("Set RECRAG_MUSIQUE_ROWS to a frozen MuSiQue rows file.")
+    return json.loads(Path(chosen).read_text(encoding="utf-8"))
+
+
+def _musique_record(row) -> MusiqueRecord:
+    paragraphs = row["paragraphs"]
+    pages = [
+        SourcePage(title=paragraph["title"], passages=[paragraph["paragraph_text"]])
+        for paragraph in paragraphs
+    ]
+    return MusiqueRecord(
+        id=row["id"],
+        question=row["question"],
+        pages=pages,
+        question_type=row["id"].split("__", 1)[0],
+        answer=row["answer"],
+        aliases=list(row.get("answer_aliases", [])),
+        evidence=[
+            paragraph["paragraph_text"]
+            for paragraph in paragraphs
+            if paragraph.get("is_supporting")
+        ],
+    )
+
+
+@dataclass(slots=True, frozen=True)
 class MultiHopRAGRecord:
     id: str
     question: str
@@ -491,6 +555,11 @@ DATASET_SOURCES: list[DatasetSource] = [
         name="hotpotqa",
         display_name="HotpotQA",
         load_record=load_hotpotqa_record,
+    ),
+    DatasetSource(
+        name="musique",
+        display_name="MuSiQue",
+        load_record=load_musique_record,
     ),
     DatasetSource(
         name="multihop_rag",

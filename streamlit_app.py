@@ -14,7 +14,12 @@ from neo4j_graphrag.schema import get_schema
 
 from benchmark import NEWS_QA_INSTRUCTION, NOVELQA_QA_INSTRUCTION, QA_INSTRUCTION
 from cost import Pricing, measure
-from dataset import DATASET_SOURCES, get_source, load_hotpotqa_corpus
+from dataset import (
+    DATASET_SOURCES,
+    get_source,
+    load_hotpotqa_corpus,
+    load_musique_corpus,
+)
 from evals.construction import read_graph_statistics
 from evals.qa_metrics import (
     GraphRAGRecordResult,
@@ -128,12 +133,16 @@ if run_clicked:
             f"Baseline scores saved to `{results_path.relative_to(project_root)}`"
         )
         shared_pages = (
-            load_hotpotqa_corpus() if selected_dataset.name == "hotpotqa" else None
+            load_hotpotqa_corpus()
+            if selected_dataset.name == "hotpotqa"
+            else load_musique_corpus()
+            if selected_dataset.name == "musique"
+            else None
         )
         shared_key = source_key(shared_pages) if shared_pages is not None else None
         if shared_pages is not None:
             st.info(
-                "HotpotQA uses one shared graph over "
+                f"{selected_dataset.display_name} uses one shared graph over "
                 f"{len(shared_pages):,} unique pages from the loaded validation rows."
             )
         rag = GraphRAG.from_config()
@@ -146,7 +155,7 @@ if run_clicked:
                     shared_key if shared_key is not None else source_key(record.pages)
                 )
                 graph_scope = (
-                    "HotpotQA validation corpus"
+                    f"{selected_dataset.display_name} validation corpus"
                     if shared_pages is not None
                     else f"record {record_number}"
                 )
@@ -173,7 +182,7 @@ if run_clicked:
                     store_token_usage(
                         usage_path,
                         record_id=(
-                            "hotpotqa-validation-corpus"
+                            f"{selected_dataset.name}-validation-corpus"
                             if shared_pages is not None
                             else record.id
                         ),

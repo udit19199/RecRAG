@@ -31,7 +31,12 @@ import numpy as np
 from pydantic import BaseModel, ConfigDict, ValidationError
 
 from benchmark import ROOT, Method, SavedRetrieval, split_pages
-from dataset import SourcePage, load_hotpotqa_corpus, load_multihop_rag_record
+from dataset import (
+    SourcePage,
+    load_hotpotqa_corpus,
+    load_multihop_rag_record,
+    load_musique_corpus,
+)
 
 METHOD_ORDER: list[Method] = ["rag", "hipporag", "raptor", "graphrag"]
 RANKED_METHODS: set[Method] = {"rag", "hipporag", "raptor"}
@@ -167,6 +172,8 @@ class Corpus:
 def load_corpus(dataset: str) -> Corpus:
     if dataset == "hotpotqa":
         return Corpus.build(dataset, load_hotpotqa_corpus())
+    if dataset == "musique":
+        return Corpus.build(dataset, load_musique_corpus())
     if dataset == "multihop_rag":
         # Every MultiHop-RAG record shares the same full news corpus.
         return Corpus.build(dataset, load_multihop_rag_record(0).pages)

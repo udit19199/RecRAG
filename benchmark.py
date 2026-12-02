@@ -34,6 +34,7 @@ from dataset import (
     SourcePage,
     get_source,
     load_hotpotqa_corpus,
+    load_musique_corpus,
     load_natural_questions_corpus,
     natural_questions_corpus_rows,
 )
@@ -478,11 +479,13 @@ def run(
     nq_rows = (
         natural_questions_corpus_rows() if dataset == "natural_questions" else None
     )
-    shared = dataset == "hotpotqa" or nq_rows is not None
+    shared = dataset in {"hotpotqa", "musique"} or nq_rows is not None
     if shared:
         corpus_pages = (
             load_natural_questions_corpus(nq_rows)
             if nq_rows is not None
+            else load_musique_corpus()
+            if dataset == "musique"
             else load_hotpotqa_corpus()
         )
         shared_documents = split_pages(corpus_pages)
