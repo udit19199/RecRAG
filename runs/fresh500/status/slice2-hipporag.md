@@ -1,4 +1,4 @@
-stage: blocked
-progress: hipporag k100 retrieval 105/500; separate k50/k20/k10 searches and all answers pending
-last error: Relay gpt-6-luna 429 model_cooldown usage_limit_reached; reset about 1h46m at 10:47 UTC
-updated: 2026-12-02 10:48:18 UTC
+stage: waiting
+progress: hipporag k100 retrieval 105/500 saved; supervisor waiting for slice1 stage done, then resuming with 3 workers
+last error: Relay gpt-6-luna usage cooldown until about 12:40 UTC; no probe before the reset window
+updated: 2026-12-02 11:12:42 UTC
