@@ -176,10 +176,7 @@ def build_series():
 
             if k == 10:
                 continue  # earlier K=10 came from final500 repeat 1 above
-            if k == 20:
-                earlier_answer_dir = FRESH / "cells/multihop_rag_earlier" / method / "k20"
-            else:
-                earlier_answer_dir = BUDGET / method / f"k{k}"
+            earlier_answer_dir = BUDGET / method / f"k{k}"
             add_answer_portions(series, answer_portions(earlier_answer_dir, EARLIER, verdicts), row, "earlier")
             earlier_fact_dir = BUDGET / method / f"k{k}"
             earlier_facts = fact_portions(rel(earlier_fact_dir), EARLIER, fact_rows)
@@ -288,7 +285,7 @@ def main():
         "## Where the numbers come from",
         "",
         "- Earlier 500, K=10 and the agent's normal 10-passage cell: `runs/final500/report.json`, repeat 1.",
-        "- Earlier 500, K=20 answered right: slice 4's re-answered cells in `runs/fresh500/cells/multihop_rag_earlier/*/k20`; retrieval for gold facts is the unchanged `runs/budget_ladder/cells/multihop_rag/*/k20`.",
+        "- Earlier 500, K=20: `runs/budget_ladder/cells/multihop_rag/*/k20`, kept as they are under the 2 Dec decision.",
         "- Earlier 500, K=50 and K=100: `runs/budget_ladder/cells/multihop_rag/*/k50` and `k100`.",
         "- New 500, every K: `runs/fresh500/cells/multihop_rag/*/k10`, `k20`, `k50` and `k100`.",
         "- Agent graph-off: `runs/nograph` repeat 1 for earlier comparison and temporal questions; slice 4's `graphrag_nograph/earlier250` for earlier inference and null questions; slice 4's `graphrag_nograph/new500` for the new 500.",
