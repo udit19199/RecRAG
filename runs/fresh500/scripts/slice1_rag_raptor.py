@@ -377,6 +377,7 @@ def answer(workers: int, cells: list[tuple[str, int]]) -> None:
     patch_answer_cooldown()
     ladder.relay_env()
     os.environ["RECRAG_ANSWER_WORKERS"] = str(workers)
+    os.environ["RECRAG_ANSWER_RESUME"] = "1"
     from benchmark import answer_saved
 
     plan = [cell_path(method, k) for method, k in cells]
