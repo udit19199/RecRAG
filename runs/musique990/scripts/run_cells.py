@@ -349,9 +349,9 @@ def shard_status(path: Path, stage: str, progress: str, error: str = "none") -> 
 
 
 def retrieve_agent(variant: str, shard: int, shards: int, limit: int | None) -> None:
+    load_dotenv(ROOT / ".env", override=True)
     prepare_agent(variant)
     os.environ["RECRAG_CONCURRENCY"] = str(shards)
-    load_dotenv(ROOT / ".env", override=True)
     settings = load_settings()
     all_records = source_records()
     selected = all_records[shard::shards]
@@ -364,6 +364,12 @@ def retrieve_agent(variant: str, shard: int, shards: int, limit: int | None) -> 
     retrieval_path = out / "retrieval.jsonl"
     status_path = out / "status.json"
     rows = read_saved(retrieval_path)
+    kept_rows = [row for row in rows if row.retrieval_error is None]
+    if len(kept_rows) != len(rows):
+        retrieval_path.write_text(
+            "".join(row.model_dump_json() + "\n" for row in kept_rows)
+        )
+    rows = kept_rows
     done = {row.record_id for row in rows}
     shard_status(status_path, "running", f"{len(done)}/{len(selected)} resumed")
     pages, documents, key = corpus_parts()
