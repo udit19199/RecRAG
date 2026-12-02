@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import fcntl
+import hashlib
 import json
 import os
 import subprocess
@@ -63,7 +64,18 @@ def item_files(stage: str) -> list[Path]:
     folder = JUDGE / stage
     pattern = "items-answers-*.json" if stage == "answers" else "items-*.json"
     paths = [path for path in folder.glob(pattern) if path.name.count("-") in (1, 2)]
-    return sorted(paths, key=number_of)
+    paths = sorted(paths, key=number_of)
+    if stage not in {"judge", "judge_pending"}:
+        return paths
+    unique = []
+    seen = set()
+    for path in paths:
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if digest in seen:
+            continue
+        seen.add(digest)
+        unique.append(path)
+    return unique
 
 
 def number_of(path: Path) -> int:
