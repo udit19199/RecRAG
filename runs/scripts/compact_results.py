@@ -66,7 +66,7 @@ def compact(cell: Path, judged: dict[str, bool]) -> dict:
         for row in rows(cell):
             answer = row.get("answer") or ""
             key = answer_key(row["question"], answer) if answer.strip() else None
-            right = judged.get(key) if key else None
+            right = judged.get(key) if key else False
             writer.writerow(
                 {
                     "record_id": row["record_id"],
