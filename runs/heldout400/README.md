@@ -33,6 +33,7 @@ The per-type and per-repeat view, which includes answer support, is in
 | `judge_support/` | gpt-6-luna answer-support judge, one folder per (repeat, shard). `merged/` joins the two halves of r2 Agentic GraphRAG |
 | `build_calibration/` | Metered one-time build cost for the graph and RAPTOR tree |
 | `analysis.json`, `analysis_by_type.json`, `confusion.json`, `confusion_by_run.json`, `insights.json`, `hand_label_sample.json`, `by_type_chart.html` | Analysis outputs |
+| `results.json`, `results.csv` | Every measure, per type, per method, per repeat and per question: answered right, gold facts found at >=50%, >=75% and 100%, retrieval, cost, latency. Built by `scripts/extract_results.py` (`PYTHONPATH=. uv run python runs/heldout400/scripts/extract_results.py`). |
 | `reports/` | The 3 Nov and 7 Nov emails |
 | `scripts/` | Scripts that picked, ran, judged and analysed the study. Run them from the repo root |
 
