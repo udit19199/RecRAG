@@ -91,6 +91,49 @@ def lines(path: Path) -> int:
     )
 
 
+def infrastructure_error(text: str | None) -> bool:
+    if not text:
+        return False
+    lowered = text.lower()
+    return any(
+        marker in lowered
+        for marker in (
+            "server_is_overloaded",
+            "auth_unavailable",
+            "model_cooldown",
+            "route_rate_limit_exceeded",
+        )
+    )
+
+
+def final_saved_row(row) -> bool:
+    return not row.retrieval_error or not infrastructure_error(row.retrieval_error)
+
+
+def relay_retry_seconds(exc: BaseException) -> int | None:
+    cooldown = relay_reset_seconds(exc)
+    if cooldown is not None:
+        return cooldown
+    return 60 if infrastructure_error(str(exc)) else None
+
+
+def completed_count(path: Path) -> int:
+    if not path.exists():
+        return 0
+    done = set()
+    for line in path.read_text().splitlines():
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        error = row.get("retrieval_error")
+        if not error or not infrastructure_error(error):
+            done.add(row["record_id"])
+    return len(done)
+
+
 def prepare_live_agent() -> None:
     prepare_relay_high()
     patch_graph_index_for_existing_medium_index()
@@ -107,6 +150,33 @@ def prepare_live_agent() -> None:
         raise RuntimeError("Graph not found: refusing to build a new one.")
 
     graphrag_retrieval.GraphRAG.construct = refuse_build  # type: ignore[method-assign]
+
+    from rag_retrieval import ResponsesLLM
+
+    if not getattr(ResponsesLLM.infer, "_slice3_transient_retry", False):
+        original_infer = ResponsesLLM.infer
+
+        def infer_with_transient_retry(
+            self, messages, *, max_output_tokens: int = 4096
+        ):
+            for attempt in range(20):
+                try:
+                    return original_infer(
+                        self, messages, max_output_tokens=max_output_tokens
+                    )
+                except Exception as exc:
+                    seconds = relay_retry_seconds(exc)
+                    if seconds is None or attempt == 19:
+                        raise
+                    print(
+                        "Relay transient failure: "
+                        f"sleeping {seconds}s before retrying the answer",
+                        flush=True,
+                    )
+                    time.sleep(seconds)
+
+        infer_with_transient_retry._slice3_transient_retry = True  # type: ignore[attr-defined]
+        ResponsesLLM.infer = infer_with_transient_retry
 
 
 def shard_status(path: Path, stage: str, progress: str, error: str = "none") -> None:
@@ -145,7 +215,7 @@ def retrieve(shard: int, shards: int, limit: int | None) -> None:
     (out / "settings.json").write_text(settings.model_dump_json(indent=2))
     retrieval_path = out / "retrieval.jsonl"
     status_path = out / "status.json"
-    done = {row.record_id for row in read_saved(retrieval_path)}
+    done = {row.record_id for row in read_saved(retrieval_path) if final_saved_row(row)}
     shard_status(status_path, "running", f"{len(done)}/{len(indices)} resumed")
 
     source = get_source(DATASET)
@@ -192,7 +262,7 @@ def retrieve(shard: int, shards: int, limit: int | None) -> None:
                         search(benchmark.WARMUP_QUESTION)
                         break
                     except Exception as exc:
-                        cooldown = relay_reset_seconds(exc)
+                        cooldown = relay_retry_seconds(exc)
                         if cooldown is None:
                             raise
                         shard_status(
@@ -241,7 +311,7 @@ def retrieve(shard: int, shards: int, limit: int | None) -> None:
                                 message,
                             )
                             raise
-                        cooldown = relay_reset_seconds(exc)
+                        cooldown = relay_retry_seconds(exc)
                         if cooldown is not None:
                             shard_status(
                                 status_path,
@@ -355,8 +425,9 @@ def merge(shards: int) -> None:
         rows.extend(read_saved(path))
     by_id = {}
     for row in rows:
-        if row.record_id in by_id:
-            raise SystemExit(f"duplicate row for {row.record_id}")
+        earlier = by_id.get(row.record_id)
+        if earlier is not None and not infrastructure_error(earlier.retrieval_error):
+            raise SystemExit(f"duplicate finished row for {row.record_id}")
         by_id[row.record_id] = row
     if set(by_id) != set(expected_ids):
         missing = sorted(set(expected_ids) - set(by_id))
@@ -365,6 +436,14 @@ def merge(shards: int) -> None:
             f"merged rows differ: missing {missing[:5]} ({len(missing)}), extra {extra[:5]} ({len(extra)})"
         )
     ordered = [by_id[record_id] for record_id in expected_ids]
+    infrastructure_failures = [
+        row.record_id for row in ordered if infrastructure_error(row.retrieval_error)
+    ]
+    if infrastructure_failures:
+        raise SystemExit(
+            "infrastructure failures still need retries: "
+            f"{infrastructure_failures[:5]} ({len(infrastructure_failures)})"
+        )
     out = cell_dir(10)
     out.mkdir(parents=True, exist_ok=True)
     retrieval_text = "".join(row.model_dump_json() + "\n" for row in ordered)
@@ -779,7 +858,7 @@ def drive() -> None:
     )
     while True:
         counts = [
-            lines(work_dir(shard, shards) / "retrieval.jsonl")
+            completed_count(work_dir(shard, shards) / "retrieval.jsonl")
             for shard in range(shards)
         ]
         write_status(
