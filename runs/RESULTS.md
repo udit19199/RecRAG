@@ -1,0 +1,91 @@
+# Where the results are
+
+This file is the map. It names the cells that count, the answer model, the
+repeats, the two measures, where the judge verdicts live, and how far judging
+has got. If a number is not reachable from here, it is not a result.
+
+Measures, exact labels only: **Answered right** (Claude Haiku, every answered
+question) and **gold facts found** at **≥50%**, **≥75%** and **100%** of a
+question's gold facts. Exact match and abstention are recorded, never scored.
+
+Split every result by question type. The older-500 and new-500 split is retired
+(Udit, 3 Dec 2026): MultiHop-RAG is one set of 1,000 questions.
+
+## MultiHop-RAG — 1,000 questions, 125 of each type
+
+- Questions: `runs/final500/questions.json` (`all500`) and
+  `runs/fresh500/questions.json` (`new500`).
+- Answer models: gpt-6-luna and Qwen 3.8 27B.
+- gpt-6-luna cells, 10 passages, 3 repeats: `runs/final500/run_registry.json`.
+- gpt-6-luna cells, 20 / 50 / 100 passages, 1 repeat:
+  `runs/budget_ladder/cells/multihop_rag/<method>/k<N>` for the older 500 and
+  `runs/fresh500/cells/multihop_rag/<method>/k<N>` for the new 500.
+- Agent with the graph off: `runs/nograph` (older 250 comparison and temporal)
+  and `runs/fresh500/cells/multihop_rag/graphrag_nograph` (`new500`,
+  `earlier250`).
+- Agent's picks filled to 100: the agent's k100 cell in the two cell trees above.
+- Qwen cells, both halves: `runs/qwen/cells/multihop_rag/earlier_*` and
+  `fresh_*`; exact-match summaries in `runs/qwen/summary1000.json` (not a
+  measure) and per-question answers in `*/results_compact.csv`.
+- Answer verdicts: `runs/multihop_answer_judge/answers` now holds a verdict for
+  **every answer row** of both models. The per-run stores it was built from are
+  `runs/final500/judge/answers`, `runs/budget_ladder/judge/answers`,
+  `runs/nograph/judge/answers` and `runs/fresh500/judge/answers`.
+- Gold-fact verdicts: `runs/final500/judge/per_question.jsonl` (older cells,
+  partial at 20/50/100 passages) and `runs/fresh500/judge` (new cells, running).
+
+## HotpotQA — 500 questions, 20 passages
+
+- Normal RAG, 3 repeats: `runs/final500/hotpotqa/rag`.
+- Agent, RAPTOR, HippoRAG, 1 repeat: `runs/fresh500/cells/hotpotqa/*/k20`.
+- Answer verdicts: `runs/final500/judge/answers` and
+  `runs/answer_judge_rest/answers`.
+- Gold facts: `runs/final500/judge/per_question.jsonl`.
+
+## Natural Questions — 500 questions, 20 passages
+
+- Normal RAG, 3 repeats: `runs/final500/natural_questions/rag`.
+- Agent, RAPTOR, HippoRAG, 1 repeat:
+  `runs/fresh500/cells/natural_questions/*/k20`.
+- Answer verdicts: as HotpotQA. A gold "No answer" question is answered right by
+  an abstention, and that is now the judge's call, not a rule.
+- Gold facts: `runs/final500/judge/per_question.jsonl`.
+
+## MuSiQue — 990 questions, 330 at each step depth
+
+- Normal RAG at 10 / 20 / 50 / 100 passages: `runs/musique990/cells/rag/k<N>`,
+  990 answers each, one repeat.
+- Agent and agent with the graph off: not built yet; they wait on the graph
+  (`runs/musique990/graphrag`, 10,187 chunks).
+- Answer verdicts: `runs/answer_judge_rest/answers`.
+- Gold-fact verdicts: none yet.
+- Shareable per-question files: `runs/musique990/cells/rag/k*/results_compact.csv`
+  and `runs/musique990/results_by_hop.csv`.
+
+## Judge queues
+
+- Answers: `runs/multihop_answer_judge` (done) and `runs/answer_judge_rest`
+  (HotpotQA, Natural Questions, MuSiQue; running).
+- Facts: `runs/fresh500/judge` (running), `runs/final500/judge`,
+  `runs/budget_ladder/judge`.
+- Same runner, prompt, guide and model everywhere:
+  `runs/fresh500/scripts/haiku_claude_runner.py`, model `claude-haiku-5-5`.
+  Only the folder changes, through `RECRAG_JUDGE_DIR` and
+  `RECRAG_JUDGE_STATUS`.
+
+## Reports and the deck
+
+- Older 500 report and tables: `runs/final500/scripts/report.py`.
+- The deck (Experiments scene `5KJVp4wI32J`) is the source of truth for what is
+  shown; each number on it traces back to a cell above.
+- A number from these cells appears nowhere else until it is judged.
+
+## Status, 3 Dec 2026
+
+| Dataset | Answers | Answer judging | Gold facts |
+|---|---|---|---|
+| MultiHop-RAG, gpt-6-luna | 20,750 | done | older 10 passages done; 20/50/100 partial; new cells running |
+| MultiHop-RAG, Qwen | 6,500 | done | shares the same evidence as gpt-6-luna |
+| HotpotQA | 2,000 | queued | older run only |
+| Natural Questions | 2,000 | queued | older run only |
+| MuSiQue, Normal RAG | 3,960 | queued | not started |

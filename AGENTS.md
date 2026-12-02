@@ -33,6 +33,11 @@ https://app.excalidraw.com/s/9pwrOc81bDT/5KJVp4wI32J) is the source of truth
 for every experiment's results. Indexes and caches under `runs/` are local and
 can be deleted; run results in `runs/` are committed.
 
+- **`runs/RESULTS.md` is the map of the repo.** It names, for each dataset, the
+  cells that count, the answer model, the repeats, the two measures, where the
+  judge verdicts live, and how far judging has got. Update it in the same commit
+  that finishes a run or moves a judge forward; a run is not done until the map
+  says what it produced.
 - Every experiment you run gets its results added to that scene before the work
   counts as done: dataset, question count, repeats, the judges used, and the
   results reported as below.
@@ -42,7 +47,12 @@ can be deleted; run results in `runs/` are committed.
 - Use these measures and these exact labels. Do not rename them or invent
   new measures or wording.
   - Claude Haiku is the only judge, for answers and facts.
-  - **Answered right**: exact match, then the Claude Haiku judge.
+  - **Answered right**: every answered question is marked by the Claude Haiku
+    judge. Exact match and abstention are recorded but decide nothing, so no
+    answer is scored by a string comparison or by a rule (Udit, 3 Dec 2026).
+  - A shortcut that lets any answer skip the judge — an exact-match shortcut, an
+    abstention rule, reusing another run's or another model's verdict — is
+    Udit's decision, never the agent's (Udit, 3 Dec 2026).
   - Retrieval: **gold facts found** at three thresholds, **≥50%**, **≥75%**
     and **100%** of a question's gold facts. The facts are the claims the
     Claude Haiku judge extracts from the gold sentences (`evals/haiku_fact_judge.py`,
