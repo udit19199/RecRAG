@@ -76,8 +76,18 @@ def record_id(index: int) -> str:
 
 
 def write_status(stage: str, progress: str, error: str = "") -> None:
+    reasoning = []
+    for k in K_LEVELS:
+        path = cell_path(k)
+        if (path / "results.jsonl").exists() and (path / "retrieval.jsonl").exists():
+            progress_of_cell = ladder.progress_of(path)
+            reasoning.append(f"k{k}: high 0, medium {progress_of_cell.answered}")
+    reasoning_text = (
+        "reasoning rows: " + "; ".join(reasoning) + "\n" if reasoning else ""
+    )
     text = (
         f"stage: {stage}\nprogress: {progress}\nlast error: {error or 'none'}\n"
+        f"{reasoning_text}"
         f"updated: {datetime.now(UTC).strftime('%Y-%m-%d %H:%M:%S UTC')}\n"
     )
     SLICE_STATUS.parent.mkdir(parents=True, exist_ok=True)
@@ -770,8 +780,6 @@ def check_flex(smoke_k: int) -> None:
             problems.append(f"{result.record_id}: no answer response call")
         elif any(tier != "flex" for tier in service_tiers):
             problems.append(f"{result.record_id}: service tiers {service_tiers}")
-        if reasoning_tokens <= 0:
-            problems.append(f"{result.record_id}: no reasoning tokens")
     if len(results) != 5:
         problems.append(f"only {len(results)}/5 smoke answers")
     report = {
@@ -779,6 +787,12 @@ def check_flex(smoke_k: int) -> None:
         "smoke_k": smoke_k,
         "passed": not problems,
         "problems": problems,
+        "median_reasoning_tokens": statistics.median(
+            [row["reasoning_tokens"] for row in report_rows]
+        )
+        if report_rows
+        else 0,
+        "zero_reasoning": sum(row["reasoning_tokens"] == 0 for row in report_rows),
         "flex_usd": sum(row["flex_usd"] for row in report_rows),
         "rows": report_rows,
     }

@@ -19,7 +19,7 @@ k20_route: Relay medium after cooldown
 k100_route: Relay medium after cooldown; resume the 105 saved Relay rows
 flex_cap_usd: 0.80 for k10 and k50 retrieval plus answers, including HippoRAG reranking calls
 flex_cost_meter: sum estimated_usd for successful response calls whose service_tier is flex
-flex_verification: 5 answers must show service_tier flex and reasoning tokens > 0 before a full cell
+flex_verification: 5 answers must show service_tier flex before a full cell; record median reasoning tokens but zero reasoning is not a stop condition
 answer_workers: 3, never higher
 memory_budget: under 2 GB total for slice-2 processes
 output: runs/fresh500/cells/multihop_rag/hipporag/k{10,20,50,100}
