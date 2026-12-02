@@ -8,6 +8,18 @@ Measures, exact labels only: **Answered right** (Claude Haiku on every answered
 question) and **gold facts found** at **≥50%**, **≥75%** and **100%** of a
 question's gold facts. Nothing else is a result.
 
+The pipeline is the same for every cell, whichever dataset, method, passage count
+or answer model:
+
+1. retrieve the passages for the cell;
+2. answer every question in it;
+3. Claude Haiku marks every answer;
+4. Claude Haiku marks every gold fact against that cell's passages;
+5. report both measures per cell, split by question type.
+
+No cell inherits another cell's numbers. Where two cells hold identical passages
+the fact verdicts come out identical, and each cell still reports its own row.
+
 Every cell on disk has `results_compact.csv`: question, type, gold answers, the
 answer given and `answered_right`. That file is committed for every cell; the raw
 `results.jsonl` stays on disk because several cells are over GitHub's per-file
@@ -91,7 +103,7 @@ Split every result by question type. The older-500 and new-500 split is retired
 | Dataset | Answers | Answer judging | Gold facts |
 |---|---|---|---|
 | MultiHop-RAG, gpt-6-luna | 20,750 | done | older 10 passages done; 20/50/100 partial; new cells running |
-| MultiHop-RAG, Qwen | 6,500 | done | shares the same evidence as gpt-6-luna |
+| MultiHop-RAG, Qwen | 6,500 | done | 0 of 6,500, pending |
 | HotpotQA | 2,000 | queued | older run only |
 | Natural Questions | 2,000 | queued | older run only |
 | MuSiQue, Normal RAG | 3,960 | queued | not started |
