@@ -28,8 +28,8 @@ sys.path.insert(0, str(ROOT))
 
 from evals.haiku_fact_judge import ClaimsVerdict, JudgeVerdict, merged_single_passage  # noqa: E402
 
-JUDGE = ROOT / "runs/fresh500/judge"
-STATUS = ROOT / "runs/fresh500/status/slice5-judge.md"
+JUDGE = Path(os.environ.get("RECRAG_JUDGE_DIR") or (ROOT / "runs/fresh500/judge"))
+STATUS = Path(os.environ.get("RECRAG_JUDGE_STATUS") or (ROOT / "runs/fresh500/status/slice5-judge.md"))
 MODEL = "claude-haiku-5-5"
 TIMEOUT_SECONDS = 1200
 MAX_ATTEMPTS = 2
