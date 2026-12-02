@@ -458,9 +458,12 @@ def build() -> None:
     settings = benchmark.Settings.model_validate(
         tomllib.loads((FRESH / "config.relay.toml").read_text())
     )
-    settings_text = settings.model_dump_json(indent=2)
     checks = {}
     for k in (20, 50, 100):
+        cell_settings = settings.model_copy(deep=True)
+        if k == 20:
+            cell_settings.llm.reasoning_effort = "medium"
+        settings_text = cell_settings.model_dump_json(indent=2)
         built = [
             agent_fill(agents[record_id], normal[record_id], k) for record_id in agents
         ]
@@ -574,13 +577,14 @@ def verify() -> dict:
             ]["reasoning_effort"]
             if (path / "settings.json").exists()
             else None,
+            "expected_reasoning": "medium" if k == 20 else "high",
         }
         item["complete"] = (
             item["retrieval_rows"] == len(QUESTION_IDS)
             and item["unique_retrieval_ids"] == len(QUESTION_IDS)
             and item["answered_nonempty"] + item["retrieval_errors"]
             == len(QUESTION_IDS)
-            and item["settings_reasoning"] == "high"
+            and item["settings_reasoning"] == item["expected_reasoning"]
         )
         report[f"k{k}"] = item
     report["complete"] = all(item["complete"] for item in report.values())
