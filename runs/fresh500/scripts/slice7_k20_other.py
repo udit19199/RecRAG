@@ -46,6 +46,31 @@ cooldown_lock = threading.Lock()
 cooldowns = {"count": 0, "last": ""}
 
 
+class WorkerGate:
+    def __init__(self, limit: int) -> None:
+        self.limit = limit
+        self.active = 0
+        self.condition = threading.Condition()
+
+    def acquire(self) -> None:
+        with self.condition:
+            while self.active >= self.limit:
+                self.condition.wait()
+            self.active += 1
+
+    def release(self) -> None:
+        with self.condition:
+            self.active -= 1
+            self.condition.notify_all()
+
+    def reduce(self, limit: int) -> None:
+        with self.condition:
+            self.limit = min(self.limit, limit)
+
+
+worker_gate = WorkerGate(MAX_WORKERS)
+
+
 def cells() -> list[tuple[str, str]]:
     return [(dataset, method) for dataset in DATASETS for method in METHODS]
 
@@ -222,6 +247,7 @@ def patch_answer_cooldown() -> None:
 
     def infer(self, messages, *, max_output_tokens: int = 4096):
         for attempt in range(20):
+            worker_gate.acquire()
             try:
                 return original(self, messages, max_output_tokens=max_output_tokens)
             except Exception as exc:  # noqa: BLE001 - only Relay cooldowns are retried
@@ -231,8 +257,13 @@ def patch_answer_cooldown() -> None:
                 with cooldown_lock:
                     cooldowns["count"] += 1
                     cooldowns["last"] = repr(exc)[:300]
-                print(f"Relay cooldown: sleeping {seconds}s before retrying the answer", flush=True)
-                time.sleep(seconds)
+                    repeated = cooldowns["count"] >= 2
+                if repeated:
+                    worker_gate.reduce(3)
+            finally:
+                worker_gate.release()
+            print(f"Relay cooldown: sleeping {seconds}s before retrying the answer", flush=True)
+            time.sleep(seconds)
 
     infer._slice7_cooldown = True  # type: ignore[attr-defined]
     ResponsesLLM.infer = infer
@@ -274,7 +305,8 @@ def answer() -> None:
             write_status("running", "answering; " + progress_text(plan, current[0]))
 
     threading.Thread(target=watch, daemon=True).start()
-    workers = MAX_WORKERS
+    workers = min(int(os.environ.get("SLICE7_ANSWER_WORKERS", str(MAX_WORKERS))), MAX_WORKERS)
+    worker_gate.reduce(workers)
     try:
         for path in plan:
             passes = 0
