@@ -283,11 +283,18 @@ def patch_answer_cooldown() -> None:
     if getattr(ResponsesLLM.infer, "_slice1_cooldown", False):
         return
     original = ResponsesLLM.infer
+    state = {"answers": 0}
+    lock = threading.Lock()
 
     def infer(self, messages, *, max_output_tokens: int = 4096):
         for attempt in range(20):
             try:
-                return original(self, messages, max_output_tokens=max_output_tokens)
+                result = original(self, messages, max_output_tokens=max_output_tokens)
+                with lock:
+                    state["answers"] += 1
+                    if state["answers"] % 25 == 0:
+                        write_status("running", f"relay answers completed in this process: {state['answers']}")
+                return result
             except Exception as exc:  # noqa: BLE001 - only Relay cooldowns are retried
                 seconds = relay_reset_seconds(exc)
                 if seconds is None or attempt == 19:
@@ -462,6 +469,11 @@ def patch_flex_budget(start_spent: float) -> None:
             state["answers"] += 1
             if state["answers"] % 25 == 0:
                 print(f"flex spent estimate ${state['spent']:.4f} of ${FLEX_CAP_USD:.2f}", flush=True)
+                write_status(
+                    "running",
+                    f"flex answers completed in this process: {state['answers']}; "
+                    f"spent estimate ${state['spent']:.4f} of ${FLEX_CAP_USD:.2f}",
+                )
         return result
 
     infer._slice1_flex_budget = True  # type: ignore[attr-defined]
