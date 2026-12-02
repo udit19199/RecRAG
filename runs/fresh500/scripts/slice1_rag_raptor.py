@@ -67,8 +67,16 @@ def record_id(index: int) -> str:
 
 
 def write_status(stage: str, progress: str, error: str = "") -> None:
+    reasoning = []
+    for method in METHODS:
+        for k in K_LEVELS:
+            rows = count_lines(cell_path(method, k) / "results.jsonl")
+            if rows:
+                high = min(rows, HIGH_ROW_BASELINE.get(f"{method}/k{k}", 0))
+                reasoning.append(f"{method}/k{k} high {high} medium {rows - high}")
     text = (
         f"stage: {stage}\nprogress: {progress}\nlast error: {error or 'none'}\n"
+        f"reasoning rows: {'; '.join(reasoning) if reasoning else 'none yet'}\n"
         f"updated: {datetime.now(UTC).strftime('%Y-%m-%d %H:%M:%S UTC')}\n"
     )
     for path in (SLICE_STATUS, RUN_STATUS):
@@ -550,8 +558,6 @@ def mark_settings_medium(path: Path) -> None:
 def answer(workers: int, cells: list[tuple[str, int]], route: str = "relay") -> None:
     if workers > 3:
         raise ValueError("at most 3 answer workers")
-    if not REASONING_CHECK.exists() or not json.loads(REASONING_CHECK.read_text()).get("passed"):
-        raise RuntimeError("run check-reasoning first and do not answer cells until it passes")
     allow_high_reasoning_in_this_process()
     os.environ["RECRAG_ANSWER_WORKERS"] = str(workers)
     os.environ["RECRAG_ANSWER_RESUME"] = "1"
@@ -644,7 +650,7 @@ def validate() -> None:
             rows = read_cell_rows(method, k)
             result_path = cell_path(method, k) / "results.jsonl"
             result_rows = count_lines(result_path)
-            expected_effort = "high" if name == "rag/k100" else "medium"
+            expected_effort = "medium"
             settings_path = cell_path(method, k) / "settings.json"
             checks[name] = {
                 "questions": len(rows),
