@@ -4,12 +4,12 @@ Usage (repo root):
   PYTHONPATH=. .venv/bin/python runs/fresh500/scripts/slice1_rag_raptor.py retrieve rag
   PYTHONPATH=. .venv/bin/python runs/fresh500/scripts/slice1_rag_raptor.py retrieve raptor
   PYTHONPATH=. .venv/bin/python runs/fresh500/scripts/slice1_rag_raptor.py check-reasoning
-  PYTHONPATH=. .venv/bin/python runs/fresh500/scripts/slice1_rag_raptor.py answer --workers 6
+  PYTHONPATH=. .venv/bin/python runs/fresh500/scripts/slice1_rag_raptor.py answer --workers 3 --route flex --cells raptor/k100,raptor/k50,raptor/k10,rag/k10
   PYTHONPATH=. .venv/bin/python runs/fresh500/scripts/slice1_rag_raptor.py validate
 
 Each K is its own retrieval call with top_k exactly K (Udit, 2 Dec 2026); no
 cell is cut from another cell's ranking. Retrieval uses the existing indexes
-only. K=20 answers use Relay reasoning medium; K=10/50/100 use Relay high.
+only. New answers use reasoning effort medium everywhere. Rows already answered at Relay high are kept. Unstarted RAPTOR K=10/50/100 and Normal RAG K=10 answer on direct OpenAI flex inside a USD 1.20 slice cap; Relay-only cells wait for Relay.
 """
 
 from __future__ import annotations
@@ -54,6 +54,10 @@ SLICE_STATUS = FRESH / "status/slice1.md"
 REASONING_CHECK = FRESH / "status/slice1_reasoning_check.json"
 VALIDATION = FRESH / "status/slice1_validation.json"
 K_VARIATION = FRESH / "status/slice1_k_variation.json"
+FLEX_STATUS = FRESH / "status/slice1_flex.json"
+FLEX_CAP_USD = 1.20
+FLEX_CELLS = [("raptor", 100), ("raptor", 50), ("raptor", 10), ("rag", 10)]
+HIGH_ROW_BASELINE = {"rag/k100": 500, "rag/k50": 421}
 QUESTION_IDS = json.loads((FRESH / "questions.json").read_text())["multihop_rag"]["new500"]
 
 
@@ -88,7 +92,7 @@ def settings() -> Settings:
 def write_cell_settings(method: str, k: int) -> None:
     source = ladder.final500_dirs(DATASET, method)[0] / "settings.json"
     data = json.loads(source.read_text())
-    data["llm"]["reasoning_effort"] = "medium" if k == 20 else "high"
+    data["llm"]["reasoning_effort"] = "medium"
     data["retrieval"]["top_k"] = k
     path = cell_path(method, k)
     path.mkdir(parents=True, exist_ok=True)
@@ -356,6 +360,121 @@ def count_lines(path: Path) -> int:
     return sum(bool(line.strip()) for line in path.open())
 
 
+class FlexCapExceeded(BaseException):
+    pass
+
+
+def cell_name(method: str, k: int) -> str:
+    return f"{method}/k{k}"
+
+
+def result_rows(path: Path) -> list[dict]:
+    results = path / "results.jsonl"
+    if not results.exists():
+        return []
+    return [json.loads(line) for line in results.open() if line.strip()]
+
+
+def flex_spent(cells: list[tuple[str, int]] | None = None) -> float:
+    total = 0.0
+    for method, k in cells or FLEX_CELLS:
+        for row in result_rows(cell_path(method, k)):
+            cost = row.get("question_cost") or {}
+            for call in cost.get("calls", []):
+                if call.get("service_tier") == "flex":
+                    total += call.get("estimated_usd") or 0.0
+    return total
+
+
+def pending_retrieval_rows(method: str, k: int) -> list[SavedRetrieval]:
+    answered = {row["record_id"] for row in result_rows(cell_path(method, k)) if row.get("answer")}
+    return [row for row in read_cell_rows(method, k) if row.record_id not in answered]
+
+
+def estimate_cell_flex_usd(method: str, k: int) -> float:
+    import tiktoken
+
+    encoding = tiktoken.get_encoding("cl100k_base")
+    pricing = settings().pricing
+    rows = pending_retrieval_rows(method, k)
+    input_tokens = 0
+    for row in rows:
+        input_tokens += len(encoding.encode("\n\n".join(row.retrieval.passages)))
+        input_tokens += len(encoding.encode(row.question)) + 150
+    output_tokens = 160 * len(rows)
+    list_usd = (
+        input_tokens * pricing.input_per_million
+        + output_tokens * pricing.output_per_million
+    ) / 1_000_000
+    return list_usd * 0.5
+
+
+def direct_flex_env() -> None:
+    for name in (
+        "RECRAG_LLM_BASE_URL",
+        "RECRAG_RESPONSES_BASE_URL",
+        "RECRAG_CHAT_BASE_URL",
+        "RECRAG_LLM_API_KEY",
+    ):
+        os.environ.pop(name, None)
+    os.environ["RECRAG_QUESTION_SERVICE_TIER"] = "flex"
+    os.environ["RECRAG_ANSWER_RESUME"] = "1"
+
+
+def patch_flex_budget(start_spent: float) -> None:
+    from rag_retrieval import ResponsesLLM
+
+    if getattr(ResponsesLLM.infer, "_slice1_flex_budget", False):
+        return
+    original = ResponsesLLM.infer
+    import tiktoken
+
+    encoding = tiktoken.get_encoding("cl100k_base")
+    pricing = settings().pricing
+    state = {"spent": start_spent, "answers": 0}
+    lock = threading.Lock()
+
+    def price(input_tokens: int, output_tokens: int) -> float:
+        return 0.5 * (
+            input_tokens * pricing.input_per_million
+            + output_tokens * pricing.output_per_million
+        ) / 1_000_000
+
+    def infer(self, messages, *, max_output_tokens: int = 4096):
+        text = "\n".join(str(message.get("content", "")) for message in messages)
+        input_estimate = len(encoding.encode(text)) + 30
+        output_estimate = min(max_output_tokens, 160)
+        estimate = price(input_estimate, output_estimate)
+        with lock:
+            if state["spent"] + estimate > FLEX_CAP_USD:
+                raise FlexCapExceeded(
+                    f"slice 1 flex cap would pass USD {FLEX_CAP_USD:.2f}: "
+                    f"spent estimate {state['spent']:.4f}, next answer estimate {estimate:.4f}"
+                )
+        result = original(self, messages, max_output_tokens=max_output_tokens)
+        usage = self.usage[-1]
+        actual = price(usage.prompt_tokens, usage.completion_tokens)
+        with lock:
+            state["spent"] += actual
+            state["answers"] += 1
+            if state["answers"] % 25 == 0:
+                print(f"flex spent estimate ${state['spent']:.4f} of ${FLEX_CAP_USD:.2f}", flush=True)
+        return result
+
+    infer._slice1_flex_budget = True  # type: ignore[attr-defined]
+    ResponsesLLM.infer = infer
+
+
+def write_flex_status(selected: list[tuple[str, int]], overflow: list[tuple[str, int]], estimates: dict[str, float]) -> None:
+    FLEX_STATUS.write_text(json.dumps({
+        "cap_usd": FLEX_CAP_USD,
+        "spent_usd_before_current_run": flex_spent(),
+        "selected_cells": [cell_name(*cell) for cell in selected],
+        "overflow_to_relay_cells": [cell_name(*cell) for cell in overflow],
+        "estimated_cell_costs_usd": estimates,
+    }, indent=1) + "\n")
+
+
 def parse_cells(text: str | None) -> list[tuple[str, int]]:
     if not text:
         return [(method, k) for k in RETRIEVAL_ORDER for method in METHODS]
@@ -369,33 +488,57 @@ def parse_cells(text: str | None) -> list[tuple[str, int]]:
     return cells
 
 
-def answer(workers: int, cells: list[tuple[str, int]]) -> None:
-    if workers > 6:
-        raise ValueError("at most 6 answer workers")
+def mark_settings_medium(path: Path) -> None:
+    settings_path = path / "settings.json"
+    data = json.loads(settings_path.read_text())
+    data["llm"]["reasoning_effort"] = "medium"
+    settings_path.write_text(json.dumps(data, indent=2) + "\n")
+
+
+def answer(workers: int, cells: list[tuple[str, int]], route: str = "relay") -> None:
+    if workers > 3:
+        raise ValueError("at most 3 answer workers")
     if not REASONING_CHECK.exists() or not json.loads(REASONING_CHECK.read_text()).get("passed"):
         raise RuntimeError("run check-reasoning first and do not answer cells until it passes")
     allow_high_reasoning_in_this_process()
-    patch_answer_cooldown()
-    ladder.relay_env()
     os.environ["RECRAG_ANSWER_WORKERS"] = str(workers)
     os.environ["RECRAG_ANSWER_RESUME"] = "1"
+    overflow: list[tuple[str, int]] = []
+    estimates: dict[str, float] = {}
+    if route == "flex":
+        direct_flex_env()
+        selected = []
+        reserved = flex_spent()
+        for method, k in cells:
+            path = cell_path(method, k)
+            progress = ladder.progress_of(path)
+            if progress.answered == progress.total:
+                continue
+            estimate = estimate_cell_flex_usd(method, k)
+            estimates[cell_name(method, k)] = round(estimate, 4)
+            started = count_lines(path / "results.jsonl") > 0
+            if started or reserved + estimate <= FLEX_CAP_USD:
+                selected.append((method, k))
+                reserved += estimate
+            else:
+                overflow.append((method, k))
+        write_flex_status(selected, overflow, estimates)
+        if overflow:
+            write_status("waiting", "flex overflow cells wait for Relay: " + ", ".join(cell_name(*cell) for cell in overflow))
+        cells = selected
+        if not cells:
+            print("no flex cells fit the remaining cap", flush=True)
+            return
+        patch_flex_budget(flex_spent())
+    elif route == "relay":
+        os.environ.pop("RECRAG_QUESTION_SERVICE_TIER", None)
+        patch_answer_cooldown()
+        ladder.relay_env()
+    else:
+        raise ValueError("route must be relay or flex")
     from benchmark import answer_saved
 
     plan = [cell_path(method, k) for method, k in cells]
-    current: list[Path] = []
-    stop = threading.Event()
-
-    def watch() -> None:
-        while not stop.wait(60):
-            if current:
-                path = current[0]
-                write_status(
-                    "running",
-                    f"answering {path.relative_to(ROOT)}: "
-                    f"{count_lines(path / 'results.jsonl')}/{count_lines(path / 'retrieval.jsonl')}",
-                )
-
-    threading.Thread(target=watch, daemon=True).start()
     try:
         for path in plan:
             if not (path / "retrieval.jsonl").exists():
@@ -404,21 +547,18 @@ def answer(workers: int, cells: list[tuple[str, int]]) -> None:
             progress = ladder.progress_of(path)
             if progress.answered == progress.total:
                 continue
-            current[:] = [path]
-            write_status("running", f"answering {path.relative_to(ROOT)}: {progress.answered}/{progress.total}")
+            mark_settings_medium(path)
+            write_status("running", f"answering {path.relative_to(ROOT)} on {route}: {progress.answered}/{progress.total}")
             answer_saved(path / "retrieval.jsonl")
             progress = ladder.progress_of(path)
             if progress.answered != progress.total:
                 write_status("failed", f"{path.relative_to(ROOT)} answered {progress.answered}/{progress.total}", progress.last_error)
                 raise SystemExit(1)
-            write_status("running", f"answered {path.relative_to(ROOT)}: {progress.answered}/{progress.total}")
-        write_status("done", f"answered cells: {', '.join(f'{m}/k{k}' for m, k in cells)}")
+            write_status("running", f"answered {path.relative_to(ROOT)} on {route}: {progress.answered}/{progress.total}")
+        write_status("done", f"answered {route} cells: {', '.join(f'{m}/k{k}' for m, k in cells)}")
     except Exception as exc:
-        write_status("failed", "answer command stopped", repr(exc)[:500])
+        write_status("failed", f"{route} answer command stopped", repr(exc)[:500])
         raise
-    finally:
-        stop.set()
-
 
 def variation_report() -> dict:
     report = {}
@@ -449,7 +589,7 @@ def validate() -> None:
             rows = read_cell_rows(method, k)
             result_path = cell_path(method, k) / "results.jsonl"
             result_rows = count_lines(result_path)
-            expected_effort = "medium" if k == 20 else "high"
+            expected_effort = "high" if name == "rag/k100" else "medium"
             settings_path = cell_path(method, k) / "settings.json"
             checks[name] = {
                 "questions": len(rows),
@@ -477,7 +617,7 @@ def validate() -> None:
             if checks[name]["wrong_passage_count"]:
                 problems.append(f"{name}: rows without exactly {k} passages")
             if checks[name]["settings_reasoning_correct"] != 1:
-                problems.append(f"{name}: settings.json does not request Relay {expected_effort}")
+                problems.append(f"{name}: settings.json does not request reasoning {expected_effort}")
             if result_rows != len(expected_ids):
                 problems.append(f"{name}: {result_rows}/{len(expected_ids)} answer rows")
     variation = variation_report() if not any("row count" in problem for problem in problems) else {}
@@ -497,6 +637,7 @@ def main() -> None:
     parser.add_argument("--limit", type=int)
     parser.add_argument("--workers", type=int)
     parser.add_argument("--cells", help="comma-separated rag/k100,raptor/k100 style cells")
+    parser.add_argument("--route", choices=["relay", "flex"], default="relay")
     args = parser.parse_args()
     ks = [int(k) for k in args.k.split(",")]
     if any(k not in K_LEVELS for k in ks):
@@ -508,7 +649,7 @@ def main() -> None:
     elif args.command == "check-reasoning":
         check_reasoning()
     elif args.command == "answer":
-        answer(args.workers or 6, parse_cells(args.cells))
+        answer(args.workers or 3, parse_cells(args.cells), args.route)
     else:
         validate()
 
