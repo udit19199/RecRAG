@@ -97,10 +97,18 @@ def verdict_rows(folder: Path, pattern: str):
 
 
 def covered_fact_tasks() -> set[str]:
+    tasks = {**read_tasks(OUT / "judge_pending"), **read_central_tasks()}
     covered = set()
     for folder in (OUT / "judge", OUT / "judge_pending"):
         for _, row in verdict_rows(folder, "verdict-*.json") or []:
-            covered.add(row["id"])
+            try:
+                verdict = JudgeVerdict.model_validate(row)
+                task = tasks[verdict.id]
+            except Exception:
+                continue
+            labels = sorted(label for gold in task.gold for label in gold["facts"])
+            if sorted(fact.fact for fact in verdict.facts) == labels:
+                covered.add(verdict.id)
     return covered
 
 
