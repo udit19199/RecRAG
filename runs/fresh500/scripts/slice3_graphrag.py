@@ -19,6 +19,7 @@ import json
 import os
 import subprocess
 import sys
+import threading
 import time
 import tomllib
 from datetime import UTC, datetime
@@ -531,7 +532,27 @@ def answer() -> None:
             "running",
             f"answering graphrag k{k}: {progress(path)[0]}/{progress(path)[1]}",
         )
-        benchmark.answer_saved(path / "retrieval.jsonl")
+        stop_heartbeat = threading.Event()
+
+        def answer_heartbeat(
+            stop_event: threading.Event = stop_heartbeat,
+            cell: Path = path,
+            cell_k: int = k,
+        ) -> None:
+            while not stop_event.wait(60):
+                write_status(
+                    "running",
+                    "answering graphrag "
+                    f"k{cell_k}: {lines(cell / 'results.jsonl')}/{lines(cell / 'retrieval.jsonl')}",
+                )
+
+        heartbeat = threading.Thread(target=answer_heartbeat, daemon=True)
+        heartbeat.start()
+        try:
+            benchmark.answer_saved(path / "retrieval.jsonl")
+        finally:
+            stop_heartbeat.set()
+            heartbeat.join(timeout=2)
         answered, total, failures = progress(path)
         if answered != total:
             write_status(
