@@ -107,8 +107,8 @@ def scan_fact_tasks() -> tuple[set[str], set[str]]:
                 verdict = JudgeVerdict.model_validate(row)
             except Exception:
                 continue
-            verdict_labels.setdefault(
-                verdict.id, sorted(fact.fact for fact in verdict.facts)
+            verdict_labels.setdefault(verdict.id, set()).add(
+                tuple(sorted(fact.fact for fact in verdict.facts))
             )
     existing = set()
     covered = set()
@@ -119,7 +119,7 @@ def scan_fact_tasks() -> tuple[set[str], set[str]]:
             for item in json.loads(path.read_text())["items"]:
                 task = JudgeTask.model_validate(item)
                 existing.add(task.id)
-                if verdict_labels.get(task.id) == fact_labels(task):
+                if tuple(fact_labels(task)) in verdict_labels.get(task.id, set()):
                     covered.add(task.id)
     return existing, covered
 
