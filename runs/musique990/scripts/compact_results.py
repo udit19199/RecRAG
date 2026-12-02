@@ -10,9 +10,9 @@ Also writes runs/musique990/results_by_hop.csv for every cell passed in.
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
-import sys
 from pathlib import Path
 from statistics import mean
 
@@ -56,32 +56,38 @@ def compact(cell: Path) -> dict:
 
 
 def main() -> None:
-    cells = [(Path(part) if Path(part).is_absolute() else ROOT / part) for part in sys.argv[1:]]
+    parser = argparse.ArgumentParser()
+    parser.add_argument("cells", nargs="*")
+    parser.add_argument("--table")
+    args = parser.parse_args()
+    cells = [(Path(part) if Path(part).is_absolute() else ROOT / part) for part in args.cells]
     if not cells:
         raise SystemExit("give at least one cell directory")
     reports = [compact(cell) for cell in cells]
-    table = RUN / "results_by_hop.csv"
-    with table.open("w", newline="") as file:
-        writer = csv.writer(file)
-        writer.writerow(["method", "passages", "hop", "questions", "exact_match_percent"])
-        for report in reports:
-            cell = report["cell"]
-            for hop in HOP_ORDER + sorted(set(report["by_hop"]) - set(HOP_ORDER)):
-                scores = report["by_hop"].get(hop)
-                if not scores:
-                    continue
-                writer.writerow(
-                    [
-                        cell.parts[-2],
-                        cell.name,
-                        hop,
-                        len(scores),
-                        round(100 * mean(scores), 1),
-                    ]
-                )
+    if args.table:
+        table = Path(args.table)
+        with table.open("w", newline="") as file:
+            writer = csv.writer(file)
+            writer.writerow(["method", "passages", "type", "questions", "exact_match_percent"])
+            for report in reports:
+                cell = report["cell"]
+                for hop in HOP_ORDER + sorted(set(report["by_hop"]) - set(HOP_ORDER)):
+                    scores = report["by_hop"].get(hop)
+                    if not scores:
+                        continue
+                    writer.writerow(
+                        [
+                            cell.parts[-2],
+                            cell.name,
+                            hop,
+                            len(scores),
+                            round(100 * mean(scores), 1),
+                        ]
+                    )
     for report in reports:
         print(report["csv"].relative_to(ROOT), report["count"], "rows")
-    print(table.relative_to(ROOT))
+    if args.table:
+        print(table)
 
 
 if __name__ == "__main__":
