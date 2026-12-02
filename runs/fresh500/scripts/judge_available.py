@@ -17,27 +17,38 @@ METHODS = ["rag", "graphrag", "raptor", "hipporag"]
 LEVELS = [10, 20, 50, 100]
 
 
-def rows(path: Path) -> list[dict]:
+def rows(path: Path):
     if not path.exists():
-        return []
-    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+        return
+    with path.open() as handle:
+        for line in handle:
+            if line.strip():
+                yield json.loads(line)
+
+
+def retrieval_state(path: Path, expected: int) -> tuple[bool, set[str], set[str]]:
+    wanted = set()
+    upstream_failed = set()
+    count = 0
+    for row in rows(path / "retrieval.jsonl") or []:
+        count += 1
+        wanted.add(row["record_id"])
+        if row.get("retrieval_error"):
+            upstream_failed.add(row["record_id"])
+    return count == expected and len(wanted) == expected, wanted, upstream_failed
 
 
 def retrieval_complete(path: Path, expected: int) -> bool:
-    retrieval = rows(path / "retrieval.jsonl")
-    return len(retrieval) == expected and len({row["record_id"] for row in retrieval}) == expected
+    return retrieval_state(path, expected)[0]
 
 
 def complete(path: Path, expected: int) -> bool:
-    if not retrieval_complete(path, expected):
+    done, wanted, upstream_failed = retrieval_state(path, expected)
+    if not done:
         return False
-    retrieval = rows(path / "retrieval.jsonl")
-    results = rows(path / "results.jsonl")
-    wanted = {row["record_id"] for row in retrieval}
-    upstream_failed = {row["record_id"] for row in retrieval if row.get("retrieval_error")}
     usable = {
         row["record_id"]
-        for row in results
+        for row in rows(path / "results.jsonl") or []
         if row["record_id"] in wanted and (row.get("answer") or row["record_id"] in upstream_failed)
     }
     return usable == wanted

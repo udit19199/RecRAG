@@ -19,12 +19,11 @@ from evals.haiku_fact_judge import (  # noqa: E402
     JudgeVerdict,
     _hash,
     _verified,
-    _write_judge_batches,
     answer_items as fact_answer_items,
     load_claims,
     render_task,
 )
-from evals.retrieval_quality import load_run  # noqa: E402
+from benchmark import SavedRetrieval  # noqa: E402
 from evals.subagent_judge import JudgeItems, _Result, answer_key, needs_answer_judge  # noqa: E402
 
 OUT = ROOT / "runs/fresh500/judge"
@@ -96,20 +95,37 @@ def verdict_rows(folder: Path, pattern: str):
             continue
 
 
-def covered_fact_tasks() -> set[str]:
-    tasks = {**read_tasks(OUT / "judge_pending"), **read_central_tasks()}
-    covered = set()
+def fact_labels(task: JudgeTask) -> list[str]:
+    return sorted(label for gold in task.gold for label in gold["facts"])
+
+
+def scan_fact_tasks() -> tuple[set[str], set[str]]:
+    verdict_labels = {}
     for folder in (OUT / "judge", OUT / "judge_pending"):
         for _, row in verdict_rows(folder, "verdict-*.json") or []:
             try:
                 verdict = JudgeVerdict.model_validate(row)
-                task = tasks[verdict.id]
             except Exception:
                 continue
-            labels = sorted(label for gold in task.gold for label in gold["facts"])
-            if sorted(fact.fact for fact in verdict.facts) == labels:
-                covered.add(verdict.id)
-    return covered
+            verdict_labels.setdefault(
+                verdict.id, sorted(fact.fact for fact in verdict.facts)
+            )
+    existing = set()
+    covered = set()
+    for folder in (OUT / "judge_pending", OUT / "judge"):
+        if not folder.exists():
+            continue
+        for path in sorted(folder.glob("items-*.json")):
+            for item in json.loads(path.read_text())["items"]:
+                task = JudgeTask.model_validate(item)
+                existing.add(task.id)
+                if verdict_labels.get(task.id) == fact_labels(task):
+                    covered.add(task.id)
+    return existing, covered
+
+
+def covered_fact_tasks() -> set[str]:
+    return scan_fact_tasks()[1]
 
 
 def fact_reuse_index() -> dict[str, dict]:
@@ -170,6 +186,85 @@ def adapt_verdict(task: JudgeTask, found: dict) -> JudgeVerdict:
     return verdict
 
 
+def saved_task(saved: SavedRetrieval, claims: dict[str, list[list[str]]]) -> JudgeTask:
+    facts = claims[saved.record_id]
+    gold = [
+        {
+            "sentence": sentence,
+            "facts": {f"{s}.{f}": fact for f, fact in enumerate(facts[s])},
+        }
+        for s, sentence in enumerate(saved.supporting_sentences)
+    ]
+    items = fact_answer_items(saved)
+    task_id = _hash(saved.record_id, json.dumps(gold), *items)
+    return JudgeTask(id=task_id, gold=gold, items=items)
+
+
+def saved_rows_with_offsets(path: Path):
+    with path.open("rb") as handle:
+        while True:
+            offset = handle.tell()
+            line = handle.readline()
+            if not line:
+                return
+            if line.strip():
+                yield offset, line
+
+
+def write_fact_batch(folder: Path, number: int, batch: list[JudgeTask]) -> None:
+    name = f"items-{number:03d}"
+    (folder / f"{name}.json").write_text(
+        json.dumps(
+            {
+                "prompt_version": PROMPT_VERSION,
+                "guide": JUDGE_GUIDE,
+                "items": [task.model_dump() for task in batch],
+            },
+            ensure_ascii=False,
+            indent=1,
+        )
+    )
+    (folder / f"{name}.md").write_text(
+        f"Prompt version {PROMPT_VERSION}\n\n{JUDGE_GUIDE}\n\n"
+        f"This file has {len(batch)} items.\n\n"
+        + "\n".join(render_task(task) for task in batch)
+    )
+
+
+class FactBatchWriter:
+    def __init__(self, folder: Path, first: int, max_chars: int):
+        self.folder = folder
+        self.number = first
+        self.max_chars = max_chars
+        self.batch = []
+        self.used = 0
+        self.count = 0
+
+    def add(self, task: JudgeTask) -> None:
+        size = sum(len(text) for text in task.items)
+        if self.batch and self.used + size > self.max_chars:
+            self.flush()
+        self.batch.append(task)
+        self.used += size
+
+    def flush(self) -> None:
+        if not self.batch:
+            return
+        write_fact_batch(self.folder, self.number, self.batch)
+        self.count += len(self.batch)
+        self.number += 1
+        self.batch = []
+        self.used = 0
+
+    def close(self) -> int:
+        self.flush()
+        return self.count
+
+
+def first_item_number(folder: Path) -> int:
+    return 1 + max((int(p.stem.split("-")[1]) for p in folder.glob("items-*.json")), default=-1)
+
+
 def export_facts(run_dirs: list[Path]) -> None:
     claims = load_all_claims()
     central_folder = OUT / "judge"
@@ -180,44 +275,8 @@ def export_facts(run_dirs: list[Path]) -> None:
     old_links = links_path.read_text().splitlines() if links_path.exists() else []
     linked_rows = [json.loads(line) for line in old_links if line.strip()]
     linked = {(row["run"], row["record_id"]) for row in linked_rows}
-    existing = {**read_tasks(pending_folder), **read_central_tasks()}
-    missing_linked_tasks = {row["task"] for row in linked_rows} - set(existing)
-    tasks: dict[str, JudgeTask] = {}
-    links = []
-    for run_dir in run_dirs:
-        for saved in load_run(run_dir):
-            key = (relpath(run_dir), saved.record_id)
-            if not saved.supporting_sentences:
-                continue
-            facts = claims[saved.record_id]
-            gold = [
-                {
-                    "sentence": sentence,
-                    "facts": {f"{s}.{f}": fact for f, fact in enumerate(facts[s])},
-                }
-                for s, sentence in enumerate(saved.supporting_sentences)
-            ]
-            items = fact_answer_items(saved)
-            task_id = _hash(saved.record_id, json.dumps(gold), *items)
-            already_linked = key in linked
-            if already_linked and task_id not in missing_linked_tasks:
-                continue
-            if task_id not in existing:
-                tasks.setdefault(task_id, JudgeTask(id=task_id, gold=gold, items=items))
-            if not already_linked:
-                links.append(
-                    {
-                        "run": relpath(run_dir),
-                        "method": saved.method,
-                        "record_id": saved.record_id,
-                        "question_type": saved.question_type,
-                        "task": task_id,
-                    }
-                )
-    new_tasks = list(tasks.values())
-
-    covered = covered_fact_tasks()
-    already_pending = read_pending_tasks()
+    existing, covered = scan_fact_tasks()
+    missing_linked_tasks = {row["task"] for row in linked_rows} - existing
     reuse_index = fact_reuse_index()
     reused_path = central_folder / "verdict-reused.json"
     reused = []
@@ -228,33 +287,85 @@ def export_facts(run_dirs: list[Path]) -> None:
             seen_reused.add(row["id"])
     provenance_path = central_folder / "reuse-provenance.json"
     provenance = json.loads(provenance_path.read_text()) if provenance_path.exists() else {}
-    pending: list[JudgeTask] = []
-    reused_tasks: list[JudgeTask] = []
+
+    links = []
+    pending_descriptors = []
+    reused_descriptors = []
+    handled = set(existing)
+    new_count = 0
     reused_new = 0
-    for task in new_tasks:
-        task_id = task.id
-        if task_id in covered or task_id in seen_reused or task_id in already_pending:
+    for run_dir in run_dirs:
+        retrieval_path = run_dir / "retrieval.jsonl"
+        if not retrieval_path.exists():
             continue
-        found = reuse_index.get(signature(task))
-        if found:
-            verdict = adapt_verdict(task, found)
-            reused.append(verdict.model_dump())
-            seen_reused.add(task_id)
-            provenance[task_id] = found["source"]
-            reused_tasks.append(task)
-            reused_new += 1
-        else:
-            pending.append(task)
+        for offset, line in saved_rows_with_offsets(retrieval_path):
+            saved = SavedRetrieval.model_validate_json(line)
+            key = (relpath(run_dir), saved.record_id)
+            if not saved.supporting_sentences:
+                continue
+            task = saved_task(saved, claims)
+            already_linked = key in linked
+            if already_linked and task.id not in missing_linked_tasks:
+                continue
+            if not already_linked:
+                links.append(
+                    {
+                        "run": relpath(run_dir),
+                        "method": saved.method,
+                        "record_id": saved.record_id,
+                        "question_type": saved.question_type,
+                        "task": task.id,
+                    }
+                )
+            if task.id in handled:
+                continue
+            handled.add(task.id)
+            new_count += 1
+            descriptor = {
+                "path": retrieval_path,
+                "offset": offset,
+                "signature": signature(task),
+            }
+            found = reuse_index.get(descriptor["signature"])
+            if task.id in covered or task.id in seen_reused:
+                continue
+            if found:
+                verdict = adapt_verdict(task, found)
+                reused.append(verdict.model_dump())
+                seen_reused.add(task.id)
+                provenance[task.id] = found["source"]
+                reused_descriptors.append(descriptor)
+                reused_new += 1
+            else:
+                pending_descriptors.append(descriptor)
+
+    handles = {}
+
+    def rebuild(descriptor: dict) -> JudgeTask:
+        path = descriptor["path"]
+        if path not in handles:
+            handles[path] = path.open("rb")
+        handle = handles[path]
+        handle.seek(descriptor["offset"])
+        saved = SavedRetrieval.model_validate_json(handle.readline())
+        return saved_task(saved, claims)
+
+    random.Random(20261113).shuffle(reused_descriptors)
+    reused_writer = FactBatchWriter(central_folder, first_item_number(central_folder), 60000)
+    for descriptor in reused_descriptors:
+        reused_writer.add(rebuild(descriptor))
+    reused_written = reused_writer.close()
+
+    random.Random(20261113).shuffle(pending_descriptors)
+    pending_writer = FactBatchWriter(pending_folder, first_item_number(pending_folder), 60000)
+    for descriptor in pending_descriptors:
+        pending_writer.add(rebuild(descriptor))
+    pending_written = pending_writer.close()
+    for handle in handles.values():
+        handle.close()
+
     reused_path.write_text(json.dumps(reused, indent=1))
     provenance_path.write_text(json.dumps(provenance, indent=1))
-    random.Random(20261113).shuffle(reused_tasks)
-    first_reused = 1 + max((int(p.stem.split("-")[1]) for p in central_folder.glob("items-*.json")), default=-1)
-    _write_judge_batches(central_folder, reused_tasks, 60000, first_reused)
-    random.Random(20261113).shuffle(pending)
-    first_pending = 1 + max(
-        (int(p.stem.split("-")[1]) for p in pending_folder.glob("items-*.json")), default=-1
-    )
-    _write_judge_batches(pending_folder, pending, 60000, first_pending)
     links_path.write_text(
         "".join(line + "\n" for line in old_links)
         + "".join(json.dumps(link) + "\n" for link in links)
@@ -263,9 +374,10 @@ def export_facts(run_dirs: list[Path]) -> None:
         json.dumps(
             {
                 "links_added": len(links),
-                "new_tasks": len(new_tasks),
+                "new_tasks": new_count,
                 "reused_new": reused_new,
-                "pending_exported": len(pending),
+                "pending_exported": pending_written,
+                "reused_items_written": reused_written,
                 "covered_before": len(covered),
             },
             indent=1,
@@ -311,23 +423,23 @@ def export_answers(run_dirs: list[Path]) -> None:
         path = run_dir / "results.jsonl"
         if not path.exists():
             continue
-        for line in path.read_text().splitlines():
-            if not line.strip():
-                continue
-            result = _Result.model_validate_json(line)
-            key = answer_key(result.question, result.answer)
-            if not needs_answer_judge(result) or key in verdicts or key in exported or key in seen:
-                continue
-            seen.add(key)
-            items.append(
-                {
-                    "id": key,
-                    "kind": "answer",
-                    "question": result.question,
-                    "gold_answers": result.expected_answers,
-                    "model_answer": result.answer,
-                }
-            )
+        with path.open() as handle:
+            lines = (line for line in handle if line.strip())
+            for line in lines:
+                result = _Result.model_validate_json(line)
+                key = answer_key(result.question, result.answer)
+                if not needs_answer_judge(result) or key in verdicts or key in exported or key in seen:
+                    continue
+                seen.add(key)
+                items.append(
+                    {
+                        "id": key,
+                        "kind": "answer",
+                        "question": result.question,
+                        "gold_answers": result.expected_answers,
+                        "model_answer": result.answer,
+                    }
+                )
     random.Random(20261113).shuffle(items)
     first = 1 + max(
         (int(p.stem.rsplit("-", 1)[1]) for p in folder.glob("items-answers-*.json")),
