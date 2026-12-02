@@ -152,6 +152,12 @@ def quarantine(stage: str, number: int, attempt: int) -> None:
     path.rename(target)
 
 
+def prepare_verdict_file(stage: str, number: int) -> None:
+    path = verdict_path(stage, number)
+    if not path.exists():
+        path.write_text("[]")
+
+
 def run_one(stage: str, number: int, attempt: int) -> tuple[bool, str]:
     outdir = JUDGE / stage / "logs"
     outdir.mkdir(exist_ok=True)
@@ -178,6 +184,7 @@ def run_one(stage: str, number: int, attempt: int) -> tuple[bool, str]:
         "--no-session-persistence",
         prompt_for(stage, number),
     ]
+    prepare_verdict_file(stage, number)
     try:
         finished = subprocess.run(
             command,
@@ -290,8 +297,8 @@ def main() -> None:
     parser.add_argument("--only", help="comma-separated three-digit file numbers")
     args = parser.parse_args()
     only = {int(part) for part in args.only.split(",")} if args.only else None
-    if args.workers < 1 or args.workers > 6:
-        raise SystemExit("workers must be 1-6")
+    if args.workers < 1 or args.workers > 16:
+        raise SystemExit("workers must be 1-16")
     ok = run_stage(args.stage, args.workers, only)
     print(("done" if ok else "failed"), args.stage, counts, "last error:", last_error)
     sys.exit(0 if ok else 1)
