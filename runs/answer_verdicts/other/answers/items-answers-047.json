@@ -1,0 +1,565 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "1a9698dbe488fbd2",
+   "kind": "answer",
+   "question": "Who won the Indy car race in the largest city and capitol of the state where the Changes Two performer is from?",
+   "gold_answers": [
+    "Mario Andretti"
+   ],
+   "model_answer": "Will Power"
+  },
+  {
+   "id": "237786f18cc3970b",
+   "kind": "answer",
+   "question": "Who won the Indy car race in the largest populated city in the state where the Oh Yeah performer is from?",
+   "gold_answers": [
+    "Mario Andretti"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "f7a807353eb15f6b",
+   "kind": "answer",
+   "question": "Who was born first, Andy Warhol or Alexander Butler?",
+   "gold_answers": [
+    "Alexander Butler"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "ced1e13ae4085103",
+   "kind": "answer",
+   "question": "Which iPod generation introduced compatibility with the industry standard connection that was first widely used at version 1.1?",
+   "gold_answers": [
+    "third generation"
+   ],
+   "model_answer": "Third-generation iPod"
+  },
+  {
+   "id": "75426a49928c432b",
+   "kind": "answer",
+   "question": "What year did the Governor of the city where the basilica named after the same saint as the one that Mantua Cathedral is dedicated to die?",
+   "gold_answers": [
+    "1952"
+   ],
+   "model_answer": "1952"
+  },
+  {
+   "id": "fb8434c15f55ea9f",
+   "kind": "answer",
+   "question": "What is the record label of the co-writer and recording artist of Permission to Fly?",
+   "gold_answers": [
+    "Hollywood Records"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "f9998862c1f99651",
+   "kind": "answer",
+   "question": "Where is the country with ISO code ISO 3166-2:CV located?",
+   "gold_answers": [
+    "central Atlantic Ocean",
+    "Atlantic Ocean",
+    "Atlantic"
+   ],
+   "model_answer": "In the central Atlantic Ocean, off Northwest Africa\n"
+  },
+  {
+   "id": "9fd01c87d3d158f9",
+   "kind": "answer",
+   "question": "Which writer won the Nobel Prize, William H. Gass or Naguib Mahfouz?",
+   "gold_answers": [
+    "Naguib Mahfouz"
+   ],
+   "model_answer": "Naguib Mahfouz"
+  },
+  {
+   "id": "fb91261156fb26d1",
+   "kind": "answer",
+   "question": "What does the name of the organization the Haiti national football team belongs to stand for?",
+   "gold_answers": [
+    "International Federation of Association Football",
+    "FIFA"
+   ],
+   "model_answer": "Fédération Internationale de Football Association"
+  },
+  {
+   "id": "7e3a7de042a52c4e",
+   "kind": "answer",
+   "question": "The organization that Nicolae Titulescu served two terms as president was founded on what date?",
+   "gold_answers": [
+    "10 January 1920"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "1f4462d9a89f0ae5",
+   "kind": "answer",
+   "question": "When did the party that holds the majority in the House of Representatives take control of the branch that gives regulators discretion to prohibit proprietary trades?",
+   "gold_answers": [
+    "January 2015"
+   ],
+   "model_answer": "January 2011"
+  },
+  {
+   "id": "826f312f5942de2a",
+   "kind": "answer",
+   "question": "when did they replace lead with graphite in pencils",
+   "gold_answers": [
+    "never contained the element lead"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "a2aa8718b9721696",
+   "kind": "answer",
+   "question": "who is the president of usa right now",
+   "gold_answers": [
+    "Donald Trump"
+   ],
+   "model_answer": "Donald Trump"
+  },
+  {
+   "id": "7130722952af8477",
+   "kind": "answer",
+   "question": "Besides areas of the country gaining control of Florida after the conflict Charles Edmund Nugent participated in, what other differences exist between where Simon Sabiani died and Real Madrid?",
+   "gold_answers": [
+    "two cities"
+   ],
+   "model_answer": "Barcelona is in Catalonia; Real Madrid represents Castile."
+  },
+  {
+   "id": "51f391e0d97dba7c",
+   "kind": "answer",
+   "question": "When did the team that won the AL East in 2017 last play in the series of games that the MLB MVP award is given after?",
+   "gold_answers": [
+    "the 2009 season"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "c2618cfa9d27bdcf",
+   "kind": "answer",
+   "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and Nahe mine's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "67aa2e966647d686",
+   "kind": "answer",
+   "question": "What is the record label of the Thrill of a Lifetime performer?",
+   "gold_answers": [
+    "New Renaissance Records"
+   ],
+   "model_answer": "Capitol Records"
+  },
+  {
+   "id": "302460f7474b936b",
+   "kind": "answer",
+   "question": "What does the name of the organization the Haiti national football team belongs to stand for?",
+   "gold_answers": [
+    "International Federation of Association Football",
+    "FIFA"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "5f14e08ae85aff9b",
+   "kind": "answer",
+   "question": "Which writer was ordained to priesthood, W. Somerset Maugham or Thomas Merton?",
+   "gold_answers": [
+    "Thomas Merton"
+   ],
+   "model_answer": "Thomas Merton"
+  },
+  {
+   "id": "5680d23948254dd6",
+   "kind": "answer",
+   "question": "Who burned down the city where Dunn Dunn's artist died in the war after which black people declined living in NYC?",
+   "gold_answers": [
+    "Confederate Gen. John Bell Hood"
+   ],
+   "model_answer": "General William Sherman"
+  },
+  {
+   "id": "7a126b982f2ee53d",
+   "kind": "answer",
+   "question": "Where do Greyhound buses leave from in the city where the creator of Scene in the Northwest: Portrait of John Henry Lefroy lived when he died?",
+   "gold_answers": [
+    "Toronto Coach Terminal"
+   ],
+   "model_answer": "Toronto Coach Terminal, 610 Bay Street"
+  },
+  {
+   "id": "7c6b7aba879cb27e",
+   "kind": "answer",
+   "question": "When was the region that lies to the north of the country where Sar-El is located and the Persian Gulf established?",
+   "gold_answers": [
+    "1932"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "826d15b318025ab6",
+   "kind": "answer",
+   "question": "what is the short story the gift of the magi about",
+   "gold_answers": [
+    "a young husband and wife and how they deal with the challenge of buying secret Christmas gifts for each other with very little money"
+   ],
+   "model_answer": "A poor couple sells their most treasured possessions to buy each other Christmas gifts, revealing the depth of their love."
+  },
+  {
+   "id": "03f13adbafeacbe8",
+   "kind": "answer",
+   "question": "What month did the Tripartite discussions begin between Britain, France, and the country where, despite being headquartered in the nation called the nobilities commonwealth, the top-ranking Warsaw Pact operatives originated?",
+   "gold_answers": [
+    "mid-June"
+   ],
+   "model_answer": "June"
+  },
+  {
+   "id": "3c3091e90e40482a",
+   "kind": "answer",
+   "question": "Where is the mission for the bank that began to increase their coverage of weaker debts found?",
+   "gold_answers": [
+    "Article 2 of the Statute of the ECB"
+   ],
+   "model_answer": "European Central Bank section"
+  },
+  {
+   "id": "f340b1aaca2af89a",
+   "kind": "answer",
+   "question": "how many credits for a bachelor's degree in science",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "961d0cd643a6363c",
+   "kind": "answer",
+   "question": "What was the old show that was named after a character that Walt Disney created in 1928 called?",
+   "gold_answers": [
+    "The Mickey Mouse Club"
+   ],
+   "model_answer": "The Mickey Mouse Club"
+  },
+  {
+   "id": "f864a8d48850dc34",
+   "kind": "answer",
+   "question": "Which county shares a border with the county where the most populous city in the state where Redan High School is located?",
+   "gold_answers": [
+    "Presque Isle County"
+   ],
+   "model_answer": "DeKalb County"
+  },
+  {
+   "id": "4ebe953570c73a6d",
+   "kind": "answer",
+   "question": "What does the name of the organization the Haiti national football team belongs to stand for?",
+   "gold_answers": [
+    "International Federation of Association Football",
+    "FIFA"
+   ],
+   "model_answer": "Confederation of North, Central American and Caribbean Association Football (CONCACAF)"
+  },
+  {
+   "id": "d5eaaa8068a60af7",
+   "kind": "answer",
+   "question": "Who has more national championships, the university where Fort Hill is, or the university in the state where Edwards won the primary, along with winning in the state containing WDXQ?",
+   "gold_answers": [
+    "University of South Carolina",
+    "USC",
+    "SC"
+   ],
+   "model_answer": "Clemson University"
+  },
+  {
+   "id": "74d886eef59a2ebc",
+   "kind": "answer",
+   "question": "When did the company that built VTEC, the owner of Scion, and Nissan open US Assembly plants?",
+   "gold_answers": [
+    "1981"
+   ],
+   "model_answer": "Early 1980s"
+  },
+  {
+   "id": "4c3dc03608c29a4f",
+   "kind": "answer",
+   "question": "What other county does the county where Imperial is located share a border with?",
+   "gold_answers": [
+    "Crockett County"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "0886b25a4de858b7",
+   "kind": "answer",
+   "question": "what is the current mac os operating system",
+   "gold_answers": [
+    "10.13.4",
+    "macOS High Sierra, which was publicly released in September 2017",
+    "macOS High Sierra"
+   ],
+   "model_answer": "macOS High Sierra"
+  },
+  {
+   "id": "22ec39a89dcfeb31",
+   "kind": "answer",
+   "question": "When did the majority party in the House of Representatives gain control of the body which determines rules of the US House and US Senate?",
+   "gold_answers": [
+    "January 2015"
+   ],
+   "model_answer": "2010 midterm elections"
+  },
+  {
+   "id": "7216a118f3d0cb76",
+   "kind": "answer",
+   "question": "Could you read both Bicycling and National Review",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes."
+  },
+  {
+   "id": "f3a81aac677faa73",
+   "kind": "answer",
+   "question": "what was the relationship between japan’s emperors and military leaders",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Military leaders reported directly to the emperor, bypassing civilian oversight."
+  },
+  {
+   "id": "5e81168e065ed89f",
+   "kind": "answer",
+   "question": "Which region of Austria means 'Estate of the Salt Chamber' and covers the village of Obertraun, a popular destination for skiing and snowboarding in the winter?",
+   "gold_answers": [
+    "Salzkammergut"
+   ],
+   "model_answer": "Salzkammergut"
+  },
+  {
+   "id": "5c3ec6b85cd9300e",
+   "kind": "answer",
+   "question": "did anyone die from ebola in the us",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes—Thomas Eric Duncan and Martin Salia died in the U.S. from Ebola."
+  },
+  {
+   "id": "ecf680b433c488e0",
+   "kind": "answer",
+   "question": "When did the maker of the Acura Legend, the employer of Katsuaki Watanabe, and Nissan open US assembly plants?",
+   "gold_answers": [
+    "1981"
+   ],
+   "model_answer": "By the early 1980s"
+  },
+  {
+   "id": "dd8a23d69d26dc6f",
+   "kind": "answer",
+   "question": "For what major conflict is the country on the natural boundary between the country that hosted the tournament and the country where A Don is from known?",
+   "gold_answers": [
+    "one of the world's longest-running ongoing civil wars."
+   ],
+   "model_answer": "Vietnam War"
+  },
+  {
+   "id": "6a3b9ec90210cbf6",
+   "kind": "answer",
+   "question": "Who owns the rehabilitation center at the place where Hank Moonjean died?",
+   "gold_answers": [
+    "Jack Michel"
+   ],
+   "model_answer": "Jack Michel"
+  },
+  {
+   "id": "cbb70a03f4085472",
+   "kind": "answer",
+   "question": "Who led the muslim forces to retake the proposed embassy destination?",
+   "gold_answers": [
+    "Abu Ubaidah"
+   ],
+   "model_answer": "Abu Ubaidah\n\n"
+  },
+  {
+   "id": "544e93939771051d",
+   "kind": "answer",
+   "question": "When did the majority party in the body which determines the rules of the US House and US Senate gain control of the House?",
+   "gold_answers": [
+    "the 2010 election"
+   ],
+   "model_answer": "2010 elections, taking control in January 2011."
+  },
+  {
+   "id": "92890b0bb1a5c07f",
+   "kind": "answer",
+   "question": "who sings the song you'll never find another love like mine",
+   "gold_answers": [
+    "Lou Rawls"
+   ],
+   "model_answer": "Lou Rawls"
+  },
+  {
+   "id": "72446ceff3b54450",
+   "kind": "answer",
+   "question": "How many times did plague occur in the birth city of the composer of La fida ninfa?",
+   "gold_answers": [
+    "22"
+   ],
+   "model_answer": "22 times"
+  },
+  {
+   "id": "76037651f80a392a",
+   "kind": "answer",
+   "question": "When was the region immediately north of the region of the country in Strangers No More and the Persian Gulf established?",
+   "gold_answers": [
+    "1932"
+   ],
+   "model_answer": "2 August 1990 – 28 February 1991"
+  },
+  {
+   "id": "874ba391d91e755a",
+   "kind": "answer",
+   "question": "When did the people who first imported slaves to New York, come to the country where Lord of the Rings was filmed?",
+   "gold_answers": [
+    "13 December 1642"
+   ],
+   "model_answer": "1642"
+  },
+  {
+   "id": "cad67f8a516cc2c8",
+   "kind": "answer",
+   "question": "What is the name of the castle in the city where the creator of Scene in the Northwest: Portrait of John Henry Lefroy died?",
+   "gold_answers": [
+    "Casa Loma"
+   ],
+   "model_answer": "Casa Loma"
+  },
+  {
+   "id": "dc69a6c9a159375b",
+   "kind": "answer",
+   "question": "where is the dead sea located in jordan",
+   "gold_answers": [
+    "The Dead Sea ( Hebrew : יָם הַמֶּלַח ‬ Yam ha - Melah lit . Sea of Salt ; Arabic : البحر الميت ‎ Al - Bahr al - Mayyit ) is a salt lake bordered by Jordan to the east and Israel and Palestine to the west . Its surface and shores are 430.5 metres ( 1,412 ft ) below sea level , Earth 's lowest elevation on land . The Dead Sea is 304 m ( 997 ft ) deep , the deepest hypersaline lake in the world . With a salinity of 342 g / kg , or 34.2 % , ( in 2011 ) , it is 9.6 times as salty as the ocean and one of the world 's saltiest bodies of water . This salinity makes for a harsh environment in which plants and animals can not flourish , hence its name . The Dead Sea is 50 kilometres ( 31 mi ) long and 15 kilometres ( 9 mi ) wide at its widest point . It lies in the Jordan Rift Valley , and its main tributary is the Jordan River ."
+   ],
+   "model_answer": "On Jordan’s western border, in the Jordan Rift Valley."
+  },
+  {
+   "id": "360d60323844ab4d",
+   "kind": "answer",
+   "question": "What city is the star of 'Three Strangers in Rome' from?",
+   "gold_answers": [
+    "La Goulette",
+    "Tunis",
+    "Rome",
+    "Roma"
+   ],
+   "model_answer": "Tunis, Tunisia"
+  },
+  {
+   "id": "e3f6ee18beee2c0c",
+   "kind": "answer",
+   "question": "What river does the system containing Umchabezi River serve as the mouth of?",
+   "gold_answers": [
+    "Limpopo River",
+    "Limpopo"
+   ],
+   "model_answer": "Limpopo River"
+  },
+  {
+   "id": "d14d6d44ce6d57ed",
+   "kind": "answer",
+   "question": "Who was born first, Andy Warhol or Alexander Butler?",
+   "gold_answers": [
+    "Alexander Butler"
+   ],
+   "model_answer": "Alexander Butler"
+  },
+  {
+   "id": "ad6d438b37244f53",
+   "kind": "answer",
+   "question": "i hope that you don't fall in love with me",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "c94ef046b7c83aba",
+   "kind": "answer",
+   "question": "The queen of england in 1890 is portrayed on the network that broadcast The Pacific Century by whom?",
+   "gold_answers": [
+    "Jenna - Louise Coleman",
+    "Jenna Coleman"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "d219aaaee1568cc0",
+   "kind": "answer",
+   "question": "What is in both the Lithocarpus and Duranta species?",
+   "gold_answers": [
+    "trees"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "14a1e3a79f30ca43",
+   "kind": "answer",
+   "question": "how has australia been influenced by other cultures",
+   "gold_answers": [
+    "The culture of Australia is a Western culture , derived primarily from Britain but also influenced by the unique geography of Australia , the diverse input of Aboriginal , Torres Strait Islander and other Australian people . The British colonization of Australia began in 1788 , and waves of multi-ethnic migration followed . Evidence of a significant Anglo - Celtic heritage includes the predominance of the English language , the existence of a democratic system of government drawing upon the British traditions of Westminster Government , Parliamentarianism and constitutional monarchy , American constitutionalist and federalist traditions , Christianity as the dominant religion , and the popularity of sports originating in ( or influenced by ) the British Isles . Australian culture has diverged significantly since British settlement ."
+   ],
+   "model_answer": "Through Indigenous traditions, British heritage, and waves of multicultural immigration that have shaped Australian life, arts, food, and customs."
+  },
+  {
+   "id": "6040c69ba22f4237",
+   "kind": "answer",
+   "question": "What is the maximum load drawn by the device that was designed to standardize connection of computer peripherals?",
+   "gold_answers": [
+    "five unit loads"
+   ],
+   "model_answer": "900 mA (USB 3.0)"
+  },
+  {
+   "id": "5a42eabbc5ccd3ae",
+   "kind": "answer",
+   "question": "What dissolved the privileges of the empire using Pan-Slavism as a political tool, the kingdom acquiring some Thuringian territory or Habsburg Monarchy?",
+   "gold_answers": [
+    "March Constitution of Poland",
+    "PL",
+    "POL",
+    "Poland"
+   ],
+   "model_answer": "Russian Empire"
+  },
+  {
+   "id": "1c2d662ef4b219c8",
+   "kind": "answer",
+   "question": "what is the use of adobe flash cs3 professional",
+   "gold_answers": [
+    "supported modern programming practices and enabled business applications to be developed with Flash"
+   ],
+   "model_answer": "Developing business applications and interactive Flash content using ActionScript 3.0."
+  },
+  {
+   "id": "2b649c0e0066b411",
+   "kind": "answer",
+   "question": "who wrote song what a friend we have in jesus",
+   "gold_answers": [
+    "Joseph M. Scriven",
+    "Charles Crozat Converse",
+    "William Bolcom"
+   ],
+   "model_answer": "Joseph M. Scriven"
+  }
+ ],
+ "evidence": []
+}

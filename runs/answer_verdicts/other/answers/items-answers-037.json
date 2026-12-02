@@ -1,0 +1,593 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "d015a88edf0b239b",
+   "kind": "answer",
+   "question": "How many times did plague occur in the birthplace of La Silvia's composer?",
+   "gold_answers": [
+    "22"
+   ],
+   "model_answer": "22 times"
+  },
+  {
+   "id": "d8de05848490ff7e",
+   "kind": "answer",
+   "question": "did anyone die from ebola in the us",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, Thomas Eric Duncan and Dr. Martin Salia."
+  },
+  {
+   "id": "73d612a447d507f3",
+   "kind": "answer",
+   "question": "Corn Ranch is a spaceport where test flights are carried out by a company headquartered in what state?",
+   "gold_answers": [
+    "Washington"
+   ],
+   "model_answer": "Washington"
+  },
+  {
+   "id": "b98f0d55c6f941ab",
+   "kind": "answer",
+   "question": "Between Frederick King Keller and Ian Schneider, which filmmaker had more diverse job experiences?",
+   "gold_answers": [
+    "Frederick King Keller"
+   ],
+   "model_answer": "Frederick King Keller"
+  },
+  {
+   "id": "b2b6264464bb40d8",
+   "kind": "answer",
+   "question": "By approximately what percentage did the Black Death reduce the population of the region that the Soviet Union feared invasion from?",
+   "gold_answers": [
+    "30% to 65%"
+   ],
+   "model_answer": "Approximately 30–60%"
+  },
+  {
+   "id": "c63319b385adfc2c",
+   "kind": "answer",
+   "question": "Where was the founder of the National Women's Party born?",
+   "gold_answers": [
+    "Mount Laurel Township"
+   ],
+   "model_answer": "Paulsdale, Mount Laurel Township, New Jersey\n"
+  },
+  {
+   "id": "7bfe1e6e8294131e",
+   "kind": "answer",
+   "question": "The first edition of the Dungeons & Dragons Basic Set was written by a professor at what university?",
+   "gold_answers": [
+    "University of Southern California"
+   ],
+   "model_answer": "University of Southern California"
+  },
+  {
+   "id": "99efa8989dcba78e",
+   "kind": "answer",
+   "question": "who won the oscar for best picture in 1976",
+   "gold_answers": [
+    "Rocky"
+   ],
+   "model_answer": "Rocky"
+  },
+  {
+   "id": "ee126268a242f82a",
+   "kind": "answer",
+   "question": "Who was second pick in the 1999 draft of the league that has a competition where they give out the MLB MVP award after it?",
+   "gold_answers": [
+    "Josh Beckett"
+   ],
+   "model_answer": "Josh Beckett"
+  },
+  {
+   "id": "fa5aa8d9d2c8f9b3",
+   "kind": "answer",
+   "question": "When did the party that holds the majority in the House of Representatives take control of the branch that gives regulators discretion to prohibit proprietary trades?",
+   "gold_answers": [
+    "January 2015"
+   ],
+   "model_answer": "January 2015"
+  },
+  {
+   "id": "f8d3ed9cb82f9d80",
+   "kind": "answer",
+   "question": "How many games do team in the league where Barcelona won titles in 1948 and 1949 play?",
+   "gold_answers": [
+    "38"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "556baab63d9c56f0",
+   "kind": "answer",
+   "question": "youtube phil collins don't lose my number",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Phil Collins — “Don’t Lose My Number” (Official Music Video) on YouTube"
+  },
+  {
+   "id": "d1038da712470080",
+   "kind": "answer",
+   "question": "Is Edison Sault Power Canal somehow linked with or used with the Cayuga–Seneca Canal?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No, no connection is mentioned."
+  },
+  {
+   "id": "24b5a638e2ee9dee",
+   "kind": "answer",
+   "question": "When did the team that won the AL East in 2017 last play in the event after which the MLB MVP is awarded?",
+   "gold_answers": [
+    "the 2009 season"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "8da0045a05184fd5",
+   "kind": "answer",
+   "question": "in what part of the digestive tube do you expect the initial digestion of starch",
+   "gold_answers": [
+    "the mouth",
+    "the minor salivary glands"
+   ],
+   "model_answer": "Mouth"
+  },
+  {
+   "id": "c263657d83fe8e97",
+   "kind": "answer",
+   "question": "What is the average yearly income for a person of the same nationality as the creator of MacGruder and Loud?",
+   "gold_answers": [
+    "$72,641"
+   ],
+   "model_answer": "$59,039 a year"
+  },
+  {
+   "id": "9399b2b27269d848",
+   "kind": "answer",
+   "question": "How many times did the plague occur in the city where Flora's painter died?",
+   "gold_answers": [
+    "22"
+   ],
+   "model_answer": "22 times"
+  },
+  {
+   "id": "289d987b46953b19",
+   "kind": "answer",
+   "question": "What is the meaning in the Arabic Dictionary of the word for the majority religion in the area of British India that became India when Bedari's country was created?",
+   "gold_answers": [
+    "the country of India",
+    "IND",
+    "IN",
+    "India",
+    "in",
+    "Republic of India",
+    "Hindustan"
+   ],
+   "model_answer": "India (Al-Hind)"
+  },
+  {
+   "id": "f39ca6a70cdc0c25",
+   "kind": "answer",
+   "question": "What actress plays the first reigning monarch from Britain to set foot in Spain on the network that aired The Dinosaurs?",
+   "gold_answers": [
+    "Jenna - Louise Coleman",
+    "Jenna Coleman"
+   ],
+   "model_answer": "Jenna Coleman"
+  },
+  {
+   "id": "a0cbe1778e1d160d",
+   "kind": "answer",
+   "question": "How many times did plague occur in the place where the creator of The Worship of Venus died?",
+   "gold_answers": [
+    "22"
+   ],
+   "model_answer": "22 times"
+  },
+  {
+   "id": "e577ca1d5c37fa22",
+   "kind": "answer",
+   "question": "who sings the theme song for the tv show cops",
+   "gold_answers": [
+    "Inner Circle",
+    "the Jamaican reggae band Inner Circle",
+    "Jamaican reggae band Inner Circle"
+   ],
+   "model_answer": "Inner Circle"
+  },
+  {
+   "id": "f6df13df942eaafe",
+   "kind": "answer",
+   "question": "where does kylo ren's name come from",
+   "gold_answers": [
+    "the character, \"came to the name Kylo Ren when he joined a group called the Knights of Ren.\""
+   ],
+   "model_answer": "He took the name Kylo Ren after joining the Knights of Ren."
+  },
+  {
+   "id": "e3a64ea9426a9aa2",
+   "kind": "answer",
+   "question": "Whose sister played Susie in miracle on 34th street?",
+   "gold_answers": [
+    "Lana Wood"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "7dfbb251183f8943",
+   "kind": "answer",
+   "question": "Who was known by his stage name Aladin and helped organizations improve their performance as a consultant?",
+   "gold_answers": [
+    "Eenasul Fateh"
+   ],
+   "model_answer": "Eenasul Fateh"
+  },
+  {
+   "id": "9860ae0bcc6ec28a",
+   "kind": "answer",
+   "question": "what album is sacrifice by elton john on",
+   "gold_answers": [
+    "Sleeping with the Past",
+    "Sleeping with the Past.",
+    "the 1989 album Sleeping with the Past"
+   ],
+   "model_answer": "Sleeping with the Past"
+  },
+  {
+   "id": "943b3fa51d4b9919",
+   "kind": "answer",
+   "question": "When is the opening day of the league of the team with the most titles from the event after which they give out the MLB MVP award?",
+   "gold_answers": [
+    "Thursday, March 29"
+   ],
+   "model_answer": "The first week of April"
+  },
+  {
+   "id": "25a8c66baff7b1f0",
+   "kind": "answer",
+   "question": "Who is the president of the newly declared independent country part of the Commission of Truth and Friendship with the country that made Arisan!??",
+   "gold_answers": [
+    "Francisco Guterres"
+   ],
+   "model_answer": "José Ramos-Horta"
+  },
+  {
+   "id": "2ebd46dd5b4404e1",
+   "kind": "answer",
+   "question": "Who was Chamberlain and Colonel of the military staff of The Merrie Monarch?",
+   "gold_answers": [
+    "Colonel Charles Hastings Judd"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "876b1393343f748d",
+   "kind": "answer",
+   "question": "The People's Socialist Republic of Albania was a member of an organization which was dissolved in Country A. Who invaded the country where many expelled French Jews relocated, other than Country A?",
+   "gold_answers": [
+    "Soviet",
+    "USSR",
+    "the Soviet Union",
+    "SU",
+    "the Union of Soviet Socialist Republics",
+    "Soviet Union",
+    "Union of Soviet Socialist Republics"
+   ],
+   "model_answer": "Nazi Germany"
+  },
+  {
+   "id": "1d40ab8c6d767ce8",
+   "kind": "answer",
+   "question": "In the Arabic dictionary, what's the meaning of the word for the majority religion in the area of British India that became India when Dourkhan's country was created?",
+   "gold_answers": [
+    "the country of India",
+    "IND",
+    "IN",
+    "India",
+    "in",
+    "Republic of India"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "21d83e8e36729438",
+   "kind": "answer",
+   "question": "The vynil collectible Vinylmation are all shaped with the body of a cartoon character created by who ?",
+   "gold_answers": [
+    "Walt Disney and Ub Iwerks"
+   ],
+   "model_answer": "Walt Disney and Ub Iwerks"
+  },
+  {
+   "id": "7a5f9e353e065411",
+   "kind": "answer",
+   "question": "Out of two American colonies that had a series of skirmishes and raids between 1701 and 1765 at the disputed border, which British proprietary colony became a royal colony on the northeast coast of North America?",
+   "gold_answers": [
+    "Province of New York"
+   ],
+   "model_answer": "Province of New York"
+  },
+  {
+   "id": "633cf0a9a089c6b6",
+   "kind": "answer",
+   "question": "What county is the city that shares a border with the state capital of the state where Darlington County located in?",
+   "gold_answers": [
+    "Richland County",
+    "Richland County, South Carolina"
+   ],
+   "model_answer": "Richland County, South Carolina"
+  },
+  {
+   "id": "9c630144886fc162",
+   "kind": "answer",
+   "question": "how old is the vice president of the united states",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "1a0ce33423086731",
+   "kind": "answer",
+   "question": "Where is Amílcar Cabral International Airport?",
+   "gold_answers": [
+    "central Atlantic Ocean",
+    "Atlantic Ocean",
+    "Atlantic"
+   ],
+   "model_answer": "On Sal Island, Cabo Verde, 2 km west-southwest of Espargos."
+  },
+  {
+   "id": "4e77dd7bf58dbd8f",
+   "kind": "answer",
+   "question": "Another world leader said that Vladimir Rapoport's country was imperialist. Where did that leader announce that he would intervene in the Korean conflict?",
+   "gold_answers": [
+    "the Politburo",
+    "Politburo"
+   ],
+   "model_answer": "The Politburo"
+  },
+  {
+   "id": "432e4c3f8334df10",
+   "kind": "answer",
+   "question": "According to QS World University Rankings, where does the college that Ibrahim Shihata attended rank?",
+   "gold_answers": [
+    "551-600"
+   ],
+   "model_answer": "551–600th globally"
+  },
+  {
+   "id": "0fb0eb7a2f94345e",
+   "kind": "answer",
+   "question": "In what region of the country containing the district of A Lưới is the city that has the Zone 5 Military Museum located?",
+   "gold_answers": [
+    "South Central Coast"
+   ],
+   "model_answer": "South Central Coast"
+  },
+  {
+   "id": "4953b8afe78247ad",
+   "kind": "answer",
+   "question": "How were people from whom the new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the country between Thailand and Si Phan Don's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "74917d104d49ea31",
+   "kind": "answer",
+   "question": "Where was the author of Marcinkus born?",
+   "gold_answers": [
+    "Scranton",
+    "Scranton, Pennsylvania"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "c723370c639739f8",
+   "kind": "answer",
+   "question": "When did the party that had majorities in Congress prior to the 1954 elections, take control of the organization that determines the rules of the US house and US senate?",
+   "gold_answers": [
+    "January 2015"
+   ],
+   "model_answer": "1953"
+  },
+  {
+   "id": "8abb509f9ef660ce",
+   "kind": "answer",
+   "question": "In the top five largest urban areas in the US state in which the band performing Scars was formed, where does the city having Pathology rank?",
+   "gold_answers": [
+    "third-largest"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "0c934de9dec772be",
+   "kind": "answer",
+   "question": "Whom is the birth place of Ravil Aryapov named after?",
+   "gold_answers": [
+    "Palmiro Togliatti"
+   ],
+   "model_answer": "Palmiro Togliatti"
+  },
+  {
+   "id": "9c21e81a89322bbd",
+   "kind": "answer",
+   "question": "What date did the Governor of the city where the basilica named after the same saint as the one that Mantua Cathedral is dedicated to end?",
+   "gold_answers": [
+    "1952"
+   ],
+   "model_answer": "1952"
+  },
+  {
+   "id": "3871bb42852bd1f1",
+   "kind": "answer",
+   "question": "let my love open the door to your heart grace and frankie",
+   "gold_answers": [
+    "A cover of the song by Stacey Markus is used at the end of episode nine ( `` The Invitation '' ) of the 2015 Netflix original series Grace and Frankie , starring Jane Fonda and Lily Tomlin ."
+   ],
+   "model_answer": "Stacey Markus’s cover of “Let My Love Open the Door” plays at the end of Grace and Frankie’s ninth episode, “The Invitation.”"
+  },
+  {
+   "id": "b2dcd7e07fa7df22",
+   "kind": "answer",
+   "question": "What mountain can you see from Portland in the state where Knob Mountain is located?",
+   "gold_answers": [
+    "Tualatin Mountains"
+   ],
+   "model_answer": "Mount Hood"
+  },
+  {
+   "id": "b59788d06185ff02",
+   "kind": "answer",
+   "question": "What dissolved privileges in Poland held by the empire that used Pan-Slavism as a tool, the leader of the North German Confederation during the Franco-Prussian War, and the Habsburg Monarchy?",
+   "gold_answers": [
+    "March Constitution of Poland",
+    "PL",
+    "POL",
+    "Poland"
+   ],
+   "model_answer": "The legal privileges of the szlachta\n"
+  },
+  {
+   "id": "dbc778785241406e",
+   "kind": "answer",
+   "question": "Where do greyhound buses leave from in the city where the performer of Darlings formed?",
+   "gold_answers": [
+    "Toronto Coach Terminal"
+   ],
+   "model_answer": "Toronto Coach Terminal, 610 Bay Street"
+  },
+  {
+   "id": "24a0c40a58e2d26c",
+   "kind": "answer",
+   "question": "how do i loathe thee let me count the ways shakespeare",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "“How do I love thee? Let me count the ways”—Elizabeth Barrett Browning, not Shakespeare."
+  },
+  {
+   "id": "6f174566a5d1b83a",
+   "kind": "answer",
+   "question": "When did the explorer reach the headquarters location of the group Con-Test's record label is part of?",
+   "gold_answers": [
+    "August 3, 1769"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "dd77da28d2c7288f",
+   "kind": "answer",
+   "question": "Following the war where Memoirs of a Geisha is set, a conflict in which Germany was divided into two countries developed, between the U.S. and what nation?",
+   "gold_answers": [
+    "Union of Soviet Socialist Republics",
+    "The Soviets",
+    "Soviets",
+    "the Soviet Union",
+    "SU",
+    "the Union of Soviet Socialist Republics",
+    "Soviet Union"
+   ],
+   "model_answer": "Soviet Union"
+  },
+  {
+   "id": "38c06c64237ab528",
+   "kind": "answer",
+   "question": "Why did Roncalli leave the place where Crucifixion's creator died?",
+   "gold_answers": [
+    "for the conclave in Rome",
+    "Rome",
+    "Roma"
+   ],
+   "model_answer": "To attend the conclave to elect a new pope."
+  },
+  {
+   "id": "2d513136e4b9096f",
+   "kind": "answer",
+   "question": "When was the Palau de la Generalitat built in the city in which died the man called Martin of the region of Spain where Bijuesca is located?",
+   "gold_answers": [
+    "built in the 15th century",
+    "15th century"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "013e94b6b639eae6",
+   "kind": "answer",
+   "question": "Who was hung for assisting the attempted surrender of a defector from the American Continental Army to the British Army?",
+   "gold_answers": [
+    "John André"
+   ],
+   "model_answer": "John André"
+  },
+  {
+   "id": "215e7671da8445f0",
+   "kind": "answer",
+   "question": "In which county is the city sharing a border with the capitol of the first state to formally secede?",
+   "gold_answers": [
+    "Richland County",
+    "Richland County, South Carolina"
+   ],
+   "model_answer": "Lexington County"
+  },
+  {
+   "id": "a29b013826d136b3",
+   "kind": "answer",
+   "question": "What is the country of the border troops of the country of the literature of the country Wilfried Grobner was in?",
+   "gold_answers": [
+    "GDR",
+    "German Democratic Republic",
+    "East Germany"
+   ],
+   "model_answer": "East Germany"
+  },
+  {
+   "id": "1ea699435689f72e",
+   "kind": "answer",
+   "question": "What went down after the Soviet president visiting the country of citizenship of Yasyn Khamid while the protests were taking place departed from the Kremlin?",
+   "gold_answers": [
+    "Soviet flag",
+    "USSR",
+    "Soviet Union",
+    "SU",
+    "the Soviet Union"
+   ],
+   "model_answer": "The Soviet flag was lowered and the Russian tricolor was raised."
+  },
+  {
+   "id": "7ce451364f75daef",
+   "kind": "answer",
+   "question": "When is Celebrity Big Brother coming to the network that, along with ABC and the distributor of The Cube, is one of the the major broadcasters based in New York?",
+   "gold_answers": [
+    "February 7, 2018"
+   ],
+   "model_answer": "February 7, 2018"
+  },
+  {
+   "id": "c912c16beb66691e",
+   "kind": "answer",
+   "question": "What is the Smile performer's birthday?",
+   "gold_answers": [
+    "1 January 1986"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "4902b8124eaf0ec5",
+   "kind": "answer",
+   "question": "Are Buried Country and South of the Border both films turned into stage performances?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No. South of the Border is a documentary film; no stage adaptation is mentioned."
+  }
+ ],
+ "evidence": []
+}

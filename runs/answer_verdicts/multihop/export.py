@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT))
 
 from evals.subagent_judge import AnswerItem, JudgeItems, _Result, answer_key  # noqa: E402
 
-OUT = ROOT / "runs/multihop_answer_judge"
+OUT = ROOT / "runs/answer_verdicts/multihop"
 VERDICT_SOURCES = [
     ROOT / "runs/final500/judge/answers",
     ROOT / "runs/budget_ladder/judge/answers",

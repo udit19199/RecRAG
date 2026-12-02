@@ -1,0 +1,569 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "eb617b2e8df3b6b9",
+   "kind": "answer",
+   "question": "Who was the British general in the birthplace of the performer of Here Come the Girls?",
+   "gold_answers": [
+    "General Edward Pakenham",
+    "Edward Pakenham"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "79f7a4269ab988b8",
+   "kind": "answer",
+   "question": "What is the name of the so-called reform opera for Vienna that came before the one first performed in Vienna in the presence of Empress Maria Theresa?",
+   "gold_answers": [
+    "\"Alceste\""
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "b988fe951c2d5a78",
+   "kind": "answer",
+   "question": "describe the impact of the crisis at little rock on the american government",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "It prompted federal troops to enforce school desegregation and affirm federal authority."
+  },
+  {
+   "id": "6940c93cef1ef522",
+   "kind": "answer",
+   "question": "What is the direction of flow of the body of water by the city where Write This Down was formed?",
+   "gold_answers": [
+    "rises in northern Minnesota and meanders slowly southwards",
+    "Minnesota"
+   ],
+   "model_answer": "Southwards\n"
+  },
+  {
+   "id": "47020787e179c777",
+   "kind": "answer",
+   "question": "When does the sport which has Jim Wilson's Cleveland team as a member start the regular season?",
+   "gold_answers": [
+    "March 29, 2018"
+   ],
+   "model_answer": "During the first week of April."
+  },
+  {
+   "id": "75cfe6adec71ce26",
+   "kind": "answer",
+   "question": "What were Genesis's advantages over the platform that plays Bigfoot?",
+   "gold_answers": [
+    "built on 16-bit architectures and offered improved graphics and sound",
+    "16-bit",
+    "16-bit architecture"
+   ],
+   "model_answer": "A head start, a larger game library, and a lower price point."
+  },
+  {
+   "id": "8e400e45f3b1801a",
+   "kind": "answer",
+   "question": "What is the meaning of the word that is also a majority religion in India when the country where Banna is located was created in the Arabic dictionary?",
+   "gold_answers": [
+    "the country of India",
+    "IND",
+    "IN",
+    "India",
+    "in",
+    "Republic of India"
+   ],
+   "model_answer": "A large body of water—river or ocean."
+  },
+  {
+   "id": "1eca9e09f49a6d1e",
+   "kind": "answer",
+   "question": "pan-american highway the longest road in the world",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes—Guinness calls it the world’s longest motorable road."
+  },
+  {
+   "id": "9214605153c72b2c",
+   "kind": "answer",
+   "question": "Ronald Reagan and George H. W. Bush both held which position in office?",
+   "gold_answers": [
+    "President of the United States"
+   ],
+   "model_answer": "President of the United States"
+  },
+  {
+   "id": "38dd008b7a4c55ef",
+   "kind": "answer",
+   "question": "when is marvel's most wanted coming out",
+   "gold_answers": [
+    "In August 2015 , the series was reinvented as Most Wanted and received a pilot order from ABC . The cast was filled out in early 2016 , and production was completed by late March . The episode was co-produced by ABC Studios and Marvel Television . In May 2016 , ABC announced that it would not pick up the pilot to series , and would look to develop other series with Marvel instead ."
+   ],
+   "model_answer": "It isn’t coming out; ABC did not pick up the pilot."
+  },
+  {
+   "id": "81c9d869269261d7",
+   "kind": "answer",
+   "question": "which of the following is the federal governments biggest source of tax revenue",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "47094f52a9e4eecc",
+   "kind": "answer",
+   "question": "When did the Battle at Choo Hoey's birthplace end?",
+   "gold_answers": [
+    "15 February 1942"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "0a26302197c03b38",
+   "kind": "answer",
+   "question": "How many counties does the largest state in the region where the fictional Gilead in the Handmaid's Tale takes place have?",
+   "gold_answers": [
+    "sixteen"
+   ],
+   "model_answer": "16 counties"
+  },
+  {
+   "id": "f8ab8d9c0861b8a5",
+   "kind": "answer",
+   "question": "What was the cast member of Missing in Action's name in Walker, Texas Ranger?",
+   "gold_answers": [
+    "Cordell Walker"
+   ],
+   "model_answer": "Cordell Walker"
+  },
+  {
+   "id": "00bec2ced3520374",
+   "kind": "answer",
+   "question": "where do they grow hops in the us",
+   "gold_answers": [
+    "the Yakima (Washington) and Willamette (Oregon) valleys",
+    "western Canyon County, Idaho",
+    "the leading potato-growing states in the United States",
+    "western Canyon County, Idaho (including the communities of Parma, Wilder, Greenleaf, and Notus)",
+    "Washington",
+    "Oregon",
+    "Idaho",
+    "Yakima (Washington)",
+    "Willamette (Oregon)"
+   ],
+   "model_answer": "New York, California, Oregon, Washington, and Idaho."
+  },
+  {
+   "id": "801f3651c61982f3",
+   "kind": "answer",
+   "question": "Are Giuseppe Verdi and Ambroise Thomas both Opera composers ?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes."
+  },
+  {
+   "id": "ace0b69963f2310f",
+   "kind": "answer",
+   "question": "Who has the most hits in the league whose member team has the most wins of the championship series which proceeds the MVP award?",
+   "gold_answers": [
+    "Pete Rose"
+   ],
+   "model_answer": "Ichiro Suzuki"
+  },
+  {
+   "id": "334111fd430c3382",
+   "kind": "answer",
+   "question": "What area shares a border, with the city that was the work location of an individual, who went to the U.S. state with a Mediterranean climate, during the Gold Rush?",
+   "gold_answers": [
+    "Rio Linda"
+   ],
+   "model_answer": "San Francisco Bay"
+  },
+  {
+   "id": "54b131c820de7c48",
+   "kind": "answer",
+   "question": "Where is the headquarters of Radio Television of this country that has a co-official language that is the same as the language of Olivera Markovic?",
+   "gold_answers": [
+    "Pristina"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "153174079eb0dedf",
+   "kind": "answer",
+   "question": "At the 46th Grammy Awards, which award did the album by The White Stripes, which included the song Seven Nation Army, win?",
+   "gold_answers": [
+    "Best Alternative Music Album"
+   ],
+   "model_answer": "Best Alternative Music Album"
+  },
+  {
+   "id": "c50163fb94072c83",
+   "kind": "answer",
+   "question": "Who is the host of Who Wants to be a Millionaire in the country that the producer of The Wild Women of Chastity Gulch is from?",
+   "gold_answers": [
+    "Chris Harrison"
+   ],
+   "model_answer": "Regis Philbin"
+  },
+  {
+   "id": "f99be15da691e501",
+   "kind": "answer",
+   "question": "how many languages do they speak in africa",
+   "gold_answers": [
+    "The total number of languages natively spoken in Africa is variously estimated ( depending on the delineation of language vs. dialect ) at between 1,250 to 2,100 , and by some counts at `` over 3,000 '' , Nigeria alone has over 500 languages ( according to the count of SIL Ethnologue ) , one of the greatest concentrations of linguistic diversity in the world ."
+   ],
+   "model_answer": "Over 1,000 languages."
+  },
+  {
+   "id": "aaaaf25a210d60ce",
+   "kind": "answer",
+   "question": "What aspect of the board game Diplomacy is not found in the board game Uncle Wiggily?",
+   "gold_answers": [
+    "negotiation phases"
+   ],
+   "model_answer": "Strategic negotiation and alliances\n"
+  },
+  {
+   "id": "95765a16554e1577",
+   "kind": "answer",
+   "question": "Who was the father of the leader of the Argonauts in the search for the golden fleece?",
+   "gold_answers": [
+    "Aeson"
+   ],
+   "model_answer": "Aeson"
+  },
+  {
+   "id": "fb05ce41bd064116",
+   "kind": "answer",
+   "question": "how do i get to warsaw missouri from here",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "9d176a5d800a0161",
+   "kind": "answer",
+   "question": "When did the country that has the same co-official language as that of the movie about the city where Petar Trifunović died send an independent team to the Olympics?",
+   "gold_answers": [
+    "2016"
+   ],
+   "model_answer": "2016 Summer Olympics"
+  },
+  {
+   "id": "e6c0770b785bd9f1",
+   "kind": "answer",
+   "question": "Who is the Chief Judge of the Tebesa Nemine's birthplace?",
+   "gold_answers": [
+    "Honorable Justice Abiodun Smith"
+   ],
+   "model_answer": "Abiodun Smith"
+  },
+  {
+   "id": "ef542eab10ea5936",
+   "kind": "answer",
+   "question": "When did the people who first imported slaves to New York, come to the country where Lord of the Rings was filmed?",
+   "gold_answers": [
+    "13 December 1642"
+   ],
+   "model_answer": "13 December 1642"
+  },
+  {
+   "id": "a25d7403ac88a87f",
+   "kind": "answer",
+   "question": "Who is the Chief Judge of the place where Orezi was born?",
+   "gold_answers": [
+    "Honorable Justice Abiodun Smith"
+   ],
+   "model_answer": "Honorable Justice Abiodun Smith"
+  },
+  {
+   "id": "880a40860ac3de76",
+   "kind": "answer",
+   "question": "What was the cast member of Missing in Action's name in Walker, Texas Ranger?",
+   "gold_answers": [
+    "Cordell Walker"
+   ],
+   "model_answer": "Chuck Norris as Cordell Walker"
+  },
+  {
+   "id": "b4e1cfde07ac0aef",
+   "kind": "answer",
+   "question": "In 2010, what was the population of the city where the Yongle emperor greeted the person to whom the edict was addressed?",
+   "gold_answers": [
+    "8.005 million"
+   ],
+   "model_answer": "8.005 million"
+  },
+  {
+   "id": "023d0c59285488b9",
+   "kind": "answer",
+   "question": "what network is showing the monday night football game",
+   "gold_answers": [
+    "ESPN"
+   ],
+   "model_answer": "ESPN"
+  },
+  {
+   "id": "c0102c87d48b395f",
+   "kind": "answer",
+   "question": "What are the letters of the radio station serves the area comprising all of Belknap County, among others?",
+   "gold_answers": [
+    "WANH"
+   ],
+   "model_answer": "WVNH"
+  },
+  {
+   "id": "a6d647baf1575d6d",
+   "kind": "answer",
+   "question": "Which artist was featured on smooth jazz stations, along with Kenny G and the performer of Saxophonic?",
+   "gold_answers": [
+    "George Benson"
+   ],
+   "model_answer": "George Benson"
+  },
+  {
+   "id": "ab4d85c2afb13224",
+   "kind": "answer",
+   "question": "When did the town WLUJ is licensed in become the capital of the state where The Poor Boob's screenwriter was born?",
+   "gold_answers": [
+    "1839"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "cd4cd58d8d19a98b",
+   "kind": "answer",
+   "question": "who lives in the blue house in balamory",
+   "gold_answers": [
+    "Edie McCredie"
+   ],
+   "model_answer": "Edie McCredie"
+  },
+  {
+   "id": "089d7592ec22c257",
+   "kind": "answer",
+   "question": "What UK label was bought by the major broadcaster based in New York that is not ABC and did not broadcast Highway to Heaven?",
+   "gold_answers": [
+    "Oriole Records.",
+    "Oriole Records"
+   ],
+   "model_answer": "Oriole Records"
+  },
+  {
+   "id": "5a48136139370778",
+   "kind": "answer",
+   "question": "In the top five largest urban areas in the US state in which the band performing Scars was formed, where does the city having Pathology rank?",
+   "gold_answers": [
+    "third-largest"
+   ],
+   "model_answer": "2nd\n"
+  },
+  {
+   "id": "635bf35938eaad5f",
+   "kind": "answer",
+   "question": "Who won the 1993 Indy Car Race in the largest city of the state containing the city where the performer of the album Mingus Three is from?",
+   "gold_answers": [
+    "Mario Andretti"
+   ],
+   "model_answer": "Emerson Fittipaldi"
+  },
+  {
+   "id": "1490e5b83bc8847c",
+   "kind": "answer",
+   "question": "What was the language from which the last name Sylvester originated during the era of the Frankish king who formed the Holy Roman Empire later known as?",
+   "gold_answers": [
+    "Medieval Latin"
+   ],
+   "model_answer": "Latin\n"
+  },
+  {
+   "id": "09b4cb86d4e09439",
+   "kind": "answer",
+   "question": "What was the language from which the last name Sylvester originated during the era of the Frankish king who formed the Holy Roman Empire later known as?",
+   "gold_answers": [
+    "Medieval Latin"
+   ],
+   "model_answer": "Medieval Latin"
+  },
+  {
+   "id": "e42ffd3b48ff5490",
+   "kind": "answer",
+   "question": "the settlers were attracted to oregon for all of the following reasons except",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "39138ee78252c378",
+   "kind": "answer",
+   "question": "Who has more productions under their belt Ridley Scott or Elmer Clifton?",
+   "gold_answers": [
+    "Ridley Scott"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "6ae65e597946e0df",
+   "kind": "answer",
+   "question": "Which director lived longer, Lowell Sherman or Jonathan Kaplan?",
+   "gold_answers": [
+    "Jonathan Kaplan"
+   ],
+   "model_answer": "Jonathan Kaplan"
+  },
+  {
+   "id": "ce2f3bedffa19525",
+   "kind": "answer",
+   "question": "Which board game, Attack! or Can't Stop, was published first?",
+   "gold_answers": [
+    "Can't Stop"
+   ],
+   "model_answer": "Can't Stop"
+  },
+  {
+   "id": "995b5268b2346195",
+   "kind": "answer",
+   "question": "Which as more species Cassiope or Deutzia?",
+   "gold_answers": [
+    "Deutzia"
+   ],
+   "model_answer": "Deutzia"
+  },
+  {
+   "id": "da2d74f8f37f58e0",
+   "kind": "answer",
+   "question": "When is the all-star game of the league whose member played in the most championship series which proceed the MVP award?",
+   "gold_answers": [
+    "July 11, 2017"
+   ],
+   "model_answer": "July"
+  },
+  {
+   "id": "0a2a0dc66a63000e",
+   "kind": "answer",
+   "question": "What location borders the city founded by a former newspaper publisher selling supplies in the state where the valley girl accent originated?",
+   "gold_answers": [
+    "Rio Linda"
+   ],
+   "model_answer": "The Pacific Ocean and San Francisco Bay"
+  },
+  {
+   "id": "8012f884b897df25",
+   "kind": "answer",
+   "question": "Where is Sean Hampton's birth place in the state of Florida?",
+   "gold_answers": [
+    "in Northern Florida",
+    "Northern Florida"
+   ],
+   "model_answer": "Ocala, Florida"
+  },
+  {
+   "id": "1fed57d7056efa80",
+   "kind": "answer",
+   "question": "When did the party that is the current majority in the political assembly that passed a bill giving regulators discretion to prohibit proprietary trades, gain control of the House?",
+   "gold_answers": [
+    "the 2010 election"
+   ],
+   "model_answer": "2010 midterm elections"
+  },
+  {
+   "id": "c318e2d475c8f3c7",
+   "kind": "answer",
+   "question": "Where is the headquarters of the Radio Television of the country that has a co-official language in the language that Kuhinjica is in?",
+   "gold_answers": [
+    "Pristina"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "4eeb48fb496e6fda",
+   "kind": "answer",
+   "question": "What percentage of Eritrea is estimated to adhere to the religion widely practiced in the region that the tentacled snake is native to?",
+   "gold_answers": [
+    "48%"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "7d6b983b24f9c9a2",
+   "kind": "answer",
+   "question": "What company is Zena Tsarfin's school a part of?",
+   "gold_answers": [
+    "City University of New York",
+    "The City University of New York"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "be28a157ffe371ed",
+   "kind": "answer",
+   "question": "Who in Back To The Future played the girlfriend of the character played by the actor playing marty's daughter in back to the future 2?",
+   "gold_answers": [
+    "Claudia Wells"
+   ],
+   "model_answer": "Claudia Wells"
+  },
+  {
+   "id": "aae81030711e006f",
+   "kind": "answer",
+   "question": "When did the crowning of the person under whom the Chapter House was built happen?",
+   "gold_answers": [
+    "1216"
+   ],
+   "model_answer": "17 May 1220"
+  },
+  {
+   "id": "2c13f25ed410c871",
+   "kind": "answer",
+   "question": "What is the direction of flow of the body of water by the city where The Minikahda Club is located?",
+   "gold_answers": [
+    "rises in northern Minnesota and meanders slowly southwards",
+    "Minnesota"
+   ],
+   "model_answer": "Southward\n"
+  },
+  {
+   "id": "29305d27309e23b5",
+   "kind": "answer",
+   "question": "What county shares a border with Cedar Springs?",
+   "gold_answers": [
+    "Bell County"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "7110aab676ffdb0b",
+   "kind": "answer",
+   "question": "which site of an enzyme is called allosteric site",
+   "gold_answers": [
+    "regulatory site"
+   ],
+   "model_answer": "Regulatory site"
+  },
+  {
+   "id": "8a892625bdba8cea",
+   "kind": "answer",
+   "question": "what causes cracked skin at the corners of your mouth",
+   "gold_answers": [
+    "infection",
+    "irritation",
+    "allergies"
+   ],
+   "model_answer": "Angular cheilitis, often caused by infection, irritation, or allergies."
+  },
+  {
+   "id": "38e0cf72c5467c8e",
+   "kind": "answer",
+   "question": "To what group of plants do both Dieffenbachia and Carlina belong?",
+   "gold_answers": [
+    "flowering plants"
+   ],
+   "model_answer": "Flowering plants"
+  }
+ ],
+ "evidence": []
+}

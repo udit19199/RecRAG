@@ -1,0 +1,576 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "e669677891a5c124",
+   "kind": "answer",
+   "question": "What band is a tribute to a band originally known as the Grizzly River Boys?",
+   "gold_answers": [
+    "Nashville Tribute Band"
+   ],
+   "model_answer": "Nashville Tribute Band"
+  },
+  {
+   "id": "28dbf5af2d53498b",
+   "kind": "answer",
+   "question": "When did the party that had majorities in Congress prior to the 1954 elections, take control of the organization that determines the rules of the US house and US senate?",
+   "gold_answers": [
+    "January 2015"
+   ],
+   "model_answer": "1955"
+  },
+  {
+   "id": "ca5d0c7d7dd3e410",
+   "kind": "answer",
+   "question": "Who directed and wrote the 2016 film featuring the voice of Townsend Coleman?",
+   "gold_answers": [
+    "Garth Jennings"
+   ],
+   "model_answer": "Garth Jennings\n"
+  },
+  {
+   "id": "3e1a6d70c953b865",
+   "kind": "answer",
+   "question": "Among the top five largest urban areas in the state where Infest's performer was formed, where does Veoh's headquarters city rank?",
+   "gold_answers": [
+    "third-largest"
+   ],
+   "model_answer": "Third-largest"
+  },
+  {
+   "id": "103629146a6eeb9d",
+   "kind": "answer",
+   "question": "Who has more national championships, the university where Fort Hill is, or the university in the state where Edwards won the primary, along with winning in the state containing WDXQ?",
+   "gold_answers": [
+    "University of South Carolina",
+    "USC",
+    "SC"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "5a8858cffeb9929b",
+   "kind": "answer",
+   "question": "name a food you might eat on thanksgiving",
+   "gold_answers": [
+    "turkey",
+    "a large roasted turkey"
+   ],
+   "model_answer": "Turkey"
+  },
+  {
+   "id": "a6373180e56c8699",
+   "kind": "answer",
+   "question": "in which regions are most of africa petroleum and natural gas found",
+   "gold_answers": [
+    "Nigeria"
+   ],
+   "model_answer": "The Niger Delta and offshore regions of West and Central Africa"
+  },
+  {
+   "id": "693f70c4ffc8e26e",
+   "kind": "answer",
+   "question": "In what part of Florida is Bob Steele's place of death located?",
+   "gold_answers": [
+    "in Northern Florida",
+    "Northern Florida"
+   ],
+   "model_answer": "Northern Florida"
+  },
+  {
+   "id": "1ddafb6d40a766b8",
+   "kind": "answer",
+   "question": "What city is the star of 'Three Strangers in Rome' from?",
+   "gold_answers": [
+    "La Goulette",
+    "Tunis",
+    "Rome",
+    "Roma"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "3a30fc13efcb062d",
+   "kind": "answer",
+   "question": "What city shares a border with the city where a person worked during the gold rush in the state that has the most house of representatives seat?",
+   "gold_answers": [
+    "Rio Linda"
+   ],
+   "model_answer": "Daly City"
+  },
+  {
+   "id": "b1862cb527438a54",
+   "kind": "answer",
+   "question": "which regions on earth have seasons tied to the amount of rainfall",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Tropical savanna and monsoon regions, especially in Africa, Asia, and northern Australia."
+  },
+  {
+   "id": "b687eba935324c60",
+   "kind": "answer",
+   "question": "what is the moral of cat in the hat",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "703314b164af2670",
+   "kind": "answer",
+   "question": "When did the rx 350 model of the luxury division of the company that manufactures Scion Fuse change body style?",
+   "gold_answers": [
+    "Sales began worldwide in April 2012"
+   ],
+   "model_answer": "March 2012"
+  },
+  {
+   "id": "e74cdba3046b5072",
+   "kind": "answer",
+   "question": "Who was the artist who is associated with Beyonce's premiere solo recording talking about in the song \"Cry\"?",
+   "gold_answers": [
+    "three different relationships he had in the past"
+   ],
+   "model_answer": "Jay-Z"
+  },
+  {
+   "id": "229219aae5034a07",
+   "kind": "answer",
+   "question": "What is the U.S. News ranking of the law school at Abraham Lavender's employer?",
+   "gold_answers": [
+    "100"
+   ],
+   "model_answer": "100th in the United States"
+  },
+  {
+   "id": "8891045ace7933dd",
+   "kind": "answer",
+   "question": "What type of animal is Xiao Liwu's mother?",
+   "gold_answers": [
+    "panda",
+    "giant panda",
+    "Giant panda"
+   ],
+   "model_answer": "Giant panda"
+  },
+  {
+   "id": "d5f6fa94d72a8152",
+   "kind": "answer",
+   "question": "What is the direction of flow of the body of water by the city where Write This Down was formed?",
+   "gold_answers": [
+    "rises in northern Minnesota and meanders slowly southwards",
+    "Minnesota"
+   ],
+   "model_answer": "Southward\n"
+  },
+  {
+   "id": "4265e0ae3a642154",
+   "kind": "answer",
+   "question": "When Copsi was made earl of Northumbria he went back to reside in a town at the confluence of which two rivers?",
+   "gold_answers": [
+    "Ouse and Foss"
+   ],
+   "model_answer": "The Ouse and the Foss"
+  },
+  {
+   "id": "d017fd21cbe06911",
+   "kind": "answer",
+   "question": "What county shares a border with the county where the birthplace of Tonight You're Mine's performer is located?",
+   "gold_answers": [
+    "Cabarrus County"
+   ],
+   "model_answer": "Lake County, Ohio"
+  },
+  {
+   "id": "7a7f583ef7ef3f6e",
+   "kind": "answer",
+   "question": "How many times did plague occur in the birth city of the composer of La fida ninfa?",
+   "gold_answers": [
+    "22"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "86e55b7ced102d34",
+   "kind": "answer",
+   "question": "What is the name of the largest shipping facility in the Northeastern United States, where the Boston Red Socks play?",
+   "gold_answers": [
+    "Port of Boston"
+   ],
+   "model_answer": "Port of Boston"
+  },
+  {
+   "id": "e858263817c541b1",
+   "kind": "answer",
+   "question": "The London broil cut comes from a country with an emergency response guidebook with response guides in which section?",
+   "gold_answers": [
+    "The fourth section, with orange page borders",
+    "Fourth"
+   ],
+   "model_answer": "Fourth section"
+  },
+  {
+   "id": "5d0d9fbead098852",
+   "kind": "answer",
+   "question": "Where was the capital of the Arab country, in which the Aulacodes peribocalis moth is found, relocated to?  ",
+   "gold_answers": [
+    "Aden"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "f0ed4f98a9f57ee8",
+   "kind": "answer",
+   "question": "What profession did Alan Crosland and Kurt Voss both hold?",
+   "gold_answers": [
+    "film director"
+   ],
+   "model_answer": "Film director"
+  },
+  {
+   "id": "e2ba2cf592aa3bc7",
+   "kind": "answer",
+   "question": "What does SEAL stand for in the branch of military that operates USS Mahan?",
+   "gold_answers": [
+    "Sea, Air, and Land"
+   ],
+   "model_answer": "Sea, Air, and Land"
+  },
+  {
+   "id": "9455c3952b7c4795",
+   "kind": "answer",
+   "question": "When did the country the top-ranking Warsaw Pact operatives came from, despite it being headquartered in the country known as the nobilities commonwealth, agree to a unified Germany inside NATO?",
+   "gold_answers": [
+    "May 1990",
+    "1990"
+   ],
+   "model_answer": "May 1990"
+  },
+  {
+   "id": "26b3e32d50e46f51",
+   "kind": "answer",
+   "question": "What current NHL team owner played for the team that won the Stanley cup in 1992?",
+   "gold_answers": [
+    "Mario Lemieux"
+   ],
+   "model_answer": "Mario Lemieux"
+  },
+  {
+   "id": "377469a673a12794",
+   "kind": "answer",
+   "question": "When did the team that won the 1959 fa cup final beating luton town 2-1 win the fa cup?",
+   "gold_answers": [
+    "1898 and 1959"
+   ],
+   "model_answer": "1959"
+  },
+  {
+   "id": "7f7690c5a0654fa5",
+   "kind": "answer",
+   "question": "Who was the wife of the United States Army lieutenant general who received the Distinguished Service Cross, and was the first of his West Point class to be promoted to brigadier general, major general, and lieutenant general",
+   "gold_answers": [
+    "Julia Compton Moore"
+   ],
+   "model_answer": "Julia Compton Moore"
+  },
+  {
+   "id": "bb681f52044ad89a",
+   "kind": "answer",
+   "question": "spike jones and his city slickers two front teeth",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Spike Jones & His City Slickers recorded “All I Want for Christmas Is My Two Front Teeth.”"
+  },
+  {
+   "id": "7c54920d6e0be8d1",
+   "kind": "answer",
+   "question": "Operalia, The World Opera Competition helped launch the career of an operatic soprano of what nationality?",
+   "gold_answers": [
+    "Bulgarian"
+   ],
+   "model_answer": "Bulgarian"
+  },
+  {
+   "id": "0fa96aad25ebd094",
+   "kind": "answer",
+   "question": "Who was in charge in the country that is the natural boundary between the country that hosted the tournament and the country where A Don is located?",
+   "gold_answers": [
+    "Thein Sein"
+   ],
+   "model_answer": "Xi Jinping"
+  },
+  {
+   "id": "8a8a754e285c7268",
+   "kind": "answer",
+   "question": "What is the PBS station in the second largest city in the state where Oh Yeah's performer is from?",
+   "gold_answers": [
+    "KUAT-TV 6",
+    "KUAT-TV"
+   ],
+   "model_answer": "KUAT-TV"
+  },
+  {
+   "id": "6df650c7ba2e35d6",
+   "kind": "answer",
+   "question": "Where is the Bridge of Sighs located in the place of death of Sonata pian'e forte's composer?",
+   "gold_answers": [
+    "passes over the Rio di Palazzo"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "d48380c2905289bd",
+   "kind": "answer",
+   "question": "when did hawaii become a state and why",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "August 21, 1959, after residents overwhelmingly approved statehood."
+  },
+  {
+   "id": "41fbdf157c4f0a7d",
+   "kind": "answer",
+   "question": "What was the population of the city that is found in the same county as Eric Marcus Municipal Airport in 1900?",
+   "gold_answers": [
+    "7,531"
+   ],
+   "model_answer": "7,531 people"
+  },
+  {
+   "id": "f06407eb324d6c88",
+   "kind": "answer",
+   "question": "How many times did plague occur in the birthplace of the person who used the spice route that the Ottoman Empire controlled?",
+   "gold_answers": [
+    "22"
+   ],
+   "model_answer": "22 times"
+  },
+  {
+   "id": "b256b159db019421",
+   "kind": "answer",
+   "question": "What is the mascot of William J. Ripple's university?",
+   "gold_answers": [
+    "Benny Beaver"
+   ],
+   "model_answer": "Benny Beaver"
+  },
+  {
+   "id": "2396b371a1587771",
+   "kind": "answer",
+   "question": "Who is part of the group performing Ask the Fish?",
+   "gold_answers": [
+    "Vince Herman"
+   ],
+   "model_answer": "Leftover Salmon"
+  },
+  {
+   "id": "3786ed931f6bcc8a",
+   "kind": "answer",
+   "question": "the first european town in the present-day united states was new orleans",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No."
+  },
+  {
+   "id": "181b23bb17888f91",
+   "kind": "answer",
+   "question": "What went down after the Soviet President visiting the country of origin of Ethella Chupryk while the protests were taking place departed from the Kremlin?",
+   "gold_answers": [
+    "Soviet flag",
+    "USSR",
+    "Soviet Union",
+    "SU",
+    "the Soviet Union"
+   ],
+   "model_answer": "The Soviet flag was lowered and the Russian tricolor raised."
+  },
+  {
+   "id": "1bfa14c28ee931c4",
+   "kind": "answer",
+   "question": "where is gall bladder situated in human body",
+   "gold_answers": [
+    "beneath the liver"
+   ],
+   "model_answer": "Beneath the liver."
+  },
+  {
+   "id": "9207f63f1f0e337e",
+   "kind": "answer",
+   "question": "Among the top five largest urban areas in the state Jacoby Shaddix' band formed in, where does the city Veoh's headquarters are located rank?",
+   "gold_answers": [
+    "third-largest"
+   ],
+   "model_answer": "Second-largest"
+  },
+  {
+   "id": "f3b6092754d92f3c",
+   "kind": "answer",
+   "question": "horatio spafford story it is well with my soul",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "After his four daughters died in the 1873 sinking of the Ville du Havre, Horatio Spafford wrote “It Is Well with My Soul” while sailing to England over the place where they died."
+  },
+  {
+   "id": "a37a38df96c4747f",
+   "kind": "answer",
+   "question": "Who was the spouse of a leading speaker against slavery and publisher of an antislavery newspaper?",
+   "gold_answers": [
+    "Helen Pitts Douglass"
+   ],
+   "model_answer": "Helen Pitts Douglass"
+  },
+  {
+   "id": "2d5190d5797e9b95",
+   "kind": "answer",
+   "question": "What day is the Feast held in the city where the headquarters of the only group larger than Långa nätter's record label is located?",
+   "gold_answers": [
+    "May 4"
+   ],
+   "model_answer": "Laetare Sunday"
+  },
+  {
+   "id": "2e75b0ab2232afa6",
+   "kind": "answer",
+   "question": "How were the same people who the Somali Muslim Ajuran Empire declared independence from expelled from the natural boundary between Thailand and the country Setthathirath is a citizen of?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "By Yaruba forces."
+  },
+  {
+   "id": "eaf74451cc96dac5",
+   "kind": "answer",
+   "question": "Which has more national championships, university of the state having Fort Hill or university of the state whose primary was won by Edwards besides the state having Ted Wright Stadium?",
+   "gold_answers": [
+    "University of South Carolina",
+    "USC",
+    "SC"
+   ],
+   "model_answer": "University of South Carolina"
+  },
+  {
+   "id": "758e946254173343",
+   "kind": "answer",
+   "question": "Where was the founder of the National Women's Party born?",
+   "gold_answers": [
+    "Mount Laurel Township"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "ecaba052636e8555",
+   "kind": "answer",
+   "question": "What is the meaning in the Arabic Dictionary of the word for the majority religion in the area of British India that became India when Bedari's country was created?",
+   "gold_answers": [
+    "the country of India",
+    "IND",
+    "IN",
+    "India",
+    "in",
+    "Republic of India",
+    "Hindustan"
+   ],
+   "model_answer": "The country of India\n"
+  },
+  {
+   "id": "5204599fc22c0296",
+   "kind": "answer",
+   "question": "industrial city in germany on the rhine herne canal",
+   "gold_answers": [
+    "Duisburg",
+    "Henrichenburg"
+   ],
+   "model_answer": "Duisburg"
+  },
+  {
+   "id": "cb75c9cbbd1127ca",
+   "kind": "answer",
+   "question": "When was the Palau de la Generalitat built in the city in which died the man called Martin of the region of Spain where Berdejo is located?",
+   "gold_answers": [
+    "built in the 15th century",
+    "15th century"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "14f59cb5f4f3b7b5",
+   "kind": "answer",
+   "question": "Where is the district that the person who wanted to reform and address Brian Nobles's religion preached a sermon on Marian devotion before his death located?",
+   "gold_answers": [
+    "Saxony-Anhalt"
+   ],
+   "model_answer": "Wittenberg, Germany"
+  },
+  {
+   "id": "d5b828720439ae0a",
+   "kind": "answer",
+   "question": "When was the end of the governorship where the head of Catholicism is, along with the basilica named after the saint who San Pietro in Ciel d'Oro is named for?",
+   "gold_answers": [
+    "1952"
+   ],
+   "model_answer": "1952"
+  },
+  {
+   "id": "010554b68c16b7bc",
+   "kind": "answer",
+   "question": "where does the autobahn have no speed limit",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Outside densely populated areas"
+  },
+  {
+   "id": "89d3b7b248334672",
+   "kind": "answer",
+   "question": "Who has more national championships, the university where Fort Hill is, or the university in the state where Edwards won the primary, along with winning in the state containing WDXQ?",
+   "gold_answers": [
+    "University of South Carolina",
+    "USC",
+    "SC"
+   ],
+   "model_answer": "University of South Carolina"
+  },
+  {
+   "id": "73e5a86e3695f8d9",
+   "kind": "answer",
+   "question": "What is the ruler of the underworld in ancient Egypt a part of?",
+   "gold_answers": [
+    "ancient Egyptian religion"
+   ],
+   "model_answer": "Ancient Egyptian religion"
+  },
+  {
+   "id": "0eb0f1a32fa1bdb5",
+   "kind": "answer",
+   "question": "Myron F. Diduryk's exploits were described in a book by an author holding what military rank?",
+   "gold_answers": [
+    "lieutenant general"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "9ad6dbaca99fb394",
+   "kind": "answer",
+   "question": "who was not killed on the 1959 plane crash",
+   "gold_answers": [
+    "The Day the Music Died The memorial marking the crash site , 2003 Accident summary Date February 3 , 1959 ( 1959 - 02 - 03 ) Summary Spatial disorientation , loss of control in near - IMC conditions Site Near Clear Lake , Iowa , United States 43 ° 13 ′ 13.3 '' N 93 ° 22 ′ 53.1 '' W ﻿ / ﻿ 43.220361 ° N 93.381417 ° W ﻿ / 43.220361 ; - 93.381417 Coordinates : 43 ° 13 ′ 13.3 '' N 93 ° 22 ′ 53.1 '' W ﻿ / ﻿ 43.220361 ° N 93.381417 ° W ﻿ / 43.220361 ; - 93.381417 Passengers Crew Fatalities 4 ( all ) Survivors 0 Aircraft type Beechcraft Bonanza Operator Dwyer Flying Service , Mason City , Iowa Registration N3794N Flight origin Mason City Municipal Airport , Iowa Destination Hector Airport , North Dakota",
+    "At the time , Holly and his band , consisting of Waylon Jennings , Tommy Allsup , and Carl Bunch , were playing on the `` Winter Dance Party '' tour across the United States Midwest . Rising artists Valens and Richardson had joined the tour , as well . The long journeys between venues on board the cold , uncomfortable tour buses adversely affected the performers , with cases of flu and even frostbite . After stopping at Clear Lake to perform , and frustrated by such conditions , Holly chose to charter a plane to reach their next venue in Moorhead , Minnesota . Richardson , who had the flu , swapped places with Jennings , taking his seat on the plane , while Allsup lost his seat to Valens on a coin toss . Soon after takeoff , late at night and in poor , wintry weather conditions , the pilot lost control of the light aircraft , a Beechcraft Bonanza , which subsequently crashed into a cornfield . Everyone on board was killed . The event has since been mentioned in various songs and films . A number of monuments have been erected at the crash site and in Clear Lake , where an annual memorial concert is also held at the Surf Ballroom , the venue that hosted the artists ' last performance ."
+   ],
+   "model_answer": "Nobody; everyone on board was killed."
+  },
+  {
+   "id": "6de770dc7068ab46",
+   "kind": "answer",
+   "question": "What type of group does Pablo Carballo and Argentine Air Force have in common?",
+   "gold_answers": [
+    "military"
+   ],
+   "model_answer": "Argentine military personnel and organization"
+  }
+ ],
+ "evidence": []
+}

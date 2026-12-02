@@ -1,0 +1,575 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "9531203b9b1b6b29",
+   "kind": "answer",
+   "question": "Who won the Indy car race in the largest city and capital of the state where the performer of Tijuana Moods was born?",
+   "gold_answers": [
+    "Mario Andretti"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "e4d5c5009022dcea",
+   "kind": "answer",
+   "question": "Were Triumph of the Will and The End of America both made in the same year?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No—1935 and 2008."
+  },
+  {
+   "id": "c3764bd0ae3a31b8",
+   "kind": "answer",
+   "question": "What region is directly north of where Israel and the final destination of export crops is?",
+   "gold_answers": [
+    "Kingdom of Saudi Arabia",
+    "sa",
+    "Saudi Arabia"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "9891b51aeee5664f",
+   "kind": "answer",
+   "question": "In which province is San Clemente, from the country where Fuser and Alberto meet the indigenous couple who were traveling to look for work?",
+   "gold_answers": [
+    "Talca Province"
+   ],
+   "model_answer": "Talca Province"
+  },
+  {
+   "id": "f050c856e69c6d5a",
+   "kind": "answer",
+   "question": "What are the letters of the radio station serves the area comprising all of Belknap County, among others?",
+   "gold_answers": [
+    "WANH"
+   ],
+   "model_answer": "WANH"
+  },
+  {
+   "id": "49598c374612875e",
+   "kind": "answer",
+   "question": "Who did the person considered the founder of three major monotheistic religions marry after the death of Sarah?",
+   "gold_answers": [
+    "Keturah"
+   ],
+   "model_answer": "Keturah"
+  },
+  {
+   "id": "6125c485ea2c43d9",
+   "kind": "answer",
+   "question": "Who does the author of Home: A Memoir of My Early Years play in Princess Diaries?",
+   "gold_answers": [
+    "Queen dowager Clarisse Renaldi"
+   ],
+   "model_answer": "Queen dowager Clarisse Renaldi"
+  },
+  {
+   "id": "b1ef6607b2ad4523",
+   "kind": "answer",
+   "question": "Which war did the operator of Finnish coastal defence ship Väinämöinen serve in?",
+   "gold_answers": [
+    "Winter War"
+   ],
+   "model_answer": "Winter War"
+  },
+  {
+   "id": "a954f126030abaa4",
+   "kind": "answer",
+   "question": "where do the royalties for winnie the pooh go",
+   "gold_answers": [
+    "Slesinger, Inc.",
+    "the Slesinger family"
+   ],
+   "model_answer": "Disney pays royalties to Stephen Slesinger, Inc."
+  },
+  {
+   "id": "1841b5ef80b5e9bf",
+   "kind": "answer",
+   "question": "When was the last time Krystian Pearce's sports team beat the winner of the 1894-95 FA Cup?",
+   "gold_answers": [
+    "1 December 2010"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "0d4932b20847a404",
+   "kind": "answer",
+   "question": "When did the crowning of the person under whom the Chapter House was built happen?",
+   "gold_answers": [
+    "1216"
+   ],
+   "model_answer": "1216; he was recrowned on 17 May 1220."
+  },
+  {
+   "id": "9a5cd83595ccb9b0",
+   "kind": "answer",
+   "question": "The People's Socialist Republic of Albania was a member of an organization which was dissolved in Country A. Who invaded the country where many expelled French Jews relocated, other than Country A?",
+   "gold_answers": [
+    "Soviet",
+    "USSR",
+    "the Soviet Union",
+    "SU",
+    "the Union of Soviet Socialist Republics",
+    "Soviet Union",
+    "Union of Soviet Socialist Republics"
+   ],
+   "model_answer": "Ottoman Turks"
+  },
+  {
+   "id": "1396679298c0eb50",
+   "kind": "answer",
+   "question": "What was where the Yongle emperor greeted who the edict addressed GDP per person in 2013?",
+   "gold_answers": [
+    "RMB 98,174(US$16041)"
+   ],
+   "model_answer": "Nanjing; Deshin Shekpa (the Karmapa); RMB 98,174 (US$16,041)"
+  },
+  {
+   "id": "70f94df05c45af12",
+   "kind": "answer",
+   "question": "lil dicky ft chris brown freaky friday song",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "“Freaky Friday” — Lil Dicky featuring Chris Brown."
+  },
+  {
+   "id": "0fdc6a4856c2bc09",
+   "kind": "answer",
+   "question": "How many ethnic minorities were looked at differently in the city where the headquarters of the only group larger than Långa nätter's record label is located?",
+   "gold_answers": [
+    "two"
+   ],
+   "model_answer": "50 ethnic minority groups"
+  },
+  {
+   "id": "5a499e4295d2c27b",
+   "kind": "answer",
+   "question": "90 day fiance 1st season where are they now",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "As of 2017, Russ and Paola and Alan and Kirlyam were still together; Alan and Kirlyam were expecting their first child."
+  },
+  {
+   "id": "f9ae73fd202523b0",
+   "kind": "answer",
+   "question": "who has scored more goals in the premier league",
+   "gold_answers": [
+    "Alan Shearer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "722ba30505007508",
+   "kind": "answer",
+   "question": "where are located the acetabulum and the glenoid cavities",
+   "gold_answers": [
+    "Compared to the acetabulum ( at the hip - joint ) the glenoid cavity is relatively shallow . This makes the shoulder joint prone to dislocation ( luxation ) . Strong glenohumeral ligaments and muscles prevents dislocation in most cases ."
+   ],
+   "model_answer": "The acetabulum is in the hip bone; the glenoid cavity is on the scapula."
+  },
+  {
+   "id": "781156f50214ca77",
+   "kind": "answer",
+   "question": "Who voices Chef Mung Daal in the American animated television series created by C. H. Greenblatt?",
+   "gold_answers": [
+    "William Dwight Schultz"
+   ],
+   "model_answer": "William Dwight Schultz"
+  },
+  {
+   "id": "6300090f3f0f1aba",
+   "kind": "answer",
+   "question": "Which plant has more species, Hydrangea or Abrus?",
+   "gold_answers": [
+    "Hydrangea"
+   ],
+   "model_answer": "Hydrangea"
+  },
+  {
+   "id": "aa2bb8eea4dc662b",
+   "kind": "answer",
+   "question": "Who is the child of the person who issued the Tamworth manifesto?",
+   "gold_answers": [
+    "Arthur Peel",
+    "1st Viscount Peel",
+    "Arthur Peel, 1st Viscount Peel"
+   ],
+   "model_answer": "William Yates Peel"
+  },
+  {
+   "id": "4c6d61eb62406af4",
+   "kind": "answer",
+   "question": "can a ucc be filed on an individual",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, if the individual is the debtor.\n"
+  },
+  {
+   "id": "ff106c579c07147a",
+   "kind": "answer",
+   "question": "What record label does the artist who sang you belong to me belong to?",
+   "gold_answers": [
+    "MGM Records",
+    "MGM"
+   ],
+   "model_answer": "M-G-M Records"
+  },
+  {
+   "id": "49b324efe986632d",
+   "kind": "answer",
+   "question": "Among the top five largest urban areas in the state Infest's performers were formed, what is the ranking of the city Pathology was formed in?",
+   "gold_answers": [
+    "third-largest"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "facab4da9ab61c3c",
+   "kind": "answer",
+   "question": "what caused the breakup of the democratic republican party",
+   "gold_answers": [
+    "the disputed 1824 presidential election"
+   ],
+   "model_answer": "Factional divisions over the 1824 election and federal power led to its breakup."
+  },
+  {
+   "id": "ac88dff5a591030f",
+   "kind": "answer",
+   "question": "When did the people who first imported slaves to New York, come to the country where Lord of the Rings was filmed?",
+   "gold_answers": [
+    "13 December 1642"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "7744b4458d697f69",
+   "kind": "answer",
+   "question": "The volcano, named after the legendary King featured in Historia Regum Britanniae, last erupted when?",
+   "gold_answers": [
+    "lava samples have been dated at 341 to 335 million years old"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "bd93e322d60a150e",
+   "kind": "answer",
+   "question": "In what county is located the city that shares a border with the capital of the state where Mike Dow was born?",
+   "gold_answers": [
+    "Richland County",
+    "Richland County, South Carolina"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "5d70c75fae71ee12",
+   "kind": "answer",
+   "question": "Who is younger, Terry Glaze or Hayley Williams?",
+   "gold_answers": [
+    "Hayley Williams"
+   ],
+   "model_answer": "Hayley Williams"
+  },
+  {
+   "id": "673945f6dc92e9e8",
+   "kind": "answer",
+   "question": "One of the directors of Mediastan is well-known for founding what organisation in 2006?",
+   "gold_answers": [
+    "WikiLeaks"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "54a49579eecfa95e",
+   "kind": "answer",
+   "question": "Who is the spouse of the longest reigning British monarch?",
+   "gold_answers": [
+    "Philip Mountbatten"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "2084e206bd225835",
+   "kind": "answer",
+   "question": "What is the longest win streak, in the history of the league, that includes the team with the most titles, from the event preceding the awarding of the MLB MVP?",
+   "gold_answers": [
+    "26"
+   ],
+   "model_answer": "22 games"
+  },
+  {
+   "id": "96f4507651477e67",
+   "kind": "answer",
+   "question": "Have singers Yang Yo-seob and Kim Tae-yeon both appeared in group bands?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes, both have appeared in group bands."
+  },
+  {
+   "id": "989f6a9d42ca9660",
+   "kind": "answer",
+   "question": "Which mythological tradition has the group of heroes that includes Aegialeus?",
+   "gold_answers": [
+    "Greek mythology"
+   ],
+   "model_answer": "The Epigoni\n"
+  },
+  {
+   "id": "87cc8990a69ed6f4",
+   "kind": "answer",
+   "question": "Who runs the school system in the country that is the natural boundary between the country that hosted the tournament and the country where That Dam is located?",
+   "gold_answers": [
+    "the Ministry of Education"
+   ],
+   "model_answer": "Chairman of the North Carolina State Board of Education"
+  },
+  {
+   "id": "009824406c0fb123",
+   "kind": "answer",
+   "question": "There is a video game named after the sports association that chooses where the super bowl is held. What was Nintendo's limit on games per developer per year on that game's platform?",
+   "gold_answers": [
+    "five"
+   ],
+   "model_answer": "Five games per year"
+  },
+  {
+   "id": "e174f749e2d86114",
+   "kind": "answer",
+   "question": "In the Arabic dictionary what is the meaning of the word that also refers to the majority religion in India when the country containing Attabad was created?",
+   "gold_answers": [
+    "the country of India",
+    "IND",
+    "IN",
+    "India",
+    "in",
+    "Republic of India"
+   ],
+   "model_answer": "A large body of water"
+  },
+  {
+   "id": "e1d644dc968e2f19",
+   "kind": "answer",
+   "question": "When did the team that won the AL East in 2017 last play in the event after which the MLB MVP is awarded?",
+   "gold_answers": [
+    "the 2009 season"
+   ],
+   "model_answer": "2009 World Series"
+  },
+  {
+   "id": "fef32235c8815c5c",
+   "kind": "answer",
+   "question": "where was a time for choosing speech given",
+   "gold_answers": [
+    "Los Angeles County, California, U.S.",
+    "part of a pre-recorded television program, Rendezvous with Destiny"
+   ],
+   "model_answer": "Los Angeles County, California, U.S."
+  },
+  {
+   "id": "7c9f474a418d4d70",
+   "kind": "answer",
+   "question": "Who followed Menucha Rochel Slonim's father?",
+   "gold_answers": [
+    "Menachem Mendel Schneersohn"
+   ],
+   "model_answer": "Rabbi Menachem Mendel Schneersohn"
+  },
+  {
+   "id": "1757b338742f8701",
+   "kind": "answer",
+   "question": "Who is one other client that is represented by the same person that also represents a barrister at Doughty Street Chambers?",
+   "gold_answers": [
+    "Angelina Jolie"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "dbf38761b38a948d",
+   "kind": "answer",
+   "question": "which mode is used for short wave broadcast service",
+   "gold_answers": [
+    "MFSK",
+    "Olivia"
+   ],
+   "model_answer": "Amplitude modulation"
+  },
+  {
+   "id": "f2826f93ece85dc9",
+   "kind": "answer",
+   "question": "When did the country whose co-official language was used by the director of And Love Has Vanished first attend the Olympics games as an independent team?",
+   "gold_answers": [
+    "2016"
+   ],
+   "model_answer": "1992 Summer Olympics"
+  },
+  {
+   "id": "49132deefe26ff2b",
+   "kind": "answer",
+   "question": "Who was president when congress declared war on the country where Glumpers was filmed?",
+   "gold_answers": [
+    "President McKinley"
+   ],
+   "model_answer": "William McKinley"
+  },
+  {
+   "id": "4a32e6d7dd59d3d0",
+   "kind": "answer",
+   "question": "Who did the producer of Big Jim McLain play in True Grit?",
+   "gold_answers": [
+    "U.S. Marshal Rooster Cogburn",
+    "the US",
+    "America",
+    "U.S.",
+    "United States",
+    "US"
+   ],
+   "model_answer": "Rooster Cogburn"
+  },
+  {
+   "id": "a5e616e932c59115",
+   "kind": "answer",
+   "question": "Where does the body of water by the city where The Minikahda Club empty into the Gulf of Mexico?",
+   "gold_answers": [
+    "the Mississippi River Delta",
+    "Mississippi River Delta"
+   ],
+   "model_answer": "Mississippi River Delta"
+  },
+  {
+   "id": "a38a65293b05a243",
+   "kind": "answer",
+   "question": "when is the next episode of flash airing",
+   "gold_answers": [
+    "May 8, 2018"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "07d6f031ddb2ea9b",
+   "kind": "answer",
+   "question": "In what region of Florida is WMOP located?",
+   "gold_answers": [
+    "in Northern Florida",
+    "Northern Florida"
+   ],
+   "model_answer": "Gainesville–Ocala region\n"
+  },
+  {
+   "id": "dde87b7480a4ff0f",
+   "kind": "answer",
+   "question": "What is the direction of flow of the body of water by the city where The Minikahda Club is located?",
+   "gold_answers": [
+    "rises in northern Minnesota and meanders slowly southwards",
+    "Minnesota"
+   ],
+   "model_answer": "Eastward\n"
+  },
+  {
+   "id": "380b42fef2c0bc77",
+   "kind": "answer",
+   "question": "meaning of lyrics to wade in the water",
+   "gold_answers": [
+    "The song relates to both the Old and New Testaments . The verses reflect the Israelites ' escape out of Egypt as found in Exodus 14 . The chorus refers to healing : see John 5 : 4 , `` For an angel went down at a certain season into the pool , and troubled the water : whosoever then first after the troubling of the water stepped in was made whole of whatsoever disease he had . ''"
+   ],
+   "model_answer": "The verses reflect the Israelites’ escape from Egypt, while the chorus refers to healing through troubled water."
+  },
+  {
+   "id": "d15ca90a85b7e632",
+   "kind": "answer",
+   "question": "discuss the impact of devaluation on foreign exchange reserve",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Devaluation reduces the reserves’ purchasing power and can cause substantial losses.\n"
+  },
+  {
+   "id": "d80f10785fa4011f",
+   "kind": "answer",
+   "question": "What is the capital of the county, that shares a border with the other county, that includes the city where Main Hall is located?",
+   "gold_answers": [
+    "Green Bay"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "51e839cecc49054a",
+   "kind": "answer",
+   "question": "Where did the person who argued that the country where Autograph formed had become an imperialist power declare he would intervene in the Korean conflict?",
+   "gold_answers": [
+    "the Politburo",
+    "Politburo"
+   ],
+   "model_answer": "To the Politburo of the Chinese Communist Party"
+  },
+  {
+   "id": "294f026c02897f24",
+   "kind": "answer",
+   "question": "7 deadly sins signs of a holy war",
+   "gold_answers": [
+    "No . Title Original air date `` The Dark Dream Begins '' `` Kuroki Yume no Hajimari '' ( 黒き 夢 の はじまり ) August 28 , 2016 Elizabeth Liones goes to the Boar Hat , where all her friends are still asleep following the festival . After Elizabeth is greeted by Hawk outside , Meliodas introduces her to a meat pie made with vegetables that looks like Hawk , but it turns out to be unfit for human consumption . Meliodas has the idea of using pork as the main ingredient , which causes Hawk to make haste out of the bar . Meliodas comes up with a contest for his friends , in which he will obey any order for a day from whoever catches Hawk first . However , Hawk manages to outsmart them due to his small size . Hawk returns to the Boar Hat and eats food scraps made by Ban , who is declared the winner as a result . At night , Meliodas takes Elizabeth back to the palace while also assuring that his purpose in life is to protect her . Meliodas then goes to the catacombs to see the Horn of Cernunnos . When the goddess vessel taunts him for his reputation as a demon , Meliodas destroys the Horn of Cernunnos in retaliation . `` Our Fighting Festival '' `` Futari no Ken'ka Matsuri '' ( 二 人 の 喧嘩 祭り ) September 4 , 2016 Ban walks up to a mountaintop to finally settle matters with Meliodas , but the former is surprised to see Elizabeth and Hawk as well as the other members of the Seven Deadly Sins and the Holy Knights as part of an audience . Merlin casts a gigantic cubic barrier around Meliodas and Ban in order for the spectators to safely watch the fight . Meanwhile , King and Hauser have their own fight to win the attention of Diane . Ban initiates a brutal attack on Meliodas that somehow weakens most of the spectators . The fight ends in a stalemate after the two of them exchange rapid punches that cause the barrier to break . They remain friends and head back down to the Boar Hat for a drink . `` In Pursuit of First Love '' `` Hatsukoi o Oikakete '' ( 初恋 を 追いかけ て ) September 11 , 2016 King still hesitates to confess his feelings for Diane . Meanwhile , Diane leaves the Boar Hat and heads to a construction site in town , recalling the devastating collateral damage she caused due to her immense size . The construction workers there apologize to her and thank her for saving the kingdom . When King comes to see Diane , the two decide to play a game of tag across town . Outside a church , a wedding ceremony is interrupted by a demon , in which Diane and King combine their skills in defeating the demon . King asks Diane if she regained her memories , and she answers him with a kiss on his cheek . The moment is ruined when a brick suddenly falls on his head , and he later wakes up next to her , having forgotten what they did during the day . `` The Shape of Love '' `` Ai no Katachi '' ( 愛 の かたち ) September 18 , 2016 Merlin agrees to be a waitress at the Boar Hat , but first she wants Meliodas and Gowther to follow Gilthunder to find out if he is being stalked by someone . Meanwhile , Gilthunder , Hauser and Griamore are each hit with falling debris in the streets , unaware of the situation . Gowther is distracted by a boy named Pelliot , who asks him to retrieve a fat cat off a roof . Since Gowther reminds Pelliot of his mother , who recently passed away , Gowther transforms into Pelliot 's mother for a moment and disappears when Pelliot 's father finds Pelliot . Meliodas finds Gilthunder , Hauser and Griamore at a restaurant , where he purposely spills coffee to expose Vivian , revealed as the stalker . Merlin punishes Vivian by planting a cursed ring on her finger , which will bring pain to her each time the curse is activated , and Merlin explains that the Ten Commandments are the highest class in the demon race . At the Boar Hat , Merlin quits her job as a waitress , while Hawk and Gowther fill in for the position , much to the guys ' dismay ."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "8d5ca7133386ef86",
+   "kind": "answer",
+   "question": "How many stars are on the flag of the nation that first participated in the 1952 Olympics, located near the citizen country of the author of the 2005 novel Thief?",
+   "gold_answers": [
+    "four"
+   ],
+   "model_answer": "Four stars"
+  },
+  {
+   "id": "c7707ef27a85306d",
+   "kind": "answer",
+   "question": "In New Zealand, 12.6% of Christians belong to a church that is also active in Lesotho. What movement was led by a man who challenged this church?",
+   "gold_answers": [
+    "German Renaissance"
+   ],
+   "model_answer": "Protestant Reformation"
+  },
+  {
+   "id": "d1b4ec244081fc12",
+   "kind": "answer",
+   "question": " Season of Migration to the North  is a counter narrative to a novella by what Polish-British novelist?",
+   "gold_answers": [
+    "Joseph Conrad"
+   ],
+   "model_answer": "Joseph Conrad"
+  },
+  {
+   "id": "983aff3e3bc5513c",
+   "kind": "answer",
+   "question": "On what date did Governor of the location of the Basilica named after the same saint as Đakovo Cathedral and the head of the catholic religion end?",
+   "gold_answers": [
+    "1952"
+   ],
+   "model_answer": "1952"
+  },
+  {
+   "id": "d9686f2c4fb7d449",
+   "kind": "answer",
+   "question": "Whose spouse wanted to reform the Christian denomination whose religion the general population, of Guam, converted to?",
+   "gold_answers": [
+    "Katharina von Bora"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "506129829d79d576",
+   "kind": "answer",
+   "question": "Who won the Indy car race in the largest populated city in the state where the Jazz Portraits: Mingus in Wonderland performer is from?",
+   "gold_answers": [
+    "Mario Andretti"
+   ],
+   "model_answer": "Insufficient Information"
+  }
+ ],
+ "evidence": []
+}

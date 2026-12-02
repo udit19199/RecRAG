@@ -1,0 +1,556 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "7654a96576398984",
+   "kind": "answer",
+   "question": "Were Darby O'Gill and the Little People and Dangal only produced by Walt Disney Pictures?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No."
+  },
+  {
+   "id": "b82dc8563853e984",
+   "kind": "answer",
+   "question": "Where does the city where Alexander Golitzen died rank in the top five largest urban areas of the state where Still Swingin's performers were formed?",
+   "gold_answers": [
+    "third-largest"
+   ],
+   "model_answer": "Third-largest\n"
+  },
+  {
+   "id": "f4a6e532e78305f3",
+   "kind": "answer",
+   "question": "When did the person who first brought a postal service into Umayyad lands become caliph?",
+   "gold_answers": [
+    "661"
+   ],
+   "model_answer": "661 CE"
+  },
+  {
+   "id": "034bcc41dd722e50",
+   "kind": "answer",
+   "question": "Who is older, Bertalan Farkas or Hans Schlegel?",
+   "gold_answers": [
+    "Bertalan Farkas"
+   ],
+   "model_answer": "Bertalan Farkas\n"
+  },
+  {
+   "id": "c5e67538e49d2874",
+   "kind": "answer",
+   "question": "What league was the team that Jose Cancela was a member of in?",
+   "gold_answers": [
+    "Major League Soccer",
+    "MLS"
+   ],
+   "model_answer": "Major League Soccer (MLS)"
+  },
+  {
+   "id": "d8356e89d39b0941",
+   "kind": "answer",
+   "question": "At what school is the individual who was awarded the 2012 Nobel Prize in Physics, jointly with David J. Wineland, a professor?",
+   "gold_answers": [
+    "Collège de France"
+   ],
+   "model_answer": "Collège de France"
+  },
+  {
+   "id": "db147c84f224226b",
+   "kind": "answer",
+   "question": "What episode did Mona Penelope Simpson  on the animated show \"The Simpsons\"die?",
+   "gold_answers": [
+    "\"Mona Leaves-a\""
+   ],
+   "model_answer": "\"Mona Leaves-a\""
+  },
+  {
+   "id": "502b11de8db8c904",
+   "kind": "answer",
+   "question": "Which university has more national championships, university of the state having Fort Hill or university of the state whose primary was won by Edwards besides the state having WEKL?",
+   "gold_answers": [
+    "University of South Carolina",
+    "USC",
+    "SC"
+   ],
+   "model_answer": "Clemson University"
+  },
+  {
+   "id": "72d2f762056aef26",
+   "kind": "answer",
+   "question": "who did the music for your lie in april",
+   "gold_answers": [
+    "Masaru Yokoyama"
+   ],
+   "model_answer": "Masaru Yokoyama"
+  },
+  {
+   "id": "c899d27537517dd0",
+   "kind": "answer",
+   "question": "When did the explorer reach the city where the headquarters of the only group larger than Vilaiyaadu Mankatha's record label is located?",
+   "gold_answers": [
+    "August 3, 1769"
+   ],
+   "model_answer": "1542"
+  },
+  {
+   "id": "ff5a0e1f5622e012",
+   "kind": "answer",
+   "question": "What shares a border with the city where the person who went to the state where the planes were originally going on 9/11 during the gold rush works?",
+   "gold_answers": [
+    "Rio Linda"
+   ],
+   "model_answer": "The Pacific Ocean and San Francisco Bay"
+  },
+  {
+   "id": "f1325e60442c5754",
+   "kind": "answer",
+   "question": "When did the town WLUJ is licensed in become capitol of the state where Brantley York was born?",
+   "gold_answers": [
+    "1839"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "2c9f88821dac5593",
+   "kind": "answer",
+   "question": "Is Edison Sault Power Canal somehow linked with or used with the Cayuga–Seneca Canal?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No."
+  },
+  {
+   "id": "50ae75036f93fda0",
+   "kind": "answer",
+   "question": "What river does the system containing Umchabezi River serve as the mouth of?",
+   "gold_answers": [
+    "Limpopo River",
+    "Limpopo"
+   ],
+   "model_answer": "Mzingwane River"
+  },
+  {
+   "id": "b28696103a2a79c4",
+   "kind": "answer",
+   "question": "Why is Minister Pool important to Black Country and the West Midlands in England?",
+   "gold_answers": [
+    "defence of the Cathedral"
+   ],
+   "model_answer": "It is not stated to be important to the Black Country or West Midlands."
+  },
+  {
+   "id": "5aa79a6587e7bcf7",
+   "kind": "answer",
+   "question": "When did the location of the basilica named after the same saint at San Pietro in Ciel d'Oro become its own country?",
+   "gold_answers": [
+    "11 February 1929"
+   ],
+   "model_answer": "11 February 1929"
+  },
+  {
+   "id": "79d103bc9c2d7ed8",
+   "kind": "answer",
+   "question": "What is the direction of flow of the river by the city where the Lots More Blues, Rags and Hollers performer was formed?",
+   "gold_answers": [
+    "rises in northern Minnesota and meanders slowly southwards",
+    "Minnesota"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "72f0bd496f704e9d",
+   "kind": "answer",
+   "question": "fitting of rim on a locomotive wheel is done by",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Heating the steel tire to expand it, then fitting it over the wheel centre."
+  },
+  {
+   "id": "f5508b75f2bf1e08",
+   "kind": "answer",
+   "question": "where did the easter eggs and bunny come from",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The Easter Bunny originated in German Lutheran folklore; eggs symbolize springtime fertility and reflect Lenten fasting traditions."
+  },
+  {
+   "id": "c4e462cf9d81d25a",
+   "kind": "answer",
+   "question": "where is the hotel in the movie the shining",
+   "gold_answers": [
+    "In 1980 , The Shining became the basis for a film adaptation directed by Stanley Kubrick . Kubrick 's vision for the movie differed from King 's significantly in many ways , including the portrayal of the Overlook Hotel . The exteriors of Kubrick 's Overlook were supplied by the Timberline Lodge on the slopes of Mt . Hood in Oregon . Inspiration for the interior sets ( erected at Elstree Studios in England ) came from the 1927 Ahwahnee Hotel in Yosemite National Park . The management of the Timberline Lodge , fearful that guests would refuse to stay in their Room 217 if it were featured in a horror movie , insisted that Kubrick change the haunted room in the film to Room 237 ."
+   ],
+   "model_answer": "The Timberline Lodge in Oregon."
+  },
+  {
+   "id": "4d91eebfe83fb49d",
+   "kind": "answer",
+   "question": "How many ethnic minorities were looked at differently where the only group larger than BMG's partner from 2005 to 2007 is headquartered?",
+   "gold_answers": [
+    "two"
+   ],
+   "model_answer": "5 race choices"
+  },
+  {
+   "id": "d09ab13e41755a0f",
+   "kind": "answer",
+   "question": "When did the party that holds the majority in the House of Representatives take control of the organization that approves the members of the U.S. cabinet before their appointment?",
+   "gold_answers": [
+    "January 2015"
+   ],
+   "model_answer": "January 3, 2015"
+  },
+  {
+   "id": "3cd2beb58dd7272c",
+   "kind": "answer",
+   "question": "When was the region that lies to the north of where Israel is located and where Shamal is located established?",
+   "gold_answers": [
+    "1932"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "6c98e831fb56bab6",
+   "kind": "answer",
+   "question": "Which occupations did Ralph Smart and Trey Parker have in common?",
+   "gold_answers": [
+    "producer, director, and writer"
+   ],
+   "model_answer": "Director, writer, and producer"
+  },
+  {
+   "id": "a60cc6d9aa3fd9e0",
+   "kind": "answer",
+   "question": "What is the name of the castle in the city where the headquarters of the production company of Care Bear: Journey to Joke-a-lot is located?",
+   "gold_answers": [
+    "Casa Loma"
+   ],
+   "model_answer": "Casa Loma"
+  },
+  {
+   "id": "d34efdd40297f506",
+   "kind": "answer",
+   "question": "What football club was owned by the singer of \"Grow Some Funk of Your Own\"?",
+   "gold_answers": [
+    "Watford Football Club"
+   ],
+   "model_answer": "Watford Football Club"
+  },
+  {
+   "id": "4aca5920608feb06",
+   "kind": "answer",
+   "question": "when does karev die in grey's anatomy",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Karev does not die in the provided context."
+  },
+  {
+   "id": "b8b0f7f3e07ac7bb",
+   "kind": "answer",
+   "question": "By approximately what percentage did the Black Death reduce the population of the region that the Soviet Union feared invasion from?",
+   "gold_answers": [
+    "30% to 65%"
+   ],
+   "model_answer": "About one-third (≈33%)"
+  },
+  {
+   "id": "16781f607c31a3e1",
+   "kind": "answer",
+   "question": "When did the city the 2010 Sony Ericsson Open – Men's Singles winner is from become the capitol of the state Knowles is from?",
+   "gold_answers": [
+    "1839"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "62450350fca219c7",
+   "kind": "answer",
+   "question": "What is an example of a railroad line in the country first to invade Manchuria?",
+   "gold_answers": [
+    "Yamanote Line loop",
+    "Yamanote Line"
+   ],
+   "model_answer": "Yamanote Line"
+  },
+  {
+   "id": "80e2a890aa8a79bd",
+   "kind": "answer",
+   "question": "Between which years did war with the person for whom Pyrrhic victory is named occur?",
+   "gold_answers": [
+    "323–272 BC"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "627f8c7bfc8edc34",
+   "kind": "answer",
+   "question": "in which regions are most of africa petroleum and natural gas found",
+   "gold_answers": [
+    "Nigeria"
+   ],
+   "model_answer": "The Niger Delta and offshore regions of Nigeria\n"
+  },
+  {
+   "id": "47c11b83c1c5df57",
+   "kind": "answer",
+   "question": "what is the moral of cat in the hat",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Chaos can be fun, but actions have consequences."
+  },
+  {
+   "id": "52e760219e29d8eb",
+   "kind": "answer",
+   "question": "How were the Portuguese expelled from the country that is a natural boundary between the country that hosted the tournament and the country That Dam is located?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "Through Brazil’s largely peaceful independence in 1822."
+  },
+  {
+   "id": "3c662cec0f5b405c",
+   "kind": "answer",
+   "question": "There exists a country A that forms a boundary between Thailand and the country containing the Khong District. How were the people that the Ajuran Empire declared independence from by minting coins expelled from country A?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "Defeated by the Burmese dynasty in 1613\n"
+  },
+  {
+   "id": "90255ac8e27aab2d",
+   "kind": "answer",
+   "question": "When did the place of death of the author of Quadragesimo Anno become its own country?",
+   "gold_answers": [
+    "11 February 1929"
+   ],
+   "model_answer": "11 February 1929"
+  },
+  {
+   "id": "1d1d77f1473757d4",
+   "kind": "answer",
+   "question": "who sang rip it up and start again",
+   "gold_answers": [
+    "Orange Juice",
+    "Scottish post-punk band Orange Juice"
+   ],
+   "model_answer": "Orange Juice sang “Rip It Up”; “Start Again” is not mentioned."
+  },
+  {
+   "id": "720764a8f9fb207b",
+   "kind": "answer",
+   "question": "How many refugees emigrated to the nation that founded New Amsterdam?",
+   "gold_answers": [
+    "75,000 to 100,000"
+   ],
+   "model_answer": "75,000 to 100,000 Huguenot refugees"
+  },
+  {
+   "id": "4ec3f3abd93052af",
+   "kind": "answer",
+   "question": "who do the characters represent in 8 mile",
+   "gold_answers": [
+    "loosely on Eminem"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "f037f16d33d8ee57",
+   "kind": "answer",
+   "question": "When did the place of birth of the performer of Mother-in-Law elect its first black Mayor?",
+   "gold_answers": [
+    "1970s"
+   ],
+   "model_answer": "1973"
+  },
+  {
+   "id": "0721d60c96e10b8a",
+   "kind": "answer",
+   "question": "how often does a speed limit sign need to be posted",
+   "gold_answers": [
+    "In most of the world speed limit signs display the limitation within a red circle . This design follows the style set out by the Vienna Convention on Road Signs and Signals , with the exception of United States and Canada . All countries globally worldwide ( except the United Kingdom and United States ) use metric speed limits in kilometres per hour . Metric signs are optional in the United States though less commonly seen , while Samoa uses both units . In Ontario , Canada , the type , location , and frequency of speed limit signs is covered by regulation 615 of the Ontario Highway Traffic Act ."
+   ],
+   "model_answer": "No universal interval; EU repeaters are typically posted 200–500 m after the first sign."
+  },
+  {
+   "id": "5acb8755259f7b35",
+   "kind": "answer",
+   "question": "How were the people from whom the new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the country between Thailand and Ban Hinlat's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "By the Yaruba forces of Oman."
+  },
+  {
+   "id": "7c82edb0a9c6db9e",
+   "kind": "answer",
+   "question": "In what region of the country containing An Phú, is the city with the Zone 5 Military Museum located?",
+   "gold_answers": [
+    "South Central Coast"
+   ],
+   "model_answer": "South Central Coast"
+  },
+  {
+   "id": "11106b83add256af",
+   "kind": "answer",
+   "question": "Are Ash Lieb and Elswyth Thane both artists?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Yes."
+  },
+  {
+   "id": "a448f616208284dc",
+   "kind": "answer",
+   "question": "when is the next scandal episode coming out",
+   "gold_answers": [
+    "February 1, 2018"
+   ],
+   "model_answer": "February 1, 2018"
+  },
+  {
+   "id": "4ff6d38214a60534",
+   "kind": "answer",
+   "question": "What are the Genesis's advantages over the game platform with a 3 letter name abbreviation, featuring a game named after the league that chooses where the Super Bowl is held?",
+   "gold_answers": [
+    "built on 16-bit architectures and offered improved graphics and sound",
+    "16-bit",
+    "16-bit architecture"
+   ],
+   "model_answer": "Head start, larger game library, and lower price point"
+  },
+  {
+   "id": "4db5d85614cde968",
+   "kind": "answer",
+   "question": "what are the zords in the power rangers movie",
+   "gold_answers": [
+    "animal-themed Ninja Zords"
+   ],
+   "model_answer": "Ninja Zords and the Ecto-Morphicons (twin war machines)"
+  },
+  {
+   "id": "75e6be020f55957f",
+   "kind": "answer",
+   "question": "how many languages do they speak in africa",
+   "gold_answers": [
+    "The total number of languages natively spoken in Africa is variously estimated ( depending on the delineation of language vs. dialect ) at between 1,250 to 2,100 , and by some counts at `` over 3,000 '' , Nigeria alone has over 500 languages ( according to the count of SIL Ethnologue ) , one of the greatest concentrations of linguistic diversity in the world ."
+   ],
+   "model_answer": "Between 1,250 and 2,100 languages are spoken in Africa."
+  },
+  {
+   "id": "60dbb619d24df8fa",
+   "kind": "answer",
+   "question": "describe the impact of the crisis at little rock on the american government",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "It led President Eisenhower to send federal troops to enforce school desegregation."
+  },
+  {
+   "id": "2936e3d97bfddbc7",
+   "kind": "answer",
+   "question": "Among the top five largest urban areas in the state where Getting Away with Murder's performer was formed, where does Veoh's headquarters city rank?",
+   "gold_answers": [
+    "third-largest"
+   ],
+   "model_answer": "Second-largest"
+  },
+  {
+   "id": "de3f439f86aaa1e1",
+   "kind": "answer",
+   "question": "During which era was the company that makes Nirbhay founded?",
+   "gold_answers": [
+    "From the 1950s to the 1970s"
+   ],
+   "model_answer": "1950s–1970s"
+  },
+  {
+   "id": "330705498a66d000",
+   "kind": "answer",
+   "question": "The Beach was filmed in what location of the country that contains the birth city of Siddhi Savetsila?",
+   "gold_answers": [
+    "island Koh Phi Phi"
+   ],
+   "model_answer": "Koh Phi Phi, Thailand"
+  },
+  {
+   "id": "8258588a38cc9634",
+   "kind": "answer",
+   "question": "Where does the body of water by the city where The Minikahda Club is located and the Ohio River meet?",
+   "gold_answers": [
+    "at the city of Cairo, Illinois"
+   ],
+   "model_answer": "Cairo, Illinois"
+  },
+  {
+   "id": "e935c4b051fb8eec",
+   "kind": "answer",
+   "question": "where did the easter eggs and bunny come from",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The Easter Bunny tradition originated among German Lutherans, while Easter egg customs arose from fasting traditions and ancient fertility symbols."
+  },
+  {
+   "id": "3bd9d069f7d6e992",
+   "kind": "answer",
+   "question": "how many co2 molecules are produced in aerobic respiration",
+   "gold_answers": [
+    "6"
+   ],
+   "model_answer": "6 CO₂ molecules per glucose"
+  },
+  {
+   "id": "3ab07d8f9be3dbe3",
+   "kind": "answer",
+   "question": "Where is the mission for the bank that began to increase their coverage of weaker debts found?",
+   "gold_answers": [
+    "Article 2 of the Statute of the ECB"
+   ],
+   "model_answer": "Article 2 of the Statute of the ECB"
+  },
+  {
+   "id": "562a506901e5d6f5",
+   "kind": "answer",
+   "question": "which regions on earth have seasons tied to the amount of rainfall",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Regions with monsoon or savanna climates, including Sub-Saharan Africa, South Asia, Australia, and Mediterranean regions."
+  },
+  {
+   "id": "77961549bd48dfe8",
+   "kind": "answer",
+   "question": "When was the construction of the Palau de la Generalitat in the place of death of Martin, of the region that contained Isuerre?",
+   "gold_answers": [
+    "built in the 15th century",
+    "15th century"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "6cf4b5b887076fb0",
+   "kind": "answer",
+   "question": "How were the same people who the Somali Muslim Ajuran Empire declared independence from expelled from the natural boundary between Thailand and the country Setthathirath is a citizen of?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "ee82f1255a646c63",
+   "kind": "answer",
+   "question": "Whose sister played Susie in miracle on 34th street?",
+   "gold_answers": [
+    "Lana Wood"
+   ],
+   "model_answer": "Natalie Wood’s sister, Lana Wood."
+  }
+ ],
+ "evidence": []
+}

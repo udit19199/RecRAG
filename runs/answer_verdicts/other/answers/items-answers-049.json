@@ -1,0 +1,574 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "ac6e9c05490c360f",
+   "kind": "answer",
+   "question": "when is the next scandal episode coming out",
+   "gold_answers": [
+    "February 1, 2018"
+   ],
+   "model_answer": "February 8, 2018"
+  },
+  {
+   "id": "9a1a474449fc026b",
+   "kind": "answer",
+   "question": "In which county is the city sharing a border with the capitol of the state where Johnson Hagood died?",
+   "gold_answers": [
+    "Richland County",
+    "Richland County, South Carolina"
+   ],
+   "model_answer": "Lexington County"
+  },
+  {
+   "id": "bfe44656174bc616",
+   "kind": "answer",
+   "question": "What area shares a border, with the city that was the work location of an individual, who went to the U.S. state with a Mediterranean climate, during the Gold Rush?",
+   "gold_answers": [
+    "Rio Linda"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "76d9502af326157b",
+   "kind": "answer",
+   "question": "who plays eddie's father on blue bloods",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "14c523abc0d0275b",
+   "kind": "answer",
+   "question": "What is the name of the castle found in the birthplace of the performer of The Speckless Sky?",
+   "gold_answers": [
+    "Casa Loma"
+   ],
+   "model_answer": "Casa Loma"
+  },
+  {
+   "id": "58673e0943d77502",
+   "kind": "answer",
+   "question": "who's playing in the world series and when is it",
+   "gold_answers": [
+    "Houston Astros",
+    "Los Angeles Dodgers",
+    "October 24 – November 1"
+   ],
+   "model_answer": "Houston Astros and Los Angeles Dodgers; October 24–November 1, 2017."
+  },
+  {
+   "id": "337328defe0d0e73",
+   "kind": "answer",
+   "question": "How many laps did Harry Prowell run during the 10,000 metres race at the 1967 Pan American Games?",
+   "gold_answers": [
+    "25 laps"
+   ],
+   "model_answer": "25 laps"
+  },
+  {
+   "id": "3d8a27c47e0eeb08",
+   "kind": "answer",
+   "question": "Barry Murphy earned 1 cap under a footballer who was part of England's winning World Cup team in what year?",
+   "gold_answers": [
+    "1966"
+   ],
+   "model_answer": "1966"
+  },
+  {
+   "id": "9093770c1099d321",
+   "kind": "answer",
+   "question": "what was going on in 1954 in the us",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Brown v. Board outlawed school segregation, the Army–McCarthy hearings began, and the U.S. debated intervention in Vietnam."
+  },
+  {
+   "id": "75ff233f0b414bf6",
+   "kind": "answer",
+   "question": "are there many copies of sir gawain and the green knight",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "d0574b4bc8e745c6",
+   "kind": "answer",
+   "question": "What are the professions of Tom Johnston and Daryl Palumbo?",
+   "gold_answers": [
+    "American musician"
+   ],
+   "model_answer": "Musician, guitarist, vocalist, founder, lead vocalist, and songwriter; musician"
+  },
+  {
+   "id": "f9fa22371c29bc7c",
+   "kind": "answer",
+   "question": "Can foreign tourists cruise to the country between the nation that hosted 2020 AFC U-23 Championship qualification and the one that contains A Don.?",
+   "gold_answers": [
+    "It is not possible for foreigners to go to/from Myanmar by sea or river.",
+    "Myanmar",
+    "Burma",
+    "MM",
+    "BUR",
+    "MYA"
+   ],
+   "model_answer": "No."
+  },
+  {
+   "id": "a807933416588491",
+   "kind": "answer",
+   "question": "What was the story of the character from The Bourne Ultimatum based on?",
+   "gold_answers": [
+    "the novel of the same name by Robert Ludlum",
+    "Robert Ludlum"
+   ],
+   "model_answer": "Robert Ludlum’s novel *The Bourne Ultimatum*"
+  },
+  {
+   "id": "9ebcd0edbf9e8a70",
+   "kind": "answer",
+   "question": "Who published the Communication of the association that Deborah Estrin is a member of?",
+   "gold_answers": [
+    "Association for Computing Machinery",
+    "ACM"
+   ],
+   "model_answer": "Association for Computing Machinery (ACM)"
+  },
+  {
+   "id": "eed920ae1cb607bd",
+   "kind": "answer",
+   "question": "Where is the headquarters of Radio Television of this country that has a co-official language that is the same as the language of Olivera Markovic?",
+   "gold_answers": [
+    "Pristina"
+   ],
+   "model_answer": "Pristina, Kosovo"
+  },
+  {
+   "id": "54f21341c188154e",
+   "kind": "answer",
+   "question": "What is the capital of the county that shares a border with the county where WAPL is licensed to broadcast?",
+   "gold_answers": [
+    "Green Bay"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "78e27496a3bad052",
+   "kind": "answer",
+   "question": "The military group of which the Air Defense Artillery is a branch was unprepared for the invasion of the territory the Nazis occupied. The country of this group was the only communist country to have an embassy where?",
+   "gold_answers": [
+    "Alfredo Stroessner's Paraguay",
+    "Alfredo Stroessner"
+   ],
+   "model_answer": "Paraguay"
+  },
+  {
+   "id": "c20be40711b00ee9",
+   "kind": "answer",
+   "question": "What place gets the most rain where Sandy High School is?",
+   "gold_answers": [
+    "the Coast Range"
+   ],
+   "model_answer": "The coastal mountains of Oregon"
+  },
+  {
+   "id": "a86daaf64164bef7",
+   "kind": "answer",
+   "question": "Which movie came out first, \"Bambi\" or \"Underdog\"?",
+   "gold_answers": [
+    "Bambi"
+   ],
+   "model_answer": "Bambi"
+  },
+  {
+   "id": "5401b0691cf73192",
+   "kind": "answer",
+   "question": "Following the conflict that's the setting for Memoirs of a Geisha, the struggle in which some airfield runways were painted green, developed between the U.S. and what nation?",
+   "gold_answers": [
+    "Union of Soviet Socialist Republics",
+    "the Soviet Union",
+    "Soviet Union",
+    "SU",
+    "the Union of Soviet Socialist Republics"
+   ],
+   "model_answer": "Soviet Union"
+  },
+  {
+   "id": "82c5302776a09d99",
+   "kind": "answer",
+   "question": "What label is responsible for the performer of \"Friend Like That\"?",
+   "gold_answers": [
+    "Fair Trade Services"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "23ff48efe3c536e1",
+   "kind": "answer",
+   "question": "When is Celebrity Big Brother coming to the network which, along with ABC and the network which released Stand Against Fear, is the other major broadcaster based in NY?",
+   "gold_answers": [
+    "February 7, 2018"
+   ],
+   "model_answer": "February 7, 2018"
+  },
+  {
+   "id": "cf02f26254357f2d",
+   "kind": "answer",
+   "question": "what is the only fruit that does not have seeds",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "There isn’t only one seedless fruit."
+  },
+  {
+   "id": "83e544c7a87a0ebc",
+   "kind": "answer",
+   "question": "When did Nissan, the Acura Legend maker and the top selling car brand open US assembly plants?",
+   "gold_answers": [
+    "1981"
+   ],
+   "model_answer": "By the early 1980s"
+  },
+  {
+   "id": "b4f6573ce664058e",
+   "kind": "answer",
+   "question": "What was the wettest year in the second largest city in the state where Yuma's Library District is located?",
+   "gold_answers": [
+    "1905"
+   ],
+   "model_answer": "1905 (24.17 inches)"
+  },
+  {
+   "id": "7948bc2e13815c63",
+   "kind": "answer",
+   "question": "Who married the actor from Terminator?",
+   "gold_answers": [
+    "Maria Shriver"
+   ],
+   "model_answer": "Maria Shriver"
+  },
+  {
+   "id": "4daf508840e4db6b",
+   "kind": "answer",
+   "question": "Which city is at coastal county-level, Wenling or Ruili?",
+   "gold_answers": [
+    "Wenling"
+   ],
+   "model_answer": "Wenling"
+  },
+  {
+   "id": "6dd3e495a9f90f40",
+   "kind": "answer",
+   "question": "head over boots for you by jon pardi",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "“Head Over Boots” is a Jon Pardi song co-written with Luke Laird."
+  },
+  {
+   "id": "5fa30bbf0b62f533",
+   "kind": "answer",
+   "question": "horatio spafford story it is well with my soul",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Horatio Spafford wrote “It Is Well with My Soul” after his four daughters died in the 1873 sinking of the Ville du Havre."
+  },
+  {
+   "id": "533e67707eda6f68",
+   "kind": "answer",
+   "question": "where do the greasers live in the outsiders",
+   "gold_answers": [
+    "Tulsa, Oklahoma"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "05ebffabecb9e303",
+   "kind": "answer",
+   "question": "What administrative territorial entity does Heinrich Gross's birth place located?",
+   "gold_answers": [
+    "Senica District"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "c836ccbd1ef90675",
+   "kind": "answer",
+   "question": "What county is the city where KQBA is located?",
+   "gold_answers": [
+    "Santa Barbara County",
+    "Santa Barbara County, California"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "09958e2cd901ea5f",
+   "kind": "answer",
+   "question": "When did the maker of the Acura Legend, the largest auto company in the world, and Nissan open US assembly plants?",
+   "gold_answers": [
+    "1981"
+   ],
+   "model_answer": "By the early 1980s"
+  },
+  {
+   "id": "a8c97a2e90cc287c",
+   "kind": "answer",
+   "question": "When was the region that lies to the north of the region where Aluf is located and the Persian Gulf created?",
+   "gold_answers": [
+    "1930"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "d0d5412e937a8b8a",
+   "kind": "answer",
+   "question": "Which airport is located in the state of Georgia, Brunswick Golden Isles Airport or Lafayette Regional Airport?",
+   "gold_answers": [
+    "Brunswick Golden Isles Airport"
+   ],
+   "model_answer": "Brunswick Golden Isles Airport"
+  },
+  {
+   "id": "cbc71a5612e7e4d7",
+   "kind": "answer",
+   "question": "what causes cracked skin at the corners of your mouth",
+   "gold_answers": [
+    "infection",
+    "irritation",
+    "allergies"
+   ],
+   "model_answer": "Angular cheilitis, commonly caused by infection, irritation, or nutritional deficiencies."
+  },
+  {
+   "id": "9a8ac38857990fc2",
+   "kind": "answer",
+   "question": "When was the Palau de la Generalitat in the city where Martin of the region where Urries is located constructed?",
+   "gold_answers": [
+    "built in the 15th century",
+    "15th century"
+   ],
+   "model_answer": "15th century"
+  },
+  {
+   "id": "c947f638d359dae2",
+   "kind": "answer",
+   "question": "What is the name of the castle in the birth city of the performer who recorded A Day in the Life?",
+   "gold_answers": [
+    "Casa Loma"
+   ],
+   "model_answer": "Casa Loma"
+  },
+  {
+   "id": "4e5216adc3c2069a",
+   "kind": "answer",
+   "question": "When did the city where Souvenir's performer was born become the capitol of the state Knowles was from?",
+   "gold_answers": [
+    "1839"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "55c4a6693aa6fe32",
+   "kind": "answer",
+   "question": "Who voices the character in Spongebob Squarepants who is named after a glowing species found in some beaches in Portugal?",
+   "gold_answers": [
+    "Mr. Lawrence",
+    "Doug Lawrence"
+   ],
+   "model_answer": "Mr. Lawrence"
+  },
+  {
+   "id": "b912bfb805e7256c",
+   "kind": "answer",
+   "question": "What was the director of Lisa Picard is Famous nominated for?",
+   "gold_answers": [
+    "Academy Award for Best Live Action Short Film"
+   ],
+   "model_answer": "Academy Award for Best Live Action Short Film"
+  },
+  {
+   "id": "73a9ba96935bb430",
+   "kind": "answer",
+   "question": "When did the U.S. stop trading with the country that started hostilities?",
+   "gold_answers": [
+    "1940"
+   ],
+   "model_answer": "Beginning in 1938\n"
+  },
+  {
+   "id": "2a1663bfa022649c",
+   "kind": "answer",
+   "question": "Why did Roncalli leave the place where Violante's painter died?",
+   "gold_answers": [
+    "for the conclave in Rome",
+    "Rome",
+    "Roma"
+   ],
+   "model_answer": "To attend the conclave in Rome after Pope Pius XII’s death."
+  },
+  {
+   "id": "ef11ab7af30a4661",
+   "kind": "answer",
+   "question": "What country is the singer from, who duets with Dave Hemingway on the song \"A Little Time\"?",
+   "gold_answers": [
+    "Northern Irish"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "baf34e3474c1c2dc",
+   "kind": "answer",
+   "question": "Who burned down the city where Dunn Dunn's recording artist died during the conflict after which occurred the historical period of A Rose for Emily?",
+   "gold_answers": [
+    "Confederate Gen. John Bell Hood"
+   ],
+   "model_answer": "William T. Sherman"
+  },
+  {
+   "id": "1c6506b91d6d67a2",
+   "kind": "answer",
+   "question": "Who is the spouse of the producer of Dolores Claiborne?",
+   "gold_answers": [
+    "Helen Mirren"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "5762dc594cb59940",
+   "kind": "answer",
+   "question": "What is the nickname of this American retired airline captain celebrated for his water landing with Jeffrey Skiles, after a bird strike and being unable to reach an airport?",
+   "gold_answers": [
+    "Sully"
+   ],
+   "model_answer": "Sully"
+  },
+  {
+   "id": "ba65cca9380c3866",
+   "kind": "answer",
+   "question": "Who did the cast member of Rooster Cogburn play in True Grit?",
+   "gold_answers": [
+    "U.S. Marshal Rooster Cogburn",
+    "America",
+    "USA",
+    "U.S.",
+    "the United States",
+    "United States",
+    "US"
+   ],
+   "model_answer": "Rooster Cogburn"
+  },
+  {
+   "id": "e91914551ca44e9b",
+   "kind": "answer",
+   "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and A Don's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "Thousands of Somalis were expelled by the French before the referendum."
+  },
+  {
+   "id": "f32e3814c5ed9c5d",
+   "kind": "answer",
+   "question": "How many Academy Awards did the film, in which Jimmy Bryant provided the singing voice for the character Tony, win ?",
+   "gold_answers": [
+    "10"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "a2ad309398c1aa4a",
+   "kind": "answer",
+   "question": "Kiwil's birth country participated in a Commission of Truth and Friendship. Who is the president of the other country that participated?",
+   "gold_answers": [
+    "Francisco Guterres"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "20a475698af5074a",
+   "kind": "answer",
+   "question": "Which body of water flows through more states, Tamiami Canal or Genesee River?",
+   "gold_answers": [
+    "Genesee River"
+   ],
+   "model_answer": "Genesee River"
+  },
+  {
+   "id": "53e99ee1821f9321",
+   "kind": "answer",
+   "question": "In what region of the country of S-Fone is The place of birth of John Phan located?",
+   "gold_answers": [
+    "South Central Coast"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "cab89c46b35d4515",
+   "kind": "answer",
+   "question": "Are PC Magazine and Sculptural Pursuit both technology publications?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No."
+  },
+  {
+   "id": "3477192a998e9543",
+   "kind": "answer",
+   "question": "Which was fought earlier in our nation's history, the Seven Days Battles or the Battle of Manila?",
+   "gold_answers": [
+    "The Seven Days Battles"
+   ],
+   "model_answer": "The Seven Days Battles"
+  },
+  {
+   "id": "c25f78042fd78c12",
+   "kind": "answer",
+   "question": "where do the greasers live in the outsiders",
+   "gold_answers": [
+    "Tulsa, Oklahoma"
+   ],
+   "model_answer": "Tulsa, Oklahoma"
+  },
+  {
+   "id": "1fab479c3c55ebca",
+   "kind": "answer",
+   "question": "What country is between Lithuania and the country many expelled French Jews relocated to, along with the country of citizenship of Marie Antoinette's mother?",
+   "gold_answers": [
+    "Kaliningrad Oblast"
+   ],
+   "model_answer": "Poland"
+  },
+  {
+   "id": "78b784bc9863a69d",
+   "kind": "answer",
+   "question": "Are Toshi and Warrel Dane both in the band Sanctuary?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No."
+  },
+  {
+   "id": "ac843ef4fda66ada",
+   "kind": "answer",
+   "question": "When did the explorer reach the city where the only group larger than the record label of The Lost Trident Sessions is headquartered?",
+   "gold_answers": [
+    "August 3, 1769"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "40190f55358ea3fa",
+   "kind": "answer",
+   "question": "What was the companion piece that Poe's brother published?",
+   "gold_answers": [
+    "\"The Whalestoe Letters\""
+   ],
+   "model_answer": "“How to Write a Blackwood Article”"
+  }
+ ],
+ "evidence": []
+}

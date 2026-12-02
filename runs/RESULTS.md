@@ -27,7 +27,7 @@ Split every result by question type. The older-500 and new-500 split is retired
 - Qwen cells, both halves: `runs/qwen/cells/multihop_rag/earlier_*` and
   `fresh_*`; exact-match summaries in `runs/qwen/summary1000.json` (not a
   measure) and per-question answers in `*/results_compact.csv`.
-- Answer verdicts: `runs/multihop_answer_judge/answers` now holds a verdict for
+- Answer verdicts: `runs/answer_verdicts/multihop/answers` now holds a verdict for
   **every answer row** of both models. The per-run stores it was built from are
   `runs/final500/judge/answers`, `runs/budget_ladder/judge/answers`,
   `runs/nograph/judge/answers` and `runs/fresh500/judge/answers`.
@@ -39,7 +39,7 @@ Split every result by question type. The older-500 and new-500 split is retired
 - Normal RAG, 3 repeats: `runs/final500/hotpotqa/rag`.
 - Agent, RAPTOR, HippoRAG, 1 repeat: `runs/fresh500/cells/hotpotqa/*/k20`.
 - Answer verdicts: `runs/final500/judge/answers` and
-  `runs/answer_judge_rest/answers`.
+  `runs/answer_verdicts/other/answers`.
 - Gold facts: `runs/final500/judge/per_question.jsonl`.
 
 ## Natural Questions — 500 questions, 20 passages
@@ -57,14 +57,14 @@ Split every result by question type. The older-500 and new-500 split is retired
   990 answers each, one repeat.
 - Agent and agent with the graph off: not built yet; they wait on the graph
   (`runs/musique990/graphrag`, 10,187 chunks).
-- Answer verdicts: `runs/answer_judge_rest/answers`.
+- Answer verdicts: `runs/answer_verdicts/other/answers`.
 - Gold-fact verdicts: none yet.
 - Shareable per-question files: `runs/musique990/cells/rag/k*/results_compact.csv`
   and `runs/musique990/results_by_hop.csv`.
 
 ## Judge queues
 
-- Answers: `runs/multihop_answer_judge` (done) and `runs/answer_judge_rest`
+- Answers: `runs/answer_verdicts/multihop` (done) and `runs/answer_verdicts/other`
   (HotpotQA, Natural Questions, MuSiQue; running).
 - Facts: `runs/fresh500/judge` (running), `runs/final500/judge`,
   `runs/budget_ladder/judge`.

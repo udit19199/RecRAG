@@ -1,0 +1,567 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "bc0ab2fdb8243d85",
+   "kind": "answer",
+   "question": "Other than at the 1912 block found in the city where the Yongle Emperor met the leader that the edict was addressed to, where else are there lots of bars?",
+   "gold_answers": [
+    "along Shanghai road and its neighbourhood",
+    "Hu",
+    "Shanghai"
+   ],
+   "model_answer": "Along Shanghai Road and its neighbourhood\n"
+  },
+  {
+   "id": "0f6aa35a9248d848",
+   "kind": "answer",
+   "question": "The London broil cut comes from a country with an emergency response guidebook with response guides in which section?",
+   "gold_answers": [
+    "The fourth section, with orange page borders",
+    "Fourth"
+   ],
+   "model_answer": "Fourth section (orange-bordered pages)"
+  },
+  {
+   "id": "a8cef7a735962235",
+   "kind": "answer",
+   "question": "Who won the Indy car race in the largest populated city in the state where the Pithecanthropus Erectus performer is from?",
+   "gold_answers": [
+    "Mario Andretti"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "da08ec25d09520b7",
+   "kind": "answer",
+   "question": "what is the main mineral in lithium batteries",
+   "gold_answers": [
+    "lithium",
+    "Lithium"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "1ad1d5a58d513bdf",
+   "kind": "answer",
+   "question": "Why did the leader who broke the Molotov–Ribbentrop Pact by invading Bukovina first sign it?",
+   "gold_answers": [
+    "reinforce a public affection for Germany",
+    "Germany",
+    "de",
+    "GER"
+   ],
+   "model_answer": "To secure Soviet neutrality and expand its sphere of influence."
+  },
+  {
+   "id": "9713db0dbb626cfa",
+   "kind": "answer",
+   "question": "When did the country the top-ranking Warsaw Pact operatives came from, despite it being headquartered in the country known as the nobilities commonwealth, agree to a unified Germany inside NATO?",
+   "gold_answers": [
+    "May 1990",
+    "1990"
+   ],
+   "model_answer": "1990"
+  },
+  {
+   "id": "7df6e63f90f692a6",
+   "kind": "answer",
+   "question": "How long had the city containing some of the finest and oldest museums in China been the capitol city of Yaxing Coach's headquarters location?",
+   "gold_answers": [
+    "about 400 years"
+   ],
+   "model_answer": "About 400 years"
+  },
+  {
+   "id": "0fe0b97cd26c3e83",
+   "kind": "answer",
+   "question": "Who was the first Russian composer to make a lasting impression internationally, Alessandro Scarlatti or Pyotr Ilyich Tchaikovsky?",
+   "gold_answers": [
+    "Pyotr Ilyich Tchaikovsky"
+   ],
+   "model_answer": "Pyotr Ilyich Tchaikovsky"
+  },
+  {
+   "id": "306ce17004f6a397",
+   "kind": "answer",
+   "question": "Where are NASCAR races held in the city in the same county as Allen?",
+   "gold_answers": [
+    "Tucson Raceway Park",
+    "Tucson, Arizona",
+    "Tucson"
+   ],
+   "model_answer": "Tucson Raceway Park"
+  },
+  {
+   "id": "73d3e257f3441794",
+   "kind": "answer",
+   "question": "When was the most recent Bicycle Friendly Community Award given to the city where the headquarters of the only group larger than Långa nätter's record label is located?",
+   "gold_answers": [
+    "2013"
+   ],
+   "model_answer": "2013"
+  },
+  {
+   "id": "c9d6947a7f564026",
+   "kind": "answer",
+   "question": "During WW2, who was the leader of the country near the country of citizenship of the writer of The Book Thief?",
+   "gold_answers": [
+    "Michael Joseph Savage"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "5fc61e7c62eb14ee",
+   "kind": "answer",
+   "question": "Is Rick Husband Amarillo International Airport or Grand Forks International Airport closer to the town it is near?",
+   "gold_answers": [
+    "Grand Forks International Airport"
+   ],
+   "model_answer": "Grand Forks International Airport"
+  },
+  {
+   "id": "701574cdc3fab49f",
+   "kind": "answer",
+   "question": "When did the place of birth of the performer of Mother-in-Law elect its first black Mayor?",
+   "gold_answers": [
+    "1970s"
+   ],
+   "model_answer": "In the 1970s"
+  },
+  {
+   "id": "0487248da87a9897",
+   "kind": "answer",
+   "question": "How long was the city where the Yongle emperor greeted the person the Ming court thought the representatives were sent by the capitol of Yaxing Coach's headquarters location?",
+   "gold_answers": [
+    "about 400 years"
+   ],
+   "model_answer": "48 km (30 miles)"
+  },
+  {
+   "id": "5efeb6d4385c2835",
+   "kind": "answer",
+   "question": "What is the median household income for people today of the same country as the witness to the Blitz?",
+   "gold_answers": [
+    "$59,039"
+   ],
+   "model_answer": "$59,039 a year (2016)"
+  },
+  {
+   "id": "bd06e1280ef65135",
+   "kind": "answer",
+   "question": "When did Nissan, the HPD ARX-03 maker and the Scion owner open US assembly plants?",
+   "gold_answers": [
+    "1981"
+   ],
+   "model_answer": "By the early 1980s"
+  },
+  {
+   "id": "b95d2cfa1db9fbcd",
+   "kind": "answer",
+   "question": "What city is the capital of the county, that shares a border with the other county, that contains the city where Western Islands is headquartered?",
+   "gold_answers": [
+    "Green Bay"
+   ],
+   "model_answer": "Appleton"
+  },
+  {
+   "id": "83336334847540cf",
+   "kind": "answer",
+   "question": "What were the Genesis's advantages over the game system with a 3 letter abbreviation, featuring a game named after the football league that the Los Angeles Rams are representative of?",
+   "gold_answers": [
+    "built on 16-bit architectures and offered improved graphics and sound",
+    "16-bit",
+    "16-bit architecture"
+   ],
+   "model_answer": "A 16-bit architecture with better graphics and sound, plus a head start, larger game library, and lower price."
+  },
+  {
+   "id": "547db6d8d68442d2",
+   "kind": "answer",
+   "question": "who played stumpy in the movie rio bravo",
+   "gold_answers": [
+    "Walter Brennan"
+   ],
+   "model_answer": "Walter Brennan"
+  },
+  {
+   "id": "b5a18e09ac01c2a4",
+   "kind": "answer",
+   "question": "What record label does the artist who sang you belong to me belong to?",
+   "gold_answers": [
+    "MGM Records",
+    "MGM"
+   ],
+   "model_answer": "Mercury Records"
+  },
+  {
+   "id": "2c455c6bcb8f4188",
+   "kind": "answer",
+   "question": "What movie did Lauren Bacall's spouse win his only Oscar?",
+   "gold_answers": [
+    "The African Queen"
+   ],
+   "model_answer": "The African Queen"
+  },
+  {
+   "id": "cc64005c4b770461",
+   "kind": "answer",
+   "question": "Who founded the company that distributed the film UHF?",
+   "gold_answers": [
+    "Mike Medavoy"
+   ],
+   "model_answer": "Mike Medavoy"
+  },
+  {
+   "id": "d27f47454f2aa867",
+   "kind": "answer",
+   "question": "How many times did the plague occur in the birth city of the composer of Scanderbeg?",
+   "gold_answers": [
+    "22"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "8ca7bfee6d8509c7",
+   "kind": "answer",
+   "question": "In which county is the city to which KKVU is licensed to broadcast?",
+   "gold_answers": [
+    "Berrien County"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "74b9f64c124c5db9",
+   "kind": "answer",
+   "question": "Where do greyhound buses depart from, in the city where the performer of Sleep Is the Enemy was formed?",
+   "gold_answers": [
+    "Toronto Coach Terminal"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "d4df596e8f133235",
+   "kind": "answer",
+   "question": "When did the party who gained control of congress in the midterm elections in 1946 take control of the determiner of rules of the US House and US Senate?",
+   "gold_answers": [
+    "January 2015"
+   ],
+   "model_answer": "January 3, 1947"
+  },
+  {
+   "id": "b1ac347d5837f92f",
+   "kind": "answer",
+   "question": "Have Tionne Watkins and Park So-yeon both been members of a girl group?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes"
+  },
+  {
+   "id": "c474d691c0c46dbf",
+   "kind": "answer",
+   "question": "Are Sunset Strip and American Hardcore both music documentaries?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No."
+  },
+  {
+   "id": "730a30566de27595",
+   "kind": "answer",
+   "question": "can a woman carry twins from two different fathers",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes—through heteropaternal superfecundation."
+  },
+  {
+   "id": "2c425dbdc830b357",
+   "kind": "answer",
+   "question": "What is the seat of the county sharing a border with the county whose seat is the city WAPL is licensed to broadcast to?",
+   "gold_answers": [
+    "Green Bay"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "2ea0e900b5e6bd8c",
+   "kind": "answer",
+   "question": "When was \"Slavs\" used in the national anthem of the country whose military having the Air Defense Artillery was unprepared for the invasion of the country conquered by the Pact?",
+   "gold_answers": [
+    "1943–1992"
+   ],
+   "model_answer": "1943–1992"
+  },
+  {
+   "id": "a900eeda1a99e680",
+   "kind": "answer",
+   "question": "Mohammed Atta has what kind of model of the company that makes Datsun Type 12?",
+   "gold_answers": [
+    "Nissan Altima",
+    "ALTIMA"
+   ],
+   "model_answer": "Nissan Altima"
+  },
+  {
+   "id": "410b7ffae4d879c6",
+   "kind": "answer",
+   "question": "What two occupations did Scott Weiland and Richard Hawley have in common?",
+   "gold_answers": [
+    "singer and songwriter"
+   ],
+   "model_answer": "Singer and songwriter"
+  },
+  {
+   "id": "a0f43897b5d25c58",
+   "kind": "answer",
+   "question": "The original language of the film titled and about the city of Tito's final resting place is the co-official language of a country. Where are the headquarters for that country's national radio and TV broadcaster?",
+   "gold_answers": [
+    "Pristina"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "020c6f4949075348",
+   "kind": "answer",
+   "question": "Who did the original voice of the character played by mila kunis in the cleveland show?",
+   "gold_answers": [
+    "Lacey Chabert"
+   ],
+   "model_answer": "Lacey Chabert"
+  },
+  {
+   "id": "04273c252b784e5b",
+   "kind": "answer",
+   "question": "how did the apostles creed get its name",
+   "gold_answers": [
+    "The first mention of the expression `` Apostles ' Creed '' occurs in a letter of AD 390 from a synod in Milan and may have been associated with the belief , widely accepted in the 4th century , that , under the inspiration of the Holy Spirit , each of the Twelve Apostles contributed an article of a creed .",
+    "The title Symbolum Apostolicum ( Symbol or Creed of the Apostles ) appears for the first time in a letter , probably written by Ambrose , from a Council in Milan to Pope Siricius in about AD 390 `` Let them give credit to the Creed of the Apostles , which the Roman Church has always kept and preserved undefiled '' . But what existed at that time was not what is now known as the Apostles ' Creed but a shorter statement of belief that , for instance , did not include the phrase `` maker of heaven and earth '' , a phrase that may have been inserted only in the 7th century ."
+   ],
+   "model_answer": "It was traditionally believed that each of the Twelve Apostles contributed an article to the creed."
+  },
+  {
+   "id": "6050fe239ed816eb",
+   "kind": "answer",
+   "question": "Where in the country where Bodindecha was born was The Beach filmed?",
+   "gold_answers": [
+    "island Koh Phi Phi"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "36b14d1a1cd4a119",
+   "kind": "answer",
+   "question": "In what state is the district where the one who wanted to reform and address the institution behind the religion of Egidio Vagnozzi preached a sermon?",
+   "gold_answers": [
+    "Saxony-Anhalt"
+   ],
+   "model_answer": "England"
+  },
+  {
+   "id": "58c9a82fc75db31e",
+   "kind": "answer",
+   "question": "What other things did  blind Arab philosopher who is also  Abd Allah ibn al-Fadl teacher do ",
+   "gold_answers": [
+    "poet, and writer"
+   ],
+   "model_answer": "Poet and writer"
+  },
+  {
+   "id": "ba75c76599cdda57",
+   "kind": "answer",
+   "question": "When was the star to which Solgränd is named after discovered to be the center of the solar system?",
+   "gold_answers": [
+    "as early as the 3rd century BC"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "cded2f13d1afa43e",
+   "kind": "answer",
+   "question": "Where did the arguer that Nadezhda Tkachenko's country of citizenship had become an imperialist power declare he would intervene in the Korean conflict?",
+   "gold_answers": [
+    "the Politburo",
+    "Politburo"
+   ],
+   "model_answer": "The Politburo\n"
+  },
+  {
+   "id": "3d797e54545bb303",
+   "kind": "answer",
+   "question": "Nicole Gordon won a silver medal with Sara Petersen int he women's doubles at a competition held in what city?",
+   "gold_answers": [
+    "Manchester"
+   ],
+   "model_answer": "Manchester"
+  },
+  {
+   "id": "ded148d7b9183a79",
+   "kind": "answer",
+   "question": "what is the job of justice of the peace",
+   "gold_answers": [
+    "a judicial officer, of a lower or puisne court, elected or appointed by means of a commission (letters patent) to keep the peace.",
+    "dispense summary justice",
+    "deal with local administrative applications in common law jurisdictions"
+   ],
+   "model_answer": "A judicial officer who handles minor legal matters and performs certain administrative duties."
+  },
+  {
+   "id": "f1a352fd485a4720",
+   "kind": "answer",
+   "question": "In which county is the city sharing a border with the capitol of the state where WYFG is located?",
+   "gold_answers": [
+    "Richland County",
+    "Richland County, South Carolina"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "bf9ce025fe869e0c",
+   "kind": "answer",
+   "question": "Who burned down the city where Dunn Dunn's artist died in the war after which black people declined living in NYC?",
+   "gold_answers": [
+    "Confederate Gen. John Bell Hood"
+   ],
+   "model_answer": "William Sherman"
+  },
+  {
+   "id": "7aac04e9c55560af",
+   "kind": "answer",
+   "question": "which of the following areas has nothing to do with the reinforcing effects of drugs",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "d55999afc728fe43",
+   "kind": "answer",
+   "question": "when is the next deadpool movie being released",
+   "gold_answers": [
+    "May 18, 2018"
+   ],
+   "model_answer": "May 18, 2018"
+  },
+  {
+   "id": "c495f80916dd2369",
+   "kind": "answer",
+   "question": "Who won more national championships between the university featuring Fort Hill and the university of the state where Edwards won the primary besides the state containing Redan High School?",
+   "gold_answers": [
+    "University of South Carolina",
+    "SC"
+   ],
+   "model_answer": "University of South Carolina"
+  },
+  {
+   "id": "559ef5e62875b214",
+   "kind": "answer",
+   "question": "When did the country whose co-official language was used in the show named for the place Slavko Surdonja died first attend the Olympics games as an independent team?",
+   "gold_answers": [
+    "2016"
+   ],
+   "model_answer": "2008 Summer Olympics"
+  },
+  {
+   "id": "050d470776ee3567",
+   "kind": "answer",
+   "question": "When is the opening day of the league of the team with the most titles from the event after which they give out the MLB MVP award?",
+   "gold_answers": [
+    "Thursday, March 29"
+   ],
+   "model_answer": "Typically during the first week of April"
+  },
+  {
+   "id": "38ac950f2baa676f",
+   "kind": "answer",
+   "question": "What is the position of the first Viceroy of the British Empire in India?",
+   "gold_answers": [
+    "Governor-General of India",
+    "Viceroy of India"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "8299ba1e69595c59",
+   "kind": "answer",
+   "question": "What was the wettest year for the city in the same county as Summit?",
+   "gold_answers": [
+    "1905"
+   ],
+   "model_answer": "1905"
+  },
+  {
+   "id": "04d83eb993c26c89",
+   "kind": "answer",
+   "question": "In what year did Margaret Knox's spouse pass away?",
+   "gold_answers": [
+    "1572"
+   ],
+   "model_answer": "1572"
+  },
+  {
+   "id": "e5b99d2093d18ac6",
+   "kind": "answer",
+   "question": "turkish finnish and hungarian belong to which family of languages",
+   "gold_answers": [
+    "Uralic languages"
+   ],
+   "model_answer": "Finnish and Hungarian are Uralic; Turkish is not."
+  },
+  {
+   "id": "6a07853127faac21",
+   "kind": "answer",
+   "question": "what is the tigers name in life of pi",
+   "gold_answers": [
+    "Richard Parker"
+   ],
+   "model_answer": "Richard Parker"
+  },
+  {
+   "id": "33821f35a5d01c64",
+   "kind": "answer",
+   "question": "Are the 1908 Ex parte Young and 1948 McCollum v. Board of Education United States Supreme Court cases related to each other in any way?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No known relation."
+  },
+  {
+   "id": "6ebcc4c791bfae78",
+   "kind": "answer",
+   "question": "What is the longest home run hit in the league where the team with the most games in the series after which the MLB MVP is awarded plays?",
+   "gold_answers": [
+    "about 575 feet"
+   ],
+   "model_answer": "About 575 feet (175 m)"
+  },
+  {
+   "id": "e7fc9589c4f7850b",
+   "kind": "answer",
+   "question": "Who won the Indy Car Race in the largest populated city of the state where Yuma's Library District is located?",
+   "gold_answers": [
+    "Mario Andretti"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "1782f7b79013da82",
+   "kind": "answer",
+   "question": "When was the region that lies to the north of where israel is located and the body of water where Kharg Island is located established?",
+   "gold_answers": [
+    "1932"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "93e640b1532c94ed",
+   "kind": "answer",
+   "question": "When is opening day of the season of the league that the team that has the most titles from the competition they gave out MVP awards after?",
+   "gold_answers": [
+    "March 29, 2018"
+   ],
+   "model_answer": "March 29, 2018"
+  }
+ ],
+ "evidence": []
+}

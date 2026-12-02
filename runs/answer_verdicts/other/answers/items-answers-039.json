@@ -1,0 +1,558 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "b0226e2895b5ac3f",
+   "kind": "answer",
+   "question": "What is the abbreviated form of the name of the country where Alfred Kurella hails from?",
+   "gold_answers": [
+    "GDR",
+    "German Democratic Republic",
+    "East Germany"
+   ],
+   "model_answer": "DE"
+  },
+  {
+   "id": "0f7c5dbb1808e660",
+   "kind": "answer",
+   "question": "Who was born first, Martin Degville or Richie Furay?",
+   "gold_answers": [
+    "\"Richie\" Furay"
+   ],
+   "model_answer": "Richie Furay\n"
+  },
+  {
+   "id": "6d5a74e8daa93cf2",
+   "kind": "answer",
+   "question": "When did the maker of the Acura Legend, the company that built Daihatsu Boon, and Nissan open US assembly plants?",
+   "gold_answers": [
+    "1981"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "b714759cc7067ca5",
+   "kind": "answer",
+   "question": "What is the seat of the county sharing a border with the county with a town to which KRSU is licensed to broadcast?",
+   "gold_answers": [
+    "Green Bay"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "0e826b9def98dda1",
+   "kind": "answer",
+   "question": "What county borders the county with the largest city in the state where Birth of a Nation was filmed?",
+   "gold_answers": [
+    "Presque Isle County"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "d8f60691b291c876",
+   "kind": "answer",
+   "question": "What is the longest home run hit in the league where the team with the most titles from the event after which the MLB MVP is awarded plays?",
+   "gold_answers": [
+    "about 575 feet"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "3b6f7f2a617baa6c",
+   "kind": "answer",
+   "question": "When was the region that lies to the north of where Israel is located and the body of water between East Africa and the Arabian peninsula created?",
+   "gold_answers": [
+    "1930"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "9d3ff96d6603e2e7",
+   "kind": "answer",
+   "question": "When does the regular season of the league where the team with the most titles from the series after which the MLB MVP award is given out plays?",
+   "gold_answers": [
+    "March 29, 2018"
+   ],
+   "model_answer": "Late March or early April through late September or early October"
+  },
+  {
+   "id": "a4f56af1f7e9cc52",
+   "kind": "answer",
+   "question": "When was the last time the sports team that Malcolm Beard was a member of beat the 1894-95 FA cup winner?",
+   "gold_answers": [
+    "1 December 2010"
+   ],
+   "model_answer": "1 December 2010"
+  },
+  {
+   "id": "6db126bde4ddf6aa",
+   "kind": "answer",
+   "question": "who may be affected by monetary penalties imposed by the irs",
+   "gold_answers": [
+    "Taxpayers in the United States"
+   ],
+   "model_answer": "Taxpayers, tax advisers, employers, and businesses\n"
+  },
+  {
+   "id": "c14cd015a5f85fc4",
+   "kind": "answer",
+   "question": "What country is between Lithuania and the country many expelled French Jews relocated to, along with the country of citizenship of Marie Antoinette's mother?",
+   "gold_answers": [
+    "Kaliningrad Oblast"
+   ],
+   "model_answer": "Slovakia"
+  },
+  {
+   "id": "c730380ebdfa6dc9",
+   "kind": "answer",
+   "question": "Who runs the school system in the country that is the natural boundary between the country that hosted the tournament and the country where That Dam is located?",
+   "gold_answers": [
+    "the Ministry of Education"
+   ],
+   "model_answer": "North Carolina Department of Public Instruction"
+  },
+  {
+   "id": "a5e5e3e2ed6abc01",
+   "kind": "answer",
+   "question": "What body of water is by the headquarters location of Wipac?",
+   "gold_answers": [
+    "River Great Ouse",
+    "Great Ouse"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "3d5fd2881de74495",
+   "kind": "answer",
+   "question": "Who is the spouse of the leading actor in the film The 6th Day?",
+   "gold_answers": [
+    "Maria Shriver"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "8593917627cfbda5",
+   "kind": "answer",
+   "question": "Which documentary film follows poetry, Race to Nowhere or SlamNation?",
+   "gold_answers": [
+    "SlamNation"
+   ],
+   "model_answer": "SlamNation"
+  },
+  {
+   "id": "ad7ac1f6e39d5bbe",
+   "kind": "answer",
+   "question": "The People's Socialist Republic of Albania was a member of an organization which was dissolved in Country A. Who invaded the country where many expelled French Jews relocated, other than Country A?",
+   "gold_answers": [
+    "Soviet",
+    "USSR",
+    "the Soviet Union",
+    "SU",
+    "the Union of Soviet Socialist Republics",
+    "Soviet Union",
+    "Union of Soviet Socialist Republics"
+   ],
+   "model_answer": "Soviet Union"
+  },
+  {
+   "id": "ca6744eeb1ffcffa",
+   "kind": "answer",
+   "question": "When is Celebrity Big Brother coming to the network which, along with ABC and the network which broadcasted The Chisholms, is the other major broadcaster based in NY?",
+   "gold_answers": [
+    "February 7, 2018"
+   ],
+   "model_answer": "February 7, 2018"
+  },
+  {
+   "id": "1b137d466ba10f74",
+   "kind": "answer",
+   "question": "7 deadly sins signs of a holy war",
+   "gold_answers": [
+    "No . Title Original air date `` The Dark Dream Begins '' `` Kuroki Yume no Hajimari '' ( 黒き 夢 の はじまり ) August 28 , 2016 Elizabeth Liones goes to the Boar Hat , where all her friends are still asleep following the festival . After Elizabeth is greeted by Hawk outside , Meliodas introduces her to a meat pie made with vegetables that looks like Hawk , but it turns out to be unfit for human consumption . Meliodas has the idea of using pork as the main ingredient , which causes Hawk to make haste out of the bar . Meliodas comes up with a contest for his friends , in which he will obey any order for a day from whoever catches Hawk first . However , Hawk manages to outsmart them due to his small size . Hawk returns to the Boar Hat and eats food scraps made by Ban , who is declared the winner as a result . At night , Meliodas takes Elizabeth back to the palace while also assuring that his purpose in life is to protect her . Meliodas then goes to the catacombs to see the Horn of Cernunnos . When the goddess vessel taunts him for his reputation as a demon , Meliodas destroys the Horn of Cernunnos in retaliation . `` Our Fighting Festival '' `` Futari no Ken'ka Matsuri '' ( 二 人 の 喧嘩 祭り ) September 4 , 2016 Ban walks up to a mountaintop to finally settle matters with Meliodas , but the former is surprised to see Elizabeth and Hawk as well as the other members of the Seven Deadly Sins and the Holy Knights as part of an audience . Merlin casts a gigantic cubic barrier around Meliodas and Ban in order for the spectators to safely watch the fight . Meanwhile , King and Hauser have their own fight to win the attention of Diane . Ban initiates a brutal attack on Meliodas that somehow weakens most of the spectators . The fight ends in a stalemate after the two of them exchange rapid punches that cause the barrier to break . They remain friends and head back down to the Boar Hat for a drink . `` In Pursuit of First Love '' `` Hatsukoi o Oikakete '' ( 初恋 を 追いかけ て ) September 11 , 2016 King still hesitates to confess his feelings for Diane . Meanwhile , Diane leaves the Boar Hat and heads to a construction site in town , recalling the devastating collateral damage she caused due to her immense size . The construction workers there apologize to her and thank her for saving the kingdom . When King comes to see Diane , the two decide to play a game of tag across town . Outside a church , a wedding ceremony is interrupted by a demon , in which Diane and King combine their skills in defeating the demon . King asks Diane if she regained her memories , and she answers him with a kiss on his cheek . The moment is ruined when a brick suddenly falls on his head , and he later wakes up next to her , having forgotten what they did during the day . `` The Shape of Love '' `` Ai no Katachi '' ( 愛 の かたち ) September 18 , 2016 Merlin agrees to be a waitress at the Boar Hat , but first she wants Meliodas and Gowther to follow Gilthunder to find out if he is being stalked by someone . Meanwhile , Gilthunder , Hauser and Griamore are each hit with falling debris in the streets , unaware of the situation . Gowther is distracted by a boy named Pelliot , who asks him to retrieve a fat cat off a roof . Since Gowther reminds Pelliot of his mother , who recently passed away , Gowther transforms into Pelliot 's mother for a moment and disappears when Pelliot 's father finds Pelliot . Meliodas finds Gilthunder , Hauser and Griamore at a restaurant , where he purposely spills coffee to expose Vivian , revealed as the stalker . Merlin punishes Vivian by planting a cursed ring on her finger , which will bring pain to her each time the curse is activated , and Merlin explains that the Ten Commandments are the highest class in the demon race . At the Boar Hat , Merlin quits her job as a waitress , while Hawk and Gowther fill in for the position , much to the guys ' dismay ."
+   ],
+   "model_answer": "A 2016 special episode series of *The Seven Deadly Sins*"
+  },
+  {
+   "id": "627f13044bc98b64",
+   "kind": "answer",
+   "question": "Who sings Home Alone Tonight with the Rain is a Good Thing singer?",
+   "gold_answers": [
+    "Karen Fairchild"
+   ],
+   "model_answer": "Karen Fairchild"
+  },
+  {
+   "id": "8de63687ab526190",
+   "kind": "answer",
+   "question": "How long had the city the Qing lost in 1853 been the capitol city of Yaxing Coach's headquarters location?",
+   "gold_answers": [
+    "about 400 years"
+   ],
+   "model_answer": "About 400 years"
+  },
+  {
+   "id": "84b77cd849e68d29",
+   "kind": "answer",
+   "question": "Who burned down the city where Dunn Dunn's recording artist died during the conflict after which occurred the historical period of A Rose for Emily?",
+   "gold_answers": [
+    "Confederate Gen. John Bell Hood"
+   ],
+   "model_answer": "John Bell Hood"
+  },
+  {
+   "id": "d3c73d77b23c433e",
+   "kind": "answer",
+   "question": "What is the maximum load drawn by the device that was designed to standardize connection of computer peripherals?",
+   "gold_answers": [
+    "five unit loads"
+   ],
+   "model_answer": "900 mA"
+  },
+  {
+   "id": "d2fe02b64ddc605a",
+   "kind": "answer",
+   "question": "the beatles sgt pepper's lonely hearts club band",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "4c716184c36a644f",
+   "kind": "answer",
+   "question": "In what region of the country where Lam Thao is located is the city where the Zone 5 Military Museum can be found?",
+   "gold_answers": [
+    "South Central Coast"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "e315b63ecd3093f9",
+   "kind": "answer",
+   "question": "Who won the Indy Car Race in the largest city and capital of the state where the performer of Jazz Portraits: Mingus in Wonderland is from?",
+   "gold_answers": [
+    "Mario Andretti"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "00e6c82b776037d6",
+   "kind": "answer",
+   "question": "Are Buried Country and South of the Border both films turned into stage performances?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No."
+  },
+  {
+   "id": "5d4e02e4e4102f6e",
+   "kind": "answer",
+   "question": "The organization that Nicolae Titulescu served two terms as president was founded on what date?",
+   "gold_answers": [
+    "10 January 1920"
+   ],
+   "model_answer": "10 January 1920"
+  },
+  {
+   "id": "6753d83b011074b7",
+   "kind": "answer",
+   "question": "What is the seat of the county sharing a border with the county in which J. P. Hayes was born?",
+   "gold_answers": [
+    "Green Bay"
+   ],
+   "model_answer": "Oshkosh"
+  },
+  {
+   "id": "1e07a416a1df71ac",
+   "kind": "answer",
+   "question": "Migene González-Wippler is leading expert on a religion that developed among which ethnic group ?",
+   "gold_answers": [
+    "West African descendants"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "8ab4a2a2625e1780",
+   "kind": "answer",
+   "question": "Were Triumph of the Will and The End of America both made in the same year?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No. They were made in 1935 and 2008."
+  },
+  {
+   "id": "2429906cd7714ac3",
+   "kind": "answer",
+   "question": "What else happened in the northern part of Erich Zakowski's birthplace in the now Russian area?",
+   "gold_answers": [
+    "names were replaced by new Russian names"
+   ],
+   "model_answer": "It was annexed by the Soviet Union in 1946 and became Kaliningrad Oblast."
+  },
+  {
+   "id": "3254352216ec5e0d",
+   "kind": "answer",
+   "question": "When is the opening day of the league, that includes the team that played in the most games. of the event that the MLB MVP award is handed out after?",
+   "gold_answers": [
+    "March 29, 2018"
+   ],
+   "model_answer": "First week of April"
+  },
+  {
+   "id": "a34e0de1639d3bc4",
+   "kind": "answer",
+   "question": "When was the region immediately north of the region home to Israel and the location of Operation Earnest Will established?",
+   "gold_answers": [
+    "1932"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "b5d2cee845fab99a",
+   "kind": "answer",
+   "question": "what events occurred in the fighting at seas and near the great lakes",
+   "gold_answers": [
+    "The Battle of Lake Erie , sometimes called the Battle of Put - in - Bay , was fought on 10 September 1813 , in Lake Erie off the coast of Ohio during the War of 1812 . Nine vessels of the United States Navy defeated and captured six vessels of the British Royal Navy . This ensured American control of the lake for the rest of the war , which in turn allowed the Americans to recover Detroit and win the Battle of the Thames to break the Indian confederation of Tecumseh . It was one of the biggest naval battles of the War of 1812 ."
+   ],
+   "model_answer": "Naval battles took place in the Atlantic, Caribbean, Gulf Coast, Pacific, and Great Lakes, including the Battle of Lake Erie."
+  },
+  {
+   "id": "f7d8ab0648bd6ecd",
+   "kind": "answer",
+   "question": "what purpose did seasonal monsoon winds have on trade",
+   "gold_answers": [
+    "enabled European empire expansion into the Americas and trade routes to become established across the Atlantic and Pacific oceans"
+   ],
+   "model_answer": "They enabled predictable sailing routes for trade."
+  },
+  {
+   "id": "245584ad7dd3af0f",
+   "kind": "answer",
+   "question": "What was the population of the city that is found in the same county as Eric Marcus Municipal Airport in 1900?",
+   "gold_answers": [
+    "7,531"
+   ],
+   "model_answer": "7,531"
+  },
+  {
+   "id": "7bca17929a06a646",
+   "kind": "answer",
+   "question": "When was the all-star game played for the league that includes the team with the most titles won just before the mlb mvp is awarded?",
+   "gold_answers": [
+    "July 11, 2017"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "81654502471a43f8",
+   "kind": "answer",
+   "question": "who wrote the music for the partridge family",
+   "gold_answers": [
+    "The Partridge Family Genre Musical sitcom Created by Bernard Slade Starring Shirley Jones David Cassidy Danny Bonaduce Susan Dey Suzanne Crough Jeremy Gelbwaks Dave Madden Brian Forster Theme music composer Diane Hilderbrand Danny Janssen Wes Farrell Opening theme `` When We 're Singin ' '' ( 1970 -- 71 ) `` C'mon , Get Happy '' ( 1971 -- 74 ) Composer ( s ) George Duning Benny Golson Warren Barker Hugo Montenegro Shorty Rogers Country of origin United States Original language ( s ) English No. of seasons No. of episodes 96 ( list of episodes ) Production Executive producer ( s ) Bob Claver Producer ( s ) William Bickley Paul Junger Witt Dale McRaven Larry Rosen Mel Swope Cinematography Fred Jackman , Jr . Irving Lippman Camera setup Single - camera Running time 25 minutes Production company ( s ) Screen Gems Television ( 1970 -- 1974 ) Distributor Columbia Pictures Television ( 1974 -- 84 ; 1989 -- 96 ) DFS Program Exchange ( 1984 -- 87 ) The Program Exchange ( 1987 -- 89 ) Columbia TriStar Television ( 1996 -- 2002 ) Sony Pictures Television ( 2002 -- present ) Release Original network ABC Audio format Monaural Original release September 25 , 1970 ( 1970 - 09 - 25 ) -- March 23 , 1974 ( 1974 - 03 - 23 ) Chronology Related shows Getting Together Goober and the Ghost Chasers Partridge Family 2200 A.D."
+   ],
+   "model_answer": "Wes Farrell (for the series’ songs)"
+  },
+  {
+   "id": "51edb89250d7c2ac",
+   "kind": "answer",
+   "question": "when do law students take the bar exam",
+   "gold_answers": [
+    "Each state controls where it administers its bar exam . Because the MBE ( below ) is a standardized test , it must be administered on the same day across the country . That day occurs twice a year as the last Wednesday in July and the last Wednesday in February . Two states , Delaware and North Dakota , may administer their bar exams only once , in July , if they do not have enough applicants to merit a second sitting . North Dakota requires ten applicants in order to administer the February exam . Most bar exams are administered on consecutive days . Louisiana is the exception , with the Louisiana Bar Exam being a three - day examination on Monday , Wednesday and Friday . Also , Louisiana 's examination is the longest in the country in terms of examination time , with seven hours on Monday and Wednesday and seven and one half hours on Friday for a total of 21.5 hours of testing . Montana 's bar examination also occurs over a three - day period , with a total of 18 hours of testing . The bar exams in Delaware , Nevada , Ohio , South Carolina , and Texas are also three days long . The California bar exam moved to a two - day format beginning with the July , 2017 exam .",
+    "To refresh their memory on `` black - letter rules '' tested on the bar , most students engage in a regimen of study ( called `` bar review '' ) between graduating from law school and sitting for the bar . For bar review , most students in the United States attend a private bar review course which is provided by a third - party company and not their law school ."
+   ],
+   "model_answer": "After graduating from law school, usually following a period of bar review."
+  },
+  {
+   "id": "a362ae9f63c1ad19",
+   "kind": "answer",
+   "question": "Which TV series, written by the creators of Robocalypse, is set in Bikini Bottom?",
+   "gold_answers": [
+    "SpongeBob SquarePants"
+   ],
+   "model_answer": "SpongeBob SquarePants"
+  },
+  {
+   "id": "b6632dedb1ab3172",
+   "kind": "answer",
+   "question": "When was the company that abolished the dual system of government in Bengal established?",
+   "gold_answers": [
+    "1599"
+   ],
+   "model_answer": "1599"
+  },
+  {
+   "id": "6029aa75d885aca2",
+   "kind": "answer",
+   "question": "Where was the film The Beach filmed in the country where Ercole Manfredi died?",
+   "gold_answers": [
+    "island Koh Phi Phi"
+   ],
+   "model_answer": "Koh Phi Phi, Thailand"
+  },
+  {
+   "id": "627b1c57070890f9",
+   "kind": "answer",
+   "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and Nahe mine's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "By the Yaruba dynasty’s forces."
+  },
+  {
+   "id": "a5b390efd7b8ab18",
+   "kind": "answer",
+   "question": "What is the name of the castle in the city where the performer of Never Too Loud was formed?",
+   "gold_answers": [
+    "Casa Loma"
+   ],
+   "model_answer": "Casa Loma"
+  },
+  {
+   "id": "d6c865f51c242682",
+   "kind": "answer",
+   "question": "What is the birthday of the man who played Lex Luthor in Superman IV: The Quest for Peace?",
+   "gold_answers": [
+    "January 30, 1930"
+   ],
+   "model_answer": "January 30, 1930"
+  },
+  {
+   "id": "ccca176194dfd358",
+   "kind": "answer",
+   "question": "Among the top five largest urban areas in the state where Getting Away with Murder's performer was formed, where does Veoh's headquarters city rank?",
+   "gold_answers": [
+    "third-largest"
+   ],
+   "model_answer": "3rd largest"
+  },
+  {
+   "id": "3a2eade14ccfed75",
+   "kind": "answer",
+   "question": "what was the soviets response to the truman doctrine",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "eb17423e2f10eea0",
+   "kind": "answer",
+   "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and Hiam district's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "Omani forces expelled the Portuguese from coastal strongholds in Muscat and East Africa."
+  },
+  {
+   "id": "edbd70bdda6ac681",
+   "kind": "answer",
+   "question": "Which two features were played up by the author of Business @ the Speed of Thought?",
+   "gold_answers": [
+    "ease of use and enhanced support for Plug and Play"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "5e19b79ea08831e0",
+   "kind": "answer",
+   "question": "Who is the child of the actor who is a cast member of Love in Pawn?",
+   "gold_answers": [
+    "Kim Braden"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "5002f496e00db504",
+   "kind": "answer",
+   "question": "what were the technological developments of the old stone age",
+   "gold_answers": [
+    "Stone tools were made from a variety of stones . For example , flint and chert were shaped ( or chipped ) for use as cutting tools and weapons , while basalt and sandstone were used for ground stone tools , such as quern - stones . Wood , bone , shell , antler ( deer ) and other materials were widely used , as well . During the most recent part of the period , sediments ( such as clay ) were used to make pottery . Agriculture was developed and certain animals were domesticated as well ."
+   ],
+   "model_answer": "Simple stone tools, later advanced chipped-stone technologies, alongside the use of wood and bone tools."
+  },
+  {
+   "id": "28ce779f4da38e4a",
+   "kind": "answer",
+   "question": "What shares a border with the city where the person who went to the state where Baskin-Robbins was founded during the gold rush works?",
+   "gold_answers": [
+    "Rio Linda"
+   ],
+   "model_answer": "The Pacific Ocean"
+  },
+  {
+   "id": "3e8f8e3af9058744",
+   "kind": "answer",
+   "question": "Which king sold part of the Crown Freehold and commissioned a bible translation?",
+   "gold_answers": [
+    "King James I of England",
+    "England"
+   ],
+   "model_answer": "King James I"
+  },
+  {
+   "id": "15ac813347f128df",
+   "kind": "answer",
+   "question": "What is the largest medical school in the nation where, along with the country of citizenship of the mother of Marie Antoinette, many expelled French Jews relocated?",
+   "gold_answers": [
+    "Medical University of Warsaw"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "2a8474eddcd3c912",
+   "kind": "answer",
+   "question": "What area shares a border, with the city that was the work location of an individual, who went to the U.S. state with a Mediterranean climate, during the Gold Rush?",
+   "gold_answers": [
+    "Rio Linda"
+   ],
+   "model_answer": "San Francisco Peninsula"
+  },
+  {
+   "id": "b169c710ee096dfd",
+   "kind": "answer",
+   "question": "Who was a prominent figure at the radio division of the network that created the version of The Biggest Loser set in the country where Seria is?",
+   "gold_answers": [
+    "Walter Sabo"
+   ],
+   "model_answer": "Ralph Edwards"
+  },
+  {
+   "id": "e68895c7ddc18b43",
+   "kind": "answer",
+   "question": "Who is Grant Park, in the largest city by population in the state where WEKL is found, named after?",
+   "gold_answers": [
+    "Lemuel P. Grant, a successful engineer and businessman"
+   ],
+   "model_answer": "Lemuel P. Grant"
+  },
+  {
+   "id": "591e5ec9a9f60f5f",
+   "kind": "answer",
+   "question": "when did australia get rid of the death penalty",
+   "gold_answers": [
+    "Capital punishment in Australia has been abolished in all jurisdictions . Queensland abolished the death penalty in 1922 . Tasmania did the same in 1968 , the federal government abolished the death penalty in 1973 , with application also in the Australian Capital Territory and the Northern Territory . Victoria did so in 1975 , South Australia in 1976 , and Western Australia in 1984 . New South Wales abolished the death penalty for murder in 1955 , and for all crimes in 1985 . In 2010 , the federal government passed legislation prohibiting the re-establishment of capital punishment by any state or territory . Neither the Commonwealth nor any of the states will extradite or deport a prisoner to another jurisdiction if they will face the death penalty , and police co-operation with other countries which have the death penalty has been questioned ."
+   ],
+   "model_answer": "Nationwide abolition was completed in 1985."
+  },
+  {
+   "id": "fb19b398a7f59fb2",
+   "kind": "answer",
+   "question": "where do honey bees live in the world",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Worldwide, except the New World before Europeans introduced *Apis mellifera*."
+  },
+  {
+   "id": "f46aebd7b900f53d",
+   "kind": "answer",
+   "question": "Who is the actress who played the woman who was the Queen of England in 1890 on the network that produced Monsterpiece Theater?",
+   "gold_answers": [
+    "Jenna - Louise Coleman",
+    "Jenna Coleman"
+   ],
+   "model_answer": "Jenna Coleman"
+  }
+ ],
+ "evidence": []
+}

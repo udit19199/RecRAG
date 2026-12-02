@@ -1,0 +1,568 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "56ec3fbc43e1db26",
+   "kind": "answer",
+   "question": "What date did the creator of Autumn Leaves die?",
+   "gold_answers": [
+    "13 August 1896"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "62b04f4764f7a841",
+   "kind": "answer",
+   "question": "When did the city where the manufacturer of Ten High is headquartered elect its first black mayor?",
+   "gold_answers": [
+    "1970s"
+   ],
+   "model_answer": "In the 1970s"
+  },
+  {
+   "id": "b83b37af1f4cca23",
+   "kind": "answer",
+   "question": "What is the average winter daytime temperature in the region containing Richmond, in the state where WUSH operates?",
+   "gold_answers": [
+    "upper 40s–lower 50s °F"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "62dce8b825a5d037",
+   "kind": "answer",
+   "question": "When is Celebrity Big Brother coming to the network which, along with ABC and the original broadcaster of Here and Now, is the other major broadcaster based in NY?",
+   "gold_answers": [
+    "February 7, 2018"
+   ],
+   "model_answer": "February 7, 2018"
+  },
+  {
+   "id": "4bf8dc8c5d9a2283",
+   "kind": "answer",
+   "question": "Who owns the record label where Neil Young's co-singer on Four Strong Winds records?",
+   "gold_answers": [
+    "Warner Music Group",
+    "Warner Music"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "0660b8021e3faf75",
+   "kind": "answer",
+   "question": "Who won the indy car race in the most populated city of the state where the performer of East Coasting is from?",
+   "gold_answers": [
+    "Mario Andretti"
+   ],
+   "model_answer": "Scott Dixon"
+  },
+  {
+   "id": "2638229e64c98f40",
+   "kind": "answer",
+   "question": "Can foreign tourists cruise to the country between the nation that hosted 2020 AFC U-23 Championship qualification and the one that contains A Don.?",
+   "gold_answers": [
+    "It is not possible for foreigners to go to/from Myanmar by sea or river.",
+    "Myanmar",
+    "Burma",
+    "MM",
+    "BUR",
+    "MYA"
+   ],
+   "model_answer": "No, foreign tourists cannot enter Myanmar by sea or river."
+  },
+  {
+   "id": "f9cc42de549b7b5b",
+   "kind": "answer",
+   "question": "how big is the celebrity big brother house",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "b0c91a7d3cdbd7f8",
+   "kind": "answer",
+   "question": "The Ronkonkama railroad station and the town of Islip, New York are near?",
+   "gold_answers": [
+    "Long Island"
+   ],
+   "model_answer": "Ronkonkoma, in the Town of Islip, Long Island, New York"
+  },
+  {
+   "id": "f88c967c9090b0c9",
+   "kind": "answer",
+   "question": "Who had a longer film career, Harry Sweet or John Biddle?",
+   "gold_answers": [
+    "John Scott Biddle"
+   ],
+   "model_answer": "Harry Sweet"
+  },
+  {
+   "id": "3ec90d65f5abba08",
+   "kind": "answer",
+   "question": "who sings stop listen what's that sound",
+   "gold_answers": [
+    "Buffalo Springfield"
+   ],
+   "model_answer": "Buffalo Springfield"
+  },
+  {
+   "id": "cbdebcee3b948012",
+   "kind": "answer",
+   "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and Vat Yotkeo's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "By the Yaruba dynasty’s forces, which expelled the Portuguese from coastal strongholds in Muscat."
+  },
+  {
+   "id": "cf4d076293c87906",
+   "kind": "answer",
+   "question": "For which film did the Director team with NASA scientists, Aliens of the Deep or Poetry in Motion?",
+   "gold_answers": [
+    "Aliens of the Deep"
+   ],
+   "model_answer": "Aliens of the Deep"
+  },
+  {
+   "id": "b6de82f6fa76a991",
+   "kind": "answer",
+   "question": "Where did the arguer that Nadezhda Tkachenko's country of citizenship had become an imperialist power declare he would intervene in the Korean conflict?",
+   "gold_answers": [
+    "the Politburo",
+    "Politburo"
+   ],
+   "model_answer": "To the Politburo\n"
+  },
+  {
+   "id": "985fd8b79367a5c7",
+   "kind": "answer",
+   "question": "When did the maker of the Acura Legend, the manufacturer of Toyopet Master, and Nissan open US assembly plants?",
+   "gold_answers": [
+    "1981"
+   ],
+   "model_answer": "By the early 1980s"
+  },
+  {
+   "id": "d8a74f2b88b876a8",
+   "kind": "answer",
+   "question": "Among the top five largest urban areas in the state where Getting Away with Murder's performer was formed, where does city in which Alexander Golitzen died rank?",
+   "gold_answers": [
+    "third-largest"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "d8d2cb824d59061d",
+   "kind": "answer",
+   "question": "who has the most podium finishes in australia",
+   "gold_answers": [
+    "Michael Schumacher"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "d937e89e0d26c0fd",
+   "kind": "answer",
+   "question": "When was the region immediately north of the region of the country in Strangers No More and the Persian Gulf established?",
+   "gold_answers": [
+    "1932"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "f11d05b28767b444",
+   "kind": "answer",
+   "question": "In which county is the city of KABG located?",
+   "gold_answers": [
+    "Santa Barbara County",
+    "Santa Barbara County, California"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "693a9c3a27a8d8bd",
+   "kind": "answer",
+   "question": "make a project report on agricultural crops grown in india",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "## Project Report: Agricultural Crops Grown in India\n\nIndia grows a wide variety of crops, including rice, wheat, pulses, oilseeds, sugarcane, cotton, tea, spices, fruits, and vegetables. Crop production varies by region, climate, and water availability.\n\nRice and wheat are major food grains. Pulses and oilseeds are important for nutrition and cooking oils, while sugarcane, cotton, and tea support industry and trade. India is also a major producer of horticultural crops, including fruits, vegetables, nuts, and flowers.\n\nAgriculture provides livelihoods for many people, but production is affected by monsoon dependence, small and fragmented farms, limited irrigation, and post-harvest losses. Improved irrigation, seeds, storage, and transport can help increase productivity and reduce waste."
+  },
+  {
+   "id": "4d5898a4bfac3922",
+   "kind": "answer",
+   "question": "What is the direction of the flow of the river near the city where the designer of Southeast Library died?",
+   "gold_answers": [
+    "rises in northern Minnesota and meanders slowly southwards",
+    "Minnesota"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "a3cceef3f9bfe551",
+   "kind": "answer",
+   "question": "how many words are in national anthem of pakistan",
+   "gold_answers": [
+    "Urdu lyrics كشورِ حسين شاد باد ‬ پاک سرزمین شاد باد ‬ ارضِ پاکستان ! ‏ ‬ تُو نشانِ عزمِ عالی شان ‬ مرکزِ یقین شاد باد ‬ قوّتِ اُخوّتِ عوام ‬ پاک سرزمین کا نظام ‬ پائنده تابنده باد ! ‏ ‬ قوم ، ملک ، سلطنت ‬ شاد باد منزلِ مراد ‬ رہبرِ ترقّی و کمال ‬ پرچمِ ستاره و ہلال ‬ جانِ استقبال ! ‏ ‬ ترجمانِ ماضی ، شانِ حال ‬ سایۂ خدائے ذوالجلال ‬ Transliteration ( ALA - LC ) Translation ( poetical ) Translation ( literal ) Pāk sarzamīn shād bād Kishwar - i ḥasīn shād bād Tū nishān - i ʿazm - i ʿālī shān Arẓ - i Pākistān ! Markaz - i yaqīn shād bād May the holy land , stay glad ; Beautious realm , stay glad . Thou , the sign of high resolve -- O Land of Pakistan ! Citadel of faith , stay glad . Blessed be the sacred land , Happy be the bounteous realm . Thou symbol of high resolve , O Land of Pakistan ! Blessed be the citadel of faith . Pāk sarzamīn kā niz̤ām Quwwat - i Ukhuwwat - i ʿawām Qaum , mulk , salt̤anat Pāyindah tābindah bād ! Shād bād manzil - i murād Order of the holy land , Power of fraternity of the populace ; The nation , country , and domain ; Ever luminous remain ! The cherished goal , stay glad . The order of this sacred land , The might of the brotherhood of the people , May the nation , the country , and the state , Shine in glory everlasting ! Blessed be the goal of our ambition . Parcam - i sitārah o - hilāl Rahbar - i taraqqī o - kamāl Tarjumān - i māẓī , shān - i ḥāl Jān - i istiqbāl ! Sāyah - yi Khudā - yi Ẕū l - jalāl Flag with the star and crescent , The leader of progress and ascent , Dragoman of past , the pride of present ; Soul of the future ! Shadow of the God of grandeur . The flag of the crescent and star , Leads the way to progress and perfection , Interpreter of our past , glory of our present , inspiration for our future ! Shade of God , the Glorious and Mighty ."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "e19fc917531a62ce",
+   "kind": "answer",
+   "question": "Who burned down the city where the artist who recorded Dunn Dunn died, during the war that saw the introduction of income tax in the U.S.?",
+   "gold_answers": [
+    "Confederate Gen. John Bell Hood"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "48b44b9f3bf8f3cd",
+   "kind": "answer",
+   "question": "Were either Hou Hsiao-hsien or Kenny Ortega winners of an Academy Award?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No."
+  },
+  {
+   "id": "02b6f4507dd4e636",
+   "kind": "answer",
+   "question": "who wrote the first declaration of human rights",
+   "gold_answers": [
+    "Cyrus"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "caa1b7f9d89a81dd",
+   "kind": "answer",
+   "question": "Which was Disney's 2nd animated production, Pinocchio or Home on the Range?",
+   "gold_answers": [
+    "Pinocchio"
+   ],
+   "model_answer": "Pinocchio"
+  },
+  {
+   "id": "86fc1604e88f4d21",
+   "kind": "answer",
+   "question": "A country's military branch, which in the US contains the Air Defense Artillery, was unprepared for the invasion of Hana Mandlikova's birth country. When was the word \"Slavs\" used in the national anthem of the unprepared country?",
+   "gold_answers": [
+    "1943–1992"
+   ],
+   "model_answer": "1943–1992"
+  },
+  {
+   "id": "f6e284f681136a60",
+   "kind": "answer",
+   "question": "Where does the body of water by the home of the Juicy Lucy empty into the gulf of Mexico?",
+   "gold_answers": [
+    "the Mississippi River Delta",
+    "Mississippi River Delta"
+   ],
+   "model_answer": "Mississippi River Delta"
+  },
+  {
+   "id": "90d68179f324a717",
+   "kind": "answer",
+   "question": "When is the opening day of the league in which the team with the most games in the series after which the MLB MVP is awarded plays?",
+   "gold_answers": [
+    "Thursday, March 29"
+   ],
+   "model_answer": "Typically during the first week of April."
+  },
+  {
+   "id": "25f37e2519d24e14",
+   "kind": "answer",
+   "question": "Who is the mascot of the university related to Randy Conrads?",
+   "gold_answers": [
+    "Benny Beaver"
+   ],
+   "model_answer": "Benny Beaver"
+  },
+  {
+   "id": "451ff13ab6c2dec3",
+   "kind": "answer",
+   "question": "When was the region immediately north of the region where Israel is located and the final destination for the export crops created?",
+   "gold_answers": [
+    "1930"
+   ],
+   "model_answer": "1869"
+  },
+  {
+   "id": "34f8285d8b8ca09f",
+   "kind": "answer",
+   "question": "when do the grand magic games start in fairy tail",
+   "gold_answers": [
+    "Crocus, the Flower-Blooming Capital"
+   ],
+   "model_answer": "Three months after the guild decides to participate."
+  },
+  {
+   "id": "1e52738ace5d1fc3",
+   "kind": "answer",
+   "question": "How were the same people who the Somali Muslim Ajuran Empire declared independence from expelled from the natural boundary between Thailand and the country where That Dam is found?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "d0d03ccea5d036ab",
+   "kind": "answer",
+   "question": "What is the average salary of a working citizen of the same nationality as the author of The Feminine Mystique?",
+   "gold_answers": [
+    "$59,039"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "ae128886d7c03f10",
+   "kind": "answer",
+   "question": "what is the official symbol of the carnival of quebec",
+   "gold_answers": [
+    "Bonhomme Carnaval"
+   ],
+   "model_answer": "Bonhomme Carnaval"
+  },
+  {
+   "id": "37da659316736a14",
+   "kind": "answer",
+   "question": "who painted the ceiling of the florence cathedral",
+   "gold_answers": [
+    "Giorgio Vasari",
+    "Federico Zuccari",
+    "Giorgio Vasari and Federico Zuccari",
+    "a number of collaborators, such as Domenico Cresti"
+   ],
+   "model_answer": "Giorgio Vasari and Federico Zuccari"
+  },
+  {
+   "id": "c77979ed81e882c8",
+   "kind": "answer",
+   "question": "Do singers Lee Donghae and Dappy have the same nationality?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No."
+  },
+  {
+   "id": "0d36ce670f95cf5e",
+   "kind": "answer",
+   "question": "In addition to the best known comic servant from Commedia dell'arte, who else is featured in La Surprise de l'amour?",
+   "gold_answers": [
+    "Columbine"
+   ],
+   "model_answer": "Columbine"
+  },
+  {
+   "id": "275070482ea93e94",
+   "kind": "answer",
+   "question": "Who was born first, Karen Joy Fowler or Bruce Chatwin?",
+   "gold_answers": [
+    "Bruce Chatwin"
+   ],
+   "model_answer": "Bruce Chatwin"
+  },
+  {
+   "id": "41c9fe83e678338c",
+   "kind": "answer",
+   "question": "where is the crown of thorns starfish located",
+   "gold_answers": [
+    "perhaps most common in Australia, but can occur at tropical and subtropical latitudes from the Red Sea and the east African coast across the Indian Ocean, and across the Pacific Ocean to the west coast of Central America"
+   ],
+   "model_answer": "Indo-Pacific region, wherever coral reefs or hard coral communities occur."
+  },
+  {
+   "id": "e37f5dbca908de72",
+   "kind": "answer",
+   "question": "Besides areas of the country gaining control of Florida after the conflict Charles Edmund Nugent participated in, what other differences exist between where Simon Sabiani died and Real Madrid?",
+   "gold_answers": [
+    "two cities"
+   ],
+   "model_answer": "Barcelona is in Catalonia; Real Madrid is based in Madrid, Castile."
+  },
+  {
+   "id": "0dcf2b39d296edb9",
+   "kind": "answer",
+   "question": "when did toyota first come to the united states",
+   "gold_answers": [
+    "1957"
+   ],
+   "model_answer": "1957"
+  },
+  {
+   "id": "a4b9c486a75c3f4d",
+   "kind": "answer",
+   "question": "Who is the actress who played the woman who was the Queen of England in 1890 on the network that produced Monsterpiece Theater?",
+   "gold_answers": [
+    "Jenna - Louise Coleman",
+    "Jenna Coleman"
+   ],
+   "model_answer": "Judi Dench"
+  },
+  {
+   "id": "1af839e35c74da41",
+   "kind": "answer",
+   "question": "The London broil cut comes from a country with an emergency response guidebook with response guides in which section?",
+   "gold_answers": [
+    "The fourth section, with orange page borders",
+    "Fourth"
+   ],
+   "model_answer": "The fourth section (orange page borders)"
+  },
+  {
+   "id": "b4e9885f64df90ca",
+   "kind": "answer",
+   "question": "when are centrally acting skeletal muscle relaxants used",
+   "gold_answers": [
+    "to alleviate musculoskeletal pain and spasms and to reduce spasticity in a variety of neurological conditions",
+    "to alleviate musculoskeletal pain and spasms",
+    "to reduce spasticity in a variety of neurological conditions"
+   ],
+   "model_answer": "For musculoskeletal spasms and pain, or neurological spasticity."
+  },
+  {
+   "id": "89a426c91769d91e",
+   "kind": "answer",
+   "question": "When was the company that makes ALARM abolished?",
+   "gold_answers": [
+    "30 November 1999"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "1bdb5a8acb3c4dfb",
+   "kind": "answer",
+   "question": "Who is the CEO of FleetBoston Financial's purchaser?",
+   "gold_answers": [
+    "Brian Thomas Moynihan",
+    "Brian Moynihan"
+   ],
+   "model_answer": "Brian Moynihan"
+  },
+  {
+   "id": "e8d14aa748a5804d",
+   "kind": "answer",
+   "question": "Where did who argued the country of citizenship of Maya Kopitseva had itself become an imperialist power declare that he would intervene in the Korean conflict?",
+   "gold_answers": [
+    "the Politburo",
+    "Politburo"
+   ],
+   "model_answer": "At a Politburo meeting"
+  },
+  {
+   "id": "8a7657ea5fddc996",
+   "kind": "answer",
+   "question": "How many tourists does visit annually the city where the Yongle Emperor greeted the one seen addressed on an preserved edict.",
+   "gold_answers": [
+    "thousands"
+   ],
+   "model_answer": "Thousands of tourists"
+  },
+  {
+   "id": "94e7612953fa1c58",
+   "kind": "answer",
+   "question": "In which county is Kimbrough Memorial Stadium located?",
+   "gold_answers": [
+    "Randall County",
+    "Randall County, Texas"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "428973cf067df94b",
+   "kind": "answer",
+   "question": "When was the Palau de la Generalitat built in the city in which died the man called Martin of the region of Spain where Bijuesca is located?",
+   "gold_answers": [
+    "built in the 15th century",
+    "15th century"
+   ],
+   "model_answer": "15th century"
+  },
+  {
+   "id": "dfd92c23967d5a63",
+   "kind": "answer",
+   "question": "Who is the child of the Italian navigator who explored the eastern coast of the continent César Gaytan was born in for the English?",
+   "gold_answers": [
+    "Sebastian Cabot"
+   ],
+   "model_answer": "Sebastian Cabot"
+  },
+  {
+   "id": "423438afbed36d34",
+   "kind": "answer",
+   "question": "in opera buffa what key usually signifies peasants",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "56520da4dff249b3",
+   "kind": "answer",
+   "question": "Which country contains the city sharing border with the state capital of the US state filming the movie the patriot?",
+   "gold_answers": [
+    "Richland County",
+    "Richland County, South Carolina"
+   ],
+   "model_answer": "United States"
+  },
+  {
+   "id": "72ca095bbcadc470",
+   "kind": "answer",
+   "question": "Who sings Home Alone Tonight with the Rain is a Good Thing singer?",
+   "gold_answers": [
+    "Karen Fairchild"
+   ],
+   "model_answer": "Luke Bryan"
+  },
+  {
+   "id": "3200c7c21b83ea1d",
+   "kind": "answer",
+   "question": "Who introduced a system of musical notation in the 14th century that is used in the area where most of the invasion of the eastern Roman Empire took place?",
+   "gold_answers": [
+    "John Kukuzelis"
+   ],
+   "model_answer": "John Kukuzelis"
+  },
+  {
+   "id": "cdad8c7070ab4fc3",
+   "kind": "answer",
+   "question": "Albanians in Montenegro which make up 4.91 of the county's total population could be members of the Albanian Coalation Perspect which is a what? ",
+   "gold_answers": [
+    "Albanian political party in Montenegro"
+   ],
+   "model_answer": "Political party"
+  },
+  {
+   "id": "d85de4961ecf081e",
+   "kind": "answer",
+   "question": "Among the top five largest urban areas in the state Jacoby Shaddix' band formed in, where does the city Veoh's headquarters are located rank?",
+   "gold_answers": [
+    "third-largest"
+   ],
+   "model_answer": "3rd-largest urban area"
+  },
+  {
+   "id": "8564177098ea6c50",
+   "kind": "answer",
+   "question": "When is the all-star game of the league whose member played in the most championship series which proceed the MVP award?",
+   "gold_answers": [
+    "July 11, 2017"
+   ],
+   "model_answer": "July (in the MLB All-Star Game context)"
+  },
+  {
+   "id": "552b3c66d99fbb45",
+   "kind": "answer",
+   "question": "Where is the district that the person who wanted to reform and address Brian Nobles's religion preached a sermon on Marian devotion before his death located?",
+   "gold_answers": [
+    "Saxony-Anhalt"
+   ],
+   "model_answer": "Wittenberg District, Saxony-Anhalt, Germany"
+  }
+ ],
+ "evidence": []
+}

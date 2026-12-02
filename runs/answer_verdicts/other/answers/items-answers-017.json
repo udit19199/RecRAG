@@ -1,0 +1,586 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "a0e64924d635f2db",
+   "kind": "answer",
+   "question": "what is windows defender and what does it do",
+   "gold_answers": [
+    "Windows Defender , officially called Windows Defender Antivirus in Windows 10 Creators Update , is an anti-malware component of Microsoft Windows.It was first released as a free antispyware program download for Windows XP , shipped with Windows Vista and Windows 7 and made into a full antivirus program replacing Microsoft Security Essentials as part of Windows 8 and later versions ."
+   ],
+   "model_answer": "Windows Defender is Microsoft’s built-in security software that detects and protects against spyware, viruses, and other malware."
+  },
+  {
+   "id": "37790ad20a2114dc",
+   "kind": "answer",
+   "question": "Which was released first, Gasland or To Shoot an Elephant?",
+   "gold_answers": [
+    "To Shoot an Elephant"
+   ],
+   "model_answer": "To Shoot an Elephant"
+  },
+  {
+   "id": "40d7888d4c7f647b",
+   "kind": "answer",
+   "question": "who is the girl in green day 21 guns",
+   "gold_answers": [
+    "Lisa Stelly"
+   ],
+   "model_answer": "Lisa Stelly"
+  },
+  {
+   "id": "d4cafe60bdd9f414",
+   "kind": "answer",
+   "question": "Who is the father of the person who came up with the concept of the \"new\" police?",
+   "gold_answers": [
+    "Sir Robert Peel, 1st Baronet"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "4ec960fe3275089c",
+   "kind": "answer",
+   "question": "how old is the actress who plays phyllis on y&r",
+   "gold_answers": [
+    "Gina Tognoni",
+    "age 44"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "6f68630d4e429344",
+   "kind": "answer",
+   "question": "Where is Amílcar Cabral International Airport?",
+   "gold_answers": [
+    "central Atlantic Ocean",
+    "Atlantic Ocean",
+    "Atlantic"
+   ],
+   "model_answer": "Two kilometers west-southwest of Espargos on Sal Island, Cabo Verde."
+  },
+  {
+   "id": "4f0c5ffffe8899c2",
+   "kind": "answer",
+   "question": "Nikolay Mitrofanovich Krylov and Anatoly Fomenko both held what academic title?",
+   "gold_answers": [
+    "mathematician"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "df108af677116c77",
+   "kind": "answer",
+   "question": "Does Linzhou, Henan have a larger population than Xingcheng?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes."
+  },
+  {
+   "id": "5e9dae3a2c93868e",
+   "kind": "answer",
+   "question": "When did the owner of Bucephalus die?",
+   "gold_answers": [
+    "323 BC"
+   ],
+   "model_answer": "323 BC"
+  },
+  {
+   "id": "fa182ab3ff426698",
+   "kind": "answer",
+   "question": "Which film came out first, Still Kicking: Six Artistic Women of Project Arts & Longevity or Time Bombs?",
+   "gold_answers": [
+    "Still Kicking: Six Artistic Women of Project Arts & Longevity"
+   ],
+   "model_answer": "Still Kicking: Six Artistic Women of Project Arts & Longevity"
+  },
+  {
+   "id": "5f5f41f600e04910",
+   "kind": "answer",
+   "question": "What happened to the assets of the agency that abolished the dual system of government in bengal after it was removed from power?",
+   "gold_answers": [
+    "formally incorporated into the British Empire",
+    "British Empire"
+   ],
+   "model_answer": "Its possessions were transferred to the British Crown."
+  },
+  {
+   "id": "c75a2a3d11ddd55a",
+   "kind": "answer",
+   "question": "In what state is the district where the one who wanted to reform and address the institution behind the religion of Egidio Vagnozzi preached a sermon?",
+   "gold_answers": [
+    "Saxony-Anhalt"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "49415f5d5bd8bd28",
+   "kind": "answer",
+   "question": "What is the administrative territorial entity that contains the location of Eric Marcus Municipal Airport PBS station?",
+   "gold_answers": [
+    "KUAT-TV 6",
+    "KUAT-TV"
+   ],
+   "model_answer": "Pima County, Arizona"
+  },
+  {
+   "id": "7c755b169e98c683",
+   "kind": "answer",
+   "question": "Where do greyhound buses leave from in the city where the performer of Spirit If... was formed?",
+   "gold_answers": [
+    "Toronto Coach Terminal"
+   ],
+   "model_answer": "Toronto Coach Terminal, 610 Bay Street"
+  },
+  {
+   "id": "9eb5fcdd2b0d94a2",
+   "kind": "answer",
+   "question": "When was the Palau de la Generalitat constructed in the city where Martin from where Jaulin is located died?",
+   "gold_answers": [
+    "built in the 15th century",
+    "15th century"
+   ],
+   "model_answer": "15th century"
+  },
+  {
+   "id": "cb3b7f1da4d20223",
+   "kind": "answer",
+   "question": "where do they grow hops in the us",
+   "gold_answers": [
+    "the Yakima (Washington) and Willamette (Oregon) valleys",
+    "western Canyon County, Idaho",
+    "the leading potato-growing states in the United States",
+    "western Canyon County, Idaho (including the communities of Parma, Wilder, Greenleaf, and Notus)",
+    "Washington",
+    "Oregon",
+    "Idaho",
+    "Yakima (Washington)",
+    "Willamette (Oregon)"
+   ],
+   "model_answer": "Washington, Oregon, Idaho, and California."
+  },
+  {
+   "id": "bccf50480c993c98",
+   "kind": "answer",
+   "question": "What does the U.S. believe caused the country where the birthplace of Yaovabha Bongsanid is located, to help Japan?",
+   "gold_answers": [
+    "blackmail",
+    "Blackmail"
+   ],
+   "model_answer": "Japanese blackmail, before Japan occupied Thailand."
+  },
+  {
+   "id": "a6b7c65c331287cc",
+   "kind": "answer",
+   "question": "what was taking place before the industrial revolution",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Production was mostly for household use."
+  },
+  {
+   "id": "7205ad302f22bcdc",
+   "kind": "answer",
+   "question": "Which university has more national championships, university of the state having Fort Hill or university of the state whose primary was won by Edwards besides the state having WEKL?",
+   "gold_answers": [
+    "University of South Carolina",
+    "USC",
+    "SC"
+   ],
+   "model_answer": "University of South Carolina"
+  },
+  {
+   "id": "89c4e752c40ad64d",
+   "kind": "answer",
+   "question": "what are the band members names of the rolling stones",
+   "gold_answers": [
+    "Mick Jagger",
+    "Keith Richards",
+    "Charlie Watts",
+    "Ronnie Wood"
+   ],
+   "model_answer": "Mick Jagger, Keith Richards, Charlie Watts, Ronnie Wood, Brian Jones, Ian Stewart, Mick Taylor, and Bill Wyman"
+  },
+  {
+   "id": "cf8b1c33dfc9ab05",
+   "kind": "answer",
+   "question": "Who founded the publisher of The Final Testament of the Holy Bible?",
+   "gold_answers": [
+    "Larry Gagosian"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "d6079360f292096f",
+   "kind": "answer",
+   "question": "british forces retreated when they saw how strong american defenses were",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Yes, under cover of darkness."
+  },
+  {
+   "id": "b475336e6c395269",
+   "kind": "answer",
+   "question": "How many ethnic minorities were looked at differently in the city where the headquarters of the only group larger than Desde El Principio's record label is located?",
+   "gold_answers": [
+    "two"
+   ],
+   "model_answer": "3 mexicanos"
+  },
+  {
+   "id": "0f32316833237e0c",
+   "kind": "answer",
+   "question": "where was uncle tom's cabin first published",
+   "gold_answers": [
+    "in The National Era, an abolitionist periodical, starting with the June 5, 1851, issue",
+    "The National Era",
+    "The National Era, an abolitionist periodical"
+   ],
+   "model_answer": "The National Era, an abolitionist periodical."
+  },
+  {
+   "id": "57fd532ad68e2178",
+   "kind": "answer",
+   "question": "where did the first african american air force unit train",
+   "gold_answers": [
+    "Moton Field, the Tuskegee Army Air Field"
+   ],
+   "model_answer": "Tuskegee University and Tuskegee Army Air Field"
+  },
+  {
+   "id": "bf50aabd196a7738",
+   "kind": "answer",
+   "question": "Who is the creator of Mickey Mouse's spouse?",
+   "gold_answers": [
+    "Walt Disney"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "46f0f6cab772d7cd",
+   "kind": "answer",
+   "question": "What administrative territorial entity includes the place that KTRP is licensed to broadcast to?",
+   "gold_answers": [
+    "Canyon County",
+    "Canyon County, Idaho"
+   ],
+   "model_answer": "Idaho"
+  },
+  {
+   "id": "8f1bfa674c640d8d",
+   "kind": "answer",
+   "question": "Who's the son of the Italian navigator who explored the eastern coast of the continent Manuel Balbi was born in?",
+   "gold_answers": [
+    "Sebastian Cabot"
+   ],
+   "model_answer": "Sebastian Cabot"
+  },
+  {
+   "id": "b31a3cb0e71d9661",
+   "kind": "answer",
+   "question": "who is rose in the fall season 2",
+   "gold_answers": [
+    "a woman who had a sexual relationship with Paul whilst at university",
+    "Valene Kane"
+   ],
+   "model_answer": "Rose Stagg, Paul Spector’s former university lover."
+  },
+  {
+   "id": "7cb3d03ed9d2c3b9",
+   "kind": "answer",
+   "question": "What county is the city that shares a border with the state capital of the state where Velma Barfield was born located in?",
+   "gold_answers": [
+    "Richland County",
+    "Richland County, South Carolina"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "a56a7cb6a5e55fe3",
+   "kind": "answer",
+   "question": "Who is the owner of the record label of the performer of Groovy Little Summer Song?",
+   "gold_answers": [
+    "Warner Music Group",
+    "Warner Music"
+   ],
+   "model_answer": "Warner Music Group"
+  },
+  {
+   "id": "a3dea4ce44147a85",
+   "kind": "answer",
+   "question": "What league includes the sports team that has Maycon Carvalho Inez?",
+   "gold_answers": [
+    "K-League"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "be7364d49984c3c3",
+   "kind": "answer",
+   "question": "Where is the district that the person who wanted to reform and address Jesus Varela's religion preached a sermon on Marian devotion before his death located?",
+   "gold_answers": [
+    "Saxony-Anhalt"
+   ],
+   "model_answer": "Wittenberg\n"
+  },
+  {
+   "id": "a80bf3c4000d3258",
+   "kind": "answer",
+   "question": "Where did they film The Beach in the country where Bodindecha died?",
+   "gold_answers": [
+    "Ko Phi Phi Leh",
+    "Ko Phi Phi Le"
+   ],
+   "model_answer": "Koh Phi Phi, Thailand"
+  },
+  {
+   "id": "ee41ce76fa42fa59",
+   "kind": "answer",
+   "question": "Which was published more frequently, Popular Science or Girlfriends?",
+   "gold_answers": [
+    "Girlfriends"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "07a2ab3db56950ee",
+   "kind": "answer",
+   "question": "What else happened in the northern part of Erich Zakowski's birthplace in the now Russian area?",
+   "gold_answers": [
+    "names were replaced by new Russian names"
+   ],
+   "model_answer": "The remnants of Königsberg Castle were demolished in 1967."
+  },
+  {
+   "id": "ac7fd6e2a2fda49b",
+   "kind": "answer",
+   "question": "how did rogue get super strength and flight",
+   "gold_answers": [
+    "Rogue permanently absorbed the superhuman powers and the psyche of Carol Danvers, the original Ms. Marvel"
+   ],
+   "model_answer": "By permanently absorbing Carol Danvers’s powers and psyche."
+  },
+  {
+   "id": "43cec48c33edee6b",
+   "kind": "answer",
+   "question": "what purpose did seasonal monsoon winds have on trade",
+   "gold_answers": [
+    "enabled European empire expansion into the Americas and trade routes to become established across the Atlantic and Pacific oceans"
+   ],
+   "model_answer": "They enabled sailing ships to travel along seasonal trade routes."
+  },
+  {
+   "id": "2aa71e29245297b3",
+   "kind": "answer",
+   "question": "discuss the impact of devaluation on foreign exchange reserve",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Devaluation can reduce reserves as the central bank sells foreign currency to defend the weaker exchange rate."
+  },
+  {
+   "id": "a6ee387f5c44809e",
+   "kind": "answer",
+   "question": "What day is the Feast held in the city where the headquarters of the only group larger than Långa nätter's record label is located?",
+   "gold_answers": [
+    "May 4"
+   ],
+   "model_answer": "18 November"
+  },
+  {
+   "id": "fb48376876fe57c0",
+   "kind": "answer",
+   "question": "Who was born first, Sathish Kalathil or Jacques Feyder?",
+   "gold_answers": [
+    "Jacques Feyder"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "dde5468cdd069caf",
+   "kind": "answer",
+   "question": "when was the first australian prime minister elected",
+   "gold_answers": [
+    "Sir Edmund Barton",
+    "1901"
+   ],
+   "model_answer": "1901"
+  },
+  {
+   "id": "6951690158d4b451",
+   "kind": "answer",
+   "question": "What was where the Yongle emperor greeted who the edict addressed GDP per person in 2013?",
+   "gold_answers": [
+    "RMB 98,174(US$16041)"
+   ],
+   "model_answer": "Nanjing; Deshin Shekpa; the Karmapa; RMB 98,174."
+  },
+  {
+   "id": "f79fbe9693b26bdd",
+   "kind": "answer",
+   "question": "During British rule, what wood product was produced primarily in the country between the country that hosted the tournament and the country where That Dam is from?",
+   "gold_answers": [
+    "75% of the world's teak"
+   ],
+   "model_answer": "Teak timber"
+  },
+  {
+   "id": "588dc7acb0a2fec1",
+   "kind": "answer",
+   "question": "Tritonia and Phyteuma are both names for a what of plants?",
+   "gold_answers": [
+    "genus"
+   ],
+   "model_answer": "genus"
+  },
+  {
+   "id": "5211ebcb935fdf93",
+   "kind": "answer",
+   "question": "Who is the president of the newly declared independent country that has a Commission of Truth and Friendship with the country where Ambelau is located?",
+   "gold_answers": [
+    "Francisco Guterres"
+   ],
+   "model_answer": "Francisco Guterres"
+  },
+  {
+   "id": "4d8f532b4bba5749",
+   "kind": "answer",
+   "question": "Which county shares a border with the county where the most populous city in the state where Redan High School is located?",
+   "gold_answers": [
+    "Presque Isle County"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "74cfd7a15a8c3710",
+   "kind": "answer",
+   "question": "Who has more national championships than the school with Fort Hill or the facility in the location Edwards won the primary, but not the state with the 404 area code?",
+   "gold_answers": [
+    "University of South Carolina",
+    "USC",
+    "SC"
+   ],
+   "model_answer": "University of South Carolina"
+  },
+  {
+   "id": "1f4efe5bc3ff8614",
+   "kind": "answer",
+   "question": "When was the ruler that was dissolved after the Indian Rebellion of 1857 established?",
+   "gold_answers": [
+    "1599"
+   ],
+   "model_answer": "1599"
+  },
+  {
+   "id": "0b223a1c28ffbedf",
+   "kind": "answer",
+   "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and A Magne's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "7d4661637fb1a104",
+   "kind": "answer",
+   "question": "Who did the cast member of Rooster Cogburn play in True Grit?",
+   "gold_answers": [
+    "U.S. Marshal Rooster Cogburn",
+    "America",
+    "USA",
+    "U.S.",
+    "the United States",
+    "United States",
+    "US"
+   ],
+   "model_answer": "U.S. Marshal Rooster Cogburn"
+  },
+  {
+   "id": "70f66aa2f04b9b45",
+   "kind": "answer",
+   "question": "who sang go tell it on the mountain",
+   "gold_answers": [
+    "`` Go Tell It on the Mountain '' is an African - American spiritual song , compiled by John Wesley Work , Jr. , dating back to at least 1865 , that has been sung and recorded by many gospel and secular performers . It is considered a Christmas carol because its original lyrics celebrate the Nativity of Jesus :"
+   ],
+   "model_answer": "Many artists, including Mahalia Jackson and Little Big Town."
+  },
+  {
+   "id": "6c78e474f8004886",
+   "kind": "answer",
+   "question": "What administrative territorial entity contains the place where Mycenae House is located?",
+   "gold_answers": [
+    "Royal Borough of Greenwich",
+    "Greenwich"
+   ],
+   "model_answer": "Greenwich, London"
+  },
+  {
+   "id": "2ff7bfe719b8a376",
+   "kind": "answer",
+   "question": "Who published Communications of the organization that Andries van Dam is a member of?",
+   "gold_answers": [
+    "Association for Computing Machinery",
+    "ACM"
+   ],
+   "model_answer": "Association for Computing Machinery (ACM)"
+  },
+  {
+   "id": "8c7eaee651dc5e8e",
+   "kind": "answer",
+   "question": "where is the crown of thorns starfish located",
+   "gold_answers": [
+    "perhaps most common in Australia, but can occur at tropical and subtropical latitudes from the Red Sea and the east African coast across the Indian Ocean, and across the Pacific Ocean to the west coast of Central America"
+   ],
+   "model_answer": "Across the Indo-Pacific region, wherever coral reefs or hard coral communities occur."
+  },
+  {
+   "id": "a13a048ce666ba56",
+   "kind": "answer",
+   "question": "Who was the all-star MVP of the league where the team with the most titles from the event after which they give out the MLB MVP award plays?",
+   "gold_answers": [
+    "Alex Bregman"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "65d03a14b6eabf75",
+   "kind": "answer",
+   "question": "Are Prológica CP-400 and Atari ST both personal computers?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes"
+  },
+  {
+   "id": "7641ca2f9222def7",
+   "kind": "answer",
+   "question": "Where does the second largest city in the state where Yuma's Library District is located hold NASCAR races?",
+   "gold_answers": [
+    "Tucson Raceway Park",
+    "Tucson, Arizona",
+    "Tucson"
+   ],
+   "model_answer": "Tucson Raceway Park"
+  },
+  {
+   "id": "96f9657671eeecab",
+   "kind": "answer",
+   "question": "Who founded the political party of Dimuthu Bandara Abayakoon?",
+   "gold_answers": [
+    "Rohana Wijeweera"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "31c54f5e875eaf23",
+   "kind": "answer",
+   "question": "Who is the grandmother of Philippe, Duke of Orléans?",
+   "gold_answers": [
+    "Marie de' Medici"
+   ],
+   "model_answer": "Marie de’ Medici"
+  }
+ ],
+ "evidence": []
+}

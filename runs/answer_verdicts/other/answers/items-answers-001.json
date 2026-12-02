@@ -1,0 +1,568 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "e661c6f4abec8516",
+   "kind": "answer",
+   "question": "In what German state is the district where the man, who wanted the religion underlying Daraga Church to reform, preached a sermon on Marian devotion?",
+   "gold_answers": [
+    "Saxony-Anhalt"
+   ],
+   "model_answer": "Saxony-Anhalt"
+  },
+  {
+   "id": "02b93cc1a4d786c7",
+   "kind": "answer",
+   "question": "When was the region that lies to the north of the country where Sar-El is located and the Persian Gulf established?",
+   "gold_answers": [
+    "1932"
+   ],
+   "model_answer": "1932"
+  },
+  {
+   "id": "e9456a1174c951b4",
+   "kind": "answer",
+   "question": "Why did Roncalli leave the city where the painter of Venus with a Mirror died?",
+   "gold_answers": [
+    "for the conclave in Rome",
+    "Rome",
+    "Roma"
+   ],
+   "model_answer": "To attend the papal conclave."
+  },
+  {
+   "id": "f5b4e8fc926ee7c3",
+   "kind": "answer",
+   "question": "A country gained control of Florida after the war in which Charles Edward Nugent saw action. Besides being in different parts of that country, what other differences are there between Real Madrid and Hostafrancs's city's team?",
+   "gold_answers": [
+    "two cities"
+   ],
+   "model_answer": "Real Madrid wear white and play at the Santiago Bernabéu; Barcelona wear blue and red and play at Camp Nou."
+  },
+  {
+   "id": "77ef8d427a4a0f8c",
+   "kind": "answer",
+   "question": "When did the place where the author of Princeps Pastorum died become its own country?",
+   "gold_answers": [
+    "11 February 1929"
+   ],
+   "model_answer": "11 February 1929"
+  },
+  {
+   "id": "670189f47a9f26dc",
+   "kind": "answer",
+   "question": "When did the RX 350 from the Scion xB manufacturer's luxury division change body style?",
+   "gold_answers": [
+    "Sales began worldwide in April 2012"
+   ],
+   "model_answer": "March 2012"
+  },
+  {
+   "id": "f6dfeb5bc4b93542",
+   "kind": "answer",
+   "question": "On February 25, 2017 tony Harrison lost the the International Boxing Federation light middleweight world title to a boxer from what state?",
+   "gold_answers": [
+    "Maryland"
+   ],
+   "model_answer": "Maryland"
+  },
+  {
+   "id": "2b64c8c19b14146f",
+   "kind": "answer",
+   "question": "When did Burma change its name to the country on the natural boundary between the country that hosted the tournament and the country where That Dam is from?",
+   "gold_answers": [
+    "1989"
+   ],
+   "model_answer": "1989"
+  },
+  {
+   "id": "44ff68997aeaf516",
+   "kind": "answer",
+   "question": "How many times did the plague occur in the birth place of Concerto in C Major Op 3 6's composer?",
+   "gold_answers": [
+    "22"
+   ],
+   "model_answer": "22 times"
+  },
+  {
+   "id": "e9b70763da26c725",
+   "kind": "answer",
+   "question": "Who is the English Professional Footballer that is the niece of a former footballer born in the same place as where he plays? ",
+   "gold_answers": [
+    "Trent Alexander-Arnold"
+   ],
+   "model_answer": "Trent Alexander-Arnold"
+  },
+  {
+   "id": "729d8ebb04429c3f",
+   "kind": "answer",
+   "question": "Who wrote the song turn me on that is performed by performer of Feelin' the Same Way?",
+   "gold_answers": [
+    "John D. Loudermilk"
+   ],
+   "model_answer": "John D. Loudermilk"
+  },
+  {
+   "id": "9ef740ffa4122ee8",
+   "kind": "answer",
+   "question": "A country's military branch, which in the US contains the Air Defense Artillery, was unprepared for the invasion of the country whose ccTLD was \".cs\". The unprepared country was the only communist country to have an embassy where?",
+   "gold_answers": [
+    "Alfredo Stroessner's Paraguay",
+    "Alfredo Stroessner"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "918e6fae903d4a5b",
+   "kind": "answer",
+   "question": "what are the top five wine producing states",
+   "gold_answers": [
+    "California",
+    "Washington",
+    "New York",
+    "Pennsylvania",
+    "Oregon"
+   ],
+   "model_answer": "California, Washington, Pennsylvania, Oregon, and New York"
+  },
+  {
+   "id": "7800b6a2c4a85790",
+   "kind": "answer",
+   "question": "During WW2, who was the leader of the country near the country of citizenship of the writer of The Book Thief?",
+   "gold_answers": [
+    "Michael Joseph Savage"
+   ],
+   "model_answer": "Michael Joseph Savage"
+  },
+  {
+   "id": "0cc97cb9170ea09b",
+   "kind": "answer",
+   "question": "in which regions are most of africa petroleum and natural gas found",
+   "gold_answers": [
+    "Nigeria"
+   ],
+   "model_answer": "Primarily offshore in Sub-Saharan Africa, especially the Niger Delta."
+  },
+  {
+   "id": "270f98902bf1374e",
+   "kind": "answer",
+   "question": "How many times did plague occur in the place where the creator of The Worship of Venus died?",
+   "gold_answers": [
+    "22"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "14c7e4c3db81975c",
+   "kind": "answer",
+   "question": "Where was the creator of the Lap Engine educated?",
+   "gold_answers": [
+    "University of Glasgow"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "bb58d6c2f1da1de7",
+   "kind": "answer",
+   "question": "who said if a tree falls in the woods and nobody hears it",
+   "gold_answers": [
+    "Charles Riborg Mann",
+    "George Ransom Twiss",
+    "Charles Riborg Mann and George Ransom Twiss",
+    "Philosopher George Berkeley"
+   ],
+   "model_answer": "Charles Riborg Mann and George Ransom Twiss"
+  },
+  {
+   "id": "a701002499363418",
+   "kind": "answer",
+   "question": "texas flip and move how does it work",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Renovators buy older houses at auction without the land, move them to a renovation site, fix them up, then sell them at auction."
+  },
+  {
+   "id": "0d534f74a3202718",
+   "kind": "answer",
+   "question": "Who was a higher ranked tennis player: Paola Suárez or Michael Venus?",
+   "gold_answers": [
+    "Paola Suárez"
+   ],
+   "model_answer": "Paola Suárez"
+  },
+  {
+   "id": "413a7371dc0999f4",
+   "kind": "answer",
+   "question": "swan lake the sleeping beauty and the nutcracker are three famous ballets by",
+   "gold_answers": [
+    "Pyotr Ilyich Tchaikovsky"
+   ],
+   "model_answer": "Pyotr Ilyich Tchaikovsky"
+  },
+  {
+   "id": "59bc140616fc2c99",
+   "kind": "answer",
+   "question": "what was going on in 1954 in the us",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Major events included the Brown v. Board ruling against school segregation, McCarthy hearings, the launch of the USS Nautilus, and the addition of “under God” to the Pledge of Allegiance."
+  },
+  {
+   "id": "a963694a51cd9d23",
+   "kind": "answer",
+   "question": "Edwards won a primary in a state excluding the state where a jury sentenced Demarcus Sears to death. Who has more national championships between that state's university and Fort Hill's city's university?",
+   "gold_answers": [
+    "University of South Carolina",
+    "SC"
+   ],
+   "model_answer": "University of South Carolina"
+  },
+  {
+   "id": "358f775ce5f1dbf6",
+   "kind": "answer",
+   "question": "When did the majority party in the body which approves members of the American Cabinet gain control of the House?",
+   "gold_answers": [
+    "the 2010 election"
+   ],
+   "model_answer": "2006 elections"
+  },
+  {
+   "id": "6d5709719011441b",
+   "kind": "answer",
+   "question": "when do the walking dead comics come out",
+   "gold_answers": [
+    "October 2003 – present",
+    "2003"
+   ],
+   "model_answer": "The first issue was published in October 2003."
+  },
+  {
+   "id": "73d8aae46584d8ba",
+   "kind": "answer",
+   "question": "Where was Tyler MacDuff's child educated?",
+   "gold_answers": [
+    "Blair High School"
+   ],
+   "model_answer": "Blair International Baccalaureate School in Pasadena"
+  },
+  {
+   "id": "4716d2fc61b19aee",
+   "kind": "answer",
+   "question": "What time did the show, in which Gordon Burns was the host, usually air on Monday?",
+   "gold_answers": [
+    "7pm"
+   ],
+   "model_answer": "7pm"
+  },
+  {
+   "id": "7468dadd851d522a",
+   "kind": "answer",
+   "question": "What was the date that Pam got married in The Office?",
+   "gold_answers": [
+    "October 8, 2009"
+   ],
+   "model_answer": "October 8, 2009"
+  },
+  {
+   "id": "aa24e1e46b8f9349",
+   "kind": "answer",
+   "question": "where does kevins family go in home alone 2",
+   "gold_answers": [
+    "Florida"
+   ],
+   "model_answer": "Florida"
+  },
+  {
+   "id": "2f8265af0b5a4ab8",
+   "kind": "answer",
+   "question": "i-o psychologists study our behavior on the job by",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Using scientific research methods"
+  },
+  {
+   "id": "94dd48905ed1547a",
+   "kind": "answer",
+   "question": "What is the PBS station in the second largest city in the state where Oh Yeah's performer is from?",
+   "gold_answers": [
+    "KUAT-TV 6",
+    "KUAT-TV"
+   ],
+   "model_answer": "KUAT-TV 6"
+  },
+  {
+   "id": "2760521c8e36f89b",
+   "kind": "answer",
+   "question": "Among the top five largest urban areas in the state where Getting Away with Murder's performer was formed, where does Veoh's headquarters city rank?",
+   "gold_answers": [
+    "third-largest"
+   ],
+   "model_answer": "Third-largest"
+  },
+  {
+   "id": "bcd5e40698fe3f1f",
+   "kind": "answer",
+   "question": "90 day fiance 1st season where are they now",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "1d75d6bbdc14d3e9",
+   "kind": "answer",
+   "question": "When did the city where Superior Drill Company is located become capitol of the state where the screenwriter of The Poor Boob was born?",
+   "gold_answers": [
+    "1839"
+   ],
+   "model_answer": "1839"
+  },
+  {
+   "id": "e3a03a205e9ab311",
+   "kind": "answer",
+   "question": "When was the region that lies to the north of the country where Sar-El is located and the Persian Gulf established?",
+   "gold_answers": [
+    "1932"
+   ],
+   "model_answer": "Late 6th century BC"
+  },
+  {
+   "id": "85ddd04a19e64164",
+   "kind": "answer",
+   "question": "What do Victor Salva and Emilio Fernández have in common?",
+   "gold_answers": [
+    "director and screenwriter."
+   ],
+   "model_answer": "Film director and screenwriter"
+  },
+  {
+   "id": "fcfd6f9913a965a4",
+   "kind": "answer",
+   "question": "Where is the headquarters of the organization that the Office of Science Education is a part of?",
+   "gold_answers": [
+    "Bethesda"
+   ],
+   "model_answer": "Bethesda, Maryland"
+  },
+  {
+   "id": "febc745b58e5fbf4",
+   "kind": "answer",
+   "question": "Who was the artist which Beyonce did marry talking about in song cry?",
+   "gold_answers": [
+    "three different relationships he had in the past"
+   ],
+   "model_answer": "Jay-Z"
+  },
+  {
+   "id": "6352d8de2df985a4",
+   "kind": "answer",
+   "question": "How were the Portuguese expelled from the natural boundary between the country that hosted the tournament and the country where A Don is located?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "During the Christian Reconquista of the Iberian Peninsula"
+  },
+  {
+   "id": "2170cfad192a4253",
+   "kind": "answer",
+   "question": "Where does the body of water by the city that shares a border with Elizabeth Berg's birthplace and Ohio River meet?",
+   "gold_answers": [
+    "at the city of Cairo, Illinois"
+   ],
+   "model_answer": "Cairo, Illinois"
+  },
+  {
+   "id": "9d6111b0e228a1ea",
+   "kind": "answer",
+   "question": "What does the US believe caused the country where Ercole Manfredi died to help Japan?",
+   "gold_answers": [
+    "blackmail",
+    "Blackmail"
+   ],
+   "model_answer": "Japanese blackmail"
+  },
+  {
+   "id": "57e171f34a535369",
+   "kind": "answer",
+   "question": "was nightmare before christmas originally a disney movie",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes."
+  },
+  {
+   "id": "e24053b8c2a294c8",
+   "kind": "answer",
+   "question": "Who burned down the city where Dunn Dunn's recording artist died during the conflict after which occurred the historical period of A Rose for Emily?",
+   "gold_answers": [
+    "Confederate Gen. John Bell Hood"
+   ],
+   "model_answer": "William Tecumseh Sherman"
+  },
+  {
+   "id": "69701b86095bbc56",
+   "kind": "answer",
+   "question": "In 1900, what was the population of the second largest city in the state where the Oh Yeah performer is from?",
+   "gold_answers": [
+    "7,531"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "e5ad9e2cb9180331",
+   "kind": "answer",
+   "question": "When did the explorer reach the city where the headquarters of the only group larger than Vilaiyaadu Mankatha's record label is located?",
+   "gold_answers": [
+    "August 3, 1769"
+   ],
+   "model_answer": "November 12, 1602"
+  },
+  {
+   "id": "923b47ea67c94efa",
+   "kind": "answer",
+   "question": "Who created the work that features the appearance of Cosmic Boy?",
+   "gold_answers": [
+    "Alfred Gough",
+    "Miles Millar"
+   ],
+   "model_answer": "Alfred Gough and Miles Millar"
+  },
+  {
+   "id": "a44ac7733bcd6974",
+   "kind": "answer",
+   "question": "What place gets the most rain where Sandy High School is?",
+   "gold_answers": [
+    "the Coast Range"
+   ],
+   "model_answer": "Coastal mountains at 2,000–4,000 feet in Oregon"
+  },
+  {
+   "id": "8277a9140f42db64",
+   "kind": "answer",
+   "question": "What mountain can you see from Portland in the state where Frozen Run's county is located?",
+   "gold_answers": [
+    "Tualatin Mountains"
+   ],
+   "model_answer": "Mount Hood"
+  },
+  {
+   "id": "699e5195b7c40108",
+   "kind": "answer",
+   "question": "Where is Chris Meffert's birth place in the state of Florida?",
+   "gold_answers": [
+    "in Northern Florida",
+    "Northern Florida"
+   ],
+   "model_answer": "Ocala, Florida"
+  },
+  {
+   "id": "7bc7a7600ca4ac9b",
+   "kind": "answer",
+   "question": "Who is the child of the first person who gave in person state of the union?",
+   "gold_answers": [
+    "Jessie Woodrow Wilson",
+    "Jessie Woodrow Wilson Sayre"
+   ],
+   "model_answer": "Jessie Woodrow Wilson Sayre"
+  },
+  {
+   "id": "60ab8a83fc630381",
+   "kind": "answer",
+   "question": "What is the abbreviated form of the name of the country where Alfred Kurella hails from?",
+   "gold_answers": [
+    "GDR",
+    "German Democratic Republic",
+    "East Germany"
+   ],
+   "model_answer": "Germany"
+  },
+  {
+   "id": "7540429ed6d10bcd",
+   "kind": "answer",
+   "question": "Are Black and New Found Glory from the same country?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "aae9896b77a9a216",
+   "kind": "answer",
+   "question": "What happened to Buckingham after the departure of the queen who Martha Ann Ricks presented the famed Liberian coffee tree to?",
+   "gold_answers": [
+    "palace was seldom used, even neglected",
+    "palace",
+    "Palace"
+   ],
+   "model_answer": "It was seldom used and largely shuttered."
+  },
+  {
+   "id": "7a2d80e19b417d33",
+   "kind": "answer",
+   "question": "When did the luxury division of the biggest automobile company in the world change the body style of rx 350?",
+   "gold_answers": [
+    "Sales began worldwide in April 2012"
+   ],
+   "model_answer": "March 2012"
+  },
+  {
+   "id": "979476a43fbb4f4e",
+   "kind": "answer",
+   "question": "subcommittee on antitrust competition policy and consumer rights",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Oversees federal antitrust and competition policy enforcement."
+  },
+  {
+   "id": "77ab4762a3f9075e",
+   "kind": "answer",
+   "question": "The original language of the film titled and about the city of Tito's final resting place is the co-official language of a country. Where are the headquarters for that country's national radio and TV broadcaster?",
+   "gold_answers": [
+    "Pristina"
+   ],
+   "model_answer": "Mogadishu"
+  },
+  {
+   "id": "f8e722147f44a33e",
+   "kind": "answer",
+   "question": "What is the capital of the county that shares a border with the county where KRSU is licensed to broadcast?",
+   "gold_answers": [
+    "Green Bay"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "4246273ef8e2ed46",
+   "kind": "answer",
+   "question": "What region has the indigenous language that includes the word Catuaba?",
+   "gold_answers": [
+    "South America"
+   ],
+   "model_answer": "Brazil\n"
+  },
+  {
+   "id": "7443670f0d382e99",
+   "kind": "answer",
+   "question": "Could you read both Bicycling and National Review",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "3270cf02c8d8b84d",
+   "kind": "answer",
+   "question": "what is the first basic process in the light reaction of photosynthesis",
+   "gold_answers": [
+    "one molecule of the pigment chlorophyll absorbs one photon and loses one electron",
+    "energy from light is absorbed by proteins called reaction centres that contain green chlorophyll pigments"
+   ],
+   "model_answer": "Light absorption by chlorophyll in the reaction center\n"
+  }
+ ],
+ "evidence": []
+}

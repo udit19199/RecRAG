@@ -1,0 +1,574 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "51a7154d21fe8963",
+   "kind": "answer",
+   "question": "How many groups were involved in the war when Hayek started working on Abuse of Reason?",
+   "gold_answers": [
+    "two alliances"
+   ],
+   "model_answer": "Two groups (the Allies and Axis powers)"
+  },
+  {
+   "id": "678e3d25ed373257",
+   "kind": "answer",
+   "question": "Have singers Yang Yo-seob and Kim Tae-yeon both appeared in group bands?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes."
+  },
+  {
+   "id": "a41dbb1958a4d31f",
+   "kind": "answer",
+   "question": "What date did the explorer reach the location of the headquarters of the only company larger than BMG's partner from 2005-2007?",
+   "gold_answers": [
+    "August 3, 1769"
+   ],
+   "model_answer": "1497"
+  },
+  {
+   "id": "dabfed2c9fc8883e",
+   "kind": "answer",
+   "question": "How were the people from whom the new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the country between Thailand and Tham Non's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "By Yaruba military forces."
+  },
+  {
+   "id": "cc3ef00602adb77c",
+   "kind": "answer",
+   "question": "What day of the week does the Korean cooking-variety program featuring the owner of \"Dear. bread\" air?",
+   "gold_answers": [
+    "Mondays"
+   ],
+   "model_answer": "Mondays"
+  },
+  {
+   "id": "66eb9674bb10472f",
+   "kind": "answer",
+   "question": "2. describing write about two instances where the colonists did not submit to the british",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Patriots seized colonial governments and arms; Continental forces invaded Quebec."
+  },
+  {
+   "id": "507f1cb1bfb3e9d5",
+   "kind": "answer",
+   "question": "Which Canadian artist is credited with first coming up with the title of Various Positions?",
+   "gold_answers": [
+    "Leonard Cohen"
+   ],
+   "model_answer": "Leonard Cohen"
+  },
+  {
+   "id": "84753debd95fde01",
+   "kind": "answer",
+   "question": "what is meaning of the word that is a majority religion of the area that became India when the country origin of Mizraab was created in Arabic dictionary?",
+   "gold_answers": [
+    "the country of India",
+    "IND",
+    "IN",
+    "India",
+    "in",
+    "Republic of India"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "f26934a1af39ee38",
+   "kind": "answer",
+   "question": "Who is the president of the new country who has jointly established a Commission on Truth and Friendship with the birth country of Satyo Husodo?",
+   "gold_answers": [
+    "Francisco Guterres"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "c6bc2cff02681585",
+   "kind": "answer",
+   "question": "In what year was the singer who popularized \"I'll Keep the Lovelight Burning\" born?",
+   "gold_answers": [
+    "1927"
+   ],
+   "model_answer": "1927"
+  },
+  {
+   "id": "1de5bf8edfabce47",
+   "kind": "answer",
+   "question": "what caused the breakup of the democratic republican party",
+   "gold_answers": [
+    "the disputed 1824 presidential election"
+   ],
+   "model_answer": "Factional divisions over the 1824 election, especially disagreements over federal power and modernization."
+  },
+  {
+   "id": "28d184b944a96b53",
+   "kind": "answer",
+   "question": "During which era was the company that makes Nirbhay founded?",
+   "gold_answers": [
+    "From the 1950s to the 1970s"
+   ],
+   "model_answer": "Between the 1950s and 1970s"
+  },
+  {
+   "id": "8732a446d1a5aef7",
+   "kind": "answer",
+   "question": "How many ethnic minorities were looked at differently in the city where the headquarters of the company that Study in Brown's record label is a part of?",
+   "gold_answers": [
+    "two"
+   ],
+   "model_answer": "4"
+  },
+  {
+   "id": "e772d41b96c53d46",
+   "kind": "answer",
+   "question": "Did Billy Corgan's band The Smashing Pumpkins or Greek Fire originate in a more southern location?",
+   "gold_answers": [
+    "Greek Fire"
+   ],
+   "model_answer": "Greek Fire—St. Louis is south of Chicago."
+  },
+  {
+   "id": "4808ad56387e01e6",
+   "kind": "answer",
+   "question": "What administrative territorial entity contains the headquarters of the Mono Lake Committee?",
+   "gold_answers": [
+    "Mono County",
+    "Mono County, California"
+   ],
+   "model_answer": "Mono County, California"
+  },
+  {
+   "id": "47f4934803d1a3f8",
+   "kind": "answer",
+   "question": "what events occurred in the fighting at seas and near the great lakes",
+   "gold_answers": [
+    "The Battle of Lake Erie , sometimes called the Battle of Put - in - Bay , was fought on 10 September 1813 , in Lake Erie off the coast of Ohio during the War of 1812 . Nine vessels of the United States Navy defeated and captured six vessels of the British Royal Navy . This ensured American control of the lake for the rest of the war , which in turn allowed the Americans to recover Detroit and win the Battle of the Thames to break the Indian confederation of Tecumseh . It was one of the biggest naval battles of the War of 1812 ."
+   ],
+   "model_answer": "The Battle of Lake Erie and numerous War of 1812 naval engagements on the Atlantic, Great Lakes, and other waters."
+  },
+  {
+   "id": "a50c11c236f965aa",
+   "kind": "answer",
+   "question": "Are Distortion Mirrors and OK Go both considered rock bands?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes."
+  },
+  {
+   "id": "f4dd19120824a414",
+   "kind": "answer",
+   "question": "which has more acts Pagliacci or Suor Angelica?",
+   "gold_answers": [
+    "Pagliacci"
+   ],
+   "model_answer": "Pagliacci"
+  },
+  {
+   "id": "750e6984942cdb43",
+   "kind": "answer",
+   "question": "who has scored the most touchdowns this year",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "45a0b8e8a573291b",
+   "kind": "answer",
+   "question": "Which board game, Attack! or Can't Stop, was published first?",
+   "gold_answers": [
+    "Can't Stop"
+   ],
+   "model_answer": "Attack!"
+  },
+  {
+   "id": "8f4a9a3405f4997c",
+   "kind": "answer",
+   "question": "What region has the indigenous language that includes the word Catuaba?",
+   "gold_answers": [
+    "South America"
+   ],
+   "model_answer": "South America"
+  },
+  {
+   "id": "2d9f2692d44f48ac",
+   "kind": "answer",
+   "question": "What shares a border with the city where the person who went to the state where most billionaires in America live during the gold rush works?",
+   "gold_answers": [
+    "Rio Linda"
+   ],
+   "model_answer": "Pacific Ocean"
+  },
+  {
+   "id": "931db97363973ce2",
+   "kind": "answer",
+   "question": "This is an instance of who was named commander in chief of texas forces by the new national government of texas National Forest?",
+   "gold_answers": [
+    "United States National Forest",
+    "forest",
+    "forests",
+    "Forest",
+    "National Forest"
+   ],
+   "model_answer": "Sam Houston"
+  },
+  {
+   "id": "fe8da34d5db09d2c",
+   "kind": "answer",
+   "question": "Which has more national championships, university of the state having Fort Hill or university of the state whose primary was won by Edwards besides the state having Ted Wright Stadium?",
+   "gold_answers": [
+    "University of South Carolina",
+    "USC",
+    "SC"
+   ],
+   "model_answer": "University of South Carolina (10 national championships)"
+  },
+  {
+   "id": "191782f6e3445e47",
+   "kind": "answer",
+   "question": "Where was the movement that August Brancart published literature from centerd?",
+   "gold_answers": [
+    "Western Europe"
+   ],
+   "model_answer": "Western Europe"
+  },
+  {
+   "id": "7f10dd83e70c8ea3",
+   "kind": "answer",
+   "question": "Who is the sibling of the player who won the 2012 U.S. Open Men's Singles final?",
+   "gold_answers": [
+    "Jamie Murray"
+   ],
+   "model_answer": "Jamie Murray"
+  },
+  {
+   "id": "f818b06502b4f8dd",
+   "kind": "answer",
+   "question": "who plays the evil doctor in wonder woman",
+   "gold_answers": [
+    "Elena Anaya",
+    "Spanish actress Elena Anaya"
+   ],
+   "model_answer": "Elena Anaya"
+  },
+  {
+   "id": "697c4f9c6b30b4ca",
+   "kind": "answer",
+   "question": "How many ethnic minorities were looked at differently in the city where the headquarters of the only group larger than Vilaiyaadu Mankatha's record label is located?",
+   "gold_answers": [
+    "two"
+   ],
+   "model_answer": "Two\n"
+  },
+  {
+   "id": "ce1e7fc912ab4aac",
+   "kind": "answer",
+   "question": "Are Yucca and Rodgersia both perennials?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes."
+  },
+  {
+   "id": "aeb452c63e9f47c5",
+   "kind": "answer",
+   "question": "When did the party that holds the majority in the House of Representatives take control of the organization that approves the members of the U.S. cabinet before their appointment?",
+   "gold_answers": [
+    "January 2015"
+   ],
+   "model_answer": "2007 (the 110th Congress)"
+  },
+  {
+   "id": "1b056f60171f5bb7",
+   "kind": "answer",
+   "question": "when did beds become popular in france and germany",
+   "gold_answers": [
+    "the 12th century"
+   ],
+   "model_answer": "France: 17th century; Germany: Insufficient Information"
+  },
+  {
+   "id": "ab986362aea00513",
+   "kind": "answer",
+   "question": "In the Arabic dictionary what is the meaning of the word that also refers to the majority religion in India when the country containing the Neolithic graveyards was created?",
+   "gold_answers": [
+    "the country of India",
+    "IND",
+    "IN",
+    "India",
+    "in",
+    "Republic of India",
+    "Hindustan"
+   ],
+   "model_answer": "The country of India"
+  },
+  {
+   "id": "6e73d1faeb296ec9",
+   "kind": "answer",
+   "question": "Who was the murderer sent to \"Old Smokey\" for allegedly commiting \"The Crime of the Century\"?",
+   "gold_answers": [
+    "Richard Hauptmann"
+   ],
+   "model_answer": "Richard Hauptmann"
+  },
+  {
+   "id": "86128423362c257d",
+   "kind": "answer",
+   "question": "akhada the authorized biography of mahavir singh phogat",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "A 2016 autobiography by Saurabh Duggal."
+  },
+  {
+   "id": "ae2bd4317107bcd1",
+   "kind": "answer",
+   "question": "What was Nintendo's limit on games per developer per year on the platform that plays Drac's Night Out?",
+   "gold_answers": [
+    "five"
+   ],
+   "model_answer": "Five games per year"
+  },
+  {
+   "id": "f4609d4623dc363c",
+   "kind": "answer",
+   "question": "Who burned down the city where Dunn Dunn's recording artist died during the conflict after which the government got involved in healthcare?",
+   "gold_answers": [
+    "Confederate Gen. John Bell Hood"
+   ],
+   "model_answer": "William Sherman"
+  },
+  {
+   "id": "3663a7a553447430",
+   "kind": "answer",
+   "question": "Which head coach has led their team for a longer period of time, Tim Cluess or Steve Prohm?",
+   "gold_answers": [
+    "Tim Cluess"
+   ],
+   "model_answer": "Tim Cluess"
+  },
+  {
+   "id": "54c324d6e9c5417e",
+   "kind": "answer",
+   "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and A Magne's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "By Yaruba forces, who expelled the Portuguese from Muscat’s coastal strongholds."
+  },
+  {
+   "id": "4a35a9c593296bbd",
+   "kind": "answer",
+   "question": "Where does the founder of The International Grenfell Association act as a missionary to?",
+   "gold_answers": [
+    "Newfoundland and Labrador"
+   ],
+   "model_answer": "Newfoundland and Labrador"
+  },
+  {
+   "id": "ba43a5a56e1e4c2d",
+   "kind": "answer",
+   "question": "A country's military branch, the equivalent of which in the US contains the Air Defense Artillery, was unprepared for the invasion of the country that developed the ZH-29. When was the word \"Slavs\" used in the national anthem of the unprepared country?",
+   "gold_answers": [
+    "1943–1992"
+   ],
+   "model_answer": "1943–1992"
+  },
+  {
+   "id": "e35d43975c0f4de7",
+   "kind": "answer",
+   "question": "Where are the headquarters of the Radio Television, of the country whose co-official language was used in the film named after the city where Slavko Šurdonja?",
+   "gold_answers": [
+    "Pristina"
+   ],
+   "model_answer": "Belgrade"
+  },
+  {
+   "id": "c48121b680cd3f37",
+   "kind": "answer",
+   "question": "A country's military branch, the equivalent of which in the US contains the Air Defense Artillery, was unprepared for the invasion of the country occupied by the Nazi's. When was the word \"Slavs\" used in the national anthem of the unprepared country?",
+   "gold_answers": [
+    "1943–1992"
+   ],
+   "model_answer": "1943–1992"
+  },
+  {
+   "id": "a7326a971a6ce1f7",
+   "kind": "answer",
+   "question": "Which of these is further south in China, the Pulandian District or Kaiyuan, Liaoning?",
+   "gold_answers": [
+    "Pulandian District"
+   ],
+   "model_answer": "Pulandian District"
+  },
+  {
+   "id": "80a9f7c826be5dd8",
+   "kind": "answer",
+   "question": "Who runs the school system in the country that is the natural boundary between the country that hosted the tournament and the country where That Dam is located?",
+   "gold_answers": [
+    "the Ministry of Education"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "1d6c6303e216e90b",
+   "kind": "answer",
+   "question": "Who is the uncle of Liu Bin?",
+   "gold_answers": [
+    "Liu Yin"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "c52b331eec173d66",
+   "kind": "answer",
+   "question": "When did the majority party in the House of Representatives gain control of the body which approves members of the Cabinet?",
+   "gold_answers": [
+    "January 2015"
+   ],
+   "model_answer": "January 2007"
+  },
+  {
+   "id": "19b0ea20d5b7b2ac",
+   "kind": "answer",
+   "question": "Who is the sibling of the actress that played the little girl in Miracle on 34th street 1947?",
+   "gold_answers": [
+    "Lana Wood"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "181f9d85251ff911",
+   "kind": "answer",
+   "question": "On what team was the player who hit the first home run at the new location of NY Yankees home games?",
+   "gold_answers": [
+    "New York Yankees",
+    "baseball",
+    "Yankees"
+   ],
+   "model_answer": "New York Yankees"
+  },
+  {
+   "id": "dfc84a747d95d243",
+   "kind": "answer",
+   "question": "What is the direction of flow of the body of water by the city sharing a border with Elizabeth Berg's birthplace?",
+   "gold_answers": [
+    "rises in northern Minnesota and meanders slowly southwards",
+    "Minnesota"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "886b3c86d2d3b003",
+   "kind": "answer",
+   "question": "Are Black and New Found Glory from the same country?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No."
+  },
+  {
+   "id": "87dee12ee0d3a0c7",
+   "kind": "answer",
+   "question": "What is the average yearly income for someone with the same nationality as the producer of The Wild Women of Chastity Gulch?",
+   "gold_answers": [
+    "$72,641"
+   ],
+   "model_answer": "$59,039 per household in 2016"
+  },
+  {
+   "id": "bc80cb2d93cfec5c",
+   "kind": "answer",
+   "question": "What is the longest home run hit in the league where the team with the most titles from the event after which the MLB MVP is awarded plays?",
+   "gold_answers": [
+    "about 575 feet"
+   ],
+   "model_answer": "About 575 feet, by Babe Ruth."
+  },
+  {
+   "id": "ac3ce9330036503f",
+   "kind": "answer",
+   "question": "Whose father was a navigator who explored the east coast of the continental region where Sergio Villanueva would later be born?",
+   "gold_answers": [
+    "Sebastian Cabot"
+   ],
+   "model_answer": "Sebastian Cabot"
+  },
+  {
+   "id": "37b939d312c97289",
+   "kind": "answer",
+   "question": "What is the Till dom ensamma performer's birth date?",
+   "gold_answers": [
+    "11 September 1962"
+   ],
+   "model_answer": "11 September 1962"
+  },
+  {
+   "id": "8a647a5837685eed",
+   "kind": "answer",
+   "question": "meaning of lyrics to wade in the water",
+   "gold_answers": [
+    "The song relates to both the Old and New Testaments . The verses reflect the Israelites ' escape out of Egypt as found in Exodus 14 . The chorus refers to healing : see John 5 : 4 , `` For an angel went down at a certain season into the pool , and troubled the water : whosoever then first after the troubling of the water stepped in was made whole of whatsoever disease he had . ''"
+   ],
+   "model_answer": "The lyrics evoke the Israelites’ escape from Egypt and healing through troubled waters."
+  },
+  {
+   "id": "7a9debd6a147a712",
+   "kind": "answer",
+   "question": "how many films has the director of \"Girl 6\" produced since 1983?",
+   "gold_answers": [
+    "over 35 films"
+   ],
+   "model_answer": "Over 35 films"
+  },
+  {
+   "id": "fa090efb22e92cb5",
+   "kind": "answer",
+   "question": "horatio spafford story it is well with my soul",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "After four daughters died in a shipwreck, Horatio Spafford wrote “It Is Well with My Soul” while sailing to England."
+  },
+  {
+   "id": "c7ff3eb44fedba94",
+   "kind": "answer",
+   "question": "how did the apostles creed get its name",
+   "gold_answers": [
+    "The first mention of the expression `` Apostles ' Creed '' occurs in a letter of AD 390 from a synod in Milan and may have been associated with the belief , widely accepted in the 4th century , that , under the inspiration of the Holy Spirit , each of the Twelve Apostles contributed an article of a creed .",
+    "The title Symbolum Apostolicum ( Symbol or Creed of the Apostles ) appears for the first time in a letter , probably written by Ambrose , from a Council in Milan to Pope Siricius in about AD 390 `` Let them give credit to the Creed of the Apostles , which the Roman Church has always kept and preserved undefiled '' . But what existed at that time was not what is now known as the Apostles ' Creed but a shorter statement of belief that , for instance , did not include the phrase `` maker of heaven and earth '' , a phrase that may have been inserted only in the 7th century ."
+   ],
+   "model_answer": "It was named for the tradition that the twelve apostles each contributed an article of faith."
+  },
+  {
+   "id": "058b0df91fa3e09e",
+   "kind": "answer",
+   "question": "The German priest, who wanted Joseph Strickland's religious denomination to reform, preached a sermon on Marian devotion soon before his death in what German state?",
+   "gold_answers": [
+    "Saxony-Anhalt"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "50bc208ea088e2c9",
+   "kind": "answer",
+   "question": "what gun does the california highway patrol use",
+   "gold_answers": [
+    "Smith & Wesson M&P in .40 S&W",
+    "a Remington 870 Police Magnum 12‑gauge shotgun",
+    "a Sig Sauer M400 rifle in 5.56mm",
+    "Remington 870 Police Magnum 12‑gauge shotgun",
+    "Sig Sauer M400 rifle in 5.56mm",
+    "Smith & Wesson Model 4006 TSW in .40 S&W"
+   ],
+   "model_answer": "Smith & Wesson M&P in .40 S&W\n"
+  }
+ ],
+ "evidence": []
+}

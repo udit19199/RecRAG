@@ -1,0 +1,572 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "73b2724d84169a23",
+   "kind": "answer",
+   "question": "What city shares a border with the city where a person went to work during the gold rush in the state where the Shakespeare Bridge is located?",
+   "gold_answers": [
+    "Rio Linda"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "314d94e9c88bd808",
+   "kind": "answer",
+   "question": "When was the last time the sports team having Trevor Dark as a member beat the winner of 1894–95 FA Cup?",
+   "gold_answers": [
+    "1 December 2010"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "fc8e71f43ce1df93",
+   "kind": "answer",
+   "question": "According to Pew, in 2010 what percent of Nigeria's population was the same religion as Ibn Tufail?",
+   "gold_answers": [
+    "48.8 percent"
+   ],
+   "model_answer": "48.8%"
+  },
+  {
+   "id": "a22feb78b96367fb",
+   "kind": "answer",
+   "question": "Who has the lowest batting average in the league that Jim Wilson's team plays for?",
+   "gold_answers": [
+    "Bill Bergen"
+   ],
+   "model_answer": "Bill Bergen"
+  },
+  {
+   "id": "25d0c3a4cbd97720",
+   "kind": "answer",
+   "question": "Who wrote the TV Series containing the Finale episodes?",
+   "gold_answers": [
+    "Alfred Gough",
+    "Miles Millar"
+   ],
+   "model_answer": "Al Septien, Turi Meyer, Kelly Souders, and Brian Peterson"
+  },
+  {
+   "id": "c2b1017b185b8cd3",
+   "kind": "answer",
+   "question": "Who's the sibling of the player who won the men's wimbledon championship 2016?",
+   "gold_answers": [
+    "Jamie Murray"
+   ],
+   "model_answer": "Jamie Murray"
+  },
+  {
+   "id": "c734693708bc0b20",
+   "kind": "answer",
+   "question": "What was Nintendo's limit on games per developer per year on the platform of Robodemons?",
+   "gold_answers": [
+    "five"
+   ],
+   "model_answer": "Five games per year"
+  },
+  {
+   "id": "9b20e167bb7a0660",
+   "kind": "answer",
+   "question": "who dies in season 6 of once upon a time",
+   "gold_answers": [
+    "Edmond Dantes, The Count of Monte Cristo",
+    "Jekyll",
+    "Hyde"
+   ],
+   "model_answer": "The Evil Queen dies temporarily; the Final Battle later revives those who died."
+  },
+  {
+   "id": "ba0b0786f357a7df",
+   "kind": "answer",
+   "question": "When did the city where the author of Sacerdotii Nostri Primordia died become its own country?",
+   "gold_answers": [
+    "11 February 1929"
+   ],
+   "model_answer": "11 February 1929"
+  },
+  {
+   "id": "1aaefefc9d1ea5c6",
+   "kind": "answer",
+   "question": "In what league did Jose Miranda's team compete?",
+   "gold_answers": [
+    "United Soccer League",
+    "Southwest Independent Soccer League",
+    "USISL",
+    "SISL",
+    "United Soccer Leagues",
+    "USL"
+   ],
+   "model_answer": "Southwest Independent Soccer League (SISL)"
+  },
+  {
+   "id": "348df1c5f2c1cdb8",
+   "kind": "answer",
+   "question": "Who played the spoilt character in Charlie and the Chocolate Factory?",
+   "gold_answers": [
+    "Julie Dawn Cole"
+   ],
+   "model_answer": "Julie Dawn Cole"
+  },
+  {
+   "id": "1f73d74e15f21641",
+   "kind": "answer",
+   "question": "what does hp mean in war and order",
+   "gold_answers": [
+    "hit points or health points"
+   ],
+   "model_answer": "Hit points (or health points)"
+  },
+  {
+   "id": "a83f1854921d7eb5",
+   "kind": "answer",
+   "question": "When did the explorer reach the headquarters location of the group Con-Test's record label is part of?",
+   "gold_answers": [
+    "August 3, 1769"
+   ],
+   "model_answer": "June 24, 1497"
+  },
+  {
+   "id": "7ea5bec16e538808",
+   "kind": "answer",
+   "question": "When does the regular season of the league where the team with the most titles from the series after which the MLB MVP award is given out plays?",
+   "gold_answers": [
+    "March 29, 2018"
+   ],
+   "model_answer": "Late March/early April to late September/early October"
+  },
+  {
+   "id": "9a420bb57625bf88",
+   "kind": "answer",
+   "question": "Which game was released first, Icehouse pieces or Kill Doctor Lucky?",
+   "gold_answers": [
+    "Icehouse pieces"
+   ],
+   "model_answer": "Icehouse pieces"
+  },
+  {
+   "id": "c47717c0c1d63140",
+   "kind": "answer",
+   "question": "where is deforestation occurring in the united states",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Across the United States, particularly in Eastern forests and areas affected by development, logging, and wildfires."
+  },
+  {
+   "id": "f8023131b9ae4930",
+   "kind": "answer",
+   "question": "Which dog is native to France, the Basset Bleu de Gascogne or the Bulldog?",
+   "gold_answers": [
+    "Basset Bleu de Gascogne"
+   ],
+   "model_answer": "Basset Bleu de Gascogne"
+  },
+  {
+   "id": "040b45141cac38dc",
+   "kind": "answer",
+   "question": "Who played who sang is she really going out with him in the performer of The One movie?",
+   "gold_answers": [
+    "Lawrence Hilton - Jacobs"
+   ],
+   "model_answer": "Joe Jackson"
+  },
+  {
+   "id": "d34ba040ae91af3a",
+   "kind": "answer",
+   "question": "How long was the place where the Yongle Emperor greeted the person to whom the edict was addressed the capitol of the area where Guangling District was located?",
+   "gold_answers": [
+    "about 400 years"
+   ],
+   "model_answer": "About 400 years"
+  },
+  {
+   "id": "58206a0760116627",
+   "kind": "answer",
+   "question": "positive and negative impacts of internal migration in china",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Positive: remittances, skills, jobs, and opportunities; negative: hukou-based exclusion, high migration costs, lower wages, and reduced labor productivity."
+  },
+  {
+   "id": "95cf220894e9a923",
+   "kind": "answer",
+   "question": "In which county is the city sharing a border with the capitol of the state where Johnson Hagood died?",
+   "gold_answers": [
+    "Richland County",
+    "Richland County, South Carolina"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "26444767328599f7",
+   "kind": "answer",
+   "question": "What record label does the performer of Emotional Rain belong to?",
+   "gold_answers": [
+    "Attic Records",
+    "Attic"
+   ],
+   "model_answer": "A&M Records"
+  },
+  {
+   "id": "f507c877ad123574",
+   "kind": "answer",
+   "question": "who was kat slater's sisters in eastenders",
+   "gold_answers": [
+    "Lynne",
+    "Little Mo",
+    "Zoe"
+   ],
+   "model_answer": "Lynne Hobbs and Little Mo Mitchell"
+  },
+  {
+   "id": "24ed441a3c5940d8",
+   "kind": "answer",
+   "question": "which of the following was a result of the connecticut compromise",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "854c91c1cf08ab64",
+   "kind": "answer",
+   "question": "When did the make of Acura Legend, the company that made toyopet Master and Nissan open US assembly plants?",
+   "gold_answers": [
+    "1981"
+   ],
+   "model_answer": "By the early 1980s"
+  },
+  {
+   "id": "8a8c6e5a533f6f6f",
+   "kind": "answer",
+   "question": "In what region of the country containing Mount Can is the birthplace of John Phan located?",
+   "gold_answers": [
+    "South Central Coast"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "ffb3c3ee1397b562",
+   "kind": "answer",
+   "question": "Despite being located in East Belgium, the Carnival of the birth place of Guido Maus harks purely to an area. What was the language having the same name as this area of the era with Fastrada's spouse's name later known as?",
+   "gold_answers": [
+    "Medieval Latin"
+   ],
+   "model_answer": "Walloon (Walloons)"
+  },
+  {
+   "id": "e2079f2c03f6652f",
+   "kind": "answer",
+   "question": "percy jackson and the olympians sea of monsters summary",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Percy, Annabeth, and Tyson journey to rescue Grover and retrieve the Golden Fleece, which can heal Thalia’s poisoned tree and restore Camp Half-Blood’s protective boundary."
+  },
+  {
+   "id": "5cc9d694d6efb21a",
+   "kind": "answer",
+   "question": "are all firestone tires made in the usa",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "4e3b606f6f0fc649",
+   "kind": "answer",
+   "question": "How many ethnic minorities were looked at differently in the city where the headquarters of the only group larger than Långa nätter's record label is located?",
+   "gold_answers": [
+    "two"
+   ],
+   "model_answer": "Two"
+  },
+  {
+   "id": "1c8e3905ab718fba",
+   "kind": "answer",
+   "question": "What date did the Japanese get to the city where New Plaza Stadium is located, and the rest of the Guangdong province?",
+   "gold_answers": [
+    "November 5"
+   ],
+   "model_answer": "November 5; the rest of Guangdong by the end of November"
+  },
+  {
+   "id": "920d4c37168e11d4",
+   "kind": "answer",
+   "question": "Who is the spouse of the actor that plays vision in avengers age of ultron?",
+   "gold_answers": [
+    "Jennifer Connelly"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "366de7470828843e",
+   "kind": "answer",
+   "question": "who has won india's next super star",
+   "gold_answers": [
+    "Aman Gandotra",
+    "Natasha Bharadwaj"
+   ],
+   "model_answer": "Aman Gandotra and Natasha Bharadwaj; Shruti Sharma received a Special Mention."
+  },
+  {
+   "id": "eb3559242883a379",
+   "kind": "answer",
+   "question": "yadav caste belongs to which category in andhra pradesh",
+   "gold_answers": [
+    "Yadava ( Golla )"
+   ],
+   "model_answer": "Backward Class (OBC)"
+  },
+  {
+   "id": "a6b42ab0b4848f44",
+   "kind": "answer",
+   "question": "when does season 2 of wolf hall start",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "314bbd89f459657e",
+   "kind": "answer",
+   "question": "What is the meaning in the arabic dictionary of the majority religion in the area of British India that become India when the country for A Music Fairy was created?",
+   "gold_answers": [
+    "the country of India",
+    "IND",
+    "IN",
+    "India",
+    "in",
+    "Republic of India"
+   ],
+   "model_answer": "A large body of water (river or ocean)"
+  },
+  {
+   "id": "6856b9b14066775f",
+   "kind": "answer",
+   "question": "Where was the capital of the Arab country, in which the Aulacodes peribocalis moth is found, relocated to?  ",
+   "gold_answers": [
+    "Aden"
+   ],
+   "model_answer": "Aden"
+  },
+  {
+   "id": "4977a1b93e6ab83e",
+   "kind": "answer",
+   "question": "where does the brain get its energy from",
+   "gold_answers": [
+    "most of its energy from oxygen-dependent metabolism of glucose (i.e., blood sugar),[73] but ketones provide a major alternative source, together with contributions from medium chain fatty acids (caprylic[78] and heptanoic[79] acids), lactate,[80] acetate,[81] and possibly amino acids",
+    "most of its energy from oxygen-dependent metabolism of glucose (i.e., blood sugar)"
+   ],
+   "model_answer": "Primarily oxygen-dependent glucose metabolism; ketones and other fuels can also contribute."
+  },
+  {
+   "id": "1297c7b943ab2b61",
+   "kind": "answer",
+   "question": "i hope that you don't fall in love with me",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "“Can’t Get You Out of My Head”"
+  },
+  {
+   "id": "882b418b0506890c",
+   "kind": "answer",
+   "question": "what is the share of agriculture in indian economy",
+   "gold_answers": [
+    "17.32%",
+    "23%"
+   ],
+   "model_answer": "16% of GDP in 2011"
+  },
+  {
+   "id": "9b7512a27bee906e",
+   "kind": "answer",
+   "question": "What does SEAL stand for in the branch of military that operates USS Mahan?",
+   "gold_answers": [
+    "Sea, Air, and Land"
+   ],
+   "model_answer": "Sea, Air, and Land Teams"
+  },
+  {
+   "id": "05155d6bd3cc238a",
+   "kind": "answer",
+   "question": "What song did Paul McCartney write for Cynthia Lennon's kid?",
+   "gold_answers": [
+    "``Hey Jude ''",
+    "Hey Jude"
+   ],
+   "model_answer": "Hey Jude"
+  },
+  {
+   "id": "41101bc9dcfd1ee2",
+   "kind": "answer",
+   "question": "Who was born later, Jerry Garcia or Joe Gooch?",
+   "gold_answers": [
+    "Joe Gooch"
+   ],
+   "model_answer": "Joe Gooch"
+  },
+  {
+   "id": "4ed65d81499ff04f",
+   "kind": "answer",
+   "question": "Border troops of the country of literature of the country of citizenship of Rainer Ernst are from what country?",
+   "gold_answers": [
+    "GDR",
+    "German Democratic Republic",
+    "East Germany"
+   ],
+   "model_answer": "East Germany"
+  },
+  {
+   "id": "af7d59181d47e1f9",
+   "kind": "answer",
+   "question": "What team is the player who led the league in sacks in 2017 a member of?",
+   "gold_answers": [
+    "New England Patriots",
+    "Patriots",
+    "The New England Patriots",
+    "Arizona Cardinals"
+   ],
+   "model_answer": "Arizona Cardinals"
+  },
+  {
+   "id": "11ec0918fb8d849d",
+   "kind": "answer",
+   "question": "with which regions does australia have historical ties",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Europe and Asia-Pacific"
+  },
+  {
+   "id": "2faef09c9d57fe64",
+   "kind": "answer",
+   "question": "Which film was produced first, Dangal or The Man from Snowy River II?",
+   "gold_answers": [
+    "The Man from Snowy River II"
+   ],
+   "model_answer": "The Man from Snowy River II"
+  },
+  {
+   "id": "2e41874a214b1c33",
+   "kind": "answer",
+   "question": "What is the name of the castle in the city where the headquarters of the production company of Miss Spider's Sunny Patch Kids is located?",
+   "gold_answers": [
+    "Casa Loma"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "9aefc0d345f1ee05",
+   "kind": "answer",
+   "question": "what were the technological developments of the old stone age",
+   "gold_answers": [
+    "Stone tools were made from a variety of stones . For example , flint and chert were shaped ( or chipped ) for use as cutting tools and weapons , while basalt and sandstone were used for ground stone tools , such as quern - stones . Wood , bone , shell , antler ( deer ) and other materials were widely used , as well . During the most recent part of the period , sediments ( such as clay ) were used to make pottery . Agriculture was developed and certain animals were domesticated as well ."
+   ],
+   "model_answer": "Stone tools such as Oldowan choppers and Acheulean hand axes, along with the control of fire."
+  },
+  {
+   "id": "cf943f9578912999",
+   "kind": "answer",
+   "question": "Are Fastbacks and Local Natives both from the same US state?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No."
+  },
+  {
+   "id": "492ee456678f9058",
+   "kind": "answer",
+   "question": "did anyone die from ebola in the us",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes."
+  },
+  {
+   "id": "66349b184e6cebe1",
+   "kind": "answer",
+   "question": "The language of a film titled and about the city where Tito was interred is the co-official language of a county. In what city is the national Radio and Television broadcaster for that country?",
+   "gold_answers": [
+    "Pristina"
+   ],
+   "model_answer": "Pristina"
+  },
+  {
+   "id": "cccd0aedb7240b91",
+   "kind": "answer",
+   "question": "The volcano, named after the legendary King featured in Historia Regum Britanniae, last erupted when?",
+   "gold_answers": [
+    "lava samples have been dated at 341 to 335 million years old"
+   ],
+   "model_answer": "341–335 million years ago"
+  },
+  {
+   "id": "b31756dc9b189858",
+   "kind": "answer",
+   "question": "Are both the Wire Fox Terrier and West Siberian Laika dog breeds?",
+   "gold_answers": [
+    "yes"
+   ],
+   "model_answer": "Yes."
+  },
+  {
+   "id": "6ed0b9c68edbca4a",
+   "kind": "answer",
+   "question": "Which college is located in the United States, University of Delaware of University of Debrecen?",
+   "gold_answers": [
+    "University of Delaware"
+   ],
+   "model_answer": "University of Delaware"
+  },
+  {
+   "id": "c1ee6546d6299ce1",
+   "kind": "answer",
+   "question": "In between Anaïs Nin and Odysseas Elytis who was awarded the Nobel Prize in Literature?",
+   "gold_answers": [
+    "Odysseas Elytis"
+   ],
+   "model_answer": "Odysseas Elytis"
+  },
+  {
+   "id": "af5b4d4de409a584",
+   "kind": "answer",
+   "question": "where did the idea of fortnite come from",
+   "gold_answers": [
+    "as a cross between Minecraft and Left 4 Dead"
+   ],
+   "model_answer": "An internal game-jam project."
+  },
+  {
+   "id": "ff1bf8d5ddcab7bb",
+   "kind": "answer",
+   "question": "How many ethnic minorities were looked at differently in the city where the headquarters of the only group larger than Desde El Principio's record label is located?",
+   "gold_answers": [
+    "two"
+   ],
+   "model_answer": "Three Mexican immigrants"
+  },
+  {
+   "id": "852c0db7dea7afbf",
+   "kind": "answer",
+   "question": "Orlando Brown is best known for his role as 3J Winslow in an American sitcom that was a spin-off of what?",
+   "gold_answers": [
+    "Perfect Strangers"
+   ],
+   "model_answer": "Perfect Strangers"
+  },
+  {
+   "id": "2134215f1b3a6dc6",
+   "kind": "answer",
+   "question": "how much does.it cost to raise a child",
+   "gold_answers": [
+    "Dual - Parent Family - USDA Average Spending per Child ( not the basic cost of raising ) Age of Child Housing Food Transport . Clothing Health Child Care / Education Misc . Total Before - tax income : Less than $59,410 ( Average = $38,000 ) 0 to 2 2,990 1,160 1,170 640 630 2,040 420 9,050 3 to 5 2,990 1,260 1,230 500 590 1,910 620 9,100 6 to 8 2,990 1,710 1,350 570 660 1,290 630 8,760 9 to 11 2,990 1,970 1,350 580 710 1,910 630 9,520 12 to 14 2,990 2,130 1,480 690 1,090 1,110 700 9,960 15 to 17 2,990 2,120 1,630 730 1,010 1,290 580 9,970 Total 53,820 31,050 24,630 11,130 14,070 23,640 10,740 169,080 Before - tax income : $59,410 to $102,870 ( Average = $79,940 ) 0 to 2 3,920 1,405 1,690 760 850 2,860 890 12,370 3 to 5 3,920 1,490 1,740 610 800 2,740 1,090 12,390 6 to 8 3,920 2,100 1,860 680 940 1,680 1,110 12,290 9 to 11 3,920 2,400 1,870 710 1,000 2,110 1,100 13,110 12 to 14 3,920 2,580 1,990 840 1,410 1,910 1,170 13,820 15 to 17 3,920 2,570 2,150 900 1,330 2,400 1,050 14,320 Total 70,560 37,620 33,900 13,500 18,990 41,100 19,230 234,900 Before - tax income : More than $102,870 ( Average = $180,040 ) 0 to 2 7,100 1,900 2,550 1,050 980 5,090 1,790 20,460 3 to 5 7,100 2,000 2,610 880 930 4,970 1,990 20,480 6 to 8 7,100 2,630 2,730 970 1,080 3,910 2,000 20,420 9 to 11 7,100 2,980 2,730 1,010 1,150 4,350 2,000 21,320 12 to 14 7,100 3,190 2,860 1,170 1,610 4,700 2,070 22,700 15 to 17 7,100 3,180 3,020 1,280 1,520 6,460 1,950 24,510 Total 127,800 47,640 49,500 19,080 21,810 88,440 35,400 389,670"
+   ],
+   "model_answer": "About $169,080 in the U.S. for a dual-parent family with average income."
+  }
+ ],
+ "evidence": []
+}

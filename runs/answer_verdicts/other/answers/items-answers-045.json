@@ -1,0 +1,581 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "0d6de1163b6fc9f5",
+   "kind": "answer",
+   "question": "What happened to Buckingham after the departure of the queen who Martha Ann Ricks presented the famed Liberian coffee tree to?",
+   "gold_answers": [
+    "palace was seldom used, even neglected",
+    "palace",
+    "Palace"
+   ],
+   "model_answer": "It was seldom used and remained shuttered for most of the year."
+  },
+  {
+   "id": "8d908b0781135599",
+   "kind": "answer",
+   "question": "where does the brain get its energy from",
+   "gold_answers": [
+    "most of its energy from oxygen-dependent metabolism of glucose (i.e., blood sugar),[73] but ketones provide a major alternative source, together with contributions from medium chain fatty acids (caprylic[78] and heptanoic[79] acids), lactate,[80] acetate,[81] and possibly amino acids",
+    "most of its energy from oxygen-dependent metabolism of glucose (i.e., blood sugar)"
+   ],
+   "model_answer": "Primarily from oxygen-dependent glucose metabolism; it can also use ketones and other alternative fuels."
+  },
+  {
+   "id": "bc8be183e31f3cec",
+   "kind": "answer",
+   "question": "Where do greyhound buses leave from in the birthplace of Spirit If...'s performer?",
+   "gold_answers": [
+    "Toronto Coach Terminal"
+   ],
+   "model_answer": "Toronto Coach Terminal"
+  },
+  {
+   "id": "60f8935ee3b49adb",
+   "kind": "answer",
+   "question": "When was the country Merewalh was a citizen of abolished?",
+   "gold_answers": [
+    "918"
+   ],
+   "model_answer": "918 CE"
+  },
+  {
+   "id": "72d7b95ad48b96a1",
+   "kind": "answer",
+   "question": "A country's military branch, the equivalent of which in the US contains the Air Defense Artillery, was unprepared for the invasion of Ivo Werner's country. When was the word \"Slavs\" used in the national anthem of the unprepared country?",
+   "gold_answers": [
+    "1943–1992"
+   ],
+   "model_answer": "1943–1992"
+  },
+  {
+   "id": "75beaa37a98e9a66",
+   "kind": "answer",
+   "question": "A country gained control of Florida after the war in which Charles Edmund Nugent saw action. Besides their locations in that country, what other differences are there between Real Madrid and the football team from the city where Aleran died?",
+   "gold_answers": [
+    "two cities"
+   ],
+   "model_answer": "Real Madrid wear white and have 91 official trophies; Barcelona wear blue and red and have 94."
+  },
+  {
+   "id": "610a7dcabbab40db",
+   "kind": "answer",
+   "question": "What separates the islands where the 2015 Africa Magic Viewers Choice Awards were held?",
+   "gold_answers": [
+    "creeks"
+   ],
+   "model_answer": "Creeks"
+  },
+  {
+   "id": "de5d1e6b8a3c6ad3",
+   "kind": "answer",
+   "question": "The song by English indie rock band Florence and the Machine written by Florence Welch and Francis \"Eg\" White and released in 2011 is named after the painting which was completed in which year?",
+   "gold_answers": [
+    "1938"
+   ],
+   "model_answer": "1938"
+  },
+  {
+   "id": "ae4b22da5212c5c6",
+   "kind": "answer",
+   "question": "What publisher was formed from the owner of the The Daily News?",
+   "gold_answers": [
+    "Digital First Media",
+    "MediaNews Group"
+   ],
+   "model_answer": "Digital First Media"
+  },
+  {
+   "id": "7b135e3bf1ae83e1",
+   "kind": "answer",
+   "question": "meaning of joy to the world by three dog night",
+   "gold_answers": [
+    "When Hoyt Axton performed the song to the group , two of the three main vocalists -- Danny Hutton and Cory Wells -- rejected the song , but Chuck Negron felt that the band needed a `` silly song '' to help bring the band back together as a working unit . Negron also felt that the song `` was n't even close to our best record , but it might have been one of our most honest . ''",
+    "The song , which has been described by members of Three Dog Night as a `` kid 's song '' and a `` silly song '' , topped the main singles charts in North America , was certified gold by the RIAA , and has since been covered by multiple artists ."
+   ],
+   "model_answer": "A playful, nonsensical celebration of joy and love of life."
+  },
+  {
+   "id": "356d0f86cc4f6cfe",
+   "kind": "answer",
+   "question": "all the motor neurons that control the skeletal muscles are",
+   "gold_answers": [
+    "Somatic",
+    "Somatic motor neurons",
+    "efferent nerves"
+   ],
+   "model_answer": "Somatic motor neurons"
+  },
+  {
+   "id": "d3509d9ec117be20",
+   "kind": "answer",
+   "question": "Who is the spouse of the famous governor signing legislation in honor of Donda West's death?",
+   "gold_answers": [
+    "Maria Shriver"
+   ],
+   "model_answer": "Maria Shriver"
+  },
+  {
+   "id": "de66c943487e2c96",
+   "kind": "answer",
+   "question": "Which county shares a border with the county where the most populous city in the state that sentenced Demarcus Sears to death is located?",
+   "gold_answers": [
+    "Presque Isle County"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "10e889bc77a4d4fa",
+   "kind": "answer",
+   "question": "The BBC Footballer of the Year is a member of which team?",
+   "gold_answers": [
+    "Egypt national football team"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "81d84b930b5863b1",
+   "kind": "answer",
+   "question": "who was the buccaneers qb when they won the superbowl",
+   "gold_answers": [
+    "Brad Johnson"
+   ],
+   "model_answer": "Brad Johnson"
+  },
+  {
+   "id": "13b9077cfa35305a",
+   "kind": "answer",
+   "question": "James Garner had a role in the 2004 romantic drama directed by whom?",
+   "gold_answers": [
+    "Nick Cassavetes"
+   ],
+   "model_answer": "Nick Cassavetes"
+  },
+  {
+   "id": "3ab70eac5db56fd7",
+   "kind": "answer",
+   "question": "Which documentary is newer, War/Dance or The Sorrow and the Pity?",
+   "gold_answers": [
+    "War/Dance"
+   ],
+   "model_answer": "War/Dance"
+  },
+  {
+   "id": "b38877663d814d99",
+   "kind": "answer",
+   "question": "Which mythological tradition has the group of heroes that includes Aegialeus?",
+   "gold_answers": [
+    "Greek mythology"
+   ],
+   "model_answer": "Greek mythology, specifically the Epigoni tradition"
+  },
+  {
+   "id": "c22afa1e1364e6e1",
+   "kind": "answer",
+   "question": "Who has more productions under their belt Ridley Scott or Elmer Clifton?",
+   "gold_answers": [
+    "Ridley Scott"
+   ],
+   "model_answer": "Ridley Scott"
+  },
+  {
+   "id": "febf6228bd9042ce",
+   "kind": "answer",
+   "question": "What record label does the spouse of Mama's Broken Heart's performer belong to?",
+   "gold_answers": [
+    "Warner Bros. Records"
+   ],
+   "model_answer": "MCA Nashville"
+  },
+  {
+   "id": "11503329536d97ee",
+   "kind": "answer",
+   "question": "meaning of joy to the world by three dog night",
+   "gold_answers": [
+    "When Hoyt Axton performed the song to the group , two of the three main vocalists -- Danny Hutton and Cory Wells -- rejected the song , but Chuck Negron felt that the band needed a `` silly song '' to help bring the band back together as a working unit . Negron also felt that the song `` was n't even close to our best record , but it might have been one of our most honest . ''",
+    "The song , which has been described by members of Three Dog Night as a `` kid 's song '' and a `` silly song '' , topped the main singles charts in North America , was certified gold by the RIAA , and has since been covered by multiple artists ."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "b12ddeff74dfe34e",
+   "kind": "answer",
+   "question": "Which two features were played up the person who had the biggest net worth in 2017?",
+   "gold_answers": [
+    "ease of use and enhanced support for Plug and Play"
+   ],
+   "model_answer": "His $86 billion net worth and his 18th time topping the list in 23 years."
+  },
+  {
+   "id": "1bd58d714d12f685",
+   "kind": "answer",
+   "question": "where is the host file located in windows server 2008 r2",
+   "gold_answers": [
+    "%SystemRoot%\\System32\\drivers\\etc\\hosts"
+   ],
+   "model_answer": "%SystemRoot%\\System32\\drivers\\etc\\hosts"
+  },
+  {
+   "id": "d39340210790dc54",
+   "kind": "answer",
+   "question": "Who played the girlfriend of who plays marty mcfly's daughter in back to the future 2?",
+   "gold_answers": [
+    "Claudia Wells"
+   ],
+   "model_answer": "Elisabeth Shue"
+  },
+  {
+   "id": "4ed6b2ec682fadaa",
+   "kind": "answer",
+   "question": "Which drink is larger, the Apple-Kneel or the Flaming volcano?",
+   "gold_answers": [
+    "The flaming volcano"
+   ],
+   "model_answer": "Flaming Volcano"
+  },
+  {
+   "id": "c7bcc706b9dae0a7",
+   "kind": "answer",
+   "question": "When did the state where Coles Creek is located reinstate the death penalty?",
+   "gold_answers": [
+    "1984"
+   ],
+   "model_answer": "1984"
+  },
+  {
+   "id": "823acd61758f10f2",
+   "kind": "answer",
+   "question": "What is the birth date of the By Your Side performer?",
+   "gold_answers": [
+    "1 January 1986"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "ae3be010ea401a04",
+   "kind": "answer",
+   "question": "On what date did Governor of the location of the Basilica named after the same saint as Đakovo Cathedral and the head of the catholic religion end?",
+   "gold_answers": [
+    "1952"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "0de4dd74b8ea78a8",
+   "kind": "answer",
+   "question": "Which town is named after the developers of Monmouth Heights at Manalapan?",
+   "gold_answers": [
+    "Levittown"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "46ee6b3c6294d4a9",
+   "kind": "answer",
+   "question": "Who is the father of the person who came up with the concept of the \"new\" police?",
+   "gold_answers": [
+    "Sir Robert Peel, 1st Baronet"
+   ],
+   "model_answer": "Sir Robert Peel, 1st Baronet\n"
+  },
+  {
+   "id": "50b36b0dd4822b0e",
+   "kind": "answer",
+   "question": "Operation light house was an experiment by Wernher von Braun and another man born in what year?",
+   "gold_answers": [
+    "1895"
+   ],
+   "model_answer": "1895"
+  },
+  {
+   "id": "ecf40eebc3384cf8",
+   "kind": "answer",
+   "question": "What country is between Lithuania and Frederic Chopin's home country?",
+   "gold_answers": [
+    "Kaliningrad Oblast"
+   ],
+   "model_answer": "Russia (Kaliningrad Oblast)"
+  },
+  {
+   "id": "a75475d65b762d33",
+   "kind": "answer",
+   "question": "cast of law & order special victim unit",
+   "gold_answers": [
+    "Christopher Meloni",
+    "Mariska Hargitay",
+    "Richard Belzer",
+    "Dann Florek",
+    "Michelle Hurd",
+    "Stephanie March",
+    "Ice-T",
+    "Tamara Tunie",
+    "B. D. Wong",
+    "Diane Neal",
+    "Adam Beach",
+    "Michaela McManus",
+    "Danny Pino",
+    "Kelli Giddish",
+    "Raúl Esparza",
+    "Peter Scanavino"
+   ],
+   "model_answer": "Mariska Hargitay, Christopher Meloni, Richard Belzer, Dann Florek, Ice-T, and Michelle Hurd"
+  },
+  {
+   "id": "a58c3d48f8baf160",
+   "kind": "answer",
+   "question": "Who is the mother of the composer of Jag tror på sommaren?",
+   "gold_answers": [
+    "Lena Olin"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "07bc7d7a6a07a76d",
+   "kind": "answer",
+   "question": "How long was the city where the Yongle Emperor greeted the leader that the edict was addressed to, the capital city of Yangzhou?",
+   "gold_answers": [
+    "about 400 years"
+   ],
+   "model_answer": "About 400 years"
+  },
+  {
+   "id": "9d6e00ea86804306",
+   "kind": "answer",
+   "question": "What is the direction of flow of the body of water by the home of the juicy lucy?",
+   "gold_answers": [
+    "rises in northern Minnesota and meanders slowly southwards",
+    "Minnesota"
+   ],
+   "model_answer": "Southwards"
+  },
+  {
+   "id": "bc3baed2b99ada00",
+   "kind": "answer",
+   "question": "When did Nissan, the Acura Legend maker and the Scion xD manufacturer open US assembly plants?",
+   "gold_answers": [
+    "1981"
+   ],
+   "model_answer": "By the early 1980s."
+  },
+  {
+   "id": "bf148022aa9ada1e",
+   "kind": "answer",
+   "question": "how much is john incredible pizza to get in",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "145020c5de072184",
+   "kind": "answer",
+   "question": "where is the protien made in the cell",
+   "gold_answers": [
+    "in the cell nucleus",
+    "cell nucleus"
+   ],
+   "model_answer": "Ribosomes in the cytoplasm"
+  },
+  {
+   "id": "d180c3e59902b532",
+   "kind": "answer",
+   "question": "Which company owns the manufacturer of Learjet 60?",
+   "gold_answers": [
+    "Bombardier Inc.",
+    "Bombardier"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "e02bf7bdc7ba9f54",
+   "kind": "answer",
+   "question": "Edwards won a primary in a state excluding the state where a jury sentenced Demarcus Sears to death. Who has more national championships between that state's university and Fort Hill's city's university?",
+   "gold_answers": [
+    "University of South Carolina",
+    "SC"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "20a403cb9c7ec59a",
+   "kind": "answer",
+   "question": "Who is the child of the president under whom prohibition occurred?",
+   "gold_answers": [
+    "Jessie Woodrow Wilson",
+    "Jessie Woodrow Wilson Sayre"
+   ],
+   "model_answer": "Jessie Woodrow Wilson Sayre"
+  },
+  {
+   "id": "8d9e202c889a5368",
+   "kind": "answer",
+   "question": "Who is the child of the president under whom prohibition occurred?",
+   "gold_answers": [
+    "Jessie Woodrow Wilson",
+    "Jessie Woodrow Wilson Sayre"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "db972b92d58fd82c",
+   "kind": "answer",
+   "question": "When was the region immediately north of the region home to Israel and the location of Operation Earnest Will established?",
+   "gold_answers": [
+    "1932"
+   ],
+   "model_answer": "1948"
+  },
+  {
+   "id": "5c09eef151f9783b",
+   "kind": "answer",
+   "question": "suzanne's story orange is the new black",
+   "gold_answers": [
+    "In episode 3 , `` Hugs Can Be Deceiving '' , Suzanne 's backstory is revealed via a flashback . She was adopted by white parents and raised in the suburbs , but her mental instability alienated her classmates and their parents alike . Her adoptive mother pushed her to excel at everything she did to prove that she was as good as everyone else ; ironically , the constant pressure only made Suzanne 's psychological problems worse . In the same episode , it is revealed that Suzanne had run outside and knocked Chapman unconscious after Chapman had beaten Tiffany `` Pennsatucky '' Doggett ( Taryn Manning ) unconscious at the end of season 1 ."
+   ],
+   "model_answer": "Suzanne is an intelligent but socially isolated inmate who longs for friendship. After becoming fixated on Piper and being manipulated by Vee, she writes a popular sci-fi erotica series and dates Maureen. She is imprisoned after accidentally causing a child’s death."
+  },
+  {
+   "id": "dead0f40df1359b6",
+   "kind": "answer",
+   "question": "What was Germany's main goal in the battle of the ocean region adjacent to the city where WIOD is licensed?",
+   "gold_answers": [
+    "to stem the flow of merchant shipping that enabled Britain to keep fighting",
+    "United Kingdom",
+    "UK"
+   ],
+   "model_answer": "To stop Allied merchant shipping from supplying Britain."
+  },
+  {
+   "id": "1557f46e328362d8",
+   "kind": "answer",
+   "question": "Who founded the company that distributed the film UHF?",
+   "gold_answers": [
+    "Mike Medavoy"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "b1c0346ed16943c0",
+   "kind": "answer",
+   "question": "jane the virgin recap season 4 episode 16",
+   "gold_answers": [
+    "Jane and Rafael start saving up to buy a one - bedroom apartment , but their plan falls apart when Mateo breaks an antique $4,000 clock . Rafael moves into the Villanueva house , but after Alba hits Mateo , the two get into a heated argument and Rafael moves back out . Xiomara starts chemotherapy , and makes a friend named Donna . The timeline moves forward nine weeks , and Donna dies of unforeseen consequences . Xiomara is shown not to be doing well due to the chemotherapy , Alba and Rafael are still in a fight and River and Rogelio are still arguing over the Passions of Santos adaptation . Alba breaks down to Jane , and she and Rafael make up . Xiomara bonds with River over telenovelas , after she accidentally eats a pot brownie , and she agrees to do the Passions of Steve and Brenda the Latin American way . Jane Ramos gets herself disbarred , and as a result gets the case against Petra thrown out .",
+    "No . overall No. in season Title Directed by Written by Original air date U.S. viewers ( millions ) 65 `` Chapter Sixty - Five '' Brad Silberling Jennie Snyder Urman & Paul Sciarrotta October 13 , 2017 ( 2017 - 10 - 13 ) 0.68 Picking up immediately after where Season 3 left off , Jane is reunited with her first love , Adam , who found the love letter that Michael wrote . She is surprised , but happy , to see him . However , both Xo and Alba are less thrilled that he is back . Meanwhile , Rafael loses ownership of the hotel to his sister and as a result , he finds himself living at Jane 's house , broke and homeless . Jane and Rafael learn that the missing Petra has been found after she got away from Anezka and they rush to her side , but Anezka is nowhere to be found . When Petra returns to the hotel , Luisa thinks that Petra is Anezka . Petra goes along with the game , until the real Anezka returns . Elsewhere , Xo and Rogelio 's married life is interrupted when they confront the realization that Darci is having Rogelio 's baby and she wants full custody . 66 `` Chapter Sixty - Six '' Gina Lamar Valentina Garza & Jessica O'Toole & Amy Rardin October 20 , 2017 ( 2017 - 10 - 20 ) 0.61 Jane 's relationship with Adam helps bring out her `` fun side '' and reminds her that she is n't just a mom . However , when Adam gets a job opportunity out of state , he asks for Jane 's opinion on if he should stay or go . Meanwhile , Rogelio continues to face issues with his co-star at work and things are about to get even worse . Xo is helping to take care of Darci to prove that Rogelio is committed to being a father to the baby . Also , Petra and Rafael begin working together to try and buy back the hotel from Luisa , but they are running into trouble involving Anezka , causing tension between them . 67 `` Chapter Sixty - Seven '' Fernando Sariñana Carolina Rivera & Micah Schraft October 27 , 2017 ( 2017 - 10 - 27 ) 0.60 Jane and Adam 's relationship seems to be moving on , and Jane thinks that it might be time for him to meet her son Mateo , but Rafael is not happy with this idea . Meanwhile , as the arrival of Darci 's baby approaches , Rogelio 's jealously of her new boyfriend increases as well . Trying to be supportive , Xo encourages Rogelio to step up and be the father he was meant to be . Elsewhere , Rafael is determined to get his hotel and life back from Luisa and will do whatever he has to do to make it happen , with or without Petra 's help . 68 `` Chapter Sixty - Eight '' Gina Lamar Deirdre Shaw & Chantelle M. Wells November 3 , 2017 ( 2017 - 11 - 03 ) 0.69 Jane becomes angry when she learns that Rafael introduced Mateo to his new girlfriend , Katherine , without her consent because she thinks Katherine is a negative influence on both Rafael and Mateo . Jane turns to Petra for help with the situation . Meanwhile , Rogelio and Darci struggle to choose a name for the baby . Elsewhere , Xo , who is focused on opening her own dance studio , decides to go into business with an unlikely foe . 69 5 `` Chapter Sixty - Nine '' Stuart Gillard Paul Sciarrotta November 10 , 2017 ( 2017 - 11 - 10 ) 0.65 After Adam reveals his dating past to Jane , she becomes so unsure and insecure that it puts a strain on their relationship . Meanwhile , Lina seeks Jane 's advice about whether she should get married or not . Petra hears some important information that could help Rafael get the hotel back . Also , Xo asks Rogelio to consider having a medical procedure ( vasectomy ) done , but he is very hesitant . 70 6 `` Chapter Seventy '' Melanie Mayron Carolina Rivera & Micah Schraft November 17 , 2017 ( 2017 - 11 - 17 ) 0.61 Jane 's book is finally being released but her plans to have a party at the local bookshop where she was inspired to be a writer hit a snag . Always wanting to help Jane , Rogelio devises a plan to save the day , but one of his arch - rivals threatens to ruin the day . Meanwhile , Rafael gets a new job , but it is not exactly what he was hoping for . Also , Petra has come up with an interesting strategy to get the Marbella Hotel back from Luisa , but Rafael wants nothing to do with the scheme . 71 7 `` Chapter Seventy - One '' Micah Schraft Valentina Garza & Deidre Shaw December 8 , 2017 ( 2017 - 12 - 08 ) 0.65 Anezka is revealed to have faked her death to see where her loyalties lie ; initially , she trusts Petra after believing she saw her cry , but after finding out she was n't crying because of her fake death , she threatens Petra . Later , Anezka falls from Petra 's apartment to her death ... for real . Meanwhile , Xiomara and Jane set off on Jane 's book tour , when Alba decides to tag along . After they get back , Jane and Rafael share a kiss . 72 8 `` Chapter Seventy - Two '' Melanie Mayron Carolina Rivera & Paul Sciarrotta January 26 , 2018 ( 2018 - 01 - 26 ) 0.68 Mateo starts kindergarten and invites a friend over to Xiomara and Rogelio 's house . Jane and Rafael try to cover up that they are pretending to live in their house so they do n't get kicked out . Jane and Rafael show mixed emotions following the kiss and try again , which Mateo notices . He then proclaims : `` Does this mean you 're going to get married ? '' After Xo convinces Rogelio to attend couples therapy , they both are surprised by their emotions . Meanwhile , Petra hires a lawyer named Jane Ramos ( Rosario Dawson ) , to ensure she gets no charges pending Anezka 's death . Also , Rafael moves out of Jane 's house into his new apartment . 73 9 `` Chapter Seventy - Three '' Eric Lea Valentina Garza & Chantelle M. Wells February 2 , 2018 ( 2018 - 02 - 02 ) 0.67 When Jane and Rafael finally realize that the uncertain state of their relationship ( or lack of it ) is stressing out Mateo , they decide that they need to make a decision . Meanwhile , Petra is on the outs with Jane and Rafael after the Luisa fiasco , so she tries to figure out a way to get back into their good graces . Elsewhere , Rogelio and Xo are both contemplating their career choices . 74 10 `` Chapter Seventy - Four '' Gina Rodriguez Micah Schraft & Paul Sciarrotta February 9 , 2018 ( 2018 - 02 - 09 ) 0.80 Jane and Rafael try to be friends , which works great until Jane goes on a date . Meanwhile , Petra and Jane 's new partnership is off to a rocky start , but they both know they have to find a way to work together somehow . Rogelio is convinced he has male post-partum depression , which puts him at odds with with celebrity Post-Partum Advocate River Fields ( guest star Brooke Shields ) on The Talk . Also , Alba finally confides in Jane why she turned down the marriage proposal , leaving Jane to help Alba in the romance department when Jane takes Alba to a sex store and buys her a vibrator . Elsewhere , Jane and Rafael agree to have sex , and Petra questions her own sexual identity when she starts to have sex dreams about Jane `` J.R. '' Ramos after the lawyer begins flirting with her . 75 11 `` Chapter Seventy - Five '' Gina Lamar Merigan Mulhern March 2 , 2018 ( 2018 - 03 - 02 ) 0.59 Jane is ready to move on from the Marbella Hotel issues and pursue writing full time , but an unexpected development forces her to consider returning to her teaching roots . Xiomara decides to go back to school where she listens in on an art history class , while Jane teaches a seminar about writing . Here , Jane finds out Jonathan Chavez , her former advisor , is taking advantage of another student of his . While trying to warn the student , Jane accidentally grabs her breasts to avoid falling over and , as a result , does n't get the teaching job she was applying for . Meanwhile , Petra gets arrested for Anezka 's murder due to the blackmailer planting the screws in her apartment , leading Jane Ramos to tell Petra that she was framing her because she was being threatened by an unknown blackmailer . Also , Rafael and Jane continue their affair . Elsewhere , Rogelio tries to get Eva Longoria to join his Passions of Santos reboot , but instead finds out the two are distant cousins . 76 12 `` Chapter Seventy - Six '' Melanie Mayron Leah Longoria March 9 , 2018 ( 2018 - 03 - 09 ) 0.58 Jane 's fixation on a negative review has left her with writer 's block , so Rogelio suggests she take a writing class to help . With the encouragement of Jane , Rafael is ready to dig into his past to find out who his real biological parents are . Meanwhile , Rogelio is trying to make things less about him and more about Xo , but he grows suspicious when he learns she is keeping a secret from him . But the secret Xo has been keeping is not what Rogelio suspected . Elsewhere , Petra tests the loyalty of her lawyer , Jane Ramos , by pretending to be romantically interested in her while trying to find out the identity of the blackmailer . After Petra confides in Jane R. of her feelings which are not fake , the two of them sleep together for the first time . 77 13 `` Chapter Seventy - Seven '' Gina Lamar Deirdre Shaw & Chantelle M. Wells March 16 , 2018 ( 2018 - 03 - 16 ) 0.59 When Jane , Rogelio and Alba learn what is going on with Xo who might have breast cancer , they all try to comfort her , but Xo insists they let her live her life . Meanwhile , Rogelio finally gets River Fields to agree to meet with him , but he learns that River has another plan in mind . Also , Rafael is on a mission to find his sister , who may have the information he has been looking for of his origins . Rafael visits Rose in prison to ask for her help , but he quickly turns her down when she makes a demand to know Luisa 's location . Also , Jane is upset with Petra after her twin girls spill a secret to Mateo about the Tooth Fairy being make believe . At the same time , Jane ' J.R. ' Ramos tells Petra after their romantic night together that she is not interested in a relationship due to the blackmailer paying a visit to Jane R. 's dementia - stricken mother in a rest home . At the end , the identity of Jane R 's blackmailer is finally revealed . 78 14 `` Chapter Seventy - Eight '' Justin Baldoni Valentina Garza & Micah Schraft March 23 , 2018 ( 2018 - 03 - 23 ) 0.65 Xo struggles to make an important decision on whether or not to get a full mastectomy and looks to Jane for guidance , leaving Rogelio feeling like an outsider . Alba is frustrated with Rogelio when it seems he is once again making his career a priority over Xo 's well being . Meanwhile , Petra turns to Rafael for advice on her love life after he finally learns about her new romance with J.R. 79 15 `` Chapter Seventy - Nine '' Gina Lamar Paul Sciarrotta April 6 , 2018 ( 2018 - 04 - 06 ) 0.53 80 16 `` Chapter Eighty '' Micah Schraft Micah Schraft April 13 , 2018 ( 2018 - 04 - 13 ) 0.57 Jane and Rafael start saving up to buy a one - bedroom apartment , but their plan falls apart when Mateo breaks an antique $4,000 clock . Rafael moves into the Villanueva house , but after Alba hits Mateo , the two get into a heated argument and Rafael moves back out . Xiomara starts chemotherapy , and makes a friend named Donna . The timeline moves forward nine weeks , and Donna dies of unforeseen consequences . Xiomara is shown not to be doing well due to the chemotherapy , Alba and Rafael are still in a fight and River and Rogelio are still arguing over the Passions of Santos adaptation . Alba breaks down to Jane , and she and Rafael make up . Xiomara bonds with River over telenovelas , after she accidentally eats a pot brownie , and she agrees to do the Passions of Steve and Brenda the Latin American way . Jane Ramos gets herself disbarred , and as a result gets the case against Petra thrown out . 81 17 `` Chapter Eighty - One '' Gina Lamar Jennie Snyder Urman & Paul Sciarrotta April 20 , 2018 ( 2018 - 04 - 20 ) 0.58 Rafael intends to propose to Jane , however Rose 's news unsettles him . Alba becomes a citizen and the Villanueva 's throw her a surprise party . Jane Ramos and Petra plan to move in together , until Jane finds out that Petra killed Anezka . As she walks out , Krishna tells her that her life is in danger . J.R. saves Petra 's life by shooting , and killing , the blackmailer . As Jane meets Rafael , Michael is revealed to be alive ."
+   ],
+   "model_answer": "Jane and Rafael’s apartment plan falls apart after Mateo breaks an antique clock. Rafael briefly moves in with the Villanuevas, but leaves after arguing with Alba. Xiomara starts chemotherapy and befriends Donna, who dies after a nine-week time jump."
+  },
+  {
+   "id": "66b3b4b796004271",
+   "kind": "answer",
+   "question": "What county is the city that shares a border with the state capital of the state where Darlington County located in?",
+   "gold_answers": [
+    "Richland County",
+    "Richland County, South Carolina"
+   ],
+   "model_answer": "Richland County"
+  },
+  {
+   "id": "156cdd74e163cb29",
+   "kind": "answer",
+   "question": "Which professional sports team would you not see play a home game where Jim Foster came up with the idea for arena football?",
+   "gold_answers": [
+    "Brooklyn Nets NBA",
+    "Brooklyn"
+   ],
+   "model_answer": "New York Giants"
+  },
+  {
+   "id": "d0e92d19b69a2a1e",
+   "kind": "answer",
+   "question": "Who was a prominent figure at the radio division of the network that created the version of The Biggest Loser: The Final Chance, set in the country containing Luamapas?",
+   "gold_answers": [
+    "Walter Sabo"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "9ef5c0e64432e35e",
+   "kind": "answer",
+   "question": "Besides areas of the country that gained control of Florida after the conflict Charles Edmund Nugent participated in, what other differences are there between Paco Godia's birthplace and Real Madrid?",
+   "gold_answers": [
+    "two cities"
+   ],
+   "model_answer": "Barcelona is in Catalonia; Real Madrid is based in Castile."
+  },
+  {
+   "id": "d381e2328fe5fa59",
+   "kind": "answer",
+   "question": "Which band did this American businessman, music publisher, writers' representative, filmmaker and record label executive manage while simultaneously managing this group of the album \"More Hot Rocks?\"",
+   "gold_answers": [
+    "the Beatles"
+   ],
+   "model_answer": "The Beatles"
+  },
+  {
+   "id": "91d1af100a3b3151",
+   "kind": "answer",
+   "question": "What was where the last name sylvester comes from of who was Rotrude's father's era later known as?",
+   "gold_answers": [
+    "Medieval Latin"
+   ],
+   "model_answer": "“Wooded” or “wild” (from Latin *silva*, “woodland”)"
+  },
+  {
+   "id": "dbf60bd7b4b9d0b4",
+   "kind": "answer",
+   "question": "When did the team that won the AL East in 2017 last play in the series of games that the MLB MVP award is given after?",
+   "gold_answers": [
+    "the 2009 season"
+   ],
+   "model_answer": "2013"
+  },
+  {
+   "id": "6313fd02710b0dfe",
+   "kind": "answer",
+   "question": "where was the music video what ifs filmed",
+   "gold_answers": [
+    "along the Californian coast at The Inn at Newport Ranch, a resort and cattle ranch to the north of San Francisco"
+   ],
+   "model_answer": "Along the Californian coast at The Inn at Newport Ranch."
+  },
+  {
+   "id": "1f2c71886df0afe6",
+   "kind": "answer",
+   "question": "Were Robert Holdstock and H. L. Mencken both known for being satirists?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No."
+  },
+  {
+   "id": "60f08efadb63afd4",
+   "kind": "answer",
+   "question": "Who won more national championships between the university featuring Fort Hill and the university of the state where Edwards won the primary besides the state where the Richmond Braves moved?",
+   "gold_answers": [
+    "University of South Carolina",
+    "SC"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "934939a7a90e0e92",
+   "kind": "answer",
+   "question": "Swingin' Down Yonder is the first full-length, 12-inch album recorded by a singer known by what nickname?",
+   "gold_answers": [
+    "\"King of Cool\""
+   ],
+   "model_answer": "Dean Martin"
+  },
+  {
+   "id": "ebbde1df5895fec3",
+   "kind": "answer",
+   "question": "When did the country, that has the original language of the film named after Vladimir Karalić's birthplace as a co-official language, first attend the Olympics as an independent team?",
+   "gold_answers": [
+    "2016"
+   ],
+   "model_answer": "2016 Summer Olympics"
+  }
+ ],
+ "evidence": []
+}
