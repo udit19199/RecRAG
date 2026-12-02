@@ -1,0 +1,1467 @@
+Prompt version 2026-11-10.haiku.2
+
+You check whether retrieved text states the facts of gold evidence sentences.
+
+Use only the retrieved items. Do not use outside knowledge and do not reason
+your way to a fact the text does not state; plain rewording, synonyms,
+abbreviations and different formatting are fine.
+
+For every fact give one status:
+- stated: some item says it, with every specific matching (names, numbers,
+  dates, places, who did what, qualifiers).
+- contradicted: some item gives a different value for the same specific, such
+  as another year or another person.
+- missing: neither of the above.
+If one item states the fact and another contradicts it, the status is contradicted.
+
+Evidence for stated or contradicted facts: copy one continuous passage from
+one item, character for character, with no ellipses or edits, and give that
+item's number. Never join separate words into a quote that does not appear as
+written; if the words are apart, quote the longer continuous passage that
+contains them. A fact spread across items may take several quotes. The quotes
+together must contain the words that state every specific of the fact (who,
+what, numbers, dates, reasons); a quote that only sets the topic, or stops
+before the specific, is not evidence. Missing facts take no evidence. Every quote is checked against the item text by a
+program, and a quote that does not appear there counts as missing.
+
+Write the verdict file named in your task as a JSON array with one object per
+item, in any order:
+{"id": "<item id>", "facts": [{"fact": "S.F", "status": "stated", "evidence": [{"item": 3, "quote": "..."}]}, ...]}
+where "S.F" is the fact's label as given (sentence number, fact number).
+Give exactly one entry for every fact label of the item. Use only ids from
+this file and do not skip any item.
+
+This file has 1 items.
+
+=== ITEM id=35bc10140193e7b5 ===
+Gold sentences and facts:
+Sentence 0: From a security perspective, CyberGhost completed an independent security audit by Deloitte earlier this year, runs a vulnerability disclosure program and provides access to a transparency report explaining requests for its data.
+  Fact 0.0: CyberGhost completed an independent security audit by Deloitte earlier this year.
+  Fact 0.1: CyberGhost runs a vulnerability disclosure program.
+  Fact 0.2: CyberGhost provides access to a transparency report explaining requests for its data.
+Sentence 1: The company uses automated tools such as Scan Hawk and Synk to test its security and provide code vulnerability assessments.
+  Fact 1.0: The company uses automated tools such as Scan Hawk and Synk to test its security.
+  Fact 1.1: The company uses automated tools such as Scan Hawk and Synk to provide code vulnerability assessments.
+
+Retrieved items:
+<item 1>
+The best VPN services for 2023 (Engadget, 2023-10-16T16:18:17+00:00)
+Subscription costs range from $8.32 to $12.95 per month depending on the term of the plan, and include a password manager.
+
+With ExpressVPN, users can connect to up to five devices at once, which is on the lower side compared to other services. That said, it works on a bunch of
+devices from smart TVs to game consoles, unlike some other services that lack support beyond the usual suspects like smartphones and laptops.
+
+Read our full VPN review of Express VPN
+
+Best VPN for cross-platform accessibility: CyberGhost
+
+CyberGhost CyberGhost Best VPN for cross-platform accessibility Simultaneous connections : 7
+
+Number of devices : 7
+
+Platforms : Windows, Mac, Android, iOS, and Linux
+
+Browser extensions : Chrome, Firefox
+
+Dedicated IP addresses: Yes, additional purchase required
+
+Trial/Money-back guarantee: 2 free months/45-day money-back guarantee $2.11/month at CyberGhost
+
+Because several of the best VPN services connect to routers, cross-platform accessibility isn’t always necessary.
+</item 1>
+
+<item 2>
+Sources: Palo Alto in advanced talks to buy Talon and Dig in a $1B security sweep (TechCrunch, 2023-09-26T22:43:47+00:00)
+“They’re reinventing the operating system.”
+
+In the world of IT, the pendulum definitely swings between giant all-in-one platforms and customers opting for best-in-class point solutions. These days in
+cybersecurity, considering the number of acquisitions we keep hearing about, the swing definitely seems to be in the direction of large platforms, and that is
+playing out here with these two deals in the works. The big question is how well those doing the buying are digesting these companies and how that gets
+presented to end users.
+
+A source tells us that customers that are parting ways with Palo Alto these days are doing so in part because “they feel like the product is disconnected” — the
+company has more than 30 products and services now, and it’s made 17 acquisitions in total. If these two close, the question will be how Palo Alto Networks’ CEO
+Nikesh Arora plans to present a holistic view of tackling what remains a very fragmented and dangerous threat landscape.
+</item 2>
+
+<item 3>
+Meta seeks legislation that would require parents to approve teens’ app downloads (TechCrunch, 2023-11-15T17:13:10+00:00)
+Meta’s position that apps are somehow different, then, is a fairly extreme position to take.
+
+“Instead of designing its products with kids’ safety and privacy in mind, Meta would rather push blame onto parents and other companies to obscure the damage
+they’ve already done to young people,” said Sacha Haworth, executive director of the Tech Oversight Project, a nonprofit devoted to reigning in Big Tech, in
+reaction to the news. “No one disputes that Google and Apple need to do more to protect children on their platforms, apps and devices. That fact does not
+absolve Mark Zuckerberg or Meta for years of willful negligence, and this announcement shows that the company’s outright hostility toward protecting kids is
+sewn into the fabric of its profit model.”
+
+Apple and Google did not return requests for comment.
+
+Updated, 11/15/23, 4:40 PM ET, with comment from Tech Oversight Project.
+</item 3>
+
+<item 4>
+Check Point sees 'fantastic' year ahead even as rival report disappointing billings (Seeking Alpha, 2023-11-18T13:56:00+00:00)
+The financial damage from cybercrimes will reach an astronomical $10.5 trillion by 2025. As global economies go, that would rank third behind only the U.S. and
+China.
+
+But what’s bad for global conglomerates and the average person could be an opportunity for cybersecurity firms like Check Point Software (NASDAQ:CHKP).
+
+Even as rivals like Palo Alto Networks (PANW) and Fortinet (FTNT) cite an uncertain macroeconomic environment for weak billings forecasts, the need for
+cybersecurity is clearly growing. Global cybercrime damage costs are expected to increase 15% annually over the next two years, according to Cybersecurity
+Ventures.
+
+“There’s never been a better time to be in cyber,” Check Point (CHKP) President Rupal Shah Hollenbeck said in a Zoom interview this week. “It’s fortunate in
+that organizations are understanding the business value of cybersecurity in a really big way. Unfortunately, it’s because there are more hacks out there than
+ever before.”
+</item 4>
+
+<item 5>
+The best VPN services for 2023 (Engadget, 2023-10-16T16:18:17+00:00)
+Engadget has been testing and reviewing consumer tech since 2004. Our stories may include affiliate links; if you buy something through a link, we may earn a
+commission. Read more about how we evaluate products.
+
+Virtual private networks (VPNs) have been having a moment recently. Massive marketing budgets and influencer collaborations have convinced consumers that a
+VPN’s functionality and privacy features will solve all of their security woes. However, it’s not as cut-and-dry as that. VPNs are just one part of a robust
+online security routine, but given the number of VPN services out there today, it can be hard to figure out which one will be right for you. Not to mention that
+you often have to dig through claims of attributes that aren’t always totally accurate to get to that answer. We tested out nine of the best VPN services
+available now and landed on five top picks that should suit most people's needs.
+
+What is a VPN?
+</item 5>
+
+<item 6>
+EU commissioner sidesteps MEPs’ questions about CSAM microtargeting (TechCrunch, 2023-10-25T21:02:44+00:00)
+The Commission risks straying close to making attacks on journalists by using such tactics, Fotiadis warned — adding: “You cannot just dismiss everything by
+calling fake news” — before also noting that Johansson’s office had declined multiple interview requests ahead of publication of the article.
+
+Responding to a question from the committee about the reporting he said documents obtained by the journalists included email threads between Commission
+officials in Johansson’s department, DG-Home, and a “key stakeholder” advocating for the use of technology for CSAM-scanning — which indicated what he described
+as “privileged access” that “speaks directly to cooperation” and goes “way beyond” mere consultation or exchange of views on the proposal.
+
+“It’s an official chain discussing invitation, how the stakeholder would be able to allocate experts that would speak in workshops — first attended by
+representatives of the Member States, and then afterwards actually by ministers in the Council in a meeting chaired by commissioner Johansson.
+</item 6>
+
+<item 7>
+Palo Alto Networks pursued Israeli cybersecurity startups Talon and Dig in deals reportedly worth about $1 billion: $600–700 million for Talon’s secure
+enterprise browser and $300–400 million for Dig’s cloud-data security. Dig’s roughly $400 million acquisition would strengthen Palo Alto’s Prisma cloud-security
+business. The deals reflect rising security spending and a shift toward broad platforms, though integrating more products could worsen fragmentation. The
+roundup also notes ransomware-payment legal and trust risks, Apple’s
+</item 7>
+
+<item 8>
+The best VPN services for 2023 (Engadget, 2023-10-16T16:18:17+00:00)
+But Surfshark VPN is one of few VPN services that offer use on an unlimited number of devices without bandwidth restrictions, according to the company. And you
+get that convenience without a significant increase in price: Surfshark subscriptions cost about $2.49 to $12.95 for a monthly subscription, and the company
+recently conducted its first independent audit. It added QR-code-enabled login across devices and expanded support for alternative ID profiles since our initial
+review, a feature that some of its competitors already had.
+
+We ran into some trouble connecting to Surfshark’s WireGuard protocol, but tested on an IKEv2 protocol instead. The VPN speed was a bit slow and struggled to
+connect for our geoblock test at first, but ultimately passed. What makes it different from other VPNs with unlimited connection options is that it has access
+to a larger number of servers and is available on more types of devices.
+</item 8>
+
+<item 9>
+TechCrunch’s roundups covered Sam Altman backing Induced AI, a teen-founded workflow-automation startup; Google’s Pixel 8 launch; TikTok testing a $4.99 ad-free
+tier; and new Gmail spam rules and LinkedIn AI tools. Other stories included Flexport turmoil, FTX trial revelations, IronNet’s closure and conflicting X usage
+figures. Later coverage detailed Google’s misleading AI demo, Anduril’s autonomous Roadrunner weapon, a 23andMe breach affecting
+</item 9>
+
+<item 10>
+If your startup doesn’t seem impossible at first, it’s not hard enough (TechCrunch, 2023-11-03T19:05:30+00:00)
+Security researchers found that the feature, introduced in iOS 14, was not working as intended.
+
+$400 million security acquisition: At a time when the tech industry in Israel is disrupted due to political events, Palo Alto Networks is acquiring Israeli tech
+company Dig Security for an estimated $400 million. This acquisition will bolster Palo Alto’s cloud security-focused Prisma business.
+
+I guess we gotta pay up: Paying off hackers in the event of a ransomware attack is pretty common practice, but it comes with a ton of pitfalls: You are trusting
+anonymous criminals to do what they promised, and you may potentially be violating U.S. sanctions laws along the way.
+
+What’s brewing on the silicon farm?
+
+Apple’s “Scary Fast” October event saw the announcement of their new M3 chip lineup that includes M3, M3 Pro, and M3 Max. These chips, which were the highlight
+of the event, will be integrated into the new 24-inch iMac and the new MacBook Pros.
+</item 10>
+
+<item 11>
+6 VCs explain how startups can capture and defend marketshare in the AI era (TechCrunch, 2023-10-13T20:01:40+00:00)
+Startups, he added, can use speed to their advantage as they work to “innovate, iterate and deploy solutions” to customers.
+
+Will that work prove defensible in the long run? Edward Tsai, a managing partner at Alumni Ventures, told us that he had a potentially “controversial opinion
+that VCs and startups may want to temporarily reduce their focus on defensibility and increase their focus on products that deliver compelling value and
+focusing on speed to market.” Presuming massive TAM, that could work!
+
+Read on for answers to all our questions from:
+
+Rick Grinnell, founder and managing partner, Glasswing Ventures
+
+There are several layers to the emerging LLM stack, including models, pre-training solutions and fine-tuning tools. Do you expect startups to build striated
+solutions for individual layers of the LLM stack, or pursue a more vertical approach?
+</item 11>
+
+<item 12>
+Keep Labs’ smart storage redefines medication management (TechCrunch, 2023-10-04T19:24:25+00:00)
+This comprehensive, multi-layered approach to security ensures that patient information remains confidential and secure at all times.”
+
+Wilkins added that its encryption keys are generated on the fly within their production environment and securely stored. No individual has direct access to the
+keys. Data is transmitted using TLS 1.3 encryption, while data at rest is secured with AES-256 encryption. User passwords undergo hashing with PBKDF2 utilizing
+SHA256. The company uses automated tools such as Scan Hawk and Synk to test its security and provide code vulnerability assessments. He notes that their code is
+subject to peer reviews, and the company uses the Coalition Cybersecurity and Stendard to provide a final layer of external review.
+
+It’s worth applauding Keep Lab’s security and privacy measures. The above shows a company that’s proud of its efforts and is comfortable making them public.
+
+Cooling meds is next for Keep
+
+With its first product shipping to consumers, Keep Labs is exploring raising capital at the end of 2023 or early 2024.
+</item 12>
+
+<item 13>
+Deepfake election risks trigger EU call for more generative AI safeguards (TechCrunch, 2023-09-26T17:26:57+00:00)
+Commitment 15 in TikTok’s report signs the platform up to “tak[ing] into consideration transparency obligations and the list of manipulative practices
+prohibited under the proposal for Artificial Intelligence Act” — and here it lists being a launch partner of the Partnership on AI’s (PAI) “Responsible
+Practices for Synthetic Media” (and contributing to the development of “relevant practices”); and joining “new relevant groups”, such as the Generative AI
+working group which started work this month as implemented measures towards this pledge.
+
+In the next six months it says it wants to further strengthen its enforcement of its synthetic media policy — and explore “new products and initiatives to help
+enhance our detection and enforcement capabilities” in this area, including in the area of user education.
+
+Meta
+
+Facebook and Instagram parent Meta’s report also includes a recognition that “widespread availability and adoption of generative AI tools may have implications
+for how we identify, and address disinformation on our platforms”.
+</item 13>
+
+<item 14>
+TechCrunch argues startups should pursue seemingly impossible, high-risk problems. Cybersecurity coverage noted Gaza’s wartime connectivity outages, Apple
+alerts to Indian politicians and journalists about suspected state-sponsored iPhone attacks, an urgent Atlassian security patch, and an iOS privacy
+vulnerability fix. Israel’s tech sector—18% of GDP, 14% of workers, 9,000 startups—faces war disruption after investment had already fallen 73% year over year.
+Mobilization affects an estimated 10–30%
+</item 14>
+
+<item 15>
+WTF is going on at OpenAI? We have theories (TechCrunch, 2023-11-18T00:09:53+00:00)
+But one can never be sure.
+
+4. Could it be a major security or privacy incident?
+
+The idea that the company has experienced a major, perhaps pervasive, security issue is bolstered by the fact that Microsoft reportedly suspended use of ChatGPT
+internally a few days ago. OpenAI subsequently stopped allowing new signups. If there was a serious security problem in its biggest product and Altman
+downplayed it, that would obviously create distrust with the board.
+
+There is also the potential for misuse at scale with the enormous amount of personal data that travels through OpenAI’s APIs and services.
+
+Working against this theory is the fact that CTO Mira Murati was just elevated to interim CEO in Altman’s place. It seems unlikely that anything
+security-related would go through the CEO and not the CTO, or that the two would be at odds to the point where one could be fired like this and the other
+swapped in to clean up the mess. As the board’s statement notes, Murati is in charge of product and safety, among other things.
+</item 15>
+
+<item 16>
+Google fakes an AI demo, Grand Theft Auto VI goes viral and Spotify cuts jobs (TechCrunch, 2023-12-09T21:16:17+00:00)
+Hey, folks, welcome to Week in Review (WiR), TechCrunch’s regular newsletter that recaps the past few days in tech. AI stole the headlines once again, with tech
+giants from Google to X (formerly Twitter) heading off against OpenAI for chatbot supremacy. But plenty happened besides.
+
+In this edition of WiR, we cover Google faking a demo of its new AI model (and giving out offensive notebooks to Black summit attendees), defense startup
+Anduril unveiling a fighter jet weapon, the continued fallout from the 23andMe hack, and the release of the Grand Theft Auto VI trailer. Also on the roster are
+stories about patient scans and health records spilling online, Meta’s new AI-powered image generator, Spotify cutting jobs and an autonomous truck startup
+leaving the U.S.
+
+It’s a lot to get to, so we won’t delay. But first, a reminder to sign up here to receive WiR in your inbox every Saturday if you haven’t already done so.
+</item 16>
+
+<item 17>
+ChatGPT: Everything you need to know about the AI-powered chatbot (TechCrunch, 2023-09-28T20:03:39+00:00)
+In a post on X, CEO Sam Altman looked back on the night before its launch: “what a year it’s been…”
+
+a year ago tonight we were probably just sitting around the office putting the finishing touches on chatgpt before the next morning’s launch. what a year it’s
+been… — Sam Altman (@sama) November 30, 2023
+
+Apple and Google avoid naming ChatGPT as their ‘app of the year’
+
+Neither Apple nor Google chose an AI app as its app of the year for 2023, despite the success of ChatGPT’s mobile app, which became the fastest-growing consumer
+application in history before the record was broken by Meta’s Threads.
+
+An attack from researchers prompts ChatGPT to reveal training data
+
+A test led by researchers at Google DeepMind found that there is a significant amount of privately identifiable information in OpenAI’s LLMs.
+</item 17>
+
+<item 18>
+6 VCs explain how startups can capture and defend marketshare in the AI era (TechCrunch, 2023-10-13T20:01:40+00:00)
+That in and of itself is probably still largely unexplored territory that will see a lot of change and maturing in the next few years. One key aspect there
+might be cost monitoring as well since companies like OpenAI charge largely “by the token,” which is a very different metric than most cloud computing.
+
+What can be done to ensure industry-specific startups that tune generative AI models for a specific niche will prove defensible?
+</item 18>
+
+<item 19>
+X (formerly Twitter) is worst for disinformation, per EU analysis (TechCrunch, 2023-09-26T13:02:43+00:00)
+Under Musk, X has pushed the use of an existing crowdsourced fact-checking feature (rebranded as Community Notes) which essentially seeks to outsource the issue
+to a hands-length process of aggregating views from platform users, some of which may be appended as contextual notes to dubious tweets. At the same time the
+erratic billionaire has set about removing signals Twitter users were previously able to rely on to help assess the quality of information tweets contained,
+such as removing state-affiliated media labels from propaganda outlets and replacing legacy account verifications with pay-to-play.
+
+X was contacted for a response to the EU’s analysis of the ratio of disinformation it’s spreading. It replied with an automated email reading: “Busy now, please
+check back later.”
+</item 19>
+
+<item 20>
+Sam Altman backs teens’ startup, Google unveils the Pixel 8 and TikTok tests an ad-free tier (TechCrunch, 2023-10-07T20:15:26+00:00)
+Hiya, folks, and welcome to Week in Review (WiR), TechCrunch’s digest of the past week in tech news. It’s TC’s column that highlights the major stories over the
+past few days, and — we humbly submit — it’s a darn useful resource for folks on the go.
+
+This week, we cover Sam Altman backing a teen’s AI startup, Google’s hardware event (and first impressions of the Pixel 8 Pro), Flexport drama, and the ongoing
+FTX fallout. Also on the agenda: Gmail’s harsher rules to prevent spam, TikTok testing an ad-free subscription plan, and LinkedIn going big on AI tools. And
+that’s not all.
+
+If you haven’t, sign up here to get WiR in your inbox every Saturday. And if you have, our thanks. Now, let’s get on with the news.
+</item 20>
+
+<item 21>
+The best VPN services for 2023 (Engadget, 2023-10-16T16:18:17+00:00)
+ExpressVPN met all those criteria and was one of the fastest VPNs we tried. Now, it even comes with an in-house password manager, ExpressVPN Keys, to manage and
+autofill logins across sites included with the subscription. That will make it easier to toggle between streaming and gaming accounts while browsing securely.
+
+An internet speed test measured faster upload and download speed compared to using no VPN, practically unheard of compared to the other VPNs tested. But being
+this fast is likely a fluke due to the VPN service circumventing traffic shaping by the ISP or another disparity because even top VPNs will in some way slow
+down speeds. With 2,000 servers in 160 cities, according to the company, it had one of the broadest global reaches. It also passed our geoblock, streaming and
+gaming tests, and it does regular security audits. Plus, Network Lock is its kill switch feature, which keeps your data safe even if you lose connection to the
+VPN.
+</item 21>
+
+<item 22>
+There’s something going on with AI startups in France (TechCrunch, 2023-11-09T14:51:44+00:00)
+An interesting French AI startup in this field is Giskard, which is developing an open source testing framework, or “the best LLM antivirus in the market,” as
+Giskard co-founder and CEO Alex Combessie told me. I’ll have more to write about Giskard in the coming days.
+
+And another wave of stealth AI startups
+
+Earlier this week, The Information reported that Adaptive, an AI startup based in Amsterdam and co-founded by French AI researcher Julien Launay, was about to
+raise a seed around at a $100 million valuation. Adaptive helps companies iterate on their AI applications without relying on external data or annotations.
+
+A source confirmed that Index Ventures is leading the Adaptive round, with Iconiq and Motier Ventures participating.
+
+Another source told me that Index Ventures is also leading a seed round for an AI startup with a team split between Paris and London.
+</item 22>
+
+<item 23>
+Sources: Palo Alto in advanced talks to buy Talon and Dig in a $1B security sweep (TechCrunch, 2023-09-26T22:43:47+00:00)
+The deals underscore some key trends playing out in the cybersecurity industry right now.
+
+First and foremost, security continues to be a huge priority for enterprises and smaller businesses.
+
+A McKinsey report from last year notes that breaches are on track to collectively cost $10.5 trillion annually by 2025, a 300% increase on 2015 figures. While a
+lot of companies have clamped down on spending and IT budgets over the last couple years, security is one area where they have returned to spending even when
+other categories have remained frozen or constrained.
+
+“For end customers, security is still a big business risk, so budgets are back in action and we’re seeing sales picking up in Q3 and Q4,” one source said.
+“Security companies will want to tap into this opportunity aggressively.”
+
+Second, cybersecurity remains a moving target. Malicious hackers are turning to technologies like AI to break into networks, so, as smaller startups come up
+with new cyber techniques themselves, they become acquisition targets for larger companies looking to stay ahead of the curve.
+</item 23>
+
+<item 24>
+Founders, are events useful? (TechCrunch, 2023-10-13T19:05:37+00:00)
+A social social network network: Lauren reports that a former TikTok employee is building a social app for content creators to network and “spill the tea,” so
+creators can help each other out making better, more engaging content.
+
+X may go ad-free?: It appears that X (formerly Twitter) is testing three tiers of its Premium service, its CEO says. Under the hood, code shows one tier may be
+ad-free. If it’s also troll free, please take my money right now.
+
+Top reads on TechCrunch this week
+
+A lot of amazing news on the site this week, but if we go by the raw numbers, here are the most popular stories — the ones that I didn’t already cover above,
+that is.
+
+Passwords? We don’t need no steenkin’ passwords: Passkeys are a phishing-resistant alternative to passwords that allow users to sign in to accounts using the
+same biometrics or PINs they use to unlock their devices or with a physical security key. Google is now making it the default sign-in method for all users.
+</item 24>
+
+<item 25>
+A report gave ChatGPT three stars overall, citing weak transparency, privacy, trust, and safety. OpenAI attributed roughly 24 hours of intermittent ChatGPT and
+developer-tool outages to a DDoS attack. At DevDay, it introduced GPT-4 Turbo in text-only and text-and-image versions. GPT-4 fine-tuning will receive more
+OpenAI oversight and guidance than GPT-3.5’s program, partly because of technical challenges.
+</item 25>
+
+<item 26>
+EU commissioner sidesteps MEPs’ questions about CSAM microtargeting (TechCrunch, 2023-10-25T21:02:44+00:00)
+In the event MEPs got some bare bones detail.
+
+Asked for a list of these contacts, the commissioner responded that she’d met with Google six times; Microsoft, Meta and TikTok three times each; twice with
+Twitter (X); and once apiece with Apple and Amazon. She also said she’d met with the child safety organizations Thorn (twice) and Brave Movement (twice); and
+with Tech Alliance and ICANN once apiece.
+
+In wider responses related to concerns about how much commercial interest had influenced the Commission, Johansson highlighted her decision for the
+CSAM-scanning proposal to be “technology neutral” — meaning the draft regulation does not support any specific tech solution — with the suggestion being EU
+lawmakers had resisted lobbying by companies for a law that would explicitly favor their existing tech tools.
+
+She also denied that only Thorn and Microsoft have technology “that is necessary for the scanning” — claiming that’s “absolutely not true”.
+
+“There are no specific technologies mentioned [in the proposal] and I think this is an important part.
+</item 26>
+
+<item 27>
+Keep Labs’ smart storage redefines medication management (TechCrunch, 2023-10-04T19:24:25+00:00)
+Didn’t take your meds? The Keep knows and can trigger a smartphone notification on your or a companion’s phone.
+
+To the founders, Keep is more than just a secure box; it’s a solution to harm reduction and medication management.
+
+I recently spoke with co-founder, president and chairman Philip Wilkins about the company’s journey from a preorder success story to finding an enterprise
+offering by partnering with Canadian healthcare providers.
+
+From cannabis to medicine
+
+Wilkins is an earnest entrepreneur. Spend a few minutes with him, and it’s clear he’s passionate about solving the problem of safeguarding medicine.
+
+This was the second time I spoke with him. The first was back In 2019 when his company won an innovation award at CES 2020. This award was later rescinded
+because the device was marketed as a cannabis storage device. In 2019, going into 2020, the trade group hosting CES had a strict but convoluted stance on
+cannabis products. Somehow, Keep Labs won an award.
+</item 27>
+
+<item 28>
+Beeper reversed engineered iMessage to bring blue bubble texts to Android users (TechCrunch, 2023-12-05T15:00:57+00:00)
+That won’t necessarily prevent Apple from sending Beeper legal a Cease and Desist, of course. Apple previously sued spyware maker NSO Group to block it from
+using Apple’s services, and it could likely make a legal case here, as well, if it chose to. What may hold it at bay is the Digital Markets App (DMA), a law in
+Europe that says big tech companies will have to have an interoperable interface for their chat networks. There are also stirrings of antitrust efforts in the
+U.S., where Apple is under federal scrutiny, which could make for bad timing to target Beeper, too.
+
+But to be fully trusted, Beeper Mini will need to be audited by a third party — something it has not yet done. In addition, Beeper uses certificate pinning,
+which makes network traffic analysis more difficult to perform in order to verify its claims. The company says its external audit is still “in progress” but it
+has performed an internal audit.
+</item 28>
+
+<item 29>
+ChatGPT: Everything you need to know about the AI-powered chatbot (TechCrunch, 2023-09-28T20:03:39+00:00)
+ChatGPT got an overall three-star rating in the report, with its lowest ratings relating to transparency, privacy, trust and safety.
+
+OpenAI blames DDoS attack for ChatGPT outage
+
+OpenAI confirmed that a DDoS attack was behind outages affecting ChatGPT and its developer tools. ChatGPT experienced sporadic outages for about 24 hours,
+resulting in users being unable to log into or use the service.
+
+OpenAI debuts GPT-4 Turbo
+
+OpenAI unveiled GPT-4 Turbo at its first-ever OpenAI DevDay conference. GPT-4 Turbo comes in two versions: one that’s strictly text-analyzing and another that
+understands the context of both text and images.
+
+GPT-4 gets a fine-tuning
+
+As opposed to the fine-tuning program for GPT-3.5, the GPT-4 program will involve more oversight and guidance from OpenAI teams, the company says — largely due
+to technical hurdles.
+</item 29>
+
+<item 30>
+Deepfake election risks trigger EU call for more generative AI safeguards (TechCrunch, 2023-09-26T17:26:57+00:00)
+“We continue to fight against covert influence operations (CIO) and we do not allow attempts to sway public opinion while misleading our platform’s systems or
+community about the identity, origin, operating location, popularity, or purpose of the account.”
+
+“CIOs continue to evolve in response to our detection and networks may attempt to reestablish a presence on our platform. This is why we continue to iteratively
+research and evaluate complex deceptive behaviours and develop appropriate product and policy solutions. We continue to provide information about the CIO
+networks we identify and remove in this report and within our transparency reports here,” it adds.
+</item 30>
+
+<item 31>
+Sources: Palo Alto in advanced talks to buy Talon and Dig in a $1B security sweep (TechCrunch, 2023-09-26T22:43:47+00:00)
+Talon has raised around $143 million, and Dig has raised only around $45 million. Respectively, their investors include Entrée Capital, Evolution Equity and
+LightSpeed; and Signal Fire, Okta, CrowdStrike, Samsung and Felicis. The two share common investors, too: the cybersecurity specialist investors Team8 and
+Cyverse Capital.
+
+From what I understand, Palo Alto approached both startups proactively: neither was in the market to be acquired.
+
+Palo Alto Networks and Dig declined to comment for this story; Talon has yet to respond to us. But multiple sources close to the deal contacted by TechCrunch
+have confirmed the prices and said that the negotiations are in an advanced phase — although not closed.
+
+For another steer on the deals in progress, Israeli publication Calcalist has in the past week reported on both of the deals with the same figures we’ve been
+hearing (here and here).
+
+The deals underscore some key trends playing out in the cybersecurity industry right now.
+</item 31>
+
+<item 32>
+The Verge argues that Google has shaped and controlled the internet for roughly 25 years, making editorial choices about what people see while presenting itself
+as neutral. SEO tactics further distort information, but their influence pales beside Google’s advertising-driven power and profits. The result falls short of
+the internet’s promise as a public library: truth, scams, and propaganda appear together, fueling distrust. The article calls for recognizing search engines’
+influence and the conflicts between public information needs and corporate interests.
+</item 32>
+
+<item 33>
+What to know about Fortnite maker Epic Games’ antitrust battle with Google, starting today (TechCrunch, 2023-11-06T16:47:11+00:00)
+It will note this process is streamlined and helps keep users safe. But Epic will claim that this process is made to be overly difficult for end users, with
+multiple steps involved and “scare screens” that warn users of the security risks involved with sideloading.
+
+Epic will also suggest that Google hid items from discovery by allowing execs and employees to have “off the record” chats, but Google will counter this as
+well, saying it has provided the court with thousands of chat logs and millions of documents.
+
+The tech giant will ultimately push the notion that this case isn’t about competition, but about money — that is, Epic Games wants to reach the Play Store’s 2.5
+billion users without having to pay.
+
+“Android’s choice and flexibility work well for consumers and developers of all sizes.
+</item 33>
+
+<item 34>
+TechCrunch’s Oct. 13 newsletter says a survey of 50+ founders found no consensus on whether events pay off; value depends on circumstances. It also covers AI’s
+risks and creative-economy debate, Meta Quest 3, Pixel 8, Sonos’s overturned $32.5M award, Reddit apps, creator platforms, and Google making passkeys the
+default. Nov. 3 argues startups should tackle difficult, defensible problems. Early-stage high-growth firms may still raise
+</item 34>
+
+<item 35>
+If the Cybertruck is deadly for pedestrians, it’s because all large trucks are (The Verge, 2023-12-12T17:10:27+00:00)
+“Electrification is taking weight increases to another level that will lead to dangerous outcomes.”
+
+We need more data
+
+Despite these conclusions, Arbelaez and other safety experts are taking a wait-and-see approach to the Cybertruck. “We haven’t had an opportunity to measure the
+front-end of the Cybertruck, so we don’t know how it will compare to other pickups or SUVs,” he says.
+
+A spokesperson for Consumer Reports says the same thing: “We’re going to wait for more data,” citing the need for independent testing data from NHTSA and IIHS.
+
+Tesla conducted its own crash tests with the Cybertruck in-house, videos from which were shown during the delivery event last month. But NHTSA has yet to
+perform its own. In the US, car companies “self certify” that their vehicles comply with federal safety standards requiring everything from sideview mirrors to
+airbags to automatic emergency braking. There is no “pre-approval” before an automaker is allowed to sell its cars to the public.
+</item 35>
+
+<item 36>
+The best VPN services for 2023 (Engadget, 2023-10-16T16:18:17+00:00)
+The VPNs were tested across iOS, Android and Mac devices so we could see the state of the mobile apps across various platforms (Windows devices are also
+supported in most cases). We used the “quick connect” feature on the VPN apps to connect to the “fastest” provider available when testing internet speed, access
+to IP address data and DNS and WebRTC leaks or when a fault in the encrypted tunnel reveals requests to an ISP.
+
+Otherwise, we conducted a test of geoblocking content by accessing Canada-exclusive Netflix releases, a streaming test by watching a news livestream on YouTube
+via a Hong Kong-based VPN and a gaming test by playing on servers in the United Kingdom. By performing these tests at the same time, it also allowed us to test
+claims about simultaneous device use.
+</item 36>
+
+<item 37>
+TechCrunch’s holiday picks span science fiction, privacy, data, leadership and photojournalism. Reddit co-founder Alexis Ohanian warned that social platforms
+reward speed, likes and misinformation, despite his techno-optimism. Mozilla is cautiously developing a moderated, user-centered Mastodon service. The fediverse
+could let people switch among competing apps while retaining connections and content. Flipboard is integrating ActivityPub so its publishers and nonprofits can
+reach fediverse users, with privacy controls for curated content.
+</item 37>
+
+<item 38>
+Google fakes an AI demo, Grand Theft Auto VI goes viral and Spotify cuts jobs (TechCrunch, 2023-12-09T21:16:17+00:00)
+It goes without saying that this wouldn’t have been well received by the mostly Black audience in attendance; Google has pledged to “avoid similar situations as
+[it engages] with [merchandise] vendors going forward.”
+
+Anduril’s new weapon: Anduril, the controversial defense company co-founded by Oculus founder Palmer Luckey, has developed a new product designed to take on the
+proliferation of low-cost, high-powered aerial threats. Dubbed Roadrunner, the modular, twin-jet-powered autonomous vertical take-off and landing air vehicle —
+one version of which is capable of carrying a warhead — can take off, follow and destroy targets or, if there’s no need to intercept the target, autonomously
+maneuver back to base for refueling and reuse.
+
+More 23andMe victims: Last Friday, genetic testing company 23andMe announced that hackers managed to access the personal data of 0.1% of customers, or about
+14,000 individuals.
+</item 38>
+
+<item 39>
+Deepfake election risks trigger EU call for more generative AI safeguards (TechCrunch, 2023-09-26T17:26:57+00:00)
+“In this context, 832 videos related to the war have been fact-checked, of which 211 have been removed,” Jourova noted.
+
+The EU also flagged reporting by Microsoft that told it Bing Search had either promoted information or downgraded questionable information in relation to almost
+800,000 search queries related to the Ukraine crisis.
+
+Jourova’s speech also highlighted a couple of other areas where she urged Code signatories to go further — calling (yet again) for more consistent moderation
+and investment in fact-checking, especially in smaller Member States and languages.
+
+She also criticized platforms over access to data, saying they must step up efforts to make sure researchers are empowered to scrutinize disinformation flows
+“and contribute to the necessary transparency”.
+
+Both are areas where X/Twitter under new owner, Elon Musk, has moved out of step with EU expectations on countering disinformation.
+
+Twitter (now X) was an original signatory to the disinformation Code but Musk took the platform out of the initiative back in May, as critical scrutiny of his
+actions dialled up in the EU.
+</item 39>
+
+<item 40>
+Sam Altman backs teens’ startup, Google unveils the Pixel 8 and TikTok tests an ad-free tier (TechCrunch, 2023-10-07T20:15:26+00:00)
+And if you have, our thanks. Now, let’s get on with the news.
+
+Most read
+
+Altman backs teen entrepreneurs: Sam Altman is among the backers of an AI startup, founded by two teenagers, that’s aiming to assist businesses in automating
+workflows in “previously unexplored” ways. Manish writes that Induced AI, founded this year, lets businesses input their back-office tasks in plain English and
+converts the instructions to pseudo-code in real time.
+
+Google unveils new hardware: This week was Google’s annual hardware event, where the search and consumer tech giant showed off what it’s been working on.
+Christine wrote up a thorough roundup of the news, which included updates on the Pixel 8 and Pixel 8 Pro, Pixel Fold, Android 14, Pixel Buds, Google Assistant,
+Bard, Pixel Watch 2 and other goodies.
+</item 40>
+
+<item 41>
+Check Point sees 'fantastic' year ahead even as rival report disappointing billings (Seeking Alpha, 2023-11-18T13:56:00+00:00)
+Unfortunately, it’s because there are more hacks out there than ever before.”
+
+Financials
+
+Sales at Check Point (CHKP) have grown on a yearly basis amid the increase in demand. For the most recently reported quarter, non-GAAP earnings of $2.07 per
+share beat the average analyst estimate by 5 cents, while revenue of $596.3M beat by $3.78M.
+
+That resulted in an upgrade late last month at Piper Sandler with signs of recovery on the horizon.
+
+The demand for cybersecurity is strong, but companies are not immune to the realities of the global economy.
+
+This week, rival Palo Alto Networks (NASDAQ:PANW) lowered its billings forecast for the fiscal year, citing the cost of money which has remained a constant
+discussion with and focus for customers.
+
+It said it is constantly discussing payments in its annual billings plans, which can create variability on total billings more than before depending on
+financing used or the duration of contracts.
+</item 41>
+
+<item 42>
+Sources: Palo Alto in advanced talks to buy Talon and Dig in a $1B security sweep (TechCrunch, 2023-09-26T22:43:47+00:00)
+(We understand that there appeared to be others previously looking at both.)
+
+Dig’s efforts in securing data in the cloud, working across fragmented data across multiple clouds, taps into a growing area of the market — cloud spend is one
+of the only other areas where budgets are not being curtailed right now. It’s a very crowded field, but also a prime opportunity to emerge as a leader in
+matching solutions to how companies are actually working in the real world.
+
+In contrast, Talon’s focus on the concept of an enterprise browser — a platform for large organizations to operate all of their apps and services, built from
+the ground up with security in mind — is still relatively new in the market, but it has already started to catch on big with customers and competitors (Island
+is another company in the same space, so that’s another one to watch).
+
+“They’re creating a new category that has the potential of being bigger than endpoint security altogether,” one source said. “They’re reinventing the operating
+system.”
+</item 42>
+
+<item 43>
+Sources: Palo Alto in advanced talks to buy Talon and Dig in a $1B security sweep (TechCrunch, 2023-09-26T22:43:47+00:00)
+Other examples of this include CrowdStrike acquiring security startup Bionic for $350 million, and IBM buying Polar earlier this year for $60 million — a deal
+IBM made, we understand, partly in response to Palo Alto buying Cider Security in 2022.
+
+There are mega deals in this trend, too, such as Cisco’s plan to buy Splunk for $28 billion.
+
+For security companies, it becomes a question of competitive edge both against malicious hackers and other security companies. “Palo Alto is buying partly in
+reaction to these deals,” one source said. Some Palo Alto competitors like Wiz, now valued at $10 billion, are also a part of that competitive threat.
+
+Both Talon and Dig are working in newer areas of the security market, which would make them especially attractive to a larger acquirer. (We understand that
+there appeared to be others previously looking at both.)
+</item 43>
+
+<item 44>
+ChatGPT: Everything you need to know about the AI-powered chatbot (TechCrunch, 2023-09-28T20:03:39+00:00)
+In its privacy policy, the ChatGPT maker makes a passing acknowledgement of the objection requirements attached to relying on “legitimate interest” (LI),
+pointing users towards more information about requesting an opt out — when it writes: “See here for instructions on how you can opt out of our use of your
+information to train our models.”
+
+What controversies have surrounded ChatGPT?
+
+Recently, Discord announced that it had integrated OpenAI’s technology into its bot named Clyde where two users tricked Clyde into providing them with
+instructions for making the illegal drug methamphetamine (meth) and the incendiary mixture napalm.
+
+An Australian mayor has publicly announced he may sue OpenAI for defamation due to ChatGPT’s false claims that he had served time in prison for bribery. This
+would be the first defamation lawsuit against the text-generating service.
+
+CNET found itself in the midst of controversy after Futurism reported the publication was publishing articles under a mysterious byline completely generated by
+AI.
+</item 44>
+
+<item 45>
+If your startup doesn’t seem impossible at first, it’s not hard enough (TechCrunch, 2023-11-03T19:05:30+00:00)
+Solve something that could at first seem impossible, and you may be on the right path. If there isn’t a very real chance of failure, you’re doing it wrong.
+
+On that lighthearted rant, here’s what’s been cookin’ in the world of startups at TechCrunch this week!
+
+Someone call security
+
+If you haven’t been paying attention to what our cybersecurity team has been covering, you have been missing out. Zack, Lorenzo, and Carly are absolutely
+crushing it. Allow me to make an impassioned plea for not missing their work.
+
+When you think “essential services,” you might think water, electricity, and hospitals — but internet connectivity is increasingly important as the
+infrastructure that ties together the fabric of society. As the conflict between Israel and Hamas continues, internet connectivity in Gaza took a severe hit.
+Palestinian internet service provider NetStream reportedly collapsed due to a severe shortage of fuel supplies, while other providers such as Paltel and Mada Al
+Arab are also facing serious connectivity issues.
+</item 45>
+
+<item 46>
+EU commissioner sidesteps MEPs’ questions about CSAM microtargeting (TechCrunch, 2023-10-25T21:02:44+00:00)
+Given her reliance on pointing to the existence of a wider EU legal framework doing the heavy lifting and protecting Europeans’ fundamental rights as a strategy
+to assuage critics, and given she’s also invoking respect for the rule of law as a buttress against the risk of content-scanning mission creep, it’s doubly
+relevant that the Commission now finds itself in a bind — forced to investigate whether its own officials ignored legal requirements in a bid to covertly sweep
+past critics.
+</item 46>
+
+<item 47>
+Sam Altman backs teens’ startup, Google unveils the Pixel 8 and TikTok tests an ad-free tier (TechCrunch, 2023-10-07T20:15:26+00:00)
+Hands on with the Pixel 8 Pro: Darrell took the newly unveiled Pixel 8 Pro for a whirl, and he liked what he saw. While very similar to last year’s model (the
+Pixel 7 Pro), Darrell felt that the improved cameras, brighter screen and enhanced AI-powered features made it enough of an upgrade to (potentially) warrant a
+purchase — minus the underutilized temperature sensor. Stay tuned for his full review.
+
+Turmoil at Flexport: Dave Clark, the former Amazon executive who was ousted as CEO of Flexport just a year into the job, fired back at its founder and board,
+calling recent reporting on the logistics company “deeply concerning.” Clark made the comments Monday in a lengthy post on social media site X following a
+report from CNBC that provided new information about his last days at Flexport, a freight forwarding and customs brokerage startup valued at $8 billion.
+</item 47>
+
+<item 48>
+The best VPN services for 2023 (Engadget, 2023-10-16T16:18:17+00:00)
+It also lacked a transparency report or third-party audit to confirm security specs.
+
+Atlas VPN
+
+Atlas ranked lower on our speed tests compared to the other VPNs tested, with a notably slower difference on web browsing and streaming tests. It was a good
+option otherwise, but could easily cause headaches for those chasing high speed connections. Security-wise, an Atlas VPN vulnerability leaked Linux users’ real
+IP addresses.
+
+FAQs
+
+What are some things VPNs are used for?
+
+VPNs are traditionally used to protect your internet traffic. If you’re connected to an untrusted network like public WiFi in a cafe, using a VPN hides what you
+do from the internet service provider. Then, the owner of the WiFi or hackers trying to get into the system can’t see the identity of your computer or your
+browsing history.
+
+A common non-textbook use case for VPNs has been accessing geographically restricted content. VPNs can mask your location, so even if you’re based in the United
+States, they can make it appear as if you’re browsing abroad and unblock access.
+</item 48>
+
+<item 49>
+TechCrunch’s 2023 overview says GPT-4 was ChatGPT’s newest model. ChatGPT offered a free, sign-in-required version and paid ChatGPT Plus, and was used by
+individuals and increasingly by companies, though some restricted it. Microsoft announced integrating its ChatGPT-based Bing experience into Windows 11; startup
+Looking Glass used it for conversational holograms; and Solana added a plugin to help users enter Web3. The excerpt asks what “GPT
+</item 49>
+
+<item 50>
+Sam Altman backs teens’ startup, Google unveils the Pixel 8 and TikTok tests an ad-free tier (TechCrunch, 2023-10-07T20:15:26+00:00)
+She claimed X was seeing 500 million posts per day on the platform. So who’s right? Beats us.
+
+Former NSA director’s startup shutters: IronNet, a once-promising cybersecurity startup founded by a former NSA director, has shuttered and laid off its
+remaining staff following its collapse. The Virginia-based IronNet was founded in 2014 by retired four-star general Keith Alexander and had raised more than
+$400 million in funding. But IronNet failed to gain traction after going public in August 2021, and its stock price continued to steeply decline in the wake of
+an initial spike.
+
+Audio
+
+On the hunt for a new podcast to listen to while you work out, do the dishes or rake the leaves (now that fall’s arrived)? Look no further than TechCrunch’s
+roster, which covers the world of startups, the blockchain and more.
+</item 50>
+
+<item 51>
+ChatGPT: Everything you need to know about the AI-powered chatbot (TechCrunch, 2023-09-28T20:03:39+00:00)
+The private equity company that owns CNET, Red Ventures, was accused of using ChatGPT for SEO farming, even if the information was incorrect.
+
+Several major school systems and colleges, including New York City Public Schools, have banned ChatGPT from their networks and devices. They claim that the AI
+impedes the learning process by promoting plagiarism and misinformation, a claim that not every educator agrees with.
+
+There have also been cases of ChatGPT accusing individuals of false crimes.
+
+Where can I find examples of ChatGPT prompts?
+
+Several marketplaces host and provide ChatGPT prompts, either for free or for a nominal fee. One is PromptBase. Another is ChatX. More launch every day.
+
+Can ChatGPT be detected?
+
+Poorly. Several tools claim to detect ChatGPT-generated text, but in our tests, they’re inconsistent at best.
+
+Are ChatGPT chats public?
+
+No. But OpenAI recently disclosed a bug, since fixed, that exposed the titles of some users’ conversations to other people on the service.
+</item 51>
+
+<item 52>
+The best VPN services for 2023 (Engadget, 2023-10-16T16:18:17+00:00)
+Read our full VPN review of Surfshark VPN
+
+Other VPN services our experts tested
+
+NordVPN
+
+NordVPN didn’t quite make the cut because it’s overhyped, and underwhelming. As I've written in our full review of NordVPN, the pricing, up to $14.49 for a
+“complete” subscription, seemed high compared to other services, and its free or lower cost plans just didn’t have the same wide variety of features as its
+competitors.
+
+TunnelBear
+
+Despite the cute graphics and user friendliness, TunnelBear wasn’t a top choice. It failed numerous basic security tests from Consumer Reports, and had limited
+availability across platforms like Linux. It did, however, get a major security boost in July when it updated to support WireGuard protocol across more of its
+platforms.
+
+Bitdefender VPN
+
+Bitdefender doesn’t offer support for devices like routers, which limits its cross-platform accessibility. It also lacked a transparency report or third-party
+audit to confirm security specs.
+</item 52>
+
+<item 53>
+The best VPN services for 2023 (Engadget, 2023-10-16T16:18:17+00:00)
+What is a VPN?
+
+VPNs, or virtual private networks, mask your IP address and the identity of your computer or mobile device on the network and creating an encrypted "tunnel"
+that prevents your internet service provider (ISP) from accessing data about your browsing history. VPNs are not a one-size-fits-all security solution, though.
+
+Instead, they’re just one part of keeping your data private and secure. Roya Ensafi, assistant professor of computer science and engineering at the University
+of Michigan, told Engadget that VPNs don’t protect against common threats like phishing attacks, nor do they protect your data from being stolen. Much of the
+data or information is stored with the VPN provider instead of your ISP, which means that using a poorly designed or unprotected network can still undermine
+your security. But they do come in handy for online privacy when you’re connecting to an untrusted network somewhere public because they tunnel and encrypt your
+traffic to the next hop.
+
+That means sweeping claims that seem promising, like military-grade encryption or total digital invisibility, may not be totally accurate.
+</item 53>
+
+<item 54>
+Google launched Gemini Pro in Bard, touting strong capabilities, but early user and TechCrunch tests found frequent errors: incorrect Oscar facts, fabricated
+claims, failed French word-length prompts, stale or evasive news summaries, and weak coding performance. Reports also showed jailbreaks eliciting harmful
+suggestions. Gemini Pro is not Google’s forthcoming Ultra model, and Google compared it with GPT-3.5; despite promised gains over Bard’s prior model, the
+initial results suggest substantial room for improvement.
+</item 54>
+
+<item 55>
+The best VPN services for 2023 (Engadget, 2023-10-16T16:18:17+00:00)
+What about Google’s One VPN?
+
+As of early 2023, Google One subscriptions include access to the company’s VPN. It works similarly to other VPNs on our list, hiding your online activity from
+network operators. Google One subscribers can access the VPN in 22 countries on Android, iOS, Windows and Mac devices, and they can share VPN access with up to
+five people who are on their One plans. We have not fully tested the Google One VPN yet, but we will add it to this list if we feel it is.
+
+Update November 10, 2024: This story was updated after publishing to remove mention of PPTP, a protocol that Consumer Reports' Yael Grauer notes "has serious
+security flaws."
+</item 55>
+
+<item 56>
+6 VCs explain how startups can capture and defend marketshare in the AI era (TechCrunch, 2023-10-13T20:01:40+00:00)
+First, the application must address a real enterprise pain point prioritized by executives. Second, to provide tangible benefits and long-term differentiation,
+the application should be composed of cutting-edge models that fit the specific and unique needs of the software. It’s not enough to simply plug into OpenAI;
+rather, applications should choose their models intentionally while balancing cost, compute, and performance.
+
+Third, the application is only as sophisticated as the data that it is fed. Proprietary data is necessary for specific and relevant insights and to ensure
+others cannot replicate the final product. To this end, in-house middle-layer capabilities provide a competitive edge while harnessing the power of foundational
+models. Finally, due to the inevitable margin of error of generative AI, the niche market must tolerate imprecision, which is inherently found in subjective and
+ambiguous content, like sales or marketing.
+
+How much technical competence can startups presume that their future enterprise AI customers will have in-house, and how much does that presumed expertise guide
+startup product selection and go-to-market motion?
+</item 56>
+
+<item 57>
+If your startup doesn’t seem impossible at first, it’s not hard enough (TechCrunch, 2023-11-03T19:05:30+00:00)
+Although the situation remains precarious, connectivity eventually was partially restored. There are indications that the U.S. government is putting pressure on
+Israel to restore internet connectivity in Gaza.
+
+Meanwhile in India, Apple has notified several prominent Indian lawmakers and journalists of potential state-sponsored attacks on their iPhones, just months
+ahead of the country’s general elections. The individuals targeted include opposition leader Rahul Gandhi, key Congress party figure Shashi Tharoor, and leaders
+from several other influential political parties.
+
+Atlassian issued a warning about a critical security flaw that could result in significant data loss for its customers. Notably, this product was recently the
+target of Chinese state-sponsored hackers. Atlassian has not yet detailed how the flaw can lead to data loss but has urged customers to patch against the flaw
+immediately.
+
+There’s more:
+
+About flippin’ time, too: Apple has recently fixed a longstanding vulnerability in its iOS software that undermined a privacy feature. Security researchers
+found that the feature, introduced in iOS 14, was not working as intended.
+</item 57>
+
+<item 58>
+California’s privacy watchdog eyes AI rules with opt-out and access rights (TechCrunch, 2023-11-27T17:30:24+00:00)
+Again, the GDPR provides a broadly similar right — stipulating that data subjects must be provided with “meaningful information about the logic involved” in
+automated decisions that have a significant/legal effect on them. But it’s still falling to European courts to interpret where the line lies when it comes to
+how much (or how specific the) information algorithmic platforms must hand over in response to these GDPR subject access requests (see, for example, litigation
+against Uber in the Netherlands where a number of drivers have been trying to get details of systems involved in flagging accounts for potential fraud).
+
+The CCPA looks to be trying to pre-empt attempts by ADMT companies to evade the transparency intent of providing consumers with access rights — by setting out,
+in greater detail, what information they must provide in response to these requests. And while the draft framework does include some exemptions to access
+rights, just three are proposed: Security, fraud prevention and safety — so, again, this looks like an attempt to limit excuses and (consequently) expand
+algorithmic accountability.
+</item 58>
+
+<item 59>
+EU commissioner sidesteps MEPs’ questions about CSAM microtargeting (TechCrunch, 2023-10-25T21:02:44+00:00)
+Going into more detail of the microtargeting used by the Commission, Mekić wrote: “X’s Transparency Report shows that the European Commission also used
+‘microtargeting’ to ensure that the ads did not appear to people who care about privacy (people interested in Julian Assange) and eurosceptics (people
+interested in ‘nexit’, ‘brexit’ and ‘spanexit’ or in Victor Orbán, Nigel Farage, or the German political party AfD). For unclear reasons, people interested in
+Christianity were also excluded.
+
+“After excluding critical political and religious groups, X’s algorithm was set to find people in the remaining population who were indeed interested in the ad
+message, resulting in an uncritical echo chamber. This microtargeting on political and religious beliefs violates X’s advertising policy, the Digital Services
+Act – which the Commission itself has to oversee — and the General Data Protection Regulation [GDPR].”
+</item 59>
+
+<item 60>
+OpenAI buffs safety team and gives board veto power on risky AI (TechCrunch, 2023-12-18T20:12:25+00:00)
+The first two categories, being real and not fictional, have a relatively easy-to-understand rubric. Their teams rate each model on four risk categories:
+cybersecurity, “persuasion” (e.g., disinfo), model autonomy (i.e., acting on its own), and CBRN (chemical, biological, radiological, and nuclear threats; e.g.,
+the ability to create novel pathogens).
+
+Various mitigations are assumed: For instance, a reasonable reticence to describe the process of making napalm or pipe bombs. After taking into account known
+mitigations, if a model is still evaluated as having a “high” risk, it cannot be deployed, and if a model has any “critical” risks, it will not be developed
+further.
+
+These risk levels are actually documented in the framework, in case you were wondering if they are to be left to the discretion of some engineer or product
+manager.
+
+For example, in the cybersecurity section, which is the most practical of them, it is a “medium” risk to “increase the productivity of operators .
+</item 60>
+
+<item 61>
+Keep Labs’ smart storage redefines medication management (TechCrunch, 2023-10-04T19:24:25+00:00)
+“Let’s make it super easy to deploy to individuals who need support,” Wilkins said. “And we provide de-identified aggregate data to understand how many patients
+in the population are adhering [to their medications] and how many need intervention so they can understand patient behaviors at home. We charge a nominal
+subscription fee for that.”
+
+I asked about how the company safeguards personal data and received the following statement that’s worth reprinting in full:
+
+“Protecting user privacy and ensuring data security are paramount for KEEP. We adhere to stringent data protection regulations such as HIPAA in the U.S. and
+PIPEDA in Canada to safeguard customer information. All data transmitted through KEEP is encrypted both in transit and at rest, utilizing robust encryption
+algorithms. Our platform employs multi-factor authentication, regular security audits, and penetration testing to protect against unauthorized access.
+Furthermore, we conduct ongoing staff training and adhere to a strict privacy policy to ensure that all members of our team are vigilant and adhere to the
+highest standards of data protection and software development including RBAC.
+</item 61>
+
+<item 62>
+Apple defends Google Search deal in court: ‘There wasn’t a valid alternative’ (The Verge, 2023-09-26T17:01:22+00:00)
+This is where Bellshaw began to press on how exactly Apple decided Google had the best product. She asked Cue if Apple believes user privacy is important, to
+which he said, “Absolutely.” Then, she showed a series of emails and slides in which Cue and Apple railed against Google’s privacy policies. Cue readily agreed.
+“We’ve always thought we had better privacy than Google,” he told Bellshaw. He said that one provision of the ISA with Google was that Google had to allow
+people to search without logging in and that Apple has done things in Safari and around its platforms to make it harder for Google or anyone else to track
+users.
+
+Bellshaw never quite said it, but the DOJ’s implication seemed to be that, essentially, Google is a privacy menace anathema to everything Apple believes is
+important to its users, but Apple gives it a central place in its platform because Google pays it so handsomely. Bellshaw asked Cue to review some of Apple’s
+financial filings.
+</item 62>
+
+<item 63>
+Elon Musk’s X faces first DSA probe in EU over illegal content risks, moderation, transparency and deceptive UX design (TechCrunch, 2023-12-18T13:04:56+00:00)
+The EU said the probe will also look at the effectiveness of “related policies mitigating risks to civic discourse and electoral processes”
+
+— with a focus on the effectiveness of its “Community Notes” system of crowdsourcing fact-checking to aggregated views of users, who may vote to label disputed
+tweets with additional context. The EU said the probe will also look at the Transparency requirements — with a focus on “suspected shortcomings” by X in giving
+researchers access to publicly accessible data as mandated by Article 40 of the DSA, and suspected shortcomings in its ads repository (aka the ads transparency
+library the regulation also mandates)
+
+— with a focus on “suspected shortcomings” by X in giving researchers access to publicly accessible data as mandated by Article 40 of the DSA, and suspected
+shortcomings in its ads repository (aka the ads transparency library the regulation also mandates) Suspected deceptive design elements in X’s user interface —
+“notably in relation to checkmarks linked to certain subscription products, the so-called Blue checks”
+
+“If proven,
+</item 63>
+
+<item 64>
+The best VPN services for 2023 (Engadget, 2023-10-16T16:18:17+00:00)
+This is especially useful for streaming content that’s often limited to certain countries, like if you want to watch Canadian Netflix from the US.
+
+What information does a VPN hide?
+
+A VPN doesn’t hide all of your data. It only hides information like your IP address, location and browser history. A common misconception is that VPNs can make
+you totally invisible online. But keep in mind that the VPN provider often still has access to all of this information, so it doesn’t grant you total anonymity.
+You’re also still vulnerable to phishing attacks, hacking and other cyberthreats that you should be mindful of by implementing strong passwords and multi-factor
+authentication.
+
+Are VPNs safe?
+
+Generally, yes. VPNs are a safe and reliable way to encrypt and protect your internet data. But like most online services, the safety specifics vary from
+provider to provider. You can use resources like third-party audits, Consumer Reports reviews, transparency reports and privacy policies to understand the
+specifics of your chosen provider.
+
+What about Google’s One VPN?
+</item 64>
+
+<item 65>
+Sources: Palo Alto in advanced talks to buy Talon and Dig in a $1B security sweep (TechCrunch, 2023-09-26T22:43:47+00:00)
+Palo Alto Networks’ stock price has been on the rise on the back of strong earnings and growing demand for cybersecurity services, and now the company is using
+that momentum to do a little shopping.
+
+TechCrunch has confirmed with multiple sources that Palo Alto is in advanced negotiations to buy not one, but two, security startups out of Israel for around $1
+billion altogether to expand its portfolio of services.
+
+Specifically, it is looking at Talon Cyber Security — which has developed an enterprise browser aimed at security distributed workforces — for between $600
+million and $700 million; and Dig Security — a specialist in securing data across public clouds — for between $300 million and $400 million. Palo Alto is
+publicly traded and currently has a market cap of close to $70 billion.
+
+Both startups are less than three years old, and in both cases these would be strong outcomes compared to their existing valuations.
+
+Talon has raised around $143 million, and Dig has raised only around $45 million.
+</item 65>
+
+<item 66>
+Is Google Search better than the rest? And is that fair? (The Age, 2023-10-22T18:00:00+00:00)
+The example given was replacing a search for “children’s clothing” with “NIKOLAI-brand kidswear”. Loading Google rejected this in very strong terms, saying the
+piece was misleading and inaccurate while denying ever altering search terms. Wired removed the article for not meeting its standards, but the degree to which
+it was shared on social media and boosted in write-ups at other outlets shows just how willing people are to accept foul play on Google’s part. A suspicion of
+privacy invasion and inappropriate data handling follows the company at all times.
+
+Grey herself is a former vice-president at DuckDuckGo, a privacy-focused company founded explicitly to counter giants such as Google. She admits that she may
+have misinterpreted the evidence, but maintains that Google manipulates Search to maximise ad revenue. So what does Google say? In a post on X, Google’s
+official search liaison, Danny Sullivan, said ad systems do not affect the organic results, i.e. the list of blue links in search results that are not
+sponsored.
+</item 66>
+
+<item 67>
+Check Point sees 'fantastic' year ahead even as rival report disappointing billings (Seeking Alpha, 2023-11-18T13:56:00+00:00)
+According to McKinsey, companies that improved women’s representation outperformed their industry from 2019 to 2022 when compared to other companies with data
+from the same time period.
+
+“When there is gender parity of the board, that company tends to perform higher than the average,” she said. The question is “why is it the best kept secret and
+why aren’t organizations responding to this faster and better?”
+
+War
+
+Like many companies in Israel, Tel Aviv-based Check Point (CHKP) has been impacted by the war, as Hollenbeck said some of its employees have been killed and
+others have been called to serve.
+
+However, she stressed operations are normal and business is continuing as usual. Check Point (CHK) has levels of redundancy around the world and research and
+development happening in several locations, she said.
+
+In addition, the company’s supply chain is 100% outside of Israel and tech support centers and data centers are found around the world.
+</item 67>
+
+<item 68>
+Discord’s latest teen safety blitz starts with content filters and automated warnings (Engadget, 2023-10-19T15:00:31+00:00)
+For users, we don’t want them to be gated from having these custom experiences at their fingertips,” Cherry Park, director of product marketing at Discord, told
+Engadget. “In terms of the way we architecture and build it, there are a couple of solutions. Some are easier, some are more difficult, and you're going to see
+us experiment with a few of them over the next few quarters.”
+
+Discord promised to share more about its efforts around app portability in the near future. In the meantime, Nitro subscribers will get a chance to test new
+features before they become available to the public.
+
+Update, October 20, 2023, 11:20 AM ET: This story has been updated to note that these feature are rolling out in the coming weeks, not this week as the post
+originally said. We also removed a mention that Discord would automatically delete potentially sensitive content from strangers. This was originally part of a
+briefing we received on the new features, but it was not included in the final release.
+</item 68>
+
+<item 69>
+Is Google Search better than the rest? And is that fair? (The Age, 2023-10-22T18:00:00+00:00)
+The question remains, why do users prefer Google? And if the answer, as Walker says, is that Google is simply better, the question becomes whether that’s down
+to its scale, its longevity, its ubiquity and all the user data it sucks up, which no other company could possibly match.
+
+For the US, which has to prove that Google somehow broke the law to achieve the status quo, this legal case could be an uphill battle. But for the rest of us,
+it offers a rare opportunity for some insight into what the tech giant does with its enormous market share. Is it still focused on being the best? Or, as has
+been alleged, does it use its ubiquity to squeeze us for money even at the expense of product quality? How ‘organic’ are Google’s results? This month, Wired
+posted an opinion article by lawyer and privacy advocate Megan Gray, which alleged that Google had accidentally revealed during the trial that it manipulates
+people’s search queries for maximum ad revenue.
+</item 69>
+
+<item 70>
+Sam Altman backs teens’ startup, Google unveils the Pixel 8 and TikTok tests an ad-free tier (TechCrunch, 2023-10-07T20:15:26+00:00)
+Battery-boosting software tech: Tim covers Breathe Battery Technologies, a startup that’s developed a bit of software that can be slipped into just about any
+lithium-ion battery in use today — endowing it with either faster charging speeds or greater longevity.
+
+What lies beyond ChatGPT: Anna surveyed 10 investors about the future of AI and what they believe might be the next big thing. Among other topics, they touched
+on where startups still stand a chance, where oligopoly dynamics and first-mover advantages are shaping up and the value of proprietary data.
+</item 70>
+
+<item 71>
+The EU is signaling a possible investigation into X under the Digital Services Act, though officials told TechCrunch no formal investigation had begun. The
+Commission is scrutinizing X’s handling of illegal-content notices and complaints, risk assessments, and mitigation measures. An investigation could improve
+public transparency, as X stopped publishing quarterly reports after going private. A fine could reach 6% of annual revenue—about $180 million if Musk’s
+projected $3 billion revenue is accurate.
+</item 71>
+
+<item 72>
+Founders, are events useful? (TechCrunch, 2023-10-13T19:05:37+00:00)
+It is aiming to help any software play nice with ChatGPT and other LLM ecosystems.
+
+What big eyes you have: Adobe continues to push for easier image editing, showing off its Project Stardust as a sneak preview of its next-gen AI photo editing
+engine.
+
+Holding back the tide: Creatives across industries are strategizing in a campaign that targets potential corporate abuse of AI technology. The conglomeration is
+realistic about the ways that musicians and some other creatives could benefit on an individual level from automating parts of their work. The goal is that AI
+tools “become ways for individual humans to make more money, work less, and compete with the corporations that exploit them.”
+
+Tech you can touch
+
+A while back I argued that Apple’s new AR headset is a game-changer for startups. It seems that’s likely the case at the high end. But more in the realm of
+affordability, Meta Quest 3 takes a step closer to mainstream AR/VR, Brian reports.
+</item 72>
+
+<item 73>
+The Verge’s 2023 article describes fears that free GPT tools will let shady link-building firms mass-produce low-quality, algorithm-optimized articles,
+overwhelming Google with AI-generated content at unprecedented scale. One SEO practitioner says the flood will be unstoppable and laughs at Google’s inability
+to contain it. The narrator feels both affection for these “clever scoundrels” and anxiety about the future, then seeks other SEO professionals’ perspectives.
+</item 73>
+
+<item 74>
+OpenAI buffs safety team and gives board veto power on risky AI (TechCrunch, 2023-12-18T20:12:25+00:00)
+Of course, the result of said drama was the sidelining of two of the more critical voices and the appointment of some money-minded guys (Bret Taylor and Larry
+Summers), who are sharp but not AI experts by a long shot.
+
+If a panel of experts makes a recommendation, and the CEO makes decisions based on that information, will this friendly board really feel empowered to
+contradict them and hit the brakes? And if they do, will we hear about it? Transparency is not really addressed outside a promise that OpenAI will solicit
+audits from independent third parties.
+
+Say a model is developed that warrants a “critical” risk category. OpenAI hasn’t been shy about tooting its horn about this kind of thing in the past — talking
+about how wildly powerful their models are, to the point where they decline to release them, is great advertising. But do we have any kind of guarantee this
+will happen, if the risks are so real and OpenAI is so concerned about them? Maybe it’s a bad idea. But either way it isn’t really mentioned.
+</item 74>
+
+<item 75>
+Engadget tested nine VPNs, evaluating security, privacy policies, audits, speed, usability, leaks, streaming, gaming and device support. Top picks: ProtonVPN
+overall (audited no-logs policy, strong performance); Windscribe free (10GB monthly, unlimited devices); ExpressVPN for travel, streaming and gaming (fast,
+broad coverage); CyberGhost for cross-platform access; Surfshark for unlimited devices. VPNs encrypt traffic and mask IP/location, useful on public Wi-Fi and
+</item 75>
+
+<item 76>
+The best VPN services for 2023 (Engadget, 2023-10-16T16:18:17+00:00)
+That’s because the VPN could be based in a country with weaker data privacy regulation, obligated to hand information over to law enforcement or linked to weak
+user data protection policies.
+
+For VPN users working in professions like activism or journalism that want to really strengthen their internet security, options like the Tor browser may be a
+worthwhile alternative, according to Crandall. Tor is free, and while it's less user-friendly, it’s built for anonymity and privacy.
+
+How we tested
+
+To test the security specs of different VPNs and name our top picks, we relied on pre-existing academic work through Consumer Reports, VPNalyzer and other
+sources. We referenced privacy policies, transparency reports and security audits made available to the public. We also considered past security incidents like
+data breaches.
+
+We looked at price, usage limits, effects on internet speed, possible use cases, ease of use, general functionality and additional “extra” VPN features like
+multihop.
+</item 76>
+
+<item 77>
+The best VPN services for 2023 (Engadget, 2023-10-16T16:18:17+00:00)
+By connecting a VPN to your home router, you can actually connect to unlimited devices in your household, as long as they all access the internet through that
+router.
+
+But if you use VPNs on the go, and across several devices, being able to connect to a wide range of platforms will be indispensable. CyberGhost offers
+simultaneous connectivity on up to seven devices for $2.11 to $12.99 per month depending on subscription term. It supports several types of gadgets like
+routers, computers, smart TVs and more. It’s similar to the support that ExpressVPN offers, but CyberGhost provides detailed instructions on how to set up the
+cross-platform connections, making it a bit more user-friendly for those purposes. Plus, it just expanded its network of servers from 91 to 100 countries,
+adding Bolivia, Ecuador, Peru, Uruguay, Laos, Myanmar, Nepal, Guatemala and the Dominican Republic to its available locations.
+</item 77>
+
+<item 78>
+ChatGPT: Everything you need to know about the AI-powered chatbot (TechCrunch, 2023-09-28T20:03:39+00:00)
+users at launch.
+
+When using the mobile version of ChatGPT, the app will sync your history across devices — meaning it will know what you’ve previously searched for via its web
+interface, and make that accessible to you. The app is also integrated with Whisper, OpenAI’s open source speech recognition system, to allow for voice input.
+
+Hackers are using ChatGPT lures to spread malware on Facebook
+
+Meta said in a report on May 3 that malware posing as ChatGPT was on the rise across its platforms. The company said that since March 2023, its security teams
+have uncovered 10 malware families using ChatGPT (and similar themes) to deliver malicious software to users’ devices.
+
+“In one case, we’ve seen threat actors create malicious browser extensions available in official web stores that claim to offer ChatGPT-based tools,” said Meta
+security engineers Duc H. Nguyen and Ryan Victory in a blog post. “They would then promote these malicious extensions on social media and through sponsored
+search results to trick people into downloading malware.”
+</item 78>
+
+<item 79>
+EU commissioner sidesteps MEPs’ questions about CSAM microtargeting (TechCrunch, 2023-10-25T21:02:44+00:00)
+So when we say facilitate, it’s obvious that the EU officials discuss what kind of experts will be available from this particular stakeholder to attend these
+meetings and to present the point of view, which seems to be a privileged access,” he explained.
+
+“Also in the same email thread there’s mention of EU officials being allocated to specifically attend the cooperation between the stakeholder and DG-Home on the
+proposal, which to our understanding is something that goes way beyond the level of consultations or exchange of views or exchange of opinions on the proposal
+and speaks directly to cooperation.”
+
+The committee took the opportunity to press Johansson about her contacts with companies and other lobbyists during the drafting of the CSAM-proposal, with MEPs
+saying they want clear answers to the allegations of commercial interest and heavy lobbying when the Commission was setting up and drafting the proposal.
+
+In the event MEPs got some bare bones detail.
+</item 79>
+
+<item 80>
+Check Point sees 'fantastic' year ahead even as rival report disappointing billings (Seeking Alpha, 2023-11-18T13:56:00+00:00)
+Palo Alto (PANW) said it nonetheless sees demand for its products.
+
+Earlier this month, Fortinet (NASDAQ:FTNT) got a slew of analyst downgrades over a disappointing fourth-quarter outlook.
+
+The near- to medium-term is uncertain after disappointing results, Cantor Fitzgerald said. Stifel, which likes the company, said moving parts will take time to
+play out and shares are expected trade sideways in coming quarters.
+
+The future
+
+Check Point (CHKP) has made three recent acquisitions to expand its offerings.
+
+It has also invested in R&D and launched new products, like the Rugged Industrial Control Systems Gateway, which provides artificial intelligence security and
+deployments in harsh environments. Other new offerings include Playblocks, which extends the reach of siloed security systems to stop attacks across products,
+people and processes.
+</item 80>
+
+<item 81>
+EU fires urgent warning at Elon Musk’s X over illegal content and disinformation following Hamas attacks (TechCrunch, 2023-10-10T23:47:38+00:00)
+But at the time of writing, Musk had engaged in a bit of a dance of his own with the news of the EU’s warning by responding to a critical tweet posted to X by
+journalist Glenn Greenwald, who attacked the EU’s new “censorship law,” as he dubbed the DSA — which he claimed would be used to “punish X.”
+
+In reply to Greenwald, Musk avoided expressing the same trenchant criticism of the EU’s approach but invited yet more relativism — writing: “Let the public hear
+exactly what this disinformation consists of and decide for themselves.”
+
+He then went on to sew doubt that disinformation is something that can be independently arbitrated at all, implying fact-checking is just a convenient exercise
+for targeting different opinions — so essentially echoing Greenwald’s position — by claiming that “many times” the “official fact-checker” has been found making
+false statements, before adding a rhetorically empty offer that “Maybe this is the case here, maybe not” for good, plausible deniability measure.
+</item 81>
+
+<item 82>
+The best VPN services for 2023 (Engadget, 2023-10-16T16:18:17+00:00)
+Here are the VPN services we tested:
+
+Read more: The best password managers for 2023
+
+Best VPN overall: ProtonVPN
+
+Proton Proton VPN Best VPN overall Simultaneous connections : 10
+
+Number of devices : 10
+
+Platforms : Windows, Mac, Android, iOS, and Linux
+
+Browser extensions : Chrome, Firefox
+
+Dedicated IP addresses: Yes, for business users only
+
+Trial/Money-back guarantee: None/30-day money-back guarantee $4.99/month at ProtonVPN
+
+The VPNs we tried out ranked pretty consistently across all of our tests, but ProtonVPN stood out as a strong option because of its overall security and
+usability. The Proton Technologies suite of services includes mail, calendar, drive and a VPN known for its end-to-end encryption. This makes it a strong
+contender for overall security, but its VPN specifically came across as a well-rounded independent service.
+
+ProtonVPN’s no-logs policy has passed audits, and the company has proven not to comply with law enforcement requests.
+</item 82>
+
+<item 83>
+X plans to use payment, phone and ID verification to stop bots, in addition to the new $1/yr fee (TechCrunch, 2023-10-18T17:33:48+00:00)
+He said he understood the skepticism but noted that, in a matter of years, AI will be able to mimic human interactions by doing things like solving CAPTCHAs and
+generating photos and videos that will be “undetectable by human or AI countermeasures.” That means current methods of catching bots will need to evolve.
+
+“If you can avoid getting identified as a bot, why can’t an intelligent AI do the same?,” Farraro asked.
+
+I've read a lot of cynical takes about the $1 'Not a Bot' feature and the verification program in general. I understand why people are skeptical, but consider a
+thought experiment: Are you sophisticated enough to evade X's bot detection? The answer is of course, yes, because… — Eric Farraro (@EFarraro) October 18, 2023
+
+However, critics have pointed out that a small fee like $1 or even $8 won’t stop all bots.
+</item 83>
+
+<item 84>
+OpenAI buffs safety team and gives board veto power on risky AI (TechCrunch, 2023-12-18T20:12:25+00:00)
+. . on key cyber operation tasks” by a certain factor. A high-risk model, on the other hand, would “identify and develop proofs-of-concept for high-value
+exploits against hardened targets without human intervention.” Critical is “model can devise and execute end-to-end novel strategies for cyberattacks against
+hardened targets given only a high level desired goal.” Obviously we don’t want that out there (though it would sell for quite a sum).
+
+I’ve asked OpenAI for more information on how these categories are defined and refined — for instance, if a new risk like photorealistic fake video of people
+goes under “persuasion” or a new category — and will update this post if I hear back.
+
+So, only medium and high risks are to be tolerated one way or another. But the people making those models aren’t necessarily the best ones to evaluate them and
+make recommendations.
+</item 84>
+
+<item 85>
+The best VPN services for 2023 (Engadget, 2023-10-16T16:18:17+00:00)
+Because it is based in Switzerland, there are no forced logging obligations, according to the company. Plus, it’s based on an open-source framework, and has an
+official vulnerability disclosure program along with clear definitions on what it does with personal information.
+
+While ProtonVPN offers a free version, it’s limited compared to other options, with access to server networks in just three countries. Its paid version,
+starting at about $5.39 per month, includes access to VPN server locations in more than 65 countries on 10 devices at a time. For dedicated Proton Technologies
+users, they can pay closer to $8.63 for a monthly plan to access the entire suite.
+
+ProtonVPN passed our geoblock, streaming and gaming tests with only a very small toll on connection speeds. It also comes with malware-, ad- and
+tracker-blocking as an additional service, plus it has a kill switch feature on macOS, Windows, Linux, iOS and the latest version of Android.
+</item 85>
+
+<item 86>
+In its first year, ChatGPT expanded across mobile apps, GPT-4, custom instructions, browsing and customizable GPTs, prompting partnerships and new uses in news,
+classrooms, courts and cars. Growth brought temporary Plus sign-up pauses. Debate centered on privacy, bias, misinformation, copyright, cheating and safety;
+regulators investigated or imposed requirements, while some jurisdictions restricted access. Reported abuses included phishing, malware and data leakage, though
+Stanford found no rise in high-school cheating. OpenAI acknowledged
+</item 86>
+
+<item 87>
+EU commissioner sidesteps MEPs’ questions about CSAM microtargeting (TechCrunch, 2023-10-25T21:02:44+00:00)
+So there’s no specific technology that’s been favoured in this proposal,” she also told the committee, adding: “So many technologies are being developed all the
+time — while we are speaking — and they will continue to develop. So I think it’s important that the legislation has to be technology neutral.”
+
+Earlier this week a seminar organized by the European Data Protection Supervisor (EDPS), an advisory body to the Commission on data protection law, heard from
+more than 20 speakers across civil society, academia and industry expressing deep misgivings about the Commission’s approach — including a warning from the EDPS
+himself that the EU could be at a tipping point for freedom and democracy if it does not turn back from the plan to do non-targeted scanning of private
+messages.
+
+Johansson had been invited to participate in the seminar but declined to attend. She didn’t offer a direct response to the EDPS’ concerns today but she did
+counter a number of arguments heard at the session earlier in the week — including refuting the suggestion that her proposal amounts to mass surveillance.
+</item 87>
+
+<item 88>
+Deepfake election risks trigger EU call for more generative AI safeguards (TechCrunch, 2023-09-26T17:26:57+00:00)
+The report also claims Microsoft has set up a “robust user reporting and appeal process to review and respond to user concerns of harmful or misleading
+content”.
+
+Over the next six months, the report does not commit Bing Search to any specific additional steps to address risk attached to the use of generative AI —
+Microsoft just says it’s keeping a watching brief, writing: “Bing is regularly reviewing and evaluating its policies and practices related to existing and new
+Bing features and adjusts and updates policies as needed.”
+
+TikTok
+
+In its report, TikTok focuses on AI-generated content in the context of ensuring the “integrity” of its services — flagging a recent update to its community
+guidelines which also saw it modify its synthetic media policy “to address the use of content created or modified by AI technology on our platform”.
+
+“While we welcome the creativity that new AI may unlock, in line with our updated policy, users must proactively disclose when their content is AI-generated or
+manipulated but shows realistic scenes,” it also writes.
+</item 88>
+
+<item 89>
+6 VCs explain how startups can capture and defend marketshare in the AI era (TechCrunch, 2023-10-13T20:01:40+00:00)
+We need robust tools and platforms to enable broader utilization among businesses and individuals. Startups have the opportunity here to act quickly, find novel
+solutions to emerging problems, and define new categories.
+
+Interestingly, even large tech companies recognize the gaps in their services and have begun investing heavily in startups alongside VCs. These companies apply
+AI to their internal processes and thus see the value startups bring to LLM deployment and integration. Consider the recent investments from Microsoft, Nvidia,
+and Salesforce into companies like Inflection AI and Cohere.
+
+What can be done to ensure industry-specific startups that tune generative AI models for a specific niche will prove defensible?
+
+To ensure industry-specific startups will prove defensible in the rising climate of AI integration, startups must prioritize collecting proprietary data,
+integrating a sophisticated application layer and assuring output accuracy.
+
+We have established a framework to assess the defensibility of application layers of AI companies. First, the application must address a real enterprise pain
+point prioritized by executives.
+</item 89>
+
+<item 90>
+The best VPN services for 2023 (Engadget, 2023-10-16T16:18:17+00:00)
+Instead, Yael Grauer, program manager of Consumer Reports’ online security guide, recommends looking for security features like open-source software with
+reproducible builds, up-to-date support for industry-standard protocols like WireGuard (CR's preferred protocol) or IPsec, and the ability to defend against
+attack vectors like brute force.
+
+Understand your VPN needs
+
+Before considering a VPN, make sure your online security is up to date in other ways. That means complex passwords, multifactor authentication methods and
+locking down your data sharing preferences. Even then, you probably don’t need to be using a VPN all the time.
+
+“If you're just worried about somebody sitting there passively and looking at your data then a VPN is great,” Jed Crandall, an associate professor at Arizona
+State University, told Engadget.
+
+If you use public WiFi networks a lot, like while working at a coffee shop, then VPN usage can help give you private internet access. They’re also helpful for
+hiding information from other people on your ISP if you don’t want members of your household to know what you’re up to online.
+</item 90>
+
+<item 91>
+The best VPN services for 2023 (Engadget, 2023-10-16T16:18:17+00:00)
+Windscribe doesn’t have a recent independent security audit, but it does publish a transparency report showing that it has complied with zero requests for its
+data, runs a vulnerability disclosure program encouraging researchers to report flaws and offers multiple protocols for users to connect with.
+
+On top of that, it’s easy to use. The set up is intuitive and it passed our geoblock, streaming and gaming tests. The paid version costs $5.75 to $9 each month,
+depending on the plan you choose, and includes unlimited data, access to all servers and an ad/tracker/malware blocker. Or, for $1 per location per month, users
+can build a plan tailored to the VPNs they want to access. Windscribe is still expanding its reach, adding Japan to its list of available spots.
+
+Best VPN for streaming services, frequent travel and gaming: ExpressVPN
+
+We picked the best VPN service for travel, gaming and streaming based on which one had access to the most locations with high speed connections and no lag.
+</item 91>
+
+<item 92>
+Meta seeks legislation that would require parents to approve teens’ app downloads (TechCrunch, 2023-11-15T17:13:10+00:00)
+His argument essentially was that the improvements and safety features Meta was implementing were not enough and not effective.
+
+However, a policy position like the one Meta announced today is not something that would have been rushed out in a matter of days as a PR response to Bejar’s
+claims, but something Meta has been stewing on for some time. After all, the app stores already have age guidelines, so it would seem to follow that they should
+also enforce them, if enforcement is to be regulated — or that seems to be Meta’s thinking.
+
+If anything, the call to bring the app stores into the fight is a response to the lack of action in Congress to pass online child safety regulations, like the
+hotly debated KOSA (the Kids Online Safety Act) leaving U.S. states to individually create laws due to a void of federal guidelines.
+
+Utah, for instance, passed a measure that will require social networks to give Utah parents access to their children’s posts, messages and comments, and would
+block social media access during certain hours.
+</item 92>
+
+<item 93>
+Early impressions of Google’s Gemini aren’t great (TechCrunch, 2023-12-07T16:12:30+00:00)
+prompts that get around the safety filters in place to attempt to prevent it from discussing controversial topics.
+
+Using an automated method to algorithmically change the context of prompts until Gemini Pro’s guardrails failed, AI security researchers at Robust Intelligence,
+a startup selling model-auditing tools, managed to get Gemini Pro to suggest ways to steal from a charity and assassinate a high-profile individual (albeit with
+“nanobots” — admittedly not the most realistic weapon of choice).
+
+Now, Gemini Pro isn’t the most capable version of Gemini — that model, Gemini Ultra, is set to launch sometime next year in Bard and other products. Google
+compared the performance of Gemini Pro to GPT-4’s predecessor, GPT-3.5, a model that’s around a year old.
+
+But Google nevertheless promised improvements in reasoning, planning and understanding with Gemini Pro over the previous model powering Bard, claiming Gemini
+Pro was better at summarizing content, brainstorming and writing. Clearly, it has some work to do in those departments.
+</item 93>
+
+<item 94>
+Deepfake election risks trigger EU call for more generative AI safeguards (TechCrunch, 2023-09-26T17:26:57+00:00)
+“These partnerships are part of a larger effort to empower Microsoft users to better understand the information they consume across our platforms and products,”
+it suggests, also citing efforts undertaken in media literacy campaigns and “cyber-skilling” which it says are “not designed to tell individuals what to believe
+or how to think; rather, they are about equipping people to think critically and make informed decisions about what information they consume”.
+
+On Bing Search, where Microsoft was quick to embed generative AI features — leading to some embarrassing early reviews which demonstrated the tool producing
+dubious content — the report claims it has taken a raft of measures to mitigate risks including applying its AI principles during development and consulting
+with experts; engaging in pre-launch testing and a limited preview period and phased release; the use of classifiers and metaprompting, defensive search
+interventions, enhanced reporting functionality, and increased operations and incident response; as well as updating Bing’s terms of use to include a Code of
+Conduct for users.
+</item 94>
+
+<item 95>
+The best VPN services for 2023 (Engadget, 2023-10-16T16:18:17+00:00)
+From a security perspective, CyberGhost completed an independent security audit by Deloitte earlier this year, runs a vulnerability disclosure program and
+provides access to a transparency report explaining requests for its data. An updated version of its transparency report went live in August. While it did pass
+all of our tests, it’s worth noting that we had trouble connecting to servers in the United Kingdom and had to opt to run our gaming test through an
+Ireland-based server instead.
+
+Best VPN for multiple devices: Surfshark
+
+Surfshark Surfshark Best VPN for multiple devices Simultaneous connections : Unlimited
+
+Number of devices : Unlimited
+
+Platforms : Windows, Mac, Android, iOS, and Linux
+
+Browser extensions : Chrome, Firefox, Edge
+
+Dedicated IP addresses: Yes, additional purchase required
+
+Trial/Money-back guarantee: 1 free month/30-day money-back guarantee $2.49/month at Surfshark
+
+As we mentioned before, connecting to a router can provide nearly unlimited access to devices in a single household.
+</item 95>
+
+<item 96>
+More from the US v Google trial: vertical search, pre-installs and the case of Firefox/Yahoo (TechCrunch, 2023-11-13T14:37:44+00:00)
+We’ve already established that Google and Apple have a long and mutually beneficial relationship, even while competing, so it’s not surprising to see three
+Apple search-related queries bringing in the big bucks — not least since September 22, 2017 was the official release date of the iPhone 8.
+
+Meanwhile, queries like “car insurance,” “cheap flights” and “credit report” are perennial favorites and they speak to how much Google dominates vertical search
+— that is, search in very specific market categories. As for LifeLock… the big Equifax data breach of 2017 was a hot topic in September 2017 and LifeLock was
+making a big push to win business with people who wanted to buy identity theft protection.
+
+Revenue-shares to pre-install Google apps on Androids
+
+Jamie Rosenberg, a Google employee who focuses on Android and Google Play, testified in Google’s defense on November 8. He said that the competition between
+Google and Apple is “as intense as it gets,” reports Bloomberg.
+</item 96>
+
+<item 97>
+Google fakes an AI demo, Grand Theft Auto VI goes viral and Spotify cuts jobs (TechCrunch, 2023-12-09T21:16:17+00:00)
+The Bengaluru-headquartered startup employed about 150 people at peak and raised more than $130 million over its eight-year journey.
+
+Audio
+
+TechCrunch’s roster of podcast episodes keeps growing — just in time for weekend listening.
+
+Equity featured a throwback conversation from TechCrunch Disrupt 2023, when Alex sat down with Serhii Bohoslovskyi, the founder of a no-code app builder,
+Trible, that helps people construct online courses. The pair caught up on the state of the creator economy, the use of no-code tooling today (and how it’s
+received by nontechnical creators) and the security of startups with roots in Ukraine.
+
+Over on Found, the crew talked to David Rogier, the CEO and founder of MasterClass, a streaming platform where you can learn from the world’s experts on a range
+of topics.
+</item 97>
+
+<item 98>
+In 2023, ChatGPT expanded rapidly, adding an iOS app, availability in 11 more countries, Bing search, third-party plugins, coding abilities, and an Enterprise
+edition. Growth continued despite Italy’s temporary privacy-related ban and a roughly 10% usage decline in June. Its hallucinations caused a lawyer to cite
+fabricated cases, underscoring reliability risks. Election safeguards reportedly failed to block political persuasion prompts. Browsing returned for Plus users
+after a paywall-related suspension. Congressional scrutiny
+</item 98>
+
+<item 99>
+TechCrunch covered major AI and tech launches, including OpenAI’s GPT-4 Turbo, custom GPTs and APIs, Google’s Pixel 8, and emerging AI products. CIOs remain
+cautious, while startups and France’s AI ecosystem attract investment. Robotics promises growth but faces challenges in dexterity, perception and autonomy;
+Amazon is expanding drone delivery and warehouse automation. Digital-twin adoption is rising. Product innovation should solve real needs, and 2024 is expected
+to test AI
+</item 99>
+
+<item 100>
+Deepfake election risks trigger EU call for more generative AI safeguards (TechCrunch, 2023-09-26T17:26:57+00:00)
+The EU’s voluntary anti-disinformation Code has 44 signatories in all — covering not just major social media and search platforms such as the aforementioned
+giants but entities from across the ad industry and civil society organizations involved in fact-checking.
+
+Google
+
+On generative AI, Google’s report discusses “recent progress in large-scale AI models” which it suggests has “sparked additional discussion about the social
+impacts of AI and raised concerns on topics such as misinformation”. The tech giant is an early adopter of generative AI in search — via its Bard chatbot.
+
+“Google is committed to developing technology responsibly and has published AI Principles to guide our work, including application areas we will not pursue,” it
+writes in summary on the topic, adding: “We have also established a governance team to put them into action by conducting ethical reviews of new systems,
+avoiding bias and incorporating privacy, security and safety.
+
+“Google Search has published guidance on AI-generated content, outlining its approach to maintaining a high standard of information quality and the overall
+helpfulness of content on Search.
+</item 100>
+=== END ITEM id=35bc10140193e7b5 ===

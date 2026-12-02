@@ -1,0 +1,649 @@
+Prompt version 2026-11-10.haiku.2
+
+You check whether retrieved text states the facts of gold evidence sentences.
+
+Use only the retrieved items. Do not use outside knowledge and do not reason
+your way to a fact the text does not state; plain rewording, synonyms,
+abbreviations and different formatting are fine.
+
+For every fact give one status:
+- stated: some item says it, with every specific matching (names, numbers,
+  dates, places, who did what, qualifiers).
+- contradicted: some item gives a different value for the same specific, such
+  as another year or another person.
+- missing: neither of the above.
+If one item states the fact and another contradicts it, the status is contradicted.
+
+Evidence for stated or contradicted facts: copy one continuous passage from
+one item, character for character, with no ellipses or edits, and give that
+item's number. Never join separate words into a quote that does not appear as
+written; if the words are apart, quote the longer continuous passage that
+contains them. A fact spread across items may take several quotes. The quotes
+together must contain the words that state every specific of the fact (who,
+what, numbers, dates, reasons); a quote that only sets the topic, or stops
+before the specific, is not evidence. Missing facts take no evidence. Every quote is checked against the item text by a
+program, and a quote that does not appear there counts as missing.
+
+Write the verdict file named in your task as a JSON array with one object per
+item, in any order:
+{"id": "<item id>", "facts": [{"fact": "S.F", "status": "stated", "evidence": [{"item": 3, "quote": "..."}]}, ...]}
+where "S.F" is the fact's label as given (sentence number, fact number).
+Give exactly one entry for every fact label of the item. Use only ids from
+this file and do not skip any item.
+
+This file has 1 items.
+
+=== ITEM id=2fa8f53b86b24f6d ===
+Gold sentences and facts:
+Sentence 0: "And if the Braves let this be the story of their series, that's on them.
+  Fact 0.0: A quoted speaker says that if the Braves let this be the story of their series, that is on the Braves.
+Sentence 1: But while Nocturne could have easily settled and coasted on classic Castlevania vibes, the new show steps its game up considerably by using the franchise’s iconic lore to challenge your understanding of what it truly means to fight for freedom, equality, and fraternity.
+  Fact 1.0: Nocturne could have easily settled and coasted on classic Castlevania vibes.
+  Fact 1.1: The new Nocturne show steps its game up considerably.
+  Fact 1.2: The new Nocturne show uses the Castlevania franchise's iconic lore.
+  Fact 1.3: The new Nocturne show uses the franchise's iconic lore to challenge the viewer's understanding of what it truly means to fight for freedom, equality, and fraternity.
+
+Retrieved items:
+<item 1>
+Bryce Harper 'Atta Boy' controversy, explained: Why Orlando Arcia's comments led to backlash, Alanna Rizzo rant (Sporting News, 2023-10-13T21:58:11+00:00)
+She said that reporters abstaining from writing on his comments would be akin to "protecting players from themselves."
+
+She also went on to say that what Arcia said wasn't a slur or hateful, and added the only reason anyone was concerned about it was because "they know it would
+motivate Harper to beat [the Braves]. Which implies the Braves do not feel they can handle a motivated Bryce Harper and are willing to suggest that is why they
+lost the other day."
+
+"I didn't say something sooner because I thought this was overblown," Janes continued. "And frankly, I thought it wouldn't help. But I am genuinely disgusted by
+the way some media members are acting like a reporter was in the wrong for this. He wasn't.
+
+"And if the Braves let this be the story of their series, that's on them. Win and it goes away. Period."
+</item 1>
+
+<item 2>
+Across entertainment, nostalgia drives Disney’s centennial, Fortnite’s Chapter 1 return, and remakes, but overreliance risks fatigue; Disney’s legacy rests on
+innovation. Pokémon has grown into a multigenerational lifestyle franchise. 2023 game standouts include *Tears of the Kingdom*, *Baldur’s Gate 3*, *Alan Wake
+2*, *Wonder*, and *Pikmin 4*; Switch recommendations include *Breath of the Wild*, *
+</item 2>
+
+<item 3>
+Castlevania: Nocturne is a revolutionary epic that does the franchise’s best games justice (The Verge, 2023-09-28T20:06:12+00:00)
+As strong and different as the season starts, by its last two episodes, Nocturne does start to feel a bit like it’s rehashing moments from the first show — if
+not in exact form, then in terms of how neatly it brings its plotlines to a close. None of that’s enough to keep the show from hitting all the right notes,
+however, and by the time you hit the finale, there’s a solid chance you’ll already be hoping for more.
+</item 3>
+
+<item 4>
+Polygon’s 2023 roundup praised *Amnesia: The Bunker* for its sound-sensitive monster and tense survival mechanics, highlighted *Lil Gator Game* as a personal
+favorite, and called *Shadow Gambit: The Cursed Crew* Mimimi Games’ magnum opus and final release before its closure. A later shopping guide spotlighted Game
+Awards winners: *Cocoon* (Best Indie Game) and *Hi-Fi Rush* (Best Audio Design), alongside discounts on other
+</item 4>
+
+<item 5>
+The best video games of the year so far (Polygon, 2023-10-31T16:30:45+00:00)
+—Ana Diaz
+
+49. Lies of P
+
+Developer: Neowiz Games
+
+Where to play: Mac, PlayStation 4, PlayStation 5, Windows PC, Xbox One, and Xbox Series X
+
+Yes, Lies of P is a Dark Souls mixed with Pinocchio, and that’s a questionable elevator pitch from the outset.
+
+In the years leading up to Lies of P, “Pinocchiosouls” was more of a running joke than anything — this profane idea that you can take any world and slap some
+Dark Souls into it to get people mildly interested. But once you’re in the game, eliminating bosses left and right with your sweet parry moves, you’ll quickly
+find yourself entirely unbothered by how strange Lies of P initially seemed. And you’ll start telling your partner things like “I have to go back to Geppetto to
+upgrade my puppet body” like it’s a perfectly normal task to assign yourself on a Tuesday afternoon.
+</item 5>
+
+<item 6>
+Polygon’s coverage highlights Spider-Man’s relatable hardships and Thanksgiving’s symbolism of care and belonging, alongside praise for *Marvel’s Spider-Man
+2*’s traversal, combat, visuals, Peter–Miles teamwork, and improved, more capable Mary Jane missions. Its 2023 recommendations span diverse tabletop games and
+settings. *Rogue Trader* earns praise for rich writing, choices, companions, and grimdark atmosphere, despite frustrating combat and progression. *Midnight
+Suns* rewards patience with tactical
+</item 6>
+
+<item 7>
+The best video games of the year so far (Polygon, 2023-10-31T16:30:45+00:00)
+This is a story, broken into pieces, we learn. One that ended badly before. One that will likely end badly again. Will you still put it together?
+
+Alan Wake 2 is full of words but few are in order. It is set in places of confused geography, full of people who don’t quite belong, in rooms that might be
+different each time you enter them. Alan Wake 2 is wrong, and you must make it right, if you can.
+
+Remedy Entertainment’s assured masterpiece is less about stories and more about dreams — the way they can slip from frightening to absurd at a moment’s notice,
+about how we can get lost in them, learning from our experiences or succumbing to insecurities. How video games can mimic their shape, or lack thereof.
+
+It is about repetition, and the way we find meaning in stories and people and places by returning to them over and over, wondering if we changed or they did.
+</item 7>
+
+<item 8>
+Polygon’s coverage spans celebrity culture, nostalgia, and standout 2023 games. It examines *The Crown*’s mix of fact and fiction, Britney Spears’s
+conservatorship and struggles, Taylor Swift’s record-breaking year and reclaiming her music, and the Sphere. Game highlights include inventive, genre-defying
+titles such as *Hi-Fi Rush*, *Dredge*, *Venba*, *Chants of Sennaar*, *Tears of the Kingdom*, and *Bald
+</item 8>
+
+<item 9>
+Bryce Harper 'Atta Boy' controversy, explained: Why Orlando Arcia's comments led to backlash, Alanna Rizzo rant (Sporting News, 2023-10-13T21:58:11+00:00)
+Win and it goes away. Period."
+
+The incident elicited a response from the Baseball Writers Association of American (BBWAA), which defended Mintz, a BBWAA member.
+
+"For the record, Jake is a BBWAA member in good standing and has earned the right to be credentialed through his hard work and quality baseball coverage," the
+BBWAA wrote in the statement. "To assert otherwise, in vulgar terms, is both unprofessional and unacceptable. The BBWAA is deeply troubled that the league's own
+network would permit the disparaging of one of our members in this fashion. Scrutinizing our work is part of the territory but comments such as these should
+have no place on MLBN."
+
+Following the backlash to her comments, Rizzo apologized on "High Heat" to Mintz and the BBWAA. She said her comments were "completely inappropriate, it was
+inaccurate and it was beyond unprofessional.
+</item 9>
+
+<item 10>
+Polygon’s 2023 roundup celebrates a creatively adventurous year across budgets and genres, highlighting Larian’s character-killable RPG, Remedy’s strange and
+genre-blending sequel, and Nintendo’s willingness to let players experiment with its iconic series. It praises Lies of P as a standout Soulslike crafted by
+Neowiz and Round8, and Tchia for its New Caledonia-inspired setting and inventive ability to transform into animals or objects. Blasphemous 2 also appears on
+the list
+</item 10>
+
+<item 11>
+Polygon’s 2023 roundup praises Square Enix’s experimental releases, especially *Paranormasight: The Seven Mysteries of Honjo* (#23), a horror mystery set amid
+1980s Tokyo urban legends, curses, cults, and deadly rituals. Available on mobile, Switch, and PC, it’s recommended to fans of *Zero Escape* and *Danganronpa*.
+The excerpt also highlights *Final Fantasy XVI*: its linear, character-driven story varies in quality,
+</item 11>
+
+<item 12>
+Castlevania: Nocturne is a revolutionary epic that does the franchise’s best games justice (The Verge, 2023-09-28T20:06:12+00:00)
+Part of / The best entertainment of 2023
+
+Netflix’s first Castlevania animated series excelled by balancing its quiet, beautifully performed moments of human drama with explosive and artful action set
+pieces dazzling enough to evoke the feeling of playing Konami’s classic side-scroller for the first time. Despite the first show’s strengths, its regular issues
+with pacing and effectively cultivating characters from season to season made the idea of Netflix keeping the vampiric daddy issues ball rolling with
+Castlevania: Nocturne — a new spinoff series from executive producer Clive Bradley and co-directors Sam Deats and Adam Deats — a dubious one.
+
+Nocturne both looks and feels a lot like its predecessor in terms of its focus on a tortured scion waging war against machiavellian, bloodsucking ghouls who
+fancy themselves undead gods who walk among mortal livestock.
+</item 12>
+
+<item 13>
+Castlevania: Nocturne is a revolutionary epic that does the franchise’s best games justice (The Verge, 2023-09-28T20:06:12+00:00)
+Nocturne reworks a number of Castlevania’s classic supporting characters like Maria — who fights using reimagined versions of the Four Sacred Beasts — and
+empathic singer Edouard (Sydney James Harcourt) to brilliant effect. But out of all the show’s old but new faces, ferrokinetic Vodoun practitioner Annette
+(Thuso Mbedu) stands out because of how strongly the show introduces her as a woman whose Haitian identity is what makes her able to understand the situation
+over in France with an exacting kind of clarity.
+
+It’s through Annette and the show’s exploration of Afro Caribbean syncretism that Nocturne expands the boundaries of Castlevania’s magical mythology, which is
+touched on heavily throughout the season’s eight episodes. Small nods to the video games and gnarly beheadings abound, particularly in the Powerhouse
+Animation-produced show’s bigger hyperkinetic brawls between its heroes and hordes of horrific creatures.
+</item 13>
+
+<item 14>
+Polygon’s 2023 roundup praises *Marvel’s Midnight Suns* for endlessly engaging combat and its growing, quirky cast, citing over 100 hours spent on its story and
+optional missions—including Wolverine joining Blade’s book club and Deadpool DLC. *Honkai: Star Rail* is presented as a gentler alternative for a burned-out
+*Genshin Impact* player, with turn-based combat, auto-battles, compact maps, appealing characters, and gacha spending.
+</item 14>
+
+<item 15>
+The best video games of the year so far (Polygon, 2023-10-31T16:30:45+00:00)
+But that would also be underselling the game, and understating things quite a lot.
+
+Diving into the mysterious Blue Hole, Dave spends the first two quarters of his day swimming deeper into the colorful abyss, discovering both sea life and a
+story that’s equally absurd and earnest. When you’re not picking up sea urchins or spearfishing sharks, Dave is assisting the rest of Dave the Diver’s cast of
+characters — his sushi business partners, a community of seafolk, an anime-obsessed weapons expert, and a pair of dolphins. At night, Dave slings sushi and
+pours drinks at the restaurant, frantically running back and forth between clearing dishes, delivering sushi, and refilling the freshly ground wasabi. Between
+all that, Dave’s harvesting rice and vegetables on a farm, curating a hatchery, racing seahorses with mermaids, and taking down a suspicious group masquerading
+as environmental activists. Somehow, there’s even a well-done rhythm video game — starring one of those anime idols that the arms dealer loves — that makes
+perfect sense.
+</item 15>
+
+<item 16>
+Castlevania: Nocturne is a revolutionary epic that does the franchise’s best games justice (The Verge, 2023-09-28T20:06:12+00:00)
+It’s a war between undead ghouls like Drolta Tzuentes (Elarica Johnson) manipulating mortals from the shadows, selfish humans like a power-hungry Abbot
+(​​Richard Dormer), and agitators like summoner Maria (Pixie) who want to dismantle the entire oppressive system of power that makes France a formidable global
+presence.
+
+Image: Netflix
+
+Narratively, Nocturne’s focus on another brooding Belmont and its depiction of late-18th-century France as a country overrun by literally vampiric aristocrats
+drunk on the promise of a new messiah make the new series feel true to the essence of Castlevania. What makes Nocturne’s deep dive into this alternate history a
+worthwhile watch, though, is the way it presents France not just as a crumbling monarchy in the throes of a heroic social uprising but also as a colonial nation
+whose pivot to democracy at home can’t be divorced from its history of committing unfathomable atrocities abroad.
+</item 16>
+
+<item 17>
+Bryce Harper 'Atta Boy' controversy, explained: Why Orlando Arcia's comments led to backlash, Alanna Rizzo rant (Sporting News, 2023-10-13T21:58:11+00:00)
+"That's taking away from true reporters and true journalists. Where were you on the random Tuesday in April in Cincinnati when this team was playing in
+Cincinnati? Where were you on a rain delay, and you have to sit in the press box for all of this time? It's ridiculous."
+
+"And then some jackoff comes in at the end of the season that gets a credential, God only knows why. And the clubhouse is a sacred space." Alanna Rizzo went off
+on Jake Mintz's clubhouse reporting on MLBN's "High Heat" Thursday. pic.twitter.com/6dooqeLPnh — Awful Announcing (@awfulannouncing) October 12, 2023
+
+Rizzo's comments immediately drew heat from the baseball journalism world, including from Janes, who posted a thread defending Mintz. Janes reported that
+cameras and recorders were recording, and that Arcia yelled the comments while they were recording and with more than a dozen reporters around.
+</item 17>
+
+<item 18>
+Castlevania: Nocturne is a revolutionary epic that does the franchise’s best games justice (The Verge, 2023-09-28T20:06:12+00:00)
+But while Nocturne could have easily settled and coasted on classic Castlevania vibes, the new show steps its game up considerably by using the franchise’s
+iconic lore to challenge your understanding of what it truly means to fight for freedom, equality, and fraternity.
+
+Set in the late 18th century during the thick of the French Revolution, Castlevania: Nocturne picks up hundreds of years after the events of Netflix’s first
+Castlevania series as demon slayer Richter Belmont (Edward Bluemel) makes his way to France in search of vengeance and vampires. Like his distant holy
+whip-wielding ancestor Trevor, Richter’s innate talents for magic make him perfectly suited for getting into the family business, and being raised by his
+formidable warrior mother Julia (Sophie Skelton) instills in him a profound sense of pride in the work they do.
+
+Image: Netflix
+
+Together, Richter’s raw potential and Julia’s tutelage make him uniquely powerful even from a young age.
+</item 18>
+
+<item 19>
+The best video games of the year so far (Polygon, 2023-10-31T16:30:45+00:00)
+Everything is filtered through the titular main character Tchia’s eyes, eyes with a special power that allows her to transform into any animals or objects in
+her environment. Birds, dolphins, a camera, or rocks… It’s all an option for Tchia.
+
+The game, while clearly inspired by The Legend of Zelda: Breath of the Wild, ends up standing on its own because of the innovative shapeshifting mechanics.
+Tchia isn’t as technically polished as a Nintendo title with hundreds of developers; Awaceb has a team of roughly a dozen. Still, it’s hard to innovate in such
+a ubiquitous genre, yet Awaceb has managed to do just that with Tchia, making it one of the best games so far this year. —Nicole Carpenter
+
+47. Blasphemous 2
+
+Developer: The Game Kitchen
+
+Where to play: Nintendo Switch, PlayStation 4, PlayStation 5, Windows PC, Xbox One, and Xbox Series X
+
+Long gone are the days when the Metroidvania genre languished untouched for years on end.
+</item 19>
+
+<item 20>
+The best video games of the year so far (Polygon, 2023-10-31T16:30:45+00:00)
+Viewfinder
+
+Developer: Sad Owl Studios
+
+Where to play: PlayStation 5 and Windows PC
+
+At the heart of Viewfinder is a magic trick that never gets old: You take a photo of the environment and paste that perspective into the game world to create a
+bridge or reveal a needed trinket. The experience of seeing reality distorted by your hands so easily is nearly on the level of thinking with Portals for the
+first time. You’ll ponder a solution for minutes, sure it’s impossible and that the developers must have made a mistake, before you’re struck by a eureka moment
+like a lightning bolt.
+
+The game’s lesson on perspective extends to its narrative, which, much like the photos you use to manipulate the world, contains multitudes. Though it’s told in
+fairly typical video game-y audio monologues that you uncover from the game’s trippy environments, the journey is powerful and topical. Just as differing
+perspectives can allow for unique solutions, they can also obscure truths that lead us to deny the reality that’s right in front of us.
+</item 20>
+
+<item 21>
+The best video games of the year so far (Polygon, 2023-10-31T16:30:45+00:00)
+Octopath Traveler 2 leaps across that boundary. In place of the original game’s repetitive level design, monotonous narrative structure, and sometimes awkward
+characterization, the sequel demonstrates an expert ability to challenge your expectations at every turn. Yes, your general goal is still to recruit eight
+playable characters (hence the name) and follow each of their separate plot threads to their respective conclusions, participating in turn-based battles and
+side quests along the way. But said plots vary greatly from character to character, and if you so choose, you can see a handful of characters through several
+major plot points before recruiting the whole gang. Octopath Traveler 2 finely toes the line between that comfort food-esque repetition of the best JRPGs, and
+the subversive nature of great genre storytelling. —M. Mahardy
+
+12. Dave the Diver
+
+Developer: Mintrocket
+
+Where to play: Nintendo Switch and Windows PC
+
+You could describe Dave the Diver as a fishing game and a restaurant management simulator, and that’d be correct.
+</item 21>
+
+<item 22>
+The best video games of the year so far (Polygon, 2023-10-31T16:30:45+00:00)
+This year, we have the Avengers of rhythm games, Theatrhythm Final Bar Line, and Paranormasight: The Seven Mysteries of Honjo, an excellent riff on the visual
+novel penned by a beloved storyteller — whose best series has never appeared in the U.S.
+
+What should you know about Paranormasight before you play? Well, ideally nothing. Why else would I be eating up my word count?
+
+But if you insist: It’s a mystery — and a horror mystery at that. You travel to 1980s Japan, specifically the Tokyo neighborhood of Honjo, located not so far
+from the modern Tokyo Skytree. It’s hard to imagine that modern landmark ever towering alongside these streets, which are filled with shadows and lethal curses.
+
+If you have even a passing interest in urban legends, spooky folklore, cults, and deadly rituals, or you’ve enjoyed series like Zero Escape and Danganronpa,
+Paranormasight is an easy recommendation.
+</item 22>
+
+<item 23>
+The best video games of the year so far (Polygon, 2023-10-31T16:30:45+00:00)
+—JL
+
+20. Chants of Sennaar
+
+Developer: Rundisc
+
+Where to play: Nintendo Switch, PlayStation 4, Windows PC, and Xbox One
+
+In Chants of Sennaar you climb up a kind of Tower of Babel, and your job is to decipher the distinct language each group of people speaks, eventually aiming to
+translate fluidly from one language to another. You do so by matching pictographic symbols — the characters for each language — to images of the nouns, actions,
+and concepts in a large dictionary-style book.
+
+It sounds complicated, but it’s wonderfully fun because the mechanics are so simple. You explore the isometric world — which is rendered in a gorgeous
+cel-shaded style — witnessing interactions between cultures and attempting to puzzle out the meaning of their written words. The game parcels out words for you
+to assign meaning to in little packets, to avoid overwhelming you. By the end, you’ll have translated numerous languages, and scaled your way to the top of the
+tower. Perhaps you’ll even change the tower itself.
+</item 23>
+
+<item 24>
+Polygon’s 2023 roundup spans inventive puzzles, action, strategy, horror, and heartfelt stories. Highlights include *Hitman Freelancer*’s tense roguelike
+missions, *Venba*’s emotionally rich immigrant-family cooking story, *Paranormasight*’s urban-legend mystery, and *Fading Afternoon*’s aging yakuza drama. It
+also praises language-deciphering *Chants of Sennaar*, climbing game *Jusant*,
+</item 24>
+
+<item 25>
+The best video games of the year so far (Polygon, 2023-10-31T16:30:45+00:00)
+More precisely, I love when strategy developers can put their pens down, throw their hands up, and admit that the stories unfolding in the player’s head will
+almost always be more powerful than anything they could write. Fire Emblem Engage is one of the foremost proponents of this idea. It hurls an excess of
+characters, weapons, battle scenarios, and stat-boosting abilities at you, leaving the door open for you to observe character interactions on the battlefield
+and create the resulting fanfiction in your head. Its actual script is a quagmire of nonsensical JRPG tropes, and each cutscene is more skippable than the next.
+But if you’re looking for an excellent turn-based tactics game that gets out of the player’s way, you can do a whole lot worse than Fire Emblem Engage. —M.
+Mahardy
+
+38. Pizza Tower
+
+Developer: Tour De Pizza
+
+Where to play: Windows PC
+
+Pizza Tower is a perfect object, and fully committed to its vision.
+</item 25>
+
+<item 26>
+Polygon’s humorous field guide playfully labels vampire writers: Byron is the real undead influence behind Polidori’s *The Vampyre*; Stoker and Stephen King are
+“vampires,” Anne Rice and Laurell K. Hamilton are not, and Taika Waititi is Dracula himself. A companion roundup celebrates unexpected vampires across *Baldur’s
+Gate 3*, *The Matrix*, *Elder Scrolls*, *Preacher*, Spider-Man, *Adventure Time*, *Ses
+</item 26>
+
+<item 27>
+Mary Jane in Marvel’s Spider-Man 2 Is a Disguised Superhero, in a Good Way (Essentially Sports, 2023-11-01T21:00:28+00:00)
+The game’s narrative remains intact, no matter what. There never occurs a feeling of the devs trying too hard to make it seem like her missions are stretching
+out of their boundaries.
+
+Although they are designed well this time but one has to commend Insomniac’s team to keep a limit on not making MJ’s gameplay moments seem forced or going
+beyond a certain point. They serve their purpose without affecting the main plot of Marvel’s Spider-Man 2 or overlapping with Peter or Miles’ stories. In a way,
+each character has been given a good amount of time to shine. At times, it may feel like MJ’s playable sequences should have been extended. But it’s nice to see
+that the devs decided to not do that; sometimes less is more and fine.
+
+Despite Spider-Man 2 being more of a Peter’s story (in its entirety), MJ’s role has been given equal significance too. There’s a visible growth in her arc
+especially considering her profession as a journalist.
+</item 27>
+
+<item 28>
+The best video games of the year so far (Polygon, 2023-10-31T16:30:45+00:00)
+For the first year in recent memory, scale did not necessitate tradition, and scope did not preclude getting weird. In 2023, nothing was sacred in video games,
+and so they felt more vibrant than ever.
+
+Sure, some of the more “focused” games threw us for a pleasant loop: Dredge begins as a lonely fishing sim before transforming into something otherworldly, and
+Humanity morphed from a pensive art project into an all-out war. Dave the Diver, similarly, is not so much about being a diver as it is about running a sushi
+restaurant, or hunting for alien artifacts, or conversing with said aliens, or — you get the point. Whether you booted up your Steam Deck for a cross-country
+flight or hid your Switch off screen during that boring Zoom meeting, the game you returned to was rarely the one you left behind.
+
+This amorphousness (I’m begging our copy editor to let this one slide, because what other “word” could adequately summarize the video games of 2023?)
+</item 28>
+
+<item 29>
+Polygon’s 2023 games roundup praises Fire Emblem Engage as an excellent, player-driven tactics game whose weak, trope-heavy story is easy to skip. Pizza Tower
+(#38) is called a perfectly realized game. Octopath Traveler 2 improves on its predecessor with varied character stories and inventive structure. Dave the Diver
+(#12) combines fishing with restaurant management.
+</item 29>
+
+<item 30>
+Bryce Harper 'Atta Boy' controversy, explained: Why Orlando Arcia's comments led to backlash, Alanna Rizzo rant (Sporting News, 2023-10-13T21:58:11+00:00)
+After the game, Mintz wrote a well-reported story on how the Braves pulled off the improbable comeback, coming back from down four runs at one point, to win the
+game, and deep in the article, wrote the following:
+
+Kevin Pillar's young son, sporting a custom "Money Mike" headband, waddled over to his favorite center fielder for a fist bump. Third-string catcher Chadwick
+Tromp strutted by Harris' locker offering a congratulatory "Mike is him!" All while Braves shortstop Orlando Arcia cackled emphatically about Harper's
+misfortune, bellowing "ha-ha, atta-boy, Harper!" repeatedly as reporters circled the room.
+
+As Mintz pointed out, he was not the only one to allude to the celebration from Arcia. The Washington Post's Chelsea Janes also wrote about it, saying that one
+of Harris' teammates was yelling, "Atta boy Harper."
+</item 30>
+
+<item 31>
+Bryce Harper 'Atta Boy' controversy, explained: Why Orlando Arcia's comments led to backlash, Alanna Rizzo rant (Sporting News, 2023-10-13T21:58:11+00:00)
+When the Phillies beat the Braves in Game 4 to eliminate Atlanta and advance to the NLCS, players in the Philadelphia clubhouse celebrated by repeating, "Atta
+boy Harper."
+
+While the comments became a spark for the Phillies, it also became a subject of controversy. Players, including the Blue Jays' Kevin Gausman, decried the
+situation as a mistake by Mintz to report the comments, which were said out loud in the locker room rather than said in an interview setting. Others defended
+the situation, saying that anything in the clubhouse is open to be reported on.
+
+MORE: Why Arcia's comments motivated Harper after NLDS Game 2
+
+But perhaps the biggest backlash came from MLB Network's Alanna Rizzo, who blasted Mintz on "High Heat" for reporting on the incident. Following a BBWAA
+statement, Rizzo both publicly and privately apologized to Mintz for her reaction.
+
+Here's what you need to know about the controversy.
+</item 31>
+
+<item 32>
+Bryce Harper 'Atta Boy' controversy, explained: Why Orlando Arcia's comments led to backlash, Alanna Rizzo rant (Sporting News, 2023-10-13T21:58:11+00:00)
+"Thanks to all the reporters, journos, baseball twitter weirdos, acquaintances and friends who had my back over the last 48 hours," Mintz wrote. "And also, of
+course, the BBWAA. Community feels good, humbled to be a part of this one. Now, let's enjoy some ball."
+</item 32>
+
+<item 33>
+Polygon’s 2023 picks celebrate inventive play and storytelling. **Tears of the Kingdom** tops the list, praised for Ultrahand construction, exploration, and a
+richly reimagined Hyrule. **Baldur’s Gate 3** makes player choices and dice-driven stories feel personal; **Alan Wake 2** turns fractured narratives into
+dreamlike mystery. **Super Mario Bros. Wonder** refreshes 2D platforming, while **Pikmin 4** charms with
+</item 33>
+
+<item 34>
+Bryce Harper 'Atta Boy' controversy, explained: Why Orlando Arcia's comments led to backlash, Alanna Rizzo rant (Sporting News, 2023-10-13T21:58:11+00:00)
+The only difference was that Janes did not name the player.
+
+The reporting of Arcia's comments proved to be divisive across the baseball community. Among the most prominent to call out Mintz was Rizzo. The "High Heat"
+co-host said she was irritated by "bloggers or podcasters" going into the clubhouse and "ruining it for the rest of us" when "some jackoff comes in at the end
+of the season that gets a credential, God only knows why." She called the clubhouse "a sacred place" and defended the players who were upset by the reporting of
+Arcia's comments, before she called Mintz out by name.
+
+MORE: Every time Nick Castellanos has interrupted a somber moment with a home run
+
+"First of all, this guy, Jake Mintz, that's not even a reporter," Rizzo said. "That's taking away from true reporters and true journalists.
+</item 34>
+
+<item 35>
+The best new TV series on every streaming service (Polygon, 2023-10-25T16:09:11+00:00)
+Castlevania: Nocturne picks up three centuries after the original, and while Trevor and Sypha may be dead, their legacy lives on in the series’ new protagonist,
+Richter Belmont. Set amid the French Revolution, Nocturne follows Richter as he is enlisted by a young sorceress named Annette to fight against a conspiracy of
+aristocrats who have allied themselves with a powerful enemy known as the Vampire Messiah. Haunted by the death of his mother at the hands of a mysterious
+vampire named Olrox, Richter must call upon every ounce of his courage to face this new darkness and assume his birthright as a Belmont. Castlevania: Nocturne
+is a terrific installment in the franchise that meets and exceeds the original Castlevania at its best. From its brilliantly realized character designs and
+exhilarating action sequences to its beautiful score and nuanced take on real-life revolutions, the series is both an excellent continuation and fantastic entry
+point for new audiences.
+</item 35>
+
+<item 36>
+The best video games of the year so far (Polygon, 2023-10-31T16:30:45+00:00)
+The best games this year told their stories in interesting ways, be it ignoring your superpowers to bike through your old neighborhood in Queens, a musical
+number, or fractured memories hidden in a puddle. But Baldur’s Gate 3 takes experimental storytelling to another level. Every choice and every new direction is
+a simple success, fail, or crit away. One roll of the dice after another can take you all the way from a crashed Nautiloid to the city of Baldur’s Gate itself.
+
+In a year filled with beautiful stories and powerful moments, it’s the spinning whir of Baldur’s Gate 3’s d20 that defined video game storytelling in 2023. —RG
+
+1. The Legend of Zelda: Tears of the Kingdom
+
+Developer: Nintendo EPD
+
+Where to play: Nintendo Switch
+
+Princess Zelda is missing. Ganondorf has returned, somehow, and he’s really hot. So an age-old hero in a green tunic has to step in.
+</item 36>
+
+<item 37>
+The best video games of the year so far (Polygon, 2023-10-31T16:30:45+00:00)
+wasn’t consigned to the newcomers, though. Larian Studios, fresh off two years of early-access development and riding the reputation it had garnered from
+Divinity: Original Sin 2, saw fit to release a role-playing game in which you can kill off nearly every main character the moment you meet them. Remedy
+Entertainment — let’s be honest, this group has always been strange — made a sequel that’s equal parts horrifying, hilarious, fun, and fabulous. And Nintendo?
+Well, Nintendo had another banner year. That’s no surprise. The real surprise? It finally let go, and let players toy with the digital molecules of its most
+revered series. More on this below.
+
+As the year comes to a close, it’s intoxicating to see developers of all sizes, in every genre, with every tier of budget, mining the depths of interactive
+design, branching this way and that as they follow their respective veins of gold. They’re nowhere near the bottom of that particular expanse, of course — and
+that’s a heartening thought.
+</item 37>
+
+<item 38>
+After Atlanta’s Game 2 NLDS win, Orlando Arcia reportedly mocked Bryce Harper with repeated “Atta boy, Harper” comments after Harper was doubled off to end the
+game. Jake Mintz reported the remarks; Harper hit two homers in Game 3, staring toward Arcia, and Philadelphia later repeated the phrase while celebrating its
+series win. Reporting the clubhouse comments sparked debate: Alanna Rizzo criticized Mintz and questioned his credentials, drawing backlash from journalists and
+a defense from the BBW
+</item 38>
+
+<item 39>
+Castlevania: Nocturne is a revolutionary epic that does the franchise’s best games justice (The Verge, 2023-09-28T20:06:12+00:00)
+But despite all of Julia’s skill with her family’s deadly heirloom, Castlevania: Nocturne’s world is one teeming with vampires even centuries after Dracula has
+seemingly been destroyed, and the series opens at a devastating moment in Richter’s past that leaves him orphaned and unable to access his magic.
+
+Though Nocturne takes place in the same continuity as the previous Castlevania show, it also uses major pieces of lore from Konami’s Castlevania: Rondo of Blood
+and Symphony of the Night games to tell a riveting story about the inherent hypocrisies baked into the historic record of colonial nations embracing democratic
+revolution.
+
+Here, the French Revolution isn’t just a transformative period of social unrest between moneyed elites and impoverished peasants fed up with their subjugation.
+</item 39>
+
+<item 40>
+Bryce Harper 'Atta Boy' controversy, explained: Why Orlando Arcia's comments led to backlash, Alanna Rizzo rant (Sporting News, 2023-10-13T21:58:11+00:00)
+It had been reported Monday night when the Braves beat the Phillies in Game 2 of the NLDS, ending on a critical base-running play involving Bryce Harper, that
+Atlanta shortstop Orlando Arcia taunted about the Phillies' star in the clubhouse after the game.
+
+That report wound up generating plenty of controversy.
+
+Fox Sports' Jake Mintz, one of the two brothers that runs the popular Cespedes Family BBQ account, reported that Arcia had been celebrating after Atlanta's 5-4
+win by saying "Atta boy Harper" in the Braves' clubhouse, jeering at the fact that Harper was doubled off on the basepaths after an outstanding catch by Michael
+Harris in center field and an impressive relay to get Harper at first to end the game.
+
+The comments wound up coming back to bite the Braves two days later, with Harper homering twice — staring down Arcia after each — as he powered the Phillies to
+the 10-2 Game 3 win.
+</item 40>
+
+<item 41>
+Castlevania: Nocturne is a revolutionary epic that does the franchise’s best games justice (The Verge, 2023-09-28T20:06:12+00:00)
+But in all the bloodshed, Nocturne still finds the time to make its characters (and by extension, you) think about what it means to slaughter technically
+innocent people for a genuinely noble cause. That beat isn’t entirely original, and Nocturne’s mindful about leaning on it too hard as it begins to weave
+Annette and Edouard’s stories together with Richter and Maria’s in France. Still, it creates a resonance between the show’s action and the concepts it’s
+tackling that makes the season as a whole work beautifully.
+
+Image: Netflix
+
+Occasionally, there are moments where the fluid dreaminess of Nocturne’s overall art direction butts up against the show’s application of 3D animation to make
+certain pivotal moments pop. It can be jarring when traditionally animated characters who were just popping in and out of view using tricks of the eye suddenly
+turn to the camera with deeper faces accented by flat shadows that weren’t there a second before.
+</item 41>
+
+<item 42>
+The best new TV series on every streaming service (Polygon, 2023-10-25T16:09:11+00:00)
+Our latest update added Castlevania: Nocturne, Gen V, Hijack, and The Continental.
+
+The best new shows on Netflix
+
+Castlevania: Nocturne
+
+Creator: Clive Bradley
+
+Cast: Edward Bluemel, Thuso Mbedu, Pixie Davies
+
+To say that the follow-up to Netflix’s Castlevania had a lot to live up to would be an understatement. Based on Konami’s acclaimed action-adventure game series
+and produced by Texas-based Powerhouse Animation Studios, the original 32-episode adult animated series was an unmistakable success for the streamer when it
+premiered in 2017. Chronicling the adventures of Trevor Belmont, the last surviving descendant of a long line of monster hunters, and Sypha, a powerful magic
+wielder hailing from a reclusive tribe of magicians, the series followed the pair as they joined forces with Alucard, half-human son of Dracula, to slay his
+vengeful father and save humanity from the threat of extinction.
+</item 42>
+
+<item 43>
+Spider-Man 2 toys with Marvel history to be as much fun as possible (Polygon, 2023-10-16T14:00:00+00:00)
+Peter’s plot involves a retelling of the Venom origin story, with beats that will be recognizable to those even passingly familiar with the Spider-Man mythos.
+If Spider-Man 2 is a game of retellings, Peter’s story clings most closely to the canon. If you’ve seen Sam Raimi’s Spider-Man 3, you’ll know the gist of what
+to expect when the symbiote finds its way to Peter. It isn’t until the late game that Peter’s story starts pushing more strongly against our canonical memories
+and into something more unique to Insomniac.
+
+Miles’ story takes more liberties. Hailey Cooper, Miles’ love interest from his solo game, returns here, taking more of an MJ-esque role and carving out her own
+identity separate from Miles’. American Sign Language is featured heavily throughout Miles’ missions because of Hailey’s presence, feeling as natural and
+integral to the story as anything from the canon.
+</item 43>
+
+<item 44>
+The best video games of the year so far (Polygon, 2023-10-31T16:30:45+00:00)
+For me, it’s more a necessity than anything else. So it’s not often that a piece of media — or anything, really — leaves me with the feeling that I need to make
+something, to spend time in the kitchen reveling in the tedium of chopping and the sizzle of onions frying.
+
+Venba elicited that urge, reminding me that food is not just something to keep me alive, but something to be cherished. Venba is a cooking game that focuses on
+an immigrant family that’s moved from India to Canada. Food transcends the story by way of simple cooking minigames as I move through the chapters of main
+character Venba’s life — moments that switch between painful and heartwarming. Venba packs as much heart in its one-hour playtime as games 30 times its size.
+—N. Carpenter
+
+Related Venba expands the boundaries of the cooking genre
+
+Top 25
+
+25.
+</item 44>
+
+<item 45>
+Polygon’s 2023 list praises *Lil Gator Game* as a joyful, unstructured, *A Short Hike*-like experience—ideal for a lazy afternoon—with the heart of *Wind Waker*
+and adventure of *Breath of the Wild*. At #34, *Starfield* (PC, Xbox Series X) earns praise for rich world-building, a customizable ship builder, and Bethesda’s
+most engaging combat yet.
+</item 45>
+
+<item 46>
+Polygon’s 2023 roundup celebrates horror, remakes, sci-fi, and inventive gameplay. Highlights include *Amnesia: The Bunker*’s tense survival, *System Shock*’s
+faithful modernization, *Jedi: Survivor*’s heartfelt adventure, and *Starfield*’s expansive possibilities. *Metroid Prime Remastered*, *Cyberpunk 2077: Phantom
+Liberty*, *Dead Space*, *Octopath Traveler 2*, and *Resident Evil
+</item 46>
+
+<item 47>
+Bryce Harper 'Atta Boy' controversy, explained: Why Orlando Arcia's comments led to backlash, Alanna Rizzo rant (Sporting News, 2023-10-13T21:58:11+00:00)
+Here's what you need to know about the controversy.
+
+Bryce Harper Atta Boy controversy, explained
+
+It all begins with the play. In Game 2, Harper led off the top of the ninth in a one-run game with a walk. J.T. Realmuto flew out to center for the first out,
+but on the next play, Nick Castellanos lifted a deep fly into right-center. It appeared it would be extra bases, and if Harper took off, he'd be able to score
+the tying run on the play.
+
+The problem for the Phillies was that Harris made a leaping grab up against the wall to rob Castellanos of the hit. Harper had well since rounded second on his
+way to third, but the throw from Harris missed both cut-off men by second. Austin Riley, however, ran in and scooped the ball and made an impressive throw to
+Matt Olson to nab Harper and end the game.
+</item 47>
+
+<item 48>
+The essay argues that Breath of the Wild left room for queer readings of Link and Gerudo culture: Link could wear feminine vai clothing, Vilia could be read as
+a trans woman, and Gerudo customs suggested gender complexity. Tears of the Kingdom removes Vilia and the armor, recasts men as threats in Gerudo Town, and
+repeatedly mocks Link’s stature and masculinity. Its fuller, restored Hyrule constrains queer expression, replacing earlier ambiguity with a rigid gender binary
+that the author sees reflected in
+</item 48>
+
+<item 49>
+The best video games of the year so far (Polygon, 2023-10-31T16:30:45+00:00)
+(It’s up.) Figuring out how to get there is another matter.
+
+Even in games that prominently feature it, climbing is often functional, at best — whether it’s Link refusing to acknowledge handholds are a thing or Nathan
+Drake snapping to ledges with a level of magnetism only thought possible at CERN.
+
+Jusant is the first and only game I’ve played that gets it — that sees the inherent grace in the sport and portrays it on the screen, not as a means of getting
+somewhere, but as the reason to go there in the first place. —Ari Notis
+
+8. Marvel’s Spider-Man 2
+
+Developer: Insomniac Games
+
+Where to play: PlayStation 5
+
+Marvel’s Spider-Man 2 builds on the successes of the first game, both narratively and in its immensely satisfying gameplay. The game’s story takes a familiar
+Spider-Man narrative — that of friends turned foes — and adds new twists, building out compelling villains (and demanding ones) in the process.
+</item 49>
+
+<item 50>
+Bryce Harper 'Atta Boy' controversy, explained: Why Orlando Arcia's comments led to backlash, Alanna Rizzo rant (Sporting News, 2023-10-13T21:58:11+00:00)
+I got caught up in the heat of the moment."
+
+"What I said was completely off base and I've had an interesting 24 hours and I've learned a lot more and I apologize to Jake. I talked to him already, I
+apologized to him privately and I also apologize to him publicly," Rizzo said. "They do a good job in the clubhouse and I was completely inaccurate in my
+assessment of what went down there."
+
+Alanna Rizzo gave "a very heartfelt apology to Jake Mintz and the entire BBWAA" pic.twitter.com/rT9tjSWLY3 — Awful Announcing (@awfulannouncing) October 13,
+2023
+
+Mintz, though calling her initial comments "incredibly hurtful/uncalled for," wrote on X saying that he was "glad she apologized," and asked people not to toss
+hate to her.
+</item 50>
+=== END ITEM id=2fa8f53b86b24f6d ===

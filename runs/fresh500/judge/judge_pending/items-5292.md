@@ -1,0 +1,787 @@
+Prompt version 2026-11-10.haiku.2
+
+You check whether retrieved text states the facts of gold evidence sentences.
+
+Use only the retrieved items. Do not use outside knowledge and do not reason
+your way to a fact the text does not state; plain rewording, synonyms,
+abbreviations and different formatting are fine.
+
+For every fact give one status:
+- stated: some item says it, with every specific matching (names, numbers,
+  dates, places, who did what, qualifiers).
+- contradicted: some item gives a different value for the same specific, such
+  as another year or another person.
+- missing: neither of the above.
+If one item states the fact and another contradicts it, the status is contradicted.
+
+Evidence for stated or contradicted facts: copy one continuous passage from
+one item, character for character, with no ellipses or edits, and give that
+item's number. Never join separate words into a quote that does not appear as
+written; if the words are apart, quote the longer continuous passage that
+contains them. A fact spread across items may take several quotes. The quotes
+together must contain the words that state every specific of the fact (who,
+what, numbers, dates, reasons); a quote that only sets the topic, or stops
+before the specific, is not evidence. Missing facts take no evidence. Every quote is checked against the item text by a
+program, and a quote that does not appear there counts as missing.
+
+Write the verdict file named in your task as a JSON array with one object per
+item, in any order:
+{"id": "<item id>", "facts": [{"fact": "S.F", "status": "stated", "evidence": [{"item": 3, "quote": "..."}]}, ...]}
+where "S.F" is the fact's label as given (sentence number, fact number).
+Give exactly one entry for every fact label of the item. Use only ids from
+this file and do not skip any item.
+
+This file has 1 items.
+
+=== ITEM id=6af3e948781d332e ===
+Gold sentences and facts:
+Sentence 0: United have the edge in the historical head-to-head, helped by their run of seven wins and only one defeat in the first 12 meetings between the teams, from 1905 to 1913.
+  Fact 0.0: United have the edge in the historical head-to-head
+  Fact 0.1: United won seven of the first 12 meetings between the teams
+  Fact 0.2: United lost only one of the first 12 meetings between the teams
+  Fact 0.3: The first 12 meetings between the teams took place from 1905 to 1913
+Sentence 1: Manchester United are out of Europe altogether after a limp display against Bayern at Old Trafford, where Kingsley Coman sealed a 1-0 win for Thomas Tuchel's side.
+  Fact 1.0: Manchester United are out of Europe altogether
+  Fact 1.1: Manchester United's exit followed a limp display against Bayern at Old Trafford
+  Fact 1.2: Kingsley Coman sealed a 1-0 win at Old Trafford
+  Fact 1.3: The 1-0 win was for Thomas Tuchel's side
+
+Retrieved items:
+<item 1>
+Manchester United out of Europe after defeat to Bayern Munich (The Independent - Sports, 2023-12-12T22:38:05+00:00)
+This is the current reality for United. They obviously have many more issues than the goalkeeper – as illustrated by the goal itself – but a strange season for
+Ten Hag’s primary signing only continues. United’s problems meanwhile combined. There were so many errors leading to the goal, to go with all of those that have
+characterised this entire European campaign.
+
+That can now be talked about definitively, since it has been decisively ended. It is a low but just part of a decade of disappointment in the competition that
+has seen this club rise to its most emotional heights.
+
+This game never threatened to do that. United never threatened at all. They’d been involved in so many ludicrously chaotic matches that the biggest of all ended
+up being a non-event.
+</item 1>
+
+<item 2>
+Manchester United face Galatasaray with high hopes but bad memories (The Guardian, 2023-11-27T22:30:42+00:00)
+In 2020‑21, they lost their final two group games and were eliminated, while back in 2015-16, Wolfsburg won the deciding group match to knock out United.
+
+Mauro Icardi celebrates scoring the winner for Galatasaray in their 3-2 win at Old Trafford in early October. Photograph: Darren Staples/AFP/Getty Images
+
+When it comes to pressure in the Champions League of late, United do not cope well and there are few events trickier than a night in Istanbul. Pallister smiled
+at a bell boy at the team hotel and got a finger across the throat in response, Brian McClair had a cleaner bang on his bedroom ceiling in the night and other
+players received numerous phone calls to disrupt their sleep. The current squad could face the same level of malevolence and need to be prepared.
+
+United have done little learning in recent times, repeating the same failures in Europe’s elite competition.
+</item 2>
+
+<item 3>
+Man United vs Chelsea head to head record, all-time results between Premier League giants (Sporting News, 2023-12-05T20:30:03+00:00)
+Chelsea have won the Champions League and Europa League twice each, while United have won the former trophy three times and the latter once.
+
+United's tally of 12 FA Cup triumphs is eight more than Chelsea have claimed, but both sets of supporters will be hoping their teams can become superpowers
+again after barren periods by their 21st-century standards.
+
+The rise of mega-wealthy Manchester City to become arguably the best team in the world has not helped, and nor has Liverpool's resurgence under Jurgen Klopp.
+United finished well off the pace albeit in a respectable third at the end of 2022/23, a season in which Chelsea came 12th – their lowest final position for 29
+years.
+</item 3>
+
+<item 4>
+Man United vs Chelsea head to head record, all-time results between Premier League giants (Sporting News, 2023-12-05T20:30:03+00:00)
+17, 2020 Stamford Bridge Chelsea 0-2 Man United League Cup Oct. 30, 2019 Stamford Bridge Chelsea 1-2 Man United Premier League Aug. 11, 2019 Old Trafford Man
+United 4-0 Chelsea
+
+Do Man United vs Chelsea have a rivalry?
+
+Although the matches between United and Chelsea have tended to be closely contested, they do not have as fierce a rivalry as the Red Devils do with the likes of
+Manchester City and Liverpool, or the west London club holds with neighbours such as Tottenham and Arsenal.
+
+Abramovich's takeover gave Chelsea a new level of wealth that temporarily turned them into the dominant force in the English game, briefly supplanting United,
+who had won the title in eight of the previous 12 Premier League seasons.
+</item 4>
+
+<item 5>
+Ten Hag’s Manchester United stand up and die at club stuck in the past tense | Barney Ronay (The Guardian, 2023-12-12T23:53:03+00:00)
+The 1990s were a hell of a decade. They still are around here.
+
+'We've lost decisive players': Ten Hag says injuries were key to Champions League exit – video
+
+So much for the good news then. The bad news is that Ten Hag’s United have now compiled arguably the worst performance by any English team in a Champions League
+group stage. OK, it’s no Blackburn Rovers. But there are extra marks here for United’s pedigree, for the fact the group really wasn’t much of a group, and for
+United managing to finish bottom, shipping 15 goals in the process, more than any other English team ever.
+
+Plus of course there were just so many moments of farce along the way, a six-part saga of chaos, collapse and laughter in the dark. We remember Onana diving out
+of the way of the ball in Munich. We remember Onana also diving out of the way of the ball in Istanbul.
+</item 5>
+
+<item 6>
+European roundup: Bellingham helps Real Madrid go top while Bayern draw (The Guardian, 2023-09-30T21:17:47+00:00)
+We showed character.” Bayern travel to Copenhagen in the Champions League next week.
+
+Leipzig struck twice in six minutes with Loïs Openda putting them in front in the 20th when he completed a quick break. They scored again with Castello Lukeba
+stabbing in after the goalkeeper Sven Ulreich misjudged a corner.
+
+Bayern earned a 57th-minute penalty against the run of play for a handball and Kane cut the deficit with his eighth league goal. Only Manchester City’s Erling
+Haaland, when he played for Borussia Dortmund, scored more often in his first six Bundesliga games with nine goals.
+
+The Bavarians’ comeback was complete in the 70th with Kane clearing the ball in his own half and Musiala finding Sané for the equaliser.
+
+Bellingham celebrates scoring Real Madrid’s third goal during their 3-0 away league win over Girona.
+</item 6>
+
+<item 7>
+Man United vs Chelsea head to head record, all-time results between Premier League giants (Sporting News, 2023-12-05T20:30:03+00:00)
+Arguably the most memorable game between the pair is the 2008 UEFA Champions League final, when United goalkeeper Edwin van der Sar saved Nicholas Anelka's
+penalty to give his side victory following a 1-1 draw after extra time.
+
+Man United vs Chelsea all-time results (all competitions)
+
+Games Man United
+
+wins Chelsea
+
+wins Draws 193 82 55 56
+
+Man United vs Chelsea recent results
+
+Ahead of their visit to Old Trafford in December 2023, Chelsea’s most recent Premier League away win against Manchester United was a 1-0 win in May 2013.
+
+At that point, they had won more Premier League games at Old Trafford (six) than any other side, but they proceeded to draw six and lose four of their next 10
+trips to M16.
+
+Manchester United are currently 11 Premier League games unbeaten against Chelsea since November 2017. However, the fact that seven of those matches ended all
+square has helped to make the game the most drawn fixture in Premier League history.
+</item 7>
+
+<item 8>
+Erik ten Hag could pay the price for Manchester United’s incompetent Champions League campaign (The Independent - Sports, 2023-12-12T22:36:20+00:00)
+Which, as the German champions have not lost in 40 group-stage games in this competition and United have not beaten anyone resembling a top team this season,
+always felt unlikely.
+
+This was far from their worst performance of the season, nowhere near as bad as Bournemouth or Crystal Palace or Newcastle, or the other defeat to Newcastle.
+They were not as self-destructive as they had been in Denmark and Turkey and at home to Galatasaray. But they still lost.
+
+Harry Maguire’s injury forced him off the pitch as 36-year-old Jonny Evans replaced him (EPA)
+
+And they still went out, with four points, in fourth place. Go back a couple of months and Raphael Varane had said United could win the Champions League. On a
+night when Ten Hag seemed to revise his opinion of the quadruple Champions League winner, the defender may need a rethink. Instead, United won a lone game in it
+and even that required a penalty save to deny FC Copenhagen a draw.
+</item 8>
+
+<item 9>
+Manchester United out of Europe after defeat to Bayern Munich (The Independent - Sports, 2023-12-12T22:38:05+00:00)
+Harry Kane, for so long billed as a potential United player, didn’t score but did set it up.
+
+This game showed one reason why he is at Germany’s biggest club rather than England’s. His side are through with ease, among the favourites for the competition
+even if they do look lacking in a few areas.
+
+Harry Kane’s assist was another reminder of what could have been for United (PA)
+
+Not that you could judge from this game. It was almost a kickabout for them.
+
+Bayern were still having more of the ball and the attacks. This was another tension for Ten Hag to overcome on the night. United were playing in quite a
+controlled way when they were going to eventually have to go for it, but Bayern were still getting through that with relative ease.
+
+It meant the team almost looked like they were in two minds, to go with how thoughts were always going to be in Copenhagen. The news came through shortly before
+the hour that Lukas Lerager had scored for the Danish side, although it didn’t really change the atmosphere or the energy.
+</item 9>
+
+<item 10>
+Man United vs Fulham: Red Devils determined to get back to winning ways in PL (Insidesport, 2023-11-03T21:58:48+00:00)
+On the other hand, Antonee Robinson, Tim Team, and Bernd Leno will be joining the team again to help them hold the fort in the back.
+
+Manchester United Premier League Form
+
+L W L W W L
+
+Manchester United Form in All Competitions
+
+L W W W L L
+
+Fulham Premier League Form
+
+W D L W L D
+
+Fulham Form in All Competitions
+
+W L W L D W
+
+Match Details
+
+Match – Man United vs Fulham
+
+Date – 4th November, 2023
+
+Time – 6:00 PM IST
+
+Live Telecast – Premier League’s rights are owned by the Star Sports Network. Hence the matches will be broadcast on various Star Sports channels. The fans will
+get to watch English commentary on Star Sports Select and apart from that regional fans will also get the opportunity to watch the match in their favorite
+language.
+</item 10>
+
+<item 11>
+Man United vs Fulham: Red Devils determined to get back to winning ways in PL (Insidesport, 2023-11-03T21:58:48+00:00)
+The fears came true and they lost 3-0 in the Manchester derby. They had some hope in their next match in the EFL Cup round of 16 match against Newcastle United.
+
+The boys in blue 🤩 pic.twitter.com/0awNdmkXtT — Manchester City (@ManCity) November 3, 2023
+
+Especially since they defeated the Magpies last term in the final of the EFL Cup. However, the reigning Carabao Cup champions could not defend their title any
+longer. They lost by another 3-0 margin to Newcastle United. With 5 wins and 5 defeats in the domestic league, they are now sitting in 8th position in the
+table. It still seems that coach Erik Ten Hag has the backing of the management. However, he will still have to pull up his team from the doom as soon as
+possible.
+
+Fulham are in a worse situation than the Red Devils.
+</item 11>
+
+<item 12>
+Man United next manager: Assessing candidates to replace Erik ten Hag if Red Devils sack Dutch boss (Sporting News, 2023-12-13T20:52:15+00:00)
+The 42-year-old has also led the Red Devils before on a caretaker basis, installed back in 2021 after Ole Gunnar Solskjaer's dismissal and leading the club to
+some big wins over Arsenal in league play and Villarreal in the Champions League before Ralf Rangnick took over.
+
+Hansi Flick
+
+The former German national-team manager only lasted two years on the job with Die Mannschaft, before their failures at the 2022 World Cup caught up with him.
+Yet Flick has big club experience, having led Bayern Munich first as an assistant under Niko Kovac and then for two years as manager, winning the treble in
+2019/20 en route to being named UEFA Coach of the Year.
+
+Yet Flick's lack of experience of any kind outside Germany — he has just one year abroad, as an assistant at Red Bull Salzburg — coupled with his struggles at
+the national-team level could give some pause at bringing him to England for such a project position.
+</item 12>
+
+<item 13>
+Erik ten Hag could pay the price for Manchester United’s incompetent Champions League campaign (The Independent - Sports, 2023-12-12T22:36:20+00:00)
+There was not even the sense of heroic failure that accompanied their quarter-final exit to Bayern in 2010. There was just crushing failure. Because it wasn’t
+Bayern who eliminated them. It was Galatasaray, who won at Old Trafford and scored six goals over 180 minutes against United. It was FC Copenhagen, who
+qualified instead of them. Rasmus Hojlund’s former club will be in the last 16. His current one won’t. Copenhagen will be the anomalies in the draw, the
+outsiders with the spot that had seemed reserved for United.
+
+Manchester United’s defeat means they miss out on a spot in the Europa League (PA)
+
+Instead, they are cast out of continental competition altogether. Europe’s sinking superpower have become just the fourth English team to prop up a Champions
+League group when it concluded. There was something predictable about the manner of their demise; their defence was unlocked by Harry Kane, with a lovely flick.
+</item 13>
+
+<item 14>
+Man United next manager: Assessing candidates to replace Erik ten Hag if Red Devils sack Dutch boss (Sporting News, 2023-12-13T20:52:15+00:00)
+As Manchester United's season continues to slip away, the pressure around Dutch boss Erik ten Hag continues to get more palpable.
+
+The latest slip saw the Red Devils crash out of Europe as they fell 1-0 to Bayern Munich on the final day of Champions League group-stage play, finishing bottom
+of their four-team group to leave them eliminated from Europe in their worst performance in the competition since 2005.
+
+On top of that, they set the record for most goals against in a Champions League group stage by an English club, with 15 conceded in their six games. Their
+defensive record has collapsed as the season goes on: from a Premier League standpoint, they sit eighth in the English top flight, but their -5 goal
+differential is the worst of any club in the top 10.
+
+With Jim Ratcliffe having now completed the formalities around his investment into the club, taking control of 25% of his boyhood club after a year of
+negotiations, the pressure will be piled on even more.
+</item 14>
+
+<item 15>
+Manchester United out of Europe after defeat to Bayern Munich (The Independent - Sports, 2023-12-12T22:38:05+00:00)
+With United out of Europe, there are questions about Erik ten Hag’s ability to coach the team (AFP via Getty Images)
+
+These are not the sounds we are used to hearing after that Champions League theme. Something does stir when the anthem is played at Old Trafford amid the
+lights. Well, for most, that is, except the players.
+
+This is why there are growing questions for Erik ten Hag himself, even if everyone is constantly keen to put it in a wider context.
+
+Manchester United should not be performing like this on what is supposed to be the classic European night at Old Trafford. This just reminded that all they are
+going to have for some time are their memories.
+
+It was another utterly forgettable display.
+
+Bayern, already through but perhaps looking to make a point after their own 5-1 defeat to Eintracht Frankfurt, didn’t even need to step it up to win. They were
+quite low-intensity themselves, Kingsley Coman’s winning goal coming from the forward almost walking through the middle of their team.
+</item 15>
+
+<item 16>
+Champions League permutations, scenarios: What teams need to qualify from groups for 2023/24 Round of 16 stage (Sporting News, 2023-12-12T21:28:00+00:00)
+MORE: Champions League Round of 16 schedule, draw & qualified teams
+
+Champions League permutations, scenarios: What teams needed to qualify
+
+Group A
+
+Team GP W D L GD P Bayern Munich (Q) 6 5 0 0 +6 16 Copenhagen (Q) 6 2 2 2 0 8 Galatasaray 6 1 2 3 -3 5 Manchester United 6 1 1 4 -3 4
+
+Bayern Munich coasted into the knockout rounds but Copenhagen, Galatasaray and Manchester United all entered the final matchweek with a chance of joining the
+Bundesliga giants.
+</item 16>
+
+<item 17>
+European football: Eintracht Frankfurt hit Bayern for five in famous thrashing (The Guardian, 2023-12-09T20:46:25+00:00)
+Five minutes later Federico Dimarco fired an unstoppable left-foot shot into the corner of the net after an assist from Calhanoglu before Marcus Thuram netted
+with a superb finish two minutes later from Henrikh Mkhitaryan’s cross into the box.
+
+Martínez’s stunning effort from distance in the 85th wrapped up a convincing win.
+
+Atalanta snatched a 3-2 victory at home to Milan thanks to a back-heel flick in added time from Luis Muriel after a double from Ademola Lookman. Muriel struck
+in the 95th minute after the Milan defender Davide Calabria had been dismissed for a second booking two minutes earlier.
+
+Milan, for whom Olivier Giroud and Christian Pulisic scored equalisers, remain third on 29 points, Atalanta are seventh on 23.
+</item 17>
+
+<item 18>
+Ten Hag’s Manchester United stand up and die at club stuck in the past tense | Barney Ronay (The Guardian, 2023-12-12T23:53:03+00:00)
+In the second half United’s back five was André Onana, Aaron Wan-Bissaka, Jonny Evans, Raphaël Varane and Diogo Dalot, an entirely random collection of players
+signed, at various times, by Ten Hag, José Mourinho, Ole Gunnar Solskjær and Alex Ferguson. Presumably Daley Thompson, Michael Portillo and Howard from Take
+That were busy.
+
+By the end United had five academy players on the pitch, ages ranged between 17 and 35, in outline evidence of internal good health, in reality another symptom
+of a machine that wants to function properly but has for so long been made to judder along at half-speed. Ever feel like you’re starting to slip into the past
+tense for good? When VAR happens at Old Trafford there isn’t even a VAR screen to say “VAR Check”. The 1990s were a hell of a decade. They still are around
+here.
+</item 18>
+
+<item 19>
+Man United vs Chelsea head to head record, all-time results between Premier League giants (Sporting News, 2023-12-05T20:30:03+00:00)
+MORE: Man United's incredible run of home cup draws
+
+Man United vs Chelsea head-to-head record, all-time results
+
+United have the edge in the historical head-to-head, helped by their run of seven wins and only one defeat in the first 12 meetings between the teams, from 1905
+to 1913.
+
+One of Chelsea's best runs in the fixture came after Roman Abramovich took over the club in 2004. From the start of the following season, United lost five and
+won one of the nine games between the teams.
+
+The game has provided the FA Cup final on three occasions, Chelsea winning the most recent of those through Eden Hazard's penalty in 2018.
+
+Hazard scored the only goal of the game to repeat the scoreline when Chelsea beat United in the final after extra time in 2007, avenging a 4-0 defeat to Sir
+Alex ferguson's side in 1994.
+</item 19>
+
+<item 20>
+Manchester United out of Europe after defeat to Bayern Munich (The Independent - Sports, 2023-12-12T22:38:05+00:00)
+It was already a drab game, with a muted crowd.
+
+It didn’t help that Bruno Fernandes blazed United’s best opportunity over the bar after good work from Aaron Wan Bissaka. It looked like it was going to be one
+of those games. It certainly wasn’t one of those big European nights at Old Trafford.
+
+On 71 minutes, Bayern managed what they had been half-heartedly threatening all game. They also did it at near walking pace. Kingsley Coman had weaved his way
+through the centre, for the ball to eventually be worked to Harry Kane. The English forward clipped an artful ball back through for Coman who finished
+emphatically.
+
+Kingsley Coman’s goal ensured Manchester United were knocked out of Europe (PA)
+
+It was almost too easy for him. Why did Andre Onana stay so close to his line? If that sounds like the set-up for a joke… well, you can write your own
+punchline.
+
+This is the current reality for United.
+</item 20>
+
+<item 21>
+Manchester United face Galatasaray with high hopes but bad memories (The Guardian, 2023-11-27T22:30:42+00:00)
+United have done little learning in recent times, repeating the same failures in Europe’s elite competition. It would not be a disgrace to lose against a good
+Galatasaray team, especially given Erik ten Hag is missing key players, but if the worst does happen, everyone will need to come out of the experience stronger.
+Regardless of the result, it should be a night of education when it comes to the demands of the Champions League.
+
+Six of United’s squad that failed in 1993 went on to win the competition six years later. “It did galvanise us,” says Mike Phelan, who started in central
+midfield 30 years ago. “Winning the Cup Winners’ Cup took us to another level and we felt pretty comfortable with each other and felt we could develop into a
+serious team, and I think going into the Champions League was one of those moments where we expected to do well – the experiences along the way were great and
+took us to the next level further down the line.
+</item 21>
+
+<item 22>
+Man United vs Fulham: Red Devils determined to get back to winning ways in PL (Insidesport, 2023-11-03T21:58:48+00:00)
+Manchester United are yet to recover from their large number of long-term injuries.
+
+Man United vs Fulham Live: Premier League LIVE – MUN vs FUL LIVE – Manchester United are travelling to Greater London for their 11th Premier League match of the
+season. Fulham will host the Red Devils in the hopes of finally winning against them for the first time since 2019. It doesn’t seem like they will get a better
+chance considering Man United’s horrible run of form. However, the Red Devils came away as winners in both of their last games on road. Hence, the job will not
+be easy for Fulham.
+
+Also Read
+
+Manchester United will have to look for a way to get back to winning after 2 major defeats. They were on a 3-match winning run in all competitions when they
+faced Man City in their last Premier League match. There was little hope of winning that match considering their form. The fears came true and they lost 3-0 in
+the Manchester derby.
+</item 22>
+
+<item 23>
+European football: Eintracht Frankfurt hit Bayern for five in famous thrashing (The Guardian, 2023-12-09T20:46:25+00:00)
+Eintracht Frankfurt pulverised Bayern Munich 5-1 with a sensational three-goal first-half performance to snap the champions’ unbeaten run in the Bundesliga this
+season. In an explosive first half, Eintracht completely overran Bayern and exposed their error-prone backline, scoring three times in 24 minutes.
+
+Omar Marmoush opened their account in the 12th minute, drilling in the rebound after Fares Chaibi had hit the crossbar following a miskick from Bayern’s
+Noussair Mazraoui. After yet more slapdash defending from Bayern, Éric Dina Ebimbe doubled their lead in the 31st minute and Hugo Larsson made it 3-0 five
+minutes later, benefiting from a Joshua Kimmich error. Kimmich made amends just before the break with a powerful shot from 20 yards to cut the deficit but it
+did not stop the home side.
+</item 23>
+
+<item 24>
+Manchester United face Galatasaray with high hopes but bad memories (The Guardian, 2023-11-27T22:30:42+00:00)
+skip past newsletter promotion Sign up to Football Daily Free daily newsletter Kick off your evenings with the Guardian's take on the world of football Privacy
+Notice: Newsletters may contain info about charities, online ads, and content funded by outside parties. For more information see our Newsletters may contain
+info about charities, online ads, and content funded by outside parties. For more information see our Privacy Policy . We use Google reCaptcha to protect our
+website and the Google Privacy Policy and Terms of Service apply. after newsletter promotion
+
+“I think that it is important sometimes that you have to go through those moments to realise what it takes. There are elements that happen in a football match
+and elements that happen in the buildup to a football match, so you have to experience all those things if you want to be successful.”
+
+The win against Everton on Sunday was defined by two teenagers, Alejandro Garnacho and Kobbie Mainoo.
+</item 24>
+
+<item 25>
+European football: Eintracht Frankfurt hit Bayern for five in famous thrashing (The Guardian, 2023-12-09T20:46:25+00:00)
+It started badly for the hosts with Mats Hummels sent off for a last-man foul at the edge of the box in the 15th minute, then a Ramy Bensebaini own goal put the
+visitors in front just after the half-hour.
+
+Dortmund equalised with the last kick of the first half when Niklas Suele volleyed in from the far post. But it was only a matter of time until Leipzig scored
+again and they did it with Christoph Baumgartner in the 54th.
+
+With Dortmund taking risks in search of an equaliser, Leipzig launched a counterattack and Yussuf Poulsen rifled in before Niclas Füllkrug scored deep in
+stoppage time for some last-gasp drama. Leipzig are fourth on 29 points and now have a four-point lead over Dortmund in fifth place.
+</item 25>
+
+<item 26>
+Ten Hag’s Manchester United stand up and die at club stuck in the past tense | Barney Ronay (The Guardian, 2023-12-12T23:53:03+00:00)
+Photograph: Adam Vaughan/EPA
+
+They held the ball nicely, probed in neat, clipped, mannered attacks. A lot seemed to hinge on how desperately Bayern felt the need to twist that scalpel,
+whether they could really be bothered to take this thing to the wall. United defended well. Their waves of pressing drew waves of applause. Everyone here seemed
+to be trying.
+
+But with 58 minutes gone Copenhagen scored and United’s hopes began to slip beneath the waves. Just over 10 minutes later Bayern made it 1-0 in Manchester.
+Kingsley Coman got it, granted a huge expanse of time and space in front of the United goal, enough to set himself, as though taking a penalty, and belt the
+ball into the corner. The moment was made by a delightfully sneaky round‑the‑corner pass from Kane. After all that pressure, all that tender hope, it looked a
+bit like a training goal.
+</item 26>
+
+<item 27>
+Champions League permutations, scenarios: What teams need to qualify from groups for 2023/24 Round of 16 stage (Sporting News, 2023-12-12T21:28:00+00:00)
+The UEFA Champions League has reached the end of its group stage, with 16 precious places in the first knockout round now claimed.
+
+Manchester City are looking to go back-to-back after their triumph in last season's Champions League, potentially becoming the first English club since
+Nottingham Forest in 1980 to successfully defend the trophy.
+
+The likes of Bayern Munich, Real Madrid and Barcelona have also enjoyed strong group-stage campaigns and will surely be in the mix towards the sharp end of the
+competition. Atletico Madrid and Real Sociedad will complete the Spanish contingent in the next round.
+
+Manchester United and Newcastle United will play no further part in Europe, though, having been eliminated by finishing bottom of their groups. Paris
+Saint-Germain will be in the Round of 16, though.
+
+The Sporting News reviews the group stage ahead of its final match night and examines what teams from each group need to qualify for the Round of 16.
+</item 27>
+
+<item 28>
+Manchester United face Galatasaray with high hopes but bad memories (The Guardian, 2023-11-27T22:30:42+00:00)
+Garnacho scored with an incredible overhead kick and Mainoo impressed on what was his full Premier League debut, which could earn him a start in Turkey and an
+education in European football.
+
+Around them are players who have succeeded on hostile nights. But if they thought Goodison Park was unwelcoming, they will be in for a surprise on Wednesday and
+will need to find communal coping mechanisms. Fail to do so and they will just have to live and learn for next time.
+</item 28>
+
+<item 29>
+Man United vs Chelsea head to head record, all-time results between Premier League giants (Sporting News, 2023-12-05T20:30:03+00:00)
+Some 19 of those draws have featured goals for both teams. A 1-1 draw in the fixture is the most common exact scoreline in Premier League history, occurring 14
+times.
+
+MORE: Is Raphael Varane leaving Man United?
+
+Last 10 matches between Chelsea and Man City
+
+Competition Date Location Result Premier League May. 25, 2023 Old Trafford Man United 4-1 Chelsea Premier League Oct. 22, 2022 Stamford Bridge Chelsea 1-1 Man
+United Premier League Apr. 28, 2022 Old Trafford Man United 1-1 Chelsea Premier League Nov. 28, 2021 Stamford Bridge Chelsea 1-1 Man United Premier League Feb.
+28, 2021 Stamford Bridge Chelsea 0-0 Man United Premier League Oct. 24, 2020 Old Trafford Man United 0-0 Chelsea FA Cup Jul. 19, 2020 Wembley Stadium Man United
+1-3 Chelsea Premier League Feb.
+</item 29>
+
+<item 30>
+Man United vs Chelsea head to head record, all-time results between Premier League giants (Sporting News, 2023-12-05T20:30:03+00:00)
+Manchester United would love a repeat of last season's 4-1 home win over Chelsea when the Blues visit Old Trafford this Wednesday.
+
+The pressure on United has grown again following their lacklustre 1-0 defeat at Newcastle on Saturday and another setback against a Chelsea side – who beat
+Brighton & Hove Albion 3-2 the following day – would worsen the misery around Old Trafford.
+
+Two heavyweights of world football, United and Chelsea are two of only seven teams to have won the modern Premier League and are only behind Liverpool when it
+comes to English success with European trophies.
+
+Chelsea's recent record against United is poor, but they have won the Premier League twice since United last did so in the 2012/13 season and could exploit the
+poor form of Ten Hag's side here.
+
+The Sporting News looks at a rivalry that stretches back decades and has been sharply in focus over recent years.
+</item 30>
+
+<item 31>
+Champions League permutations, scenarios: What teams need to qualify from groups for 2023/24 Round of 16 stage (Sporting News, 2023-12-12T21:28:00+00:00)
+29 Arsenal 6-0 Lens Dec. 12 Lens 2-1 Sevilla Dec. 12 PSV 1-1 Arsenal
+
+Group C
+
+Team GP W D L GD P Real Madrid (Q) 6 6 0 0 +9 18 Napoli (Q) 6 3 1 2 1 10 Braga 6 1 1 4 -6 4 Union Berlin 6 0 2 4 -4 2
+
+Real Madrid, the 14-time European champions, completed six-wins out of six with a topsy-turvy 3-2 win away to Union Berlin
+
+MORE: Jude Bellingham's incredible stats for Real Madrid this season
+
+That result ruled the Bundesliga side out of the Europa League, a spot Braga claim as consolation after Napoli snuffed out their slim hopes of second place with
+a 2-0 win at the Diego Armando Maradona.
+
+Results
+
+Date Fixture/Result Sept.
+</item 31>
+
+<item 32>
+Manchester United face Galatasaray with high hopes but bad memories (The Guardian, 2023-11-27T22:30:42+00:00)
+It is 30 years since Manchester United’s most famous trip to Istanbul with Champions League elimination on the line. Galatasaray created an unwelcome hell that
+Cerberus would have been proud of and a night of sin ended with Alex Ferguson’s side being dumped out of Europe.
+
+United, realistically, required a win to progress after drawing 3‑3 in the first leg of the second‑round tie at Old Trafford but the atmosphere in Turkey
+subdued the visitors and the second leg stuttered to a goalless draw. Eric Cantona was sent off late on for his frustrations with the referee and the home
+team’s addiction to timewasting. There was a post-match melee in the tunnel involving the United squad and riot police as the trip ended like it began – with
+intimidation. Many of United’s team froze, unable to deal with the ferocious and vociferous atmosphere they faced.
+
+The match on Wednesday is not a knockout game but in truth the scenario is not much different.
+</item 32>
+
+<item 33>
+Champions League permutations, scenarios: What teams need to qualify from groups for 2023/24 Round of 16 stage (Sporting News, 2023-12-12T21:28:00+00:00)
+28 PSG 1-1 Newcastle Nov. 28 Milan 1-3 Dortmund Dec. 13 Dortmund 1-1 PSG Dec. 13 Newcastle 1-2 Milan
+
+Group G
+
+Team GP W D L GD P 1. Man City (Q) 6 6 0 0 +11 18 2. RB Leipzig (Q) 6 4 0 2 +3 12 3. Young Boys 6 1 1 4 -6 4 4. Red Star Belgrade 6 0 1 5 -8 1
+
+Manchester City and RB Leipzig confirmed their knockout places after four games played and City's 3-2 comeback win over the Bundesliga team on November 28
+clinched top spot in Group G for Pep Guardiola. Young Boys drop into the Europa League.
+
+Results
+
+Date Fixture/Result Sept. 19 Young Boys 1-3 RB Leipzig Sept.
+</item 33>
+
+<item 34>
+Ten Hag’s Manchester United stand up and die at club stuck in the past tense | Barney Ronay (The Guardian, 2023-12-12T23:53:03+00:00)
+As the seconds ticked down at the end of a Champions League season‑ender that felt like a gentle, even quite tender, act of sporting euthanasia, the only noise
+inside Old Trafford was the sound of the Bayern Munich fans singing an impressively sustained version of Football’s Coming Home. A little later they sang Is
+This A Library? Actually, no, it’s more of a museum. They chanted “Auf Wiedersehen” at the departing members of the home support who, frankly, had done pretty
+well to stick it out to that point.
+
+The good news for Erik ten Hag at the end of this low-fi 1-0 defeat is that United’s players didn’t lie down and die at Old Trafford. Instead they stood up and
+died, running hard and creating a kind of simulacrum of a functioning elite team.
+
+This was not a group of players in revolt or drained of spirit. They looked like what they are, a muddled creation, stitched together out of parts and off-cuts.
+</item 34>
+
+<item 35>
+Man United vs Chelsea head to head record, all-time results between Premier League giants (Sporting News, 2023-12-05T20:30:03+00:00)
+Under the brash Jose Mourinho – an antagonist to his legendary United counterpart Sir Alex Ferguson – Chelsea embarrassed third-placed United in 2004/05,
+winning the trophy while finishing 18 points ahead of them and, at one point, forcing Ferguson's players to give them a guard of honour at Old Trafford because
+of the timing of their title win.
+
+United closed the gap to finish eight points behind Chelsea in second the following season, then returned to the top in 2006/07, the deposed champions coming
+six points short of their total.
+
+Two points separated the teams as United won the Premier League again in 2007/08, and there would be one more changing of the guard to come when Chelsea
+finished first above United in 2009/10 – only for United to finish top a year later.
+
+That ultra-tight Champions League final encapsulated how close the rivalry had become in a competitive sense, and both teams have won the Premier League since
+then, leaving United on a record 20 titles and Chelsea on six.
+</item 35>
+
+<item 36>
+Leaky defence ‘isn’t good enough’ and ‘scars’ grow from throwing away leads – It’s all going wrong for Manchester United in Europe (TalkSport,
+2023-11-29T23:40:49+00:00)
+United now have to beat Bayern Munich and hope Galatasaray draw with FC Copenhagen on the final matchday to progress, and it's the third time in the Champions
+League this season that they have been in a winning position and then failed to emerge victorious.
+
+Eight points have been dropped when they've been in the lead, and no other team has suffered a worse fate this term.
+
+Captain Fernandes appears to be fed up of their inability to hold onto results as he told TNT Sports: "Every time we concede a goal we had many chances to score
+again.
+
+"I think at the end of the game we had like four chances to score a goal but we have to get our heads up and understand that sometimes it's about finding
+another pass, finding the player that is free.
+
+"Trying to get the best one in the best position and take the chance ourselves, we have to look for the team first and after, for ourselves."
+</item 36>
+
+<item 37>
+Erik ten Hag could pay the price for Manchester United’s incompetent Champions League campaign (The Independent - Sports, 2023-12-12T22:36:20+00:00)
+Varane was summoned from his inexplicable exile, after a 10-game absence when both Luke Shaw and Jonny Evans were preferred at centre-back to a World Cup
+winner. He performed with an assurance to make his omission all the odder, but it has scarcely been the only U-turn in selection; with Harry Maguire and Scott
+McTominay, Ten Hag is compiling a group who were first out of his plans and then back in. For a manager who likes to project an image of strong, decisiveness
+leadership, he has had to reverse course rather too often. But then his team are going backwards.
+
+When Coman scored, United became the first Premier League side to concede 15 goals in a Champions League group stage. When Maguire hobbled off, holding his
+groin, and Evans came on, United had a man who played in United’s 2007-08 Champions League-winning campaign, dragooned into service 16 years later.
+</item 37>
+
+<item 38>
+European football: Eintracht Frankfurt hit Bayern for five in famous thrashing (The Guardian, 2023-12-09T20:46:25+00:00)
+Turn on sport notifications. Was this helpful? Thank you for your feedback.
+
+“There is no need for an explanation,” said Bayern’s midfielder Thomas Müller. “We have to congratulate Frankfurt who deserved the win. They took the fight out
+of us in that first half hour. When you lose 5-1 then a reaction has to follow. We won’t lose our heads now. We don’t have enough time but we will bounce back.”
+
+Bayern, who have a game in hand after last week’s game against Union Berlin was postponed due to snow, remain in second place on 32 points, with the leaders,
+Bayer Leverkusen, on 35, travelling to third-placed VfB Stuttgart, who have 30 points, on Sunday.
+
+Later, RB Leipzig beat 10-man Borussia Dortmund 3-2 to tighten their grip on fourth place and put a further dent in their opponents’ title hopes.
+</item 38>
+
+<item 39>
+Manchester United out of Europe after defeat to Bayern Munich (The Independent - Sports, 2023-12-12T22:38:05+00:00)
+Sign up to Miguel Delaney’s Reading the Game newsletter sent straight to your inbox for free Sign up to Miguel’s Delaney’s free weekly newsletter Please enter a
+valid email address Please enter a valid email address SIGN UP I would like to be emailed about offers, events and updates from The Independent. Read our
+privacy notice Thanks for signing up to the
+
+Football email {{ #verifyErrors }} {{ message }} {{ /verifyErrors }} {{ ^verifyErrors }} Something went wrong. Please try again later {{ /verifyErrors }}
+
+Another infamous European night at Old Trafford. It should be a landmark low, but almost the most deflating element of this 1-0 defeat to Bayern Munich was how
+grimly routine it all felt.
+
+Manchester United, one of the grandest and richest names in this competition, have again gone out of the Champions League at the group stage. It is the third
+time it has happened since Sir Alex Ferguson, meaning it’s their most common round of exit in that period.
+</item 39>
+
+<item 40>
+Champions League permutations, scenarios: What teams need to qualify from groups for 2023/24 Round of 16 stage (Sporting News, 2023-12-12T21:28:00+00:00)
+Galatasaray knew that if they beat Copenhagen at Parken they would go through but Lukas Lerager scored the only goal in a 1-0 win for the hosts
+
+Manchester United are out of Europe altogether after a limp display against Bayern at Old Trafford, where Kingsley Coman sealed a 1-0 win for Thomas Tuchel's
+side.
+
+Results
+
+Date Fixture/Result Sept. 20 Galatasaray 2-2 FC Copenhagen Sept. 20 Bayern Munich 4-3 Manchester United Oct. 3 Manchester United 2-3 Galatasaray Oct. 3 FC
+Copenhagen 1-2 Bayern Munich Oct. 24 Galatasaray 1-3 Bayern Munich Oct. 24 Manchester United 1-0 FC Copenhagen Nov. 8 Bayern Munich 2-1 Galatasaray Nov. 8 FC
+Copenhagen 4-3 Manchester United Nov. 29 Galatasaray 3-3 Manchester United Nov.
+</item 40>
+
+<item 41>
+Manchester United out of Europe after defeat to Bayern Munich (The Independent - Sports, 2023-12-12T22:38:05+00:00)
+The performance this season was so bad that they find themselves out of Europe altogether as the bottom team in the group, although some at the club might find
+solace from that. There wasn’t much else. The second place they aimed for has instead gone to Copenhagen, a club with a fraction of United’s budget. That is
+where the damage was done.
+
+While that meant there was only ever a slim hope of going through – and the Danish side’s victory over Galatasaray ensured any win would be irrelevant – the
+club’s rich legacy in this competition was built on such defiance. There was absolutely none of it here.
+
+There was nothing much at all. Where was the energy? Where was the intensity? The Stretford End eventually implored United to “attack attack attack” but the
+complete absence of any such impulses eventually left some of the stadium booing the side off at the end.
+</item 41>
+
+<item 42>
+Erik ten Hag could pay the price for Manchester United’s incompetent Champions League campaign (The Independent - Sports, 2023-12-12T22:36:20+00:00)
+Nostalgia underpinned Solskjaer’s management. Ten Hag cannot call upon his personal history in such a way; the Champions League final he almost reached was with
+Ajax. His past does not offer the protection that means his name will always be sung at Old Trafford.
+
+And, 24 years after Solskjaer’s stunning intervention, another United Champions League campaign finished against Bayern Munich. Not in glory, but ignominy. Like
+Solskjaer, Kingsley Coman has a winner in a Champions League final; this time the winger finished off United, condemning them to a seventh home defeat of the
+season. In a sense, it may have been the most respectable: United were vaguely competent on the night, but utterly incompetent over the course of a wretched
+campaign.
+
+There was no hint of a repeat of their most famous comeback against Bayern, ensuring Solskjaer’s name will forever be bracketed with Teddy Sheringham’s.
+</item 42>
+
+<item 43>
+Manchester United face Galatasaray with high hopes but bad memories (The Guardian, 2023-11-27T22:30:42+00:00)
+They defeated Honved before needing a late intervention from Cantona to avoid a deficit heading to Istanbul, where they were greeted at the airport by a horde
+of Galatasaray supporters providing a wall of noise and the infamous “Welcome to Hell” banner.
+
+“That was our first foray in the Champions League and we were expected to go through,” says the former United defender Gary Pallister, who was injured for the
+game and so had to watch proceedings from the stands. “The hostility is something [to learn from] – I never experienced anything like that in the rest of my
+career. You look at that and think it can’t get any worse.”
+
+Thirty years on United head to Turkey knowing they have rarely been convincing in the Champions League in recent years. A 3-1 away win against Paris
+Saint-Germain in the 2018-19 round of 16 after losing the home leg 2-0 was the last time they won a crunch match.
+</item 43>
+
+<item 44>
+European football: Eintracht Frankfurt hit Bayern for five in famous thrashing (The Guardian, 2023-12-09T20:46:25+00:00)
+Eintracht put the ball in the net again, five minutes after the restart, to make it 4-1, outplaying Bayern with another textbook quick break and with Ebimbe
+beating Manuel Neuer for his second goal of the afternoon. Ansgar Knauff then slotted in to make it 5-1 on the hour as Frankfurt became the first team in 48
+years to score five goals in one hour against Bayern in the Bundesliga since their own 6-0 win in 1975.
+
+Quick Guide How do I sign up for sport breaking news alerts? Show Download the Guardian app from the iOS App Store on iPhone or the Google Play store on Android
+by searching for 'The Guardian'.
+
+If you already have the Guardian app, make sure you’re on the most recent version.
+
+In the Guardian app, tap the Menu button at the bottom right, then go to Settings (the gear icon), then Notifications.
+
+Turn on sport notifications. Was this helpful? Thank you for your feedback.
+</item 44>
+
+<item 45>
+Champions League permutations, scenarios: What teams need to qualify from groups for 2023/24 Round of 16 stage (Sporting News, 2023-12-12T21:28:00+00:00)
+Paris Saint-Germain join them in the knockouts after a 1-1 draw between the teams at Signal Iduna Park — a result that also confirmed Dortmund as group winners.
+
+Newcastle were briefly in second spot during the final matchday before letting their lead slip to AC Milan, who snatched the Europa League spot in the process.
+
+The Rossoneri finished level on points with PSG but behind them based on their head-to-head tiebreaker.
+
+Results
+
+Date Fixture/Result Sept. 19 Milan 0-0 Newcastle Sept. 19 PSG 2-0 Dortmund Oct. 4 Dortmund 0-0 Milan Oct. 4 Newcastle 4-1 PSG Oct. 25 PSG 3-0 Milan Oct. 25
+Newcastle 0-1 Dortmund Nov. 7 Dortmund 2-0 Newcastle Nov. 7 Milan 2-1 PSG Nov. 28 PSG 1-1 Newcastle Nov. 28 Milan 1-3 Dortmund Dec.
+</item 45>
+
+<item 46>
+Man United vs Fulham: Red Devils determined to get back to winning ways in PL (Insidesport, 2023-11-03T21:58:48+00:00)
+Fulham are in a worse situation than the Red Devils. After a mixed set of results with 3 wins, 3 draws, and 4 defeats, they are sitting in 14th position in the
+league table. However, they are still unbeaten in their last two games in all competitions. They won their last match by a 3-1 margin against Ipswich Town in
+the EFL Cup round of 16. Before that, they drew 1-1 against Brighton in their last Premier League match. However, they will have a tough time holding onto the
+streak in this match.
+
+Manchester United Team News
+
+Man United have been fighting a battle to line up their best XI as players fall victim to one injury after another. Casemiro, who got injured during the
+international break, got back on the field against Newcastle United in the EFL Cup match. However, he was taken off at half-time with a new hamstring issue. He
+will probably remain sidelined for weeks.
+</item 46>
+
+<item 47>
+Champions League permutations, scenarios: What teams need to qualify from groups for 2023/24 Round of 16 stage (Sporting News, 2023-12-12T21:28:00+00:00)
+29 Galatasaray 3-3 Manchester United Nov. 29 Bayern Munich 0-0 FC Copenhagen Dec. 12 FC Copenhagen 1-0 Galatasaray Dec. 12 Manchester United 0-1 Bayern Munich
+
+Group B
+
+Team GP W D L GD P Arsenal (Q) 6 4 1 1 +12 13 PSV (Q) 6 2 3 1 -2 9 Lens 6 2 2 2 -5 8 Sevilla 6 0 2 4 -5 2
+
+Arsenal finished top of the pile and their 6-0 thrashing of Lens on matchday five confirmed them as winners of Group B.
+
+PSV's comeback win over Sevilla meant have also qualified thanks to Lens' defeat. The Ligue 1 side beat their LaLiga opponents 2-1 to make sure of a Europa
+League berth as PSV and Arsenal played out an entertaining 1-1 draw.
+</item 47>
+
+<item 48>
+Man United next manager: Assessing candidates to replace Erik ten Hag if Red Devils sack Dutch boss (Sporting News, 2023-12-13T20:52:15+00:00)
+Manchester United managers since Sir Alex Ferguson
+
+If Manchester United were to appoint a new manager, that person would be the ninth coach to take charge of a United team following Sir Alex Ferguson's
+retirement in May 2013, including caretaker/interim managers Ryan Giggs, Ralf Rangnick and Carrick.
+
+Manager Honours Games David Moyes Community Shield 51 Ryan Giggs (caretaker) — 4 Louis van Gaal FA Cup 103 Jose Mourinho Community Shield, Europa League, League
+Cup 144 Ole Gunnar Solskjaer — 168 Michael Carrick (caretaker) — 3 Ralf Rangnick (interim) — 29 Erik ten Hag League Cup *
+
+*Still manager of the club
+</item 48>
+
+<item 49>
+Ten Hag’s Manchester United stand up and die at club stuck in the past tense | Barney Ronay (The Guardian, 2023-12-12T23:53:03+00:00)
+We remember Onana also diving out of the way of the ball in Istanbul. Casemiro’s red card, lost leads in Manchester, Marcus Rashford unfairly convicted of a
+venomous stamp in Copenhagen, when frankly, he’s just not that kind of semi-interested footballer.
+
+And yet with both group games blank at half-time United were still just one goal away here from going through to the last 16, which really would have made for
+an excellent punchline. It wasn’t to be. For all their own flaws Bayern are basically a good version of whatever it is United are attempting to piece together.
+Kimmich‑Goretzka‑Musiala is an A grade version of Amrabat‑McTominay‑Fernandes. Manuel Neuer is the thing Onana is trying so earnestly to be. Bayern actually did
+go ahead and sign Harry Kane.
+
+Harry Kane (centre) and his Bayern Munich teammates applaud fans after their Champions League victory at Old Trafford.
+</item 49>
+
+<item 50>
+Manchester United face Galatasaray with high hopes but bad memories (The Guardian, 2023-11-27T22:30:42+00:00)
+The match on Wednesday is not a knockout game but in truth the scenario is not much different. Defeat against Galatasaray would again end United’s Champions
+League’s campaign prematurely while a win, assuming Copenhagen lose against Bayern Munich, would put qualifying for the latter stages back in their hands.
+United will face the same atmosphere as they did 30 years ago because the home fans know victory would turn their subsequent trip to Denmark into a potential
+shootout for who goes through with Bayern, with the achievement of knocking out a club with the storied history of United only adding to the pleasure.
+
+In 1993 everyone was on a learning curve at United. It was their first return to Europe’s top table after an absence of 24 years. Much of the squad had won the
+European Cup Winners’ Cup in 1990‑91 but this was a clear step up.
+</item 50>
+=== END ITEM id=6af3e948781d332e ===

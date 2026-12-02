@@ -1,0 +1,536 @@
+Prompt version 2026-11-10.haiku.2
+
+You check whether retrieved text states the facts of gold evidence sentences.
+
+Use only the retrieved items. Do not use outside knowledge and do not reason
+your way to a fact the text does not state; plain rewording, synonyms,
+abbreviations and different formatting are fine.
+
+For every fact give one status:
+- stated: some item says it, with every specific matching (names, numbers,
+  dates, places, who did what, qualifiers).
+- contradicted: some item gives a different value for the same specific, such
+  as another year or another person.
+- missing: neither of the above.
+If one item states the fact and another contradicts it, the status is contradicted.
+
+Evidence for stated or contradicted facts: copy one continuous passage from
+one item, character for character, with no ellipses or edits, and give that
+item's number. Never join separate words into a quote that does not appear as
+written; if the words are apart, quote the longer continuous passage that
+contains them. A fact spread across items may take several quotes. The quotes
+together must contain the words that state every specific of the fact (who,
+what, numbers, dates, reasons); a quote that only sets the topic, or stops
+before the specific, is not evidence. Missing facts take no evidence. Every quote is checked against the item text by a
+program, and a quote that does not appear there counts as missing.
+
+Write the verdict file named in your task as a JSON array with one object per
+item, in any order:
+{"id": "<item id>", "facts": [{"fact": "S.F", "status": "stated", "evidence": [{"item": 3, "quote": "..."}]}, ...]}
+where "S.F" is the fact's label as given (sentence number, fact number).
+Give exactly one entry for every fact label of the item. Use only ids from
+this file and do not skip any item.
+
+This file has 2 items.
+
+=== ITEM id=f991f30eee8060f7 ===
+Gold sentences and facts:
+Sentence 0: OpenAI was founded in late 2015, just a few months after he met with Altman at the Rosewood hotel in Silicon Valley.
+  Fact 0.0: OpenAI was founded in late 2015
+  Fact 0.1: He met with Altman at the Rosewood hotel in Silicon Valley
+  Fact 0.2: That meeting took place just a few months before OpenAI was founded
+Sentence 1: OpenAI announced that GPT-4 with vision will become available alongside the upcoming launch of GPT-4 Turbo API.
+  Fact 1.0: OpenAI announced that GPT-4 with vision will become available
+  Fact 1.1: GPT-4 with vision will become available alongside the upcoming launch of the GPT-4 Turbo API
+
+Retrieved items:
+<item 1>
+ChatGPT: Everything you need to know about the AI-powered chatbot (TechCrunch, 2023-09-28T20:03:39+00:00)
+“ChatGPT Business will follow our API’s data usage policies, which means that end users’ data won’t be used to train our models by default,” OpenAI wrote in a
+blog post. “We plan to make ChatGPT Business available in the coming months.”
+
+OpenAI wants to trademark “GPT”
+
+OpenAI applied for a trademark for “GPT,” which stands for “Generative Pre-trained Transformer,” last December. Last month, the company petitioned the USPTO to
+speed up the process, citing the “myriad infringements and counterfeit apps” beginning to spring into existence.
+
+Unfortunately for OpenAI, its petition was dismissed last week. According to the agency, OpenAI’s attorneys neglected to pay an associated fee as well as
+provide “appropriate documentary evidence supporting the justification of special action.”
+
+That means a decision could take up to five more months.
+</item 1>
+
+<item 2>
+ChatGPT: Everything you need to know about the AI-powered chatbot (TechCrunch, 2023-09-28T20:03:39+00:00)
+OpenAI has offered up a selection of ways to put the chatbot to work in the classroom.
+
+OpenAI launches ChatGPT Enterprise
+
+ChatGPT Enterprise can perform the same tasks as ChatGPT, such as writing emails, drafting essays and debugging computer code. However, the new offering also
+adds “enterprise-grade” privacy and data analysis capabilities on top of the vanilla ChatGPT, as well as enhanced performance and customization options.
+
+Survey finds relatively few American use ChatGPT
+
+Recent Pew polling suggests the language model isn’t quite as popular or threatening as some would have you think. Ongoing polling by Pew Research shows that
+although ChatGPT is gaining mindshare, only about 18% of Americans have ever actually used it.
+
+OpenAI brings fine-tuning to GPT-3.5 Turbo
+
+With fine-tuning, companies using GPT-3.5 Turbo through the company’s API can make the model better follow specific instructions. For example, having the model
+always respond in a given language.
+</item 2>
+
+<item 3>
+ChatGPT: Everything you need to know about the AI-powered chatbot (TechCrunch, 2023-09-28T20:03:39+00:00)
+OpenAI promises to defend business customers against copyright claims
+
+Bowing to peer pressure, OpenAI it will pay legal costs incurred by customers who face lawsuits over IP claims against work generated by an OpenAI tool. The
+protections seemingly don’t extend to all OpenAI products, like the free and Plus tiers of ChatGPT.
+
+As OpenAI’s multimodal API launches broadly, research shows it’s still flawed
+
+OpenAI announced that GPT-4 with vision will become available alongside the upcoming launch of GPT-4 Turbo API. But some researchers found that the model
+remains flawed in several significant and problematic ways.
+
+OpenAI launches API, letting developers build ‘assistants’ into their apps
+
+At its OpenAI DevDay, OpenAI announced the Assistants API to help developers build “agent-like experiences” within their apps. Use cases range from a natural
+language-based data analysis app to a coding assistant or even an AI-powered vacation planner.
+</item 3>
+
+<item 4>
+ChatGPT: Everything you need to know about the AI-powered chatbot (TechCrunch, 2023-09-28T20:03:39+00:00)
+Instead, users will automatically be switched to models based on the prompt.
+
+ChatGPT officially gets web search
+
+OpenAI has formally launched its internet-browsing feature to ChatGPT, some three weeks after re-introducing the feature in beta after several months in hiatus.
+The AI chatbot that has historically been limited to data up to September, 2021.
+
+OpenAI integrates DALL-E 3 into ChatGPT
+
+The integration means users don’t have to think so carefully about their text-prompts when asking DALL-E to create an image. Users will also now be able to
+receive images as part of their text-based queries without having to switch between apps.
+
+Microsoft-affiliated research finds flaws in GPT-4
+
+A Microsoft-affiliated scientific paper looked at the “trustworthiness” — and toxicity — of LLMs, including GPT-4.
+</item 4>
+
+<item 5>
+ChatGPT: Everything you need to know about the AI-powered chatbot (TechCrunch, 2023-09-28T20:03:39+00:00)
+ChatGPT can engage with a range of topics, including programming, TV scripts and scientific concepts. Writers everywhere rolled their eyes at the new
+technology, much like artists did with OpenAI’s DALL-E model, but the latest chat-style iteration seemingly broadened its appeal and audience.
+
+FAQs:
+
+What is ChatGPT? How does it work?
+
+ChatGPT is a general-purpose chatbot that uses artificial intelligence to generate text after a user enters a prompt, developed by tech startup OpenAI. The
+chatbot uses GPT-4, a large language model that uses deep learning to produce human-like text.
+
+When did ChatGPT get released?
+
+November 30, 2022 is when ChatGPT was released for public use.
+
+What is the latest version of ChatGPT?
+
+Both the free version of ChatGPT and the paid ChatGPT Plus are regularly updated with new GPT models. The most recent model is GPT-4.
+
+Can I use ChatGPT for free?
+</item 5>
+
+<item 6>
+ChatGPT: Everything you need to know about the AI-powered chatbot (TechCrunch, 2023-09-28T20:03:39+00:00)
+Released March 14, GPT-4 is available for paying ChatGPT Plus users and through a public API. Developers can sign up on a waitlist to access the API.
+
+ChatGPT is available in Azure OpenAI service
+
+ChatGPT is generally available through the Azure OpenAI Service, Microsoft’s fully managed, corporate-focused offering. Customers, who must already be
+“Microsoft managed customers and partners,” can apply here for special access.
+
+OpenAI launches an API for ChatGPT
+
+OpenAI makes another move toward monetization by launching a paid API for ChatGPT. Instacart, Snap (Snapchat’s parent company) and Quizlet are among its initial
+customers.
+
+February 2023
+
+Microsoft launches the new Bing, with ChatGPT built in
+
+At a press event in Redmond, Washington, Microsoft announced its long-rumored integration of OpenAI’s GPT-4 model into Bing, providing a ChatGPT-like experience
+within the search engine.
+</item 6>
+
+<item 7>
+ChatGPT: Everything you need to know about the AI-powered chatbot (TechCrunch, 2023-09-28T20:03:39+00:00)
+OpenAI reportedly delays the launch of its GPT store to 2024
+
+According to a memo seen by Axios, OpenAI plans to delay the launch of its highly anticipated GPT store to early 2024. Custom GPTs and the accompanying store
+was a major announcement at OpenAI’s DevDay conference, with the store expected to open last month.
+
+November 2023
+
+ChatGPTs mobile apps top 110M installs and nearly $30M in revenue
+
+After launching for iOS and Androidin May and July, ChatGPT’s have topped 110 million combined installs and have reached nearly $30 million in consumer
+spending, according to a market analysis by data.ai.
+
+ChatGPT celebrates one-year anniversary
+
+OpenAI hit a major milestone: one year of ChatGPT. What began as a “low-key research preview” evolved into a powerhouse that changed the AI industry forever.
+</item 7>
+
+<item 8>
+Graph query row:
+organization: OpenAI
+product: GPT-4
+article: How ego and fear fuelled the rise of artificial intelligence
+published_on: 2023-12-09T18:30:00+00:00
+publisher: The Age
+</item 8>
+
+<item 9>
+ChatGPT: Everything you need to know about the AI-powered chatbot (TechCrunch, 2023-09-28T20:03:39+00:00)
+April 2023
+
+ChatGPT parent company OpenAI closes $300M share sale at $27B-29B valuation
+
+VC firms including Sequoia Capital, Andreessen Horowitz, Thrive and K2 Global are picking up new shares, according to documents seen by TechCrunch. A source
+tells us Founders Fund is also investing. Altogether the VCs have put in just over $300 million at a valuation of $27 billion to $29 billion. This is separate
+to a big investment from Microsoft announced earlier this year, a person familiar with the development told TechCrunch, which closed in January. The size of
+Microsoft’s investment is believed to be around $10 billion, a figure we confirmed with our source.
+
+OpenAI previews new subscription tier, ChatGPT Business
+
+Called ChatGPT Business, OpenAI describes the forthcoming offering as “for professionals who need more control over their data as well as enterprises seeking to
+manage their end users.”
+</item 9>
+
+<item 10>
+ChatGPT: Everything you need to know about the AI-powered chatbot (TechCrunch, 2023-09-28T20:03:39+00:00)
+OpenAI’s GPT Store lets you build (and monetize) your own GPT
+
+Users and developers will soon be able to make their own GPT, with no coding experience required. Anyone building their own GPT will also be able to list it on
+OpenAI’s marketplace and monetize it in the future.
+
+ChatGPT has 100 million weekly active users
+
+After being released nearly a year ago, ChatGPT has 100 million weekly active users. OpenAI CEO Sam Altman also revealed that over two million developers use
+the platform, including more than 92% of Fortune 500 companies.
+
+OpenAI launches DALL-E 3 API, new text-to-speech models
+
+DALL-E 3, OpenAI’s text-to-image model, is now available via an API after first coming to ChatGPT-4 and Bing Chat. OpenAI’s newly released text-to-speech API,
+Audio API, offers six preset voices to choose from and two generative AI model variants.
+</item 10>
+
+<item 11>
+ChatGPT: Everything you need to know about the AI-powered chatbot (TechCrunch, 2023-09-28T20:03:39+00:00)
+In a post on X, CEO Sam Altman looked back on the night before its launch: “what a year it’s been…”
+
+a year ago tonight we were probably just sitting around the office putting the finishing touches on chatgpt before the next morning’s launch. what a year it’s
+been… — Sam Altman (@sama) November 30, 2023
+
+Apple and Google avoid naming ChatGPT as their ‘app of the year’
+
+Neither Apple nor Google chose an AI app as its app of the year for 2023, despite the success of ChatGPT’s mobile app, which became the fastest-growing consumer
+application in history before the record was broken by Meta’s Threads.
+
+An attack from researchers prompts ChatGPT to reveal training data
+
+A test led by researchers at Google DeepMind found that there is a significant amount of privately identifiable information in OpenAI’s LLMs.
+</item 11>
+
+<item 12>
+ChatGPT: Everything you need to know about the AI-powered chatbot (TechCrunch, 2023-09-28T20:03:39+00:00)
+In its privacy policy, the ChatGPT maker makes a passing acknowledgement of the objection requirements attached to relying on “legitimate interest” (LI),
+pointing users towards more information about requesting an opt out — when it writes: “See here for instructions on how you can opt out of our use of your
+information to train our models.”
+
+What controversies have surrounded ChatGPT?
+
+Recently, Discord announced that it had integrated OpenAI’s technology into its bot named Clyde where two users tricked Clyde into providing them with
+instructions for making the illegal drug methamphetamine (meth) and the incendiary mixture napalm.
+
+An Australian mayor has publicly announced he may sue OpenAI for defamation due to ChatGPT’s false claims that he had served time in prison for bribery. This
+would be the first defamation lawsuit against the text-generating service.
+
+CNET found itself in the midst of controversy after Futurism reported the publication was publishing articles under a mysterious byline completely generated by
+AI.
+</item 12>
+
+<item 13>
+ChatGPT: Everything you need to know about the AI-powered chatbot (TechCrunch, 2023-09-28T20:03:39+00:00)
+ChatGPT got an overall three-star rating in the report, with its lowest ratings relating to transparency, privacy, trust and safety.
+
+OpenAI blames DDoS attack for ChatGPT outage
+
+OpenAI confirmed that a DDoS attack was behind outages affecting ChatGPT and its developer tools. ChatGPT experienced sporadic outages for about 24 hours,
+resulting in users being unable to log into or use the service.
+
+OpenAI debuts GPT-4 Turbo
+
+OpenAI unveiled GPT-4 Turbo at its first-ever OpenAI DevDay conference. GPT-4 Turbo comes in two versions: one that’s strictly text-analyzing and another that
+understands the context of both text and images.
+
+GPT-4 gets a fine-tuning
+
+As opposed to the fine-tuning program for GPT-3.5, the GPT-4 program will involve more oversight and guidance from OpenAI teams, the company says — largely due
+to technical hurdles.
+</item 13>
+
+<item 14>
+ChatGPT: Everything you need to know about the AI-powered chatbot (TechCrunch, 2023-09-28T20:03:39+00:00)
+While there is a more…nefarious side to ChatGPT, it’s clear that AI tools are not going away anytime soon. Since its initial launch nearly a year ago, ChatGPT
+has hit 100 million weekly active users, and OpenAI is heavily investing in it.
+
+Prior to the leadership chaos, on November 6, OpenAI held its first developer conference: OpenAI DevDay. During the conference, it announced a slew of updates
+coming to GPT, including GPT-4 Turbo (super-charged versions of GPT-4, its latest language-writing model), a multimodal API and a GPT store where users can
+create and monetize their own custom versions of GPT.
+
+GPT-4, which can write more naturally and fluently than previous models, remains largely exclusive to paying ChatGPT users. But you can access GPT-4 for free
+through Microsoft’s Bing Chat in Microsoft Edge, Google Chrome and Safari web browsers.
+</item 14>
+
+<item 15>
+Graph query row:
+organization: OpenAI
+product: GPT-4
+article: ChatGPT: Everything you need to know about the AI-powered chatbot
+published_on: 2023-09-28T20:03:39+00:00
+publisher: TechCrunch
+</item 15>
+
+<item 16>
+ChatGPT: Everything you need to know about the AI-powered chatbot (TechCrunch, 2023-09-28T20:03:39+00:00)
+The most recent model is GPT-4.
+
+Can I use ChatGPT for free?
+
+There is a free version of ChatGPT that only requires a sign-in in addition to the paid version, ChatGPT Plus.
+
+Who uses ChatGPT?
+
+Anyone can use ChatGPT! More and more tech companies and search engines are utilizing the chatbot to automate text or quickly answer user questions/concerns.
+
+What companies use ChatGPT?
+
+Multiple enterprises utilize ChatGPT, although others may limit the use of the AI-powered tool.
+
+Most recently, Microsoft announced at it’s 2023 Build conference that it is integrating it ChatGPT-based Bing experience into Windows 11. A Brooklyn-based 3D
+display startup Looking Glass utilizes ChatGPT to produce holograms you can communicate with by using ChatGPT. And nonprofit organization Solana officially
+integrated the chatbot into its network with a ChatGPT plug-in geared toward end users to help onboard into the web3 space.
+
+What does GPT mean in ChatGPT?
+</item 16>
+
+<item 17>
+ChatGPT: Everything you need to know about the AI-powered chatbot (TechCrunch, 2023-09-28T20:03:39+00:00)
+That means a decision could take up to five more months.
+
+Auto-GPT is Silicon Valley’s latest quest to automate everything
+
+Auto-GPT is an open-source app created by game developer Toran Bruce Richards that uses OpenAI’s latest text-generating models, GPT-3.5 and GPT-4, to interact
+with software and services online, allowing it to “autonomously” perform tasks.
+
+Depending on what objective the tool’s provided, Auto-GPT can behave in very… unexpected ways. One Reddit user claims that, given a budget of $100 to spend
+within a server instance, Auto-GPT made a wiki page on cats, exploited a flaw in the instance to gain admin-level access and took over the Python environment in
+which it was running — and then “killed” itself.
+</item 17>
+
+<item 18>
+ChatGPT: Everything you need to know about the AI-powered chatbot (TechCrunch, 2023-09-28T20:03:39+00:00)
+A person can also specify their family size, so the text-generating AI can give responses about meals, grocery and vacation planning accordingly.
+
+The FTC is reportedly investigating OpenAI
+
+The FTC is reportedly in at least the exploratory phase of investigation over whether OpenAI’s flagship ChatGPT conversational AI made “false, misleading,
+disparaging or harmful” statements about people.
+
+TechCrunch Reporter Devin Coldewey reports:
+
+This kind of investigation doesn’t just appear out of thin air — the FTC doesn’t look around and say “That looks suspicious.” Generally a lawsuit or formal
+complaint is brought to their attention and the practices described by it imply that regulations are being ignored. For example, a person may sue a supplement
+company because the pills made them sick, and the FTC will launch an investigation on the back of that because there’s evidence the company lied about the side
+effects.
+
+OpenAI announced the general availability of GPT-4
+
+Starting July 6, all existing OpenAI developers “with a history of successful payments” can access GPT-4.
+</item 18>
+
+<item 19>
+ChatGPT: Everything you need to know about the AI-powered chatbot (TechCrunch, 2023-09-28T20:03:39+00:00)
+ChatGPT: Everything you need to know about the AI-powered chatbot
+
+ChatGPT, OpenAI’s text-generating AI chatbot, has taken the world by storm. What started as a tool to hyper-charge productivity through writing essays and code
+with short text prompts has evolved into a behemoth used by more than 92% of Fortune 500 companies for more wide-ranging needs. And that growth has propelled
+OpenAI itself into becoming one of the most-hyped companies in recent memory, even if CEO and co-founder Sam Altman’s firing and swift return raised concerns
+about its direction and opened the door for competitors.
+
+What does that mean for OpenAI, ChatGPT and its other ambitions? The fallout is still settling, but it might empower competitors like Meta and its LLaMA family
+of large language models, or help other AI startups get attention and funding as the industry watches OpenAI implode and put itself back together.
+</item 19>
+
+<item 20>
+ChatGPT: Everything you need to know about the AI-powered chatbot (TechCrunch, 2023-09-28T20:03:39+00:00)
+Should we automate away all the jobs, including the fulfilling ones? Should we develop nonhuman minds that might eventually outnumber, outsmart, obsolete and
+replace us? Should we risk loss of control of our civilization? Such decisions must not be delegated to unelected tech leaders. Powerful AI systems should be
+developed only once we are confident that their effects will be positive and their risks will be manageable.
+
+OpenAI connects ChatGPT to the internet
+
+OpenAI launched plugins for ChatGPT, extending the bot’s functionality by granting it access to third-party knowledge sources and databases, including the web.
+Available in alpha to ChatGPT users and developers on the waitlist, OpenAI says that it’ll initially prioritize a small number of developers and subscribers to
+its premium ChatGPT Plus plan before rolling out larger-scale and API access.
+
+OpenAI launches GPT-4, available through ChatGPT Plus
+
+GPT-4 is a powerful image- and text-understanding AI model from OpenAI.
+</item 20>
+=== END ITEM id=f991f30eee8060f7 ===
+
+=== ITEM id=8a924ebd665bd38e ===
+Gold sentences and facts:
+Sentence 0: It was eventually won for West Indies with four balls to spare and in the most unfitting of ways – with a massive six – by Shai Hope, again proving himself the right man for a run-chase.
+  Fact 0.0: The match was eventually won for West Indies with four balls to spare.
+  Fact 0.1: The match was won in the most unfitting of ways, with a massive six.
+  Fact 0.2: Shai Hope hit the massive six that won the match for West Indies.
+  Fact 0.3: Shai Hope proved again that he is the right man for a run-chase.
+Sentence 1: Assessing how San Francisco can try to keep Young also includes looking at what Young's value might be on the open market.
+  Fact 1.0: The article assesses how San Francisco can try to keep Young.
+  Fact 1.1: The assessment includes looking at what Young's value might be on the open market.
+
+Retrieved items:
+<item 1>
+49ers cap space 2024: Why Chase Young trade may not be a pure rental for San Francisco (Sporting News, 2023-10-31T22:22:43+00:00)
+It doesn't seem likely that any of the players listed above would be cut or traded as all are owed hefty guarantees and come with big dead-cap hits; but the
+49ers could trim from the margins of the roster if they need just a bit more cap space to keep Young around.
+
+But a restructuring of contracts will almost certainly happen in San Francisco during the offseason; it's just a matter of which and how many players will get
+that treatment and whether those funds will be allocated to Young or other portions of the roster.
+
+IYER: Grading the Chase Young to the 49ers trade
+
+Chase Young contract projection
+
+Assessing how San Francisco can try to keep Young also includes looking at what Young's value might be on the open market. It's likely that the 24-year-old will
+get a large payday as a free agent, but it's just a matter of how big it will be.
+
+Spotrac.com projects that Young should make about $17.8 million annually on a four-year deal.
+</item 1>
+
+<item 2>
+West Indies clinch T20 series after Shai Hope edges hosts past England total (The Guardian, 2023-12-21T23:45:58+00:00)
+Often there is a sense as a tour enters its final days of thoughts turning to home, and perhaps the focus was not as laser-sharp as it might have been for this
+game, determination less than absolute to grasp this opportunity to end England’s run of reverses in the Caribbean. Whatever the reason, the pyrotechnics that
+rocketed England to victory in the two previous matches never sparked in this one. It took a fabulous delivery from Gudakesh Motie to end Phil Salt’s run of
+absurd form with his score a modest 38, but some of the other wickets that fell during the period that defined England’s innings and the game seemed a little
+careless.
+
+In the fourth over Jos Buttler casually turned a Jason Holder delivery to fine leg, where Oshane Thomas was positioned, hands cupped. Harry Brook tried to
+paddle-sweep Motie but sent the ball only a few feet into the air, giving Nicholas Pooran an easy catch.
+</item 2>
+
+<item 3>
+West Indies v England: fifth and deciding men’s T20 cricket international – live (The Guardian, 2023-12-21T19:39:01+00:00)
+Updated at 23.20 GMT
+
+6d ago 23.16 GMT I suppose it’s appropriate that it ended with a six, the 120th of the series. Hope played a gem of an innings there, calmly anchoring West
+Indies in an increasingly nervous chase with a run-a-ball 43. England fought admirably to defend a below-par total; but for Hope, they would probably have done
+it.
+
+Updated at 23.17 GMT
+
+6d ago 23.14 GMT WEST INDIES WIN THE SERIES 3-2! 19.2 overs: West Indies 133-6 (Hope 43, Holder 4) That’s it! Hope pings Woakes over extra cover for six to seal
+another series victory for West Indies! West Indies’ Shai Hope (right) celebrates with Jason Holder after hitting a six to win the match by 4 wickets.
+</item 3>
+
+<item 4>
+49ers cap space 2024: Why Chase Young trade may not be a pure rental for San Francisco (Sporting News, 2023-10-31T22:22:43+00:00)
+The 49ers made the biggest move ahead of the 2022 NFL trade deadline when they acquired running back Christian McCaffrey from the Panthers. They once again made
+a splash ahead of the 2023 trade deadline when they traded for Commanders pass rusher Chase Young.
+
+Young was among the most notable players dealt ahead of the 2023 trade deadline. The No. 2 pick in the 2020 NFL Draft is in the midst of a breakout season,
+totaling five sacks in eight games and generating a solid 18 pressures while getting into the backfield often for the Commanders.
+
+But as Washington jettisoned its top two defensive ends, Young and Montez Sweat, the 49ers found themselves positioned to pounce. They traded a 2024 third-round
+pick to get the talented defender and reunite him with his college teammate and fellow No. 2 pick, Nick Bosa.
+</item 4>
+
+<item 5>
+West Indies clinch T20 series after Shai Hope edges hosts past England total (The Guardian, 2023-12-21T23:45:58+00:00)
+after newsletter promotion
+
+Quick Guide How do I sign up for sport breaking news alerts? Show Download the Guardian app from the iOS App Store on iPhone or the Google Play store on Android
+by searching for 'The Guardian'.
+
+If you already have the Guardian app, make sure you’re on the most recent version.
+
+In the Guardian app, tap the Menu button at the bottom right, then go to Settings (the gear icon), then Notifications.
+
+Turn on sport notifications. Was this helpful? Thank you for your feedback.
+
+Halfway through their innings they were 62 for three, and if England had 15 more runs at the same point they had also made a complete hash of the rest of it.
+That was a trap which, thanks to Hope’s 43-ball 43 as he again steered his side to their target, West Indies avoided. This batting display may have lacked their
+usual flamboyance but until the final ball it was entirely appropriate for the occasion.
+
+Amid the wider theme of transformation Adil Rashid’s excellence remains constant.
+</item 5>
+
+<item 6>
+West Indies clinch T20 series after Shai Hope edges hosts past England total (The Guardian, 2023-12-21T23:45:58+00:00)
+What a difference two days make. Somehow Tuesday’s ludicrous, record-smashing, high-scoring entertainment was followed by a sequel on the same surface that
+eventually delivered thrilling low-scoring entertainment, and a different result claimed in very different style. It was eventually won for West Indies with
+four balls to spare and in the most unfitting of ways – with a massive six – by Shai Hope, again proving himself the right man for a run-chase.
+
+So a series marked by stunning power hitting, roaring run rates and an unexpected midway transformation in England’s performances and prospects concluded with a
+3-2 triumph for West Indies, who extended their supremacy over England at home to four series in three formats across nearly five years.
+
+England assembled exactly the same players in exactly the same place and exactly the same situation – losing the toss, put in to bat – but this was an entirely
+different performance.
+</item 6>
+
+<item 7>
+49ers cap space 2024: Why Chase Young trade may not be a pure rental for San Francisco (Sporting News, 2023-10-31T22:22:43+00:00)
+However, that seems a bit light considering that it includes a couple of interior defensive linemen — Dre'Mont Jones and Zach Allen — among his closest
+comparisons.
+
+It seems more likely that Young will be paid to his potential as well, considering that he missed a lot of time in Years 2 and 3 with injuries. Thus, he may end
+up being highly paid in terms of average annual value (AAV) but he may see lower-end guarantees.
+
+At the end of the day, however, the deal that seems most likely to suit him is one similar to the extension that the Packers gave Rashan Gary.
+
+Gary is set to have an AAV of $24 million over the duration of that contract while making $96 million over four years. However, only $34.6 million of that deal
+is guaranteed, as Gary was inconsistent to start his career and dealt with a torn ACL in 2022.
+</item 7>
+
+<item 8>
+49ers cap space 2024: Why Chase Young trade may not be a pure rental for San Francisco (Sporting News, 2023-10-31T22:22:43+00:00)
+That will make it easier for them to focus on keeping Young if they so desire.
+
+As such, fans should view his acquisition as more of an audition to remain with the 49ers than a pure rental.
+</item 8>
+
+<item 9>
+West Indies clinch T20 series after Shai Hope edges hosts past England total (The Guardian, 2023-12-21T23:45:58+00:00)
+Just as surely as when they came out on Tuesday facing an almost unachievable task, the outcome of the West Indies’ run chase seemed inevitable from the start.
+With such a meagre target they needed little more than to keep their heads, and though both Topley and Sam Curran conceded only two with their final overs to
+push the contest into its final over, that never looked in doubt.
+
+skip past newsletter promotion Sign up to The Spin Free weekly newsletter Subscribe to our cricket newsletter for our writers' thoughts on the biggest stories
+and a review of the week’s action Privacy Notice: Newsletters may contain info about charities, online ads, and content funded by outside parties. For more
+information see our Newsletters may contain info about charities, online ads, and content funded by outside parties. For more information see our Privacy Policy
+. We use Google reCaptcha to protect our website and the Google Privacy Policy and Terms of Service apply. after newsletter promotion
+
+Quick Guide How do I sign up for sport breaking news alerts?
+</item 9>
+
+<item 10>
+West Indies clinch T20 series after Shai Hope edges hosts past England total (The Guardian, 2023-12-21T23:45:58+00:00)
+Amid the wider theme of transformation Adil Rashid’s excellence remains constant. The 35-year-old, who rose to the top of the T20 bowling rankings for the first
+time on Wednesday, took two wickets and conceded just 21 while Topley was even better, also claiming a pair of victims but conceding only 17. England take
+plenty of positives from this series, but the result was not one.
+</item 10>
+=== END ITEM id=8a924ebd665bd38e ===

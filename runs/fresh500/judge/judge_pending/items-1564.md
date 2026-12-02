@@ -1,0 +1,910 @@
+Prompt version 2026-11-10.haiku.2
+
+You check whether retrieved text states the facts of gold evidence sentences.
+
+Use only the retrieved items. Do not use outside knowledge and do not reason
+your way to a fact the text does not state; plain rewording, synonyms,
+abbreviations and different formatting are fine.
+
+For every fact give one status:
+- stated: some item says it, with every specific matching (names, numbers,
+  dates, places, who did what, qualifiers).
+- contradicted: some item gives a different value for the same specific, such
+  as another year or another person.
+- missing: neither of the above.
+If one item states the fact and another contradicts it, the status is contradicted.
+
+Evidence for stated or contradicted facts: copy one continuous passage from
+one item, character for character, with no ellipses or edits, and give that
+item's number. Never join separate words into a quote that does not appear as
+written; if the words are apart, quote the longer continuous passage that
+contains them. A fact spread across items may take several quotes. The quotes
+together must contain the words that state every specific of the fact (who,
+what, numbers, dates, reasons); a quote that only sets the topic, or stops
+before the specific, is not evidence. Missing facts take no evidence. Every quote is checked against the item text by a
+program, and a quote that does not appear there counts as missing.
+
+Write the verdict file named in your task as a JSON array with one object per
+item, in any order:
+{"id": "<item id>", "facts": [{"fact": "S.F", "status": "stated", "evidence": [{"item": 3, "quote": "..."}]}, ...]}
+where "S.F" is the fact's label as given (sentence number, fact number).
+Give exactly one entry for every fact label of the item. Use only ids from
+this file and do not skip any item.
+
+This file has 1 items.
+
+=== ITEM id=6bd709a57a9e12e2 ===
+Gold sentences and facts:
+Sentence 0: For the masses of NFL fans across the U.S., Thursday's clash between the Lions and Packers will be aired on Amazon Prime Video.
+  Fact 0.0: Thursday's game between the Lions and Packers will be aired on Amazon Prime Video.
+  Fact 0.1: The broadcast is for NFL fans across the U.S.
+Sentence 1: For the masses of NFL fans across the U.S., Thursday's clash between the Bears and Panthers will be aired on Amazon Prime Video.
+  Fact 1.0: Thursday's game between the Bears and Panthers will be aired on Amazon Prime Video.
+  Fact 1.1: The broadcast is for NFL fans across the U.S.
+
+Retrieved items:
+<item 1>
+Bears vs. Vikings live score, updates, highlights from NFL 'Monday Night Football' game (Sporting News, 2023-11-27T23:32:04+00:00)
+the Bears. — Adam Schefter (@AdamSchefter) November 27, 2023
+
+What channel is Bears vs. Vikings on today?
+
+Game: Chicago Bears vs. Minnesota Vikings
+
+Chicago Bears vs. Minnesota Vikings Date: Monday, Nov. 27
+
+Monday, Nov. 27 TV channel: ESPN
+
+ESPN Live stream: ESPN+, Fubo (U.S.) | DAZN (Canada)
+
+Bears vs. Vikings will be aired on ESPN, which has long held the broadcast rights to "Monday Night Football."
+
+Joe Buck will lead the broadcast, serving as the game's play-by-play announcer, with Troy Aikman serving as color analyst. Lisa Salters will provide updates
+from the sidelines.
+
+Fans can also stream the game via ESPN+ or Fubo, which offers a free trial. Viewers in Canada can stream every NFL game via DAZN.
+</item 1>
+
+<item 2>
+Lions vs. Packers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-09-28T23:54:07+00:00)
+NFL WEEK 4 PICKS: Straight up | Against the spread | Projection model
+
+The Sporting News tracked live updates from Thursday's clash between the Lions and the Packers. Scroll below to check out highlights and live results as two of
+the NFC's oldest sides faced off for NFC North glory.
+
+Lions vs. Packers score
+
+1 2 3 4 F Lions 14 13 0 7 34 Packers 3 0 8 9 20
+
+Lions vs. Packers live updates, highlights from Thursday Night Football
+
+(All times Eastern)
+
+End of fourth quarter: Lions 34, Packers 20
+
+11:19 p.m.: Lions complete yet another fourth down, officially putting the game on ice.
+
+11:12 p.m.: Onside kick spills out of bounds, and it's looking like that might be that. Packers have one timeout remaining but Montgomery's fiery run through
+the tackles should make that obsolete.
+
+11:11 p.m.: FIELD GOAL!
+</item 2>
+
+<item 3>
+Bears vs. Panthers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-11-09T23:04:33+00:00)
+Johnny Hekker punts it to the 1 and @PatMcAfeeShow nods in approval somewhere#CARvsCHI on Prime Video
+
+Also available on #NFLPlus pic.twitter.com/WKffggayuG — NFL (@NFL) November 10, 2023
+
+8:28 p.m. — Young is forced to throw it away on third down, so he Panthers will punt from just past midfield.
+
+8:26 p.m. — Young misses a wide open Terrace Marshall Jr. on second down, sailing the pass too high.
+
+8:25 p.m. — Two third downs, two scrambles for a first down by Young. He's not exactly known for his mobility, but he's far from immobile. Now let's see whether
+the Panthers can get the passing game going at all.
+</item 3>
+
+<item 4>
+Bears vs. Panthers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-11-09T23:04:33+00:00)
+The Bears will punt, giving the Panthers a chance to tie the game or more.
+
+10:46 p.m. — Bagent finds Kmet for a first down and more. Another nice play by Kmet, who has become a trusted target for Bagent in these four starts for the
+rookie.
+
+Bears 16, Panthers 13
+
+10:42 p.m. FIELD GOAL — Pineiro's kick is good, and the Panthers now trail by a field goal.
+
+10:41 p.m. — Young's pass to Marshall is incomplete on third down. Marshall was well-defended, but he probably should've had that. It'll be a field goal try for
+Carolina.
+
+10:38 p.m. — You have to give some credit to Carolina's offense for converting, as Young finds Tremble for the first down on 4th & 6. The Panthers turn a 1st &
+30 into a fresh set of downs.
+
+10:37 p.m.
+</item 4>
+
+<item 5>
+Lions vs. Packers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-09-28T23:54:07+00:00)
+: Jordan Love and the Packers heading onto the field ahed of tonight's game! We're about 45 minutes from kickoff at the Pantheon of football excellence, Lambeau
+Field.
+
+Lions vs. Packers start time
+
+Date: Thursday, Sept. 28
+
+Thursday, Sept. 28 Start time: 8:15 p.m. ET
+
+Thursday night's game between the Lions and Packers will feature in the primetime slot of 8:15 p.m. ET.
+
+What channel is Lions vs. Packers on today?
+</item 5>
+
+<item 6>
+Bears vs. Vikings live score, updates, highlights from NFL 'Monday Night Football' game (Sporting News, 2023-11-27T23:32:04+00:00)
+8:00 p.m. — Will the Josh Dobbs show continue tonight? He’s had good command of the Vikings’ offense in three games since a trade out of Arizona, flashing an
+especially strong connection with T.J. Hockenson.
+
+7:45 p.m. — It’s 15 degrees in Minnesota with a feels like of 2, so the roof will come in handy tonight at U.S. Bank Stadium.
+
+7:25 p.m. — Vikings legend Adrian Peterson is in the building to watch his former team.
+
+7:17 p.m. — The Bears enter tonight with the No. 1 and No. 4 picks in the 2024 NFL Draft, and they'll remain in those slots with or without a loss thanks to the
+strength of schedule tiebreaker.
+
+7:10 p.m. — Heading into Week 13, tonight's game is the difference between the No. 6 and No. 7 seed for the Vikings.
+</item 6>
+
+<item 7>
+Bears vs. Panthers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-11-09T23:04:33+00:00)
+9:28 p.m. — An illegal contact penalty, the second of the night on the Bears, gives Carolina a fresh set of downs.
+
+9:25 p.m. — The Panthers will have 3rd & 3 out of the two-minute warning, just hoping to get in position for some points before halftime. They'll start the
+second half with the ball as well.
+
+Panthers 10, Bears 6
+
+9:19 p.m. FIELD GOAL — Bagent is fortunate just to hold onto a bad snap, but his pass is incomplete and brings out Cairo Santos. It's 10-6, Panthers.
+
+9:17 p.m. — A second big play by rookie Tyler Scott, who catches a 15-yard pass from Bagent to give the Bears a fresh set of downs. Chicago is into field goal
+range.
+</item 7>
+
+<item 8>
+Lions vs. Packers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-09-28T23:54:07+00:00)
+ET.
+
+What channel is Lions vs. Packers on today?
+
+Game: Detroit Lions at Green Bay Packers
+
+Detroit Lions at Green Bay Packers Date: Thursday, September 28
+
+Thursday, September 28 TV channel (Detroit) : WJBK (Channel 2)
+
+: WJBK (Channel 2) TV channel (Green Bay) : WITI (Channel 6) or WGBA (Channel 26)
+
+: WITI (Channel 6) or WGBA (Channel 26) Live stream: Amazon Prime Video | DAZN (in Canada)
+
+For the masses of NFL fans across the U.S., Thursday's clash between the Lions and Packers will be aired on Amazon Prime Video. The broadcast will be
+spearheaded by legendary play-by-play announcer Al Michaels. He'll be joined by longtime ESPN college football commentator Kirk Herbstreit, who will offer
+occasional musings as an analyst. Sideline reporter Kaylee Hartung will offer updates throughout the affair.
+</item 8>
+
+<item 9>
+Lions vs. Packers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-09-28T23:54:07+00:00)
+Lions are closed to adding a second score.
+
+8:40 p.m.: Since the interception, it's felt as if Goff and the Lions can get anything they want. Gibbs is lightning in a bottle, while Montgomery brings the
+thunder. This drive just continues to get lengthier and lengthier.
+
+8:34 p.m.: Lions are looking menacing as can be in the trenches. Isaiah Buggs sends Love spiraling with a crunching hit behind the line. The Packers are giving
+the ball back to the Lions on a three-and-out.
+
+8:29 p.m.: TOUCHDOWN! Amon-Ra St. Brown leaps, stretches and reels in Goff's feather towards the corner of the end zone! Detroit showing just what its offense
+can do when its clicking.
+
+Lions 7, Packers 3
+
+8:27 p.m.: Sam LaPorta gets beyond his marker with a strong move and plods 35 yards down the field.
+</item 9>
+
+<item 10>
+Bears vs. Panthers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-11-09T23:04:33+00:00)
+— And now this one is officially over. The Bears pick up their third win of the season, while Carolina drops to 1-8 and faces more tough questions about Bryce
+Young and the offense.
+
+11:08 p.m. — Bagent hits Mooney for the first down on 3rd & 7, and the Panthers now won't be able to stop the clock.
+
+11:06 p.m. — Pineiro's attempt is SHORT from 59 yards out. The gamble fails for Frank Reich. The Panthers will hope to get the ball back.
+
+11:04 p.m. — Young is very nearly intercepted on 3rd & 10, and the Panthers say they've seen enough of the offense. Eddy Pineiro is attempting a 59-yard field
+goal to tie the game.
+
+11:00 p.m. — Miles Sanders gets himself wide open on fourth down to extend the drive.
+</item 10>
+
+<item 11>
+Bears vs. Panthers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-11-09T23:04:33+00:00)
+End of first half: Panthers 10, Bears 9
+
+9:40 p.m. FIELD GOAL — In a game that might be lucky to see an offensive touchdown, the Bears deserve some credit for that drive to work their way into field
+goal range. They trail 10-9 at the half.
+
+9:39 p.m. — Bagent narrowly avoids a sack and actually runs for positive yardage to move Santos' attempt closer. Chicago is down to three seconds, so here comes
+Santos.
+
+9:38 p.m. — A perfectly executed play to get the ball to Cole Kmet, who picks up the first down and then some but still gets out of bounds to stop the clock.
+The Bears are in field goal range.
+</item 11>
+
+<item 12>
+Bears vs. Panthers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-11-09T23:04:33+00:00)
+Chicago is into field goal range.
+
+Rookie-to-rookie for a key first down 👀#CARvsCHI on Prime Video
+
+Also available on #NFLPlus pic.twitter.com/nIw42qweEE — NFL (@NFL) November 10, 2023
+
+9:14 p.m. — Bagent hits Roschon Johnson for a first down to give the Bears some life. Chicago started with very strong field position, so this could quickly
+become a rare scoring opportunity.
+
+9:11 p.m. — A sack by Justin Jones quickly ends the Panthers' drive. Three-and-out for Carolina.
+
+9:07 p.m. — A promising drive ends in a punt for the Bears. Carolina has a chance to extend its lead to two possessions if Bryce Young can build on that 44-yard
+completion he had last time he was on the field.
+</item 12>
+
+<item 13>
+Lions vs. Packers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-09-28T23:54:07+00:00)
+9:15 p.m.: FIELD GOAL! The good times keep on rolling for Detroit, which adds to its lead after another standout drive spearheaded by Goff and Montgomery. The
+Lions are rolling early.
+
+Lions 17, Packers 3
+
+End of first quarter: Lions 14, Pacers 3
+
+8:51 p.m.: Impressive play-calling for the Lions, who continue to carve their way up the field.
+
+8:50 p.m.: Love has been unable to find a rhythm in his first few possessions. Another gives Detroit another chance to make the Lions' life a living hell.
+
+8:43 p.m.: TOUCHDOWN! Montgomery goes into his right tackle before finding the end zone. Detroit's office os cooking with gan.
+
+Lions 14, Packers 3
+
+8:42 p.m.: Decent scamper by Goff brings Detroit right to the cusp of pay first. Lions are closed to adding a second score.
+</item 13>
+
+<item 14>
+Lions vs. Packers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-09-28T23:54:07+00:00)
+The rookie tight end has been producing at a historic clip so far. And it looks like he's on pace for another standout showing this week.
+
+8:26 p.m.: Jahmyr Gibbs and David Montgomery look a formidable duo in the backfield. Just collaborated to push the Lions forward as they move the chains for the
+first time today.
+
+8:21 p.m.: FIELD GOAL! Packers open the scoring courtesy of an Anders Carlson field goal. Lions defense held tough, all things considered. Aidan Hutchinson
+burst through the trenches to send Love tumbling to precipitate the stop.
+
+Packers 3, Lions 0
+
+8:14 p.m.: INTERCEPTION! Rudy Ford swipes Jared Goff's errant pass from the sky and takes it back 16 yards to put the Packers on the cusp of the end zone!
+That's Goff's third interception in as many games!
+
+8:13 p.m.: Lions starting the game with the ball.
+</item 14>
+
+<item 15>
+Bears vs. Panthers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-11-09T23:04:33+00:00)
+After Eddy Pineiro cut Carolina's deficit to three early in the fourth quarter, Frank Reich put his trust in Pineiro again with the game on the line, sending
+him out for a 59-yard attempt on fourth-and-10 in the final minutes rather than trusting the offense to pick up the 10 yards. Pineiro's kick was short.
+
+While the decision to kick from 59 yards out might be second-guessed, Carolina's offense didn't give Reich much reason to believe. Bryce Young struggled to
+develop any kind of rhythm through the first three quarters, and even the Panthers' most successful drives were laborious, consistently requiring conversions on
+third and fourth down.
+
+While Young got little help from his receivers, who failed to get open all night, his struggles — including multiple passes that were nearly intercepted — are a
+reminder that the Panthers' offense is still a long way from resembling anything like the unit owner David Tepper envisioned when the franchise traded for the
+No. 1 pick in March.
+</item 15>
+
+<item 16>
+Bears vs. Panthers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-11-09T23:04:33+00:00)
+1 pick to Carolina.
+
+6:50 p.m. — Standout edge rusher Brian Burns is out with a concussion, dealing a major blow to the Panthers' defense.
+
+Brian Burns, CJ Henderson and DJ Chark among inactives.https://t.co/mL8EYWQKTs — Carolina Panthers (@Panthers) November 9, 2023
+
+6:35 p.m. — Bryce Young threw an interception in only one of his last five games before crashing back to Earth with three picks against the Colts last week.
+More than ever, it feels like this game will be won by the quarterback who can avoid turnovers. Bagent has thrown five picks in his last two starts.
+
+6:15 p.m. — Tyson Bagent will get the start for the Bears tonight, so it'll be an undrafted rookie facing a rookie No. 1 pick. Despite that, Chicago is favored.
+
+Bears vs. Panthers start time
+
+Date: Thursday, Nov.
+</item 16>
+
+<item 17>
+Lions vs. Packers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-09-28T23:54:07+00:00)
+Amon-Ra St. Brown was in the midst of a tempest, shrouded in a sea of green with few options around him. The Lions WR had done the hard part, stretching beyond
+an exasperated Packers defense to trot into the end zone.
+
+But he had a choice to make: rollick in the joy of his sapphire-clad teammates. Or take a leap of faith into the Lambeau Field abyss.
+
+He opted for the latter. St. Brown hurled himself into the green lagoon. Then, he smiled.
+
+St. Brown's impersonation of the Lambeau Leap was one of many high points in a memorable night for Detroit. Fueled by a stout defensive showing, a gritty run
+game and a bit of fairy dust from the likes of St. Brown, Sam LaPorta and Josh Reynolds, the Lions cruised to a 34-20 win over their hated NFC North rivals,
+Green Bay.
+</item 17>
+
+<item 18>
+Bears vs. Panthers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-11-09T23:04:33+00:00)
+The broadcast will be spearheaded by play-by-play announcer Al Michaels and color commentator Kirk Herbstreit. Sideline reporter Kaylee Hartung will offer
+sideline updates throughout the game.
+
+Fans in the Chicago and Charlotte markets can watch the Amazon broadcast over the air on local channels.
+
+Those in Canada can stream it on DAZN, which carries every NFL game all season.
+</item 18>
+
+<item 19>
+Bears vs. Panthers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-11-09T23:04:33+00:00)
+Justin Jones brings the heat to force a punt 😤#CARvsCHI on Prime Video
+
+Also available on #NFLPlus pic.twitter.com/wyEgT3GZ7q — NFL (@NFL) November 10, 2023
+
+9:05 p.m. — A holding call sets the Bears back to 2nd & 20...
+
+9:03 p.m. — After Foreman pushes forward for a key first down, rookie Tyler Scott takes off for 16 yards to take the Bears over midfield. Chicago is looking to
+tie the game on this drive.
+
+9:00 p.m. — Sexiest Man Alive Jason Kelce is in the booth with Al Michaels and Kirk Herbstreit to start the second quarter.
+
+Panthers 10, Bears 3
+
+8:55 p.m. FIELD GOAL — Young comes under pressure on 3rd & 11 and just throws it into the ground.
+</item 19>
+
+<item 20>
+Bears vs. Panthers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-11-09T23:04:33+00:00)
+On a night that could be defined by bad offense, the Panthers get a huge early boost from their special teams unit. Carolina leads, 7-0.
+
+Ihmir Smith-Marsette takes one back against his former team 🏠📞#CARvsCHI on Prime Video
+
+Also available on #NFLPlus pic.twitter.com/4MTENIL0r6 — NFL (@NFL) November 10, 2023
+
+8:35 p.m. — Bagent throws incomplete on third down, and the Bears will punt for the second time tonight.
+
+8:33 p.m. — Darnell Mooney goes for a first down after a nice run by D'Onta Foreman set up a 3rd & 2. The Bears have some breathing room.
+
+8:29 p.m. — Johnny Hekker pins the Bears at the one, so it'll be an uphill battle for Bagent and the offense on this upcoming drive.
+</item 20>
+
+<item 21>
+Bears vs. Panthers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-11-09T23:04:33+00:00)
+10:37 p.m. — A neutral zone infraction pulls the Panthers a bit closer, and they will line up to go for it on 4th & 6...
+
+End of third quarter: Bears 16, Panthers 10
+
+10:32 p.m. — The Panthers run it with Chuba Hubbard on 1st & 30. They're not showing much interest in letting Bryce Young air it out, even while trailing in a
+lost season.
+
+10:31 p.m. — It's 1st & 30 for the Panthers after back-to-back penalties. That's one way to erase great field position.
+
+10:29 p.m. — A less than impressive punt by Trenton Gill sets up Carolina well inside Bears territory. If there was ever a time for the Panthers' offense to get
+something going...
+
+10:28 p.m.
+</item 21>
+
+<item 22>
+Bears vs. Panthers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-11-09T23:04:33+00:00)
+Former Bears kicker Eddy Pineiro drills the field goal, so Carolina still adds to its lead.
+
+End of first quarter: Panthers 7, Bears 3
+
+8:50 p.m. — Young throws downfield and hits Mike Strachan for a 44-yard gain. Mike Strachan? Mike Strachan. The Panthers are suddenly in business in Bears
+territory.
+
+Mike Strachan's first catch as a Panther goes for 45 yards!#CARvsCHI on Prime Video
+
+Also available on #NFLPlus pic.twitter.com/15stE4IGAz — NFL (@NFL) November 10, 2023
+
+Panthers 7, Bears 3
+
+8:45 p.m. — Santos drills it anyway! A 54-yard kick. The Bears cut the deficit to 7-3.
+
+8:44 p.m.
+</item 22>
+
+<item 23>
+Bears vs. Panthers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-11-09T23:04:33+00:00)
+— After an offensive pass interference call backs up the Bears, Chicago shows no interest in taking a shot and hands it off on 3rd & 19. The Panthers will have
+solid field position.
+
+10:26 p.m. — The Bears come out with three Foreman runs in four plays. After turnovers doomed them last week, they're playing it conservatively.
+
+10:21 p.m. — Young throws behind the line of scrimmage on 3rd & 15, which doesn't tend to convert. It'll be a Panthers punt, giving the Bears poor field
+position in the process.
+
+10:19 p.m. — Now Young hits Adam Thielen for another first down. How about that? Carolina is just about to midfield.
+
+10:18 p.m. — A rare first down for the Panthers as Young throws to Marshall for an 11-yard gain.
+
+Bears 16, Panthers 10
+
+10:13 p.m.
+</item 23>
+
+<item 24>
+Lions vs. Packers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-09-28T23:54:07+00:00)
+Lions 34, Packers 17
+
+10:50 p.m.: Quay Walker's leaps over a blocker on Riley Patterson's field goal attempt, prompting a unsportsmanlike penalty. That will put Detroit on the cusp
+of another score, pending a Packers defensive rally.
+
+10:43 p.m.: Lions beginning to salt the game away with strong running through the tackles. Montgomery and Gibbs creeping through the crevices to push Detroit
+down the field. And an impressive toss from Goff into the outstretched hands of Reynolds, as well. The Lions are on the doorstep of the red zone.
+
+10:36 p.m.: TOUCHDOWN! Love scampers into the end zone from short distance to cut that Detroit lead down even more. He got held short of the end zone on the
+ensuing two-point effort. But Green Bay is firmly back in it.
+</item 24>
+
+<item 25>
+Thursday Night Football FanDuel Picks: NFL DFS lineup advice for Week 4 Lions-Packers single-game tournaments (Sporting News, 2023-09-26T21:53:00+00:00)
+For Detroit, it's all about courage. For a team that was once down and out, much like their city, they are now once again on the rise. The Lions are supposed to
+be the kings of the jungle and hope to become the NFL's version in 2023. In terms of the food chain, a basic concept taught in science classes across the
+country, lions are the hunter rather than the hunted, but it's been the other way around for far too long, as 31 other teams have feasted on a once proud
+franchise.
+
+Their motors have been restored and the team has been rebuilt with an attitude and moxie that would make even the most "football guy" of "football guys" blush.
+It's a combination of quiet confidence and a downright arrogant confidence that draws people in to root for -- or against -- an underdog.
+
+While the Packers have packed up the Lions for years, that all began to change in 2022.
+</item 25>
+
+<item 26>
+Chiefs vs. Packers live score, updates, highlights from NFL 'Sunday Night Football' game (Sporting News, 2023-12-03T23:00:04+00:00)
+Cris Collinsworth (color analyst) returns to the fore, joining lead broadcaster Mike Tirico and sideline reporter Melissa Stark.
+
+Cord-cutters can find the action on Peacock or Fubo, which offers a free trial.
+
+Viewers in Canada can watch on DAZN, which carries every NFL game, or on TSN 1/4.
+
+Chiefs vs. Packers start time
+
+Date : Sunday, Dec. 3
+
+: Sunday, Dec. 3 Start time: 8:20 p.m. ET
+
+The Chiefs and Packers will clash at Lambeau Field in Green Bay, with kickoff slated for 8:20 p.m. ET.
+</item 26>
+
+<item 27>
+Bears vs. Panthers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-11-09T23:04:33+00:00)
+1 pick in March.
+
+MORE: Why Frank Reich's job might already be at risk
+
+The Bears (3-7) are hoping to get Justin Fields back in time for their Week 11 game in Detroit, but they've gotten a shot in the arm from Bagent, who improved
+to 2-2 as a starter with the win. The victory on Thursday was a win-win for Chicago, as the franchise owns the first-round pick of the Panthers (1-8).
+
+The Sporting News tracked live scoring updates and highlights from Bears vs. Panthers on "Thursday Night Football." Check out all of the key moments you might
+have missed.
+
+Bears vs. Panthers final score
+
+1 2 3 4 F Panthers 7 3 0 3 13 Bears 3 6 7 0 16
+
+Bears vs. Panthers results, highlights from Thursday Night Football
+
+(All times Eastern)
+
+Final: Bears 16, Panthers 13
+
+11:11 p.m.
+</item 27>
+
+<item 28>
+Bears vs. Vikings live score, updates, highlights from NFL 'Monday Night Football' game (Sporting News, 2023-11-27T23:32:04+00:00)
+A perfect catch from Brandon Powell on a perfect pass
+
+
+
+📺: #CHIvsMIN on ESPN/ABC
+
+📱: Stream on #NFLPlus https://t.co/J5tLNJHyh1 pic.twitter.com/f6FTBDH6rC — NFL (@NFL) November 28, 2023
+
+9:22 p.m. — Fields had all day to find open receivers on third down and couldn't locate any. Chicago is 0-for-6 on its last six third down opportunities. The
+Bears are preparing to punt after the two-minute warning.
+
+9:19 p.m. — Fields hits Moore for a 22-yard gain, but his next pass is nearly intercepted by D.J. Wonnum. Neither offense has been able to string together
+positive plays since that opening drive by Chicago.
+
+9:16 p.m. — Dobbs is nearly intercepted by Jaylon Johnson (again) on third down.
+</item 28>
+
+<item 29>
+Bears vs. Panthers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-11-09T23:04:33+00:00)
+The Bears are in field goal range.
+
+The always reliable Cole Kmet gets the Bears into field goal range before the end of the half 👀#CARvsCHI on Prime Video
+
+Also available on #NFLPlus pic.twitter.com/ArYhsjmh7M — NFL (@NFL) November 10, 2023
+
+9:37 p.m. — The Panthers could use this D.J. Moore guy. Moore with a 14-yard grab to take the Bears into Carolina territory and give Chicago a real chance at
+points here. 46 seconds left.
+
+9:34 p.m. — The Bears still have plenty of ground to make up to get into field goal range, but a 15-yard unnecessary roughness penalty on Deion Jones helps inch
+them closer.
+
+9:29 p.m. — Tyrique Stevenson comes VERY close to a interception on an errant pass by Young, and the Panthers will punt with just over a minute left in the
+half.
+
+9:28 p.m.
+</item 29>
+
+<item 30>
+Thursday Night Football FanDuel Picks: NFL DFS lineup advice for Week 4 Lions-Packers single-game tournaments (Sporting News, 2023-09-26T21:53:00+00:00)
+Aaron Rodgers is no longer in Green Bay, and a new love interest is now under center, Jordan Love. It was these Lions that ended the Rodgers era and swept Green
+Bay last season. Now they meet again in prime time on one of the league's most hallowed grounds in a battle for NFC North supremacy. The tundra won't be frozen
+at Lambeau Field at this point in the season, but the game sure is important, and for a game like this, there's no way we could pass up the chance to win some
+cash with our FanDuel single-game DFS lineup.
+
+MORE THURSDAY NIGHT FOOTBALL:
+
+DK lineup | Best props | Betting preview | Start-Sit
+
+Before we break down our picks and strategy, here are the most notable scoring rules for FanDuel contests: four-point passing TDs and half-point PPR.
+</item 30>
+
+<item 31>
+Lions vs. Packers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-09-28T23:54:07+00:00)
+8:13 p.m.: Lions starting the game with the ball. Packers defense looking stout as ever through the opening two plays.
+
+8:12 p.m.: Weezy F Baby leading the Packers out onto the field! Wasn't expecting that!
+
+7:53 p.m.: Marshawn Lynch kicking it with Barry Sanders in a pre-game segment. This is what you love to see. It looks like two legends can co-exist.
+
+7:40 p.m.: Aaron Jones' return should offer Love a much-needed reprieve. Green Bay's run game hasn't been all that effective thus far — the Pack are averaging
+just 3.4 yards per carry so far this year. But Jones is a dynamic force coming out of the backfield, someone capable of carrying an offense on his back for
+large portions of a game. That's a young QB's dream.
+
+7:30 p.m.: Jordan Love and the Packers heading onto the field ahed of tonight's game!
+</item 31>
+
+<item 32>
+Bears vs. Panthers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-11-09T23:04:33+00:00)
+The Bears cut the deficit to 7-3.
+
+8:44 p.m. — A false start by Cody Whitehair erases what would've been a good 49-yard field goal...the Bears will keep Cairo Santos out there.
+
+8:43 p.m. — Chicago will try a field goal from 49 yards out after the drive fizzles out.
+
+8:41 p.m. — Foreman has been the Bears' best weapon tonight. He rips off an 11-yard run and now has 43 scrimmage yards in this first quarter.
+
+8:40 p.m. — The Bears rattle off two first downs on their first three plays, with Moore and Foreman grabbing passes from Bagent to take Chicago over midfield.
+
+Panthers 7, Bears 0
+
+8:36 p.m. TOUCHDOWN — Ihmir Smith-Marsette returns the punt 79 yards for a touchdown!
+</item 32>
+
+<item 33>
+Lions vs. Packers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-09-28T23:54:07+00:00)
+11:11 p.m.: FIELD GOAL! Carlson's try from distance makes the deficit two possessions.
+
+11:08 p.m.: Not so fast. ... A quick three-and-out gives Green Bay a glimmer. That glimmer grows even brighter after an impressive return by Keisean Nixon.
+Let's see what they can do with 3:30 left.
+
+11:04 p.m.: INTERCEPTION! That's wraps. Love misses his target, instead finding the mitts of Jacobs for his second pick of the day. Strong showing by this
+Detroit defense. And that should put things to bed.
+
+10:54 p.m.: TOUCHDOWN! Walker's penalty proves vital as Montgomery finds pay dirt from a couple yards out on fourth down. Gutsy call by Campbell. And one that
+pays off in spades for Detroit, which extends its lead to 17.
+
+Lions 34, Packers 17
+
+10:50 p.m.
+</item 33>
+
+<item 34>
+Bears vs. Panthers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-11-09T23:04:33+00:00)
+That would've opened up the field a bit for the Panthers.
+
+10:54 p.m. — Young drops back on 4th & Inches from deep in his own territory, but fortunately for Carolina he's able to run to the right and pick up the first
+down. The Panthers still have plenty of ground to cover to get into field goal range.
+
+Bryce Young does just enough to extend the drive on 4th and inches#CARvsCHI on Prime Video
+
+Also available on #NFLPlus pic.twitter.com/YWvltQGepB — NFL (@NFL) November 10, 2023
+
+10:52 p.m. — The tush-push doesn't work for everyone. The Panthers try to push Chuba Hubbard forward on 3rd & 1, and he goes nowhere. It looks like they'll go
+for it again.
+
+10:49 p.m. — Deion Jones makes a great tackle to drop Roschon Johnson for a three-yard loss.
+</item 34>
+
+<item 35>
+Bears vs. Panthers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-11-09T23:04:33+00:00)
+Bears vs. Panthers start time
+
+Date: Thursday, Nov. 9
+
+Thursday, Nov. 9 Start time: 8:15 p.m. ET
+
+Thursday night's game between the Bears and Panthers is set to kick off at 8:15 p.m. ET (7:15 p.m. local time) from Soldier Field in Chicago.
+
+What channel is Bears vs. Panthers on today?
+
+Game: Chicago Bears vs. Carolina Panthers
+
+Chicago Bears vs. Carolina Panthers Date: Thursday, Nov. 9
+
+Thursday, Nov. 9 TV channel (Chicago) : WFLD (Channel 32)
+
+: WFLD (Channel 32) TV channel (Charlotte) : WSOC (Channel 9)
+
+: WSOC (Channel 9) Live stream: Amazon Prime Video | DAZN (in Canada)
+
+For the masses of NFL fans across the U.S., Thursday's clash between the Bears and Panthers will be aired on Amazon Prime Video.
+</item 35>
+
+<item 36>
+Lions vs. Packers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-09-28T23:54:07+00:00)
+Thursday's game appeared to be destined to be a showcase of quarterbacking excellence; Jared Goff and Jordan Love have proved themselves to be formidable
+options under center since taking the reins of their respective offenses.
+
+But it was the supporting cast that proved so pivotal to Thursday's result for Dan Campbell's side. David Montgomery was a nuisance, slipping through crevices
+to puncture the heart of the Packers' defense. When it wasn't him, it was that receiving corp, made up of unheralded youngsters who have all come up trumps in
+recent weeks.
+
+As for Love and Co., Thursday's affair was another indication of just how much work there is to be done before they compete for the divisional crown. There were
+certainly some flits of delight, throws that highlighted just how much talent Love possesses in his golden arm.
+
+But there were low points, too, misshapen efforts that fell harmlessly to the turf, or harmfully into the opposition's hands.
+</item 36>
+
+<item 37>
+Raiders vs. Lions live score, updates, highlights from NFL 'Monday Night Football' game (Sporting News, 2023-10-30T22:20:03+00:00)
+ET at Ford Field in Detroit, Mich. for "Monday Night Football."
+
+The Lions have won four of their last five matchups with the Raiders, though Las Vegas got the better of them when they last met in 2019.
+
+MORE: Dan Campbell explains why Lions 'probably needed' blowout loss to Ravens
+
+What channel is Raiders vs. Lions on tonight?
+
+Joe Buck and Troy Aikman will be on the call for Raiders vs. Lions, with Lisa Salters providing sideline reports for the matchup.
+
+For cord-cutters, Fubo carries the ESPN family of networks, as well as ABC, CBS, Fox, NBC and NFL Network, meaning you will be able to catch nationally
+televised games throughout the 2023 season. Fubo also offers a free trial.
+
+Viewers in Canada can catch the matchup on DAZN, which carries NFL Game Pass.
+</item 37>
+
+<item 38>
+Bears vs. Vikings live score, updates, highlights from NFL 'Monday Night Football' game (Sporting News, 2023-11-27T23:32:04+00:00)
+8:25 p.m. — The rookie Ivan Pace Jr. finally gets to Fields and drops him for a five-yard loss. It'll be 3rd & long for the Bears.
+
+8:24 p.m. — Fields throws on the run to find Roschon Johnson for a first down, and he quickly follows up with a 13-yard pass to Khalil Herbert. The Bears are
+driving, and Fields doesn't have an incompletion yet.
+
+8:21 p.m. — The Bears have taken it into Vikings territory with a string of short gains. For Chicago, that's progress.
+
+8:19 p.m. — Fields finds Moore for a short gain and the first 1st down of the night.
+
+8:16 p.m. — The Bears will start with the ball on the road, looking to build early momentum.
+
+8:00 p.m. — Will the Josh Dobbs show continue tonight?
+</item 38>
+
+<item 39>
+Bears vs. Panthers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-11-09T23:04:33+00:00)
+8:09 p.m. — Perhaps the most interesting storyline tonight will be whether Al Michaels can keep a brave face throughout what might not be the most appealing
+game.
+
+8:00 p.m. — We're going to keep spirits high tonight despite a matchup of teams with a combined three wins. All football is good football! Let's see how long
+this mentality lasts...
+
+7:46 p.m. — It's 52 degrees and clear in Chicago right now, so certainly not as cold as it could be in the Windy City this time of year. Still, it's a rare
+colder-weather game for Bryce Young.
+
+7:30 p.m. — The Bears will be donning orange tonight, including an alternate orange helmet.
+
+7:10 p.m. — D.J. Moore is back facing his former team tonight, eight months after he was traded to the Bears in the deal that sent the No. 1 pick to Carolina.
+
+6:50 p.m.
+</item 39>
+
+<item 40>
+Bears vs. Panthers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-11-09T23:04:33+00:00)
+The Bears and Panthers entered Thursday night looking for progress, not playoff contention. If any team achieved that goal, it was Chicago.
+
+It wasn't an aesthetically pleasing game, but that was never the expectation. The Bears grinded out a 16-13 victory behind a terrific defensive performance, a
+solid running game, and a few timely throws by Tyson Bagent.
+
+The Panthers jumped out to an early lead on a punt returned for a touchdown by Ihmir Smith-Marsette, but they never found the end zone again. The only offensive
+touchdown of the night came in the third quarter, when D'Onta Foreman rumbled his way into the end zone to give Chicago a 16-10 lead.
+
+NFL WEEK 10 PICKS: Straight up | Against the spread
+
+As it turned out, 16 points was all the Bears needed.
+</item 40>
+
+<item 41>
+Lions vs. Packers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-09-28T23:54:07+00:00)
+Good drive by Green Bay, which finally shows signs of life after a putrid first half.
+
+Lions 27, Packers 11
+
+10:05 p.m.: Great throw by Love, who threads the needle to find Romeo Doubs to keep the chains moving on fourth down. Packers on the brink of a much-needed
+touchdown.
+
+9:58 p.m.: This Green Bay offense has to come to life sooner rather than later. If not, this scoreboard could get even more crooked.
+
+Good start to the third frame by the Pack, who find themselves marauding down the field with relative ease in the quarter's opening possession. Every journey
+began with a single step...
+
+9:20 p.m.: INTERCEPTION! Love's errant pass gets snagged by Jerry Jacobs, who plods 20 yards back to put Detroit on the brink of the promised land. It's been a
+putrid start for Love and the Green Bay offense so far.
+
+9:15 p.m.: FIELD GOAL!
+</item 41>
+
+<item 42>
+Bears vs. Panthers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-11-09T23:04:33+00:00)
+Bears 16, Panthers 10
+
+10:13 p.m. TOUCHDOWN — Foreman runs it in for the score! That's the first offensive touchdown of the night, and it gives the Bears their first lead of the
+night.
+
+10:12 p.m. — A well-designed play is broken up by Donte Jackson in the end zone after the Bears pick up the first down.
+
+10:11 p.m. — The Bears are inching their way toward the goal line...it's 3rd & 1 from the five.
+
+10:10 p.m. — Foreman runs 11 yards for a first down, and the Bears are already in field goal range thanks to strong starting field position.
+
+10:06 p.m. — Outside of a 45-yard completion to Mike Strachan, Young is 7-of-16 for 24 yards. It's tough to recall any positive moments for the Panthers'
+offense tonight aside from that one play.
+</item 42>
+
+<item 43>
+Bears vs. Panthers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-11-09T23:04:33+00:00)
+Now let's see whether the Panthers can get the passing game going at all.
+
+Second straight third down that ends in a scramble for a first down by Bryce Young#CARvsCHI on Prime Video
+
+Also available on #NFLPlus pic.twitter.com/mC5txmYqzP — NFL (@NFL) November 10, 2023
+
+8:23 p.m. — Nice awareness by Bryce Young to run for the first down on 3rd & 7, and the Panthers add five extra yards on an illegal contact penalty against
+Chicago.
+
+8:21 p.m. — Donte Jackson comes through with a nice pass breakup on third down, and the Bears will punt shortly after the quick first down.
+
+8:19 p.m. — D.J. Moore instantly makes an impact against his former team with a 16-yard grab.
+
+8:17 p.m. — Bagent and the Bears offense will start with the ball, and we are underway!
+
+8:09 p.m.
+</item 43>
+
+<item 44>
+Bears vs. Vikings live score, updates, highlights from NFL 'Monday Night Football' game (Sporting News, 2023-11-27T23:32:04+00:00)
+Viewers in Canada can stream every NFL game via DAZN.
+
+MORE: How Joshua Dobbs got his 'Passtronaut' moniker
+
+Bears vs. Vikings start time
+
+Date: Monday, November 27
+
+Monday, November 27 Start time: 8:15 p.m. ET
+
+Monday's game between the Bears and Vikings will kick off at 8:15 p.m. ET (7:15 p.m. local time) from U.S. Bank Stadium in Minneapolis, Minn.
+
+The Bears haven't beaten the Vikings since 2020, with Minnesota 6-1 against Chicago over the last four seasons. The Vikings are 8-3 at home against the Vikings
+since 2012.
+</item 44>
+
+<item 45>
+Bears vs. Panthers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-11-09T23:04:33+00:00)
+— Miles Sanders gets himself wide open on fourth down to extend the drive. The Panthers are 3-for-3 on fourth down tonight despite their severe struggles for
+much of the game.
+
+Bryce Young to Miles Sanders for the 2nd fourth down conversion of the drive#CARvsCHI on Prime Video
+
+Also available on #NFLPlus pic.twitter.com/Moaaj7cpqw — NFL (@NFL) November 10, 2023
+
+10:58 p.m. — It'll be fourth and about two yards when the Panthers return from the two-minute warning... Carolina is trying to claw its way into field goal
+range.
+
+10:57 p.m. — Thielen comes through with a nice catch on the run to give Carolina another first down.
+
+10:56 p.m. — Hayden Hurst with a bad drop on 2nd & 3. That would've opened up the field a bit for the Panthers.
+
+10:54 p.m.
+</item 45>
+
+<item 46>
+Jaguars vs. Saints live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-10-19T22:00:04+00:00)
+The NFL agreed to a deal with the streaming giant to make it the home of the package for 11 years, so those looking to watch "TNF" nationally will need a
+subscription to Amazon Prime to watch the games.
+
+That said, those in the local markets of the teams playing on "Thursday Night Football" can watch the contests without subscriptions to Amazon. CBS affiliate
+WJAX (Channel 47) will career the game to those in the Jacksonville area while viewers in the New Orleans market can catch the program on WDSU (Channel 6), an
+NBC affiliate.
+
+Amazon's broadcast crew for "Thursday Night Football" will consist of Al Michaels (play-by-play), Kirk Herbstreit (color commentary) and Kaylee Hartung
+(sideline reporter). The trio is in their second season working together.
+
+Viewers in Canada will not have to have Amazon Prime to access "Thursday Night Football" in 2023. They will be able to watch the games on DAZN.
+</item 46>
+
+<item 47>
+Lions vs. Packers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-09-28T23:54:07+00:00)
+But Green Bay is firmly back in it.
+
+Lions 27, Packers 17
+
+End of third quarter: Lions 27, Packers 11
+
+10:31 p.m.: Impressive pitch-and-catch by Love and Jayden Reed. Packers hurler drops it right into Reed's bread basket for the 44 yard gain as the quarter comes
+to an end.
+
+10:24 p.m.: Things slow down for Green Bay on Drive No. 2 of the second half. Punt incoming. Packers need less of that as they attempt their second-straight
+rally in as many weeks.
+
+10:15 p.m.: Green Bay defense firms up, forcing yet another punt. Can Love and the Packers bring things back?
+
+10:10 p.m.: TOUCHDOWN! Love finds Watson for the TD, giving Packers fans a much-needed boost of adrenaline. Good drive by Green Bay, which finally shows signs
+of life after a putrid first half.
+</item 47>
+
+<item 48>
+Thursday Night Football FanDuel Picks: NFL DFS lineup advice for Week 4 Lions-Packers single-game tournaments (Sporting News, 2023-09-26T21:53:00+00:00)
+TNF INJURY UPDATES: Montgomery | Jones | Watson
+
+Lions-Packers FanDuel Picks Week 4: NFL DFS lineup for GPP tournaments
+
+Lions-Packers TNF, $60,000 budget
+
+MVP (1.5x points) QB Jared Goff, Lions ($15,500). The Lions might not be the Super Bowl contenders we thought they could be, but that doesn't mean we aren't in
+for a treat on Thursday night at Lambeau Field. Detroit is finding its footing in 2023 and should be able to have some success against the Packers. On the
+surface, Green Bay's pass defense is playing around league average, allowing 207.3 passing yards per game. That slots them in at No. 18, while Pro Football
+Focus grades them the No. 8 team in coverage with an 81.5. Let's look beneath the surface a little more. The Packers' first three games have come against the
+No.
+</item 48>
+
+<item 49>
+Lions vs. Packers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-09-28T23:54:07+00:00)
+Sideline reporter Kaylee Hartung will offer updates throughout the affair.
+
+Fans in the Detroit and Green Bay markets can watch the Amazon broadcast over the air on local channels.
+
+Those in Canada can stream it on DAZN, which carries every NFL game all season.
+</item 49>
+
+<item 50>
+Bears vs. Panthers live score, updates, highlights from NFL 'Thursday Night Football' game (Sporting News, 2023-11-09T23:04:33+00:00)
+Carolina has serious questions to answer.
+
+10:05 p.m. — Young gets a few yards back but is sacked by Yannick Ngakoue on third down. The Panthers will punt again.
+
+Yannick Ngakoue gets his team off the field on 3rd down 😤#CARvsCHI on Prime Video
+
+Also available on #NFLPlus pic.twitter.com/JPt1xc3b93 — NFL (@NFL) November 10, 2023
+
+10:04 p.m. — Bryce Young is now lining up in his own end zone after Miles Sanders was dropped for a six-yard loss.
+
+10:01 p.m. — Punt. Again.
+
+9:57 p.m. — The Panthers get a grand total of one yard (-4 including a delay of game penalty) and punt it away less than a minute into the first half.
+
+End of first half: Panthers 10, Bears 9
+
+9:40 p.m.
+</item 50>
+=== END ITEM id=6bd709a57a9e12e2 ===

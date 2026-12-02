@@ -1,0 +1,713 @@
+Prompt version 2026-11-10.haiku.2
+
+You check whether retrieved text states the facts of gold evidence sentences.
+
+Use only the retrieved items. Do not use outside knowledge and do not reason
+your way to a fact the text does not state; plain rewording, synonyms,
+abbreviations and different formatting are fine.
+
+For every fact give one status:
+- stated: some item says it, with every specific matching (names, numbers,
+  dates, places, who did what, qualifiers).
+- contradicted: some item gives a different value for the same specific, such
+  as another year or another person.
+- missing: neither of the above.
+If one item states the fact and another contradicts it, the status is contradicted.
+
+Evidence for stated or contradicted facts: copy one continuous passage from
+one item, character for character, with no ellipses or edits, and give that
+item's number. Never join separate words into a quote that does not appear as
+written; if the words are apart, quote the longer continuous passage that
+contains them. A fact spread across items may take several quotes. The quotes
+together must contain the words that state every specific of the fact (who,
+what, numbers, dates, reasons); a quote that only sets the topic, or stops
+before the specific, is not evidence. Missing facts take no evidence. Every quote is checked against the item text by a
+program, and a quote that does not appear there counts as missing.
+
+Write the verdict file named in your task as a JSON array with one object per
+item, in any order:
+{"id": "<item id>", "facts": [{"fact": "S.F", "status": "stated", "evidence": [{"item": 3, "quote": "..."}]}, ...]}
+where "S.F" is the fact's label as given (sentence number, fact number).
+Give exactly one entry for every fact label of the item. Use only ids from
+this file and do not skip any item.
+
+This file has 1 items.
+
+=== ITEM id=de4c2f0a138c67fd ===
+Gold sentences and facts:
+Sentence 0: Megan says that while she doesn’t have as many followers on Twitch as she does on her YouTube channel, there are elements of Twitch she prefers to YouTube, including the ability to be herself and engage with fans more closely.
+  Fact 0.0: Megan says she does not have as many followers on Twitch as she does on her YouTube channel.
+  Fact 0.1: Megan says there are elements of Twitch she prefers to YouTube.
+  Fact 0.2: Megan prefers Twitch to YouTube for the ability to be herself.
+  Fact 0.3: Megan prefers Twitch to YouTube for the ability to engage with fans more closely.
+Sentence 1: Right, and that decision to change the revenue split also came out of a decision to prioritize ad revenue.
+  Fact 1.0: The decision to change the revenue split also came out of a decision to prioritize ad revenue.
+
+Retrieved items:
+<item 1>
+Twitch’s money guy talks about the revenue split controversy and its monetization long game (TechCrunch, 2023-10-26T22:28:10+00:00)
+And now we’re able to expand that reach to a much broader set of advertisers and serve the needs of both the affiliate marketing end of sponsorships, which is
+more of a performance model, as well as more of the top of the funnel, where you’re looking for more brand awareness.
+
+Obviously a lot of this discord among Twitch’s community also comes at a time when other streaming platforms like YouTube or Kick are starting to take off, and
+enticing streamers with better revenue splits. A common complaint that I’ve heard is that bigger streamers are going to be making money wherever they are, but
+smaller streamers who have less of an audience don’t qualify for Partner Plus will get a better deal at YouTube or Kick than at Twitch. What is Twitch doing to
+keep those streamers?
+
+There are a couple of things that I’ll point out.
+</item 1>
+
+<item 2>
+Twitch’s money guy talks about the revenue split controversy and its monetization long game (TechCrunch, 2023-10-26T22:28:10+00:00)
+One thing we’ve done since the beginning, where we are a leader, is getting people to take their wallets out and support creators through subscriptions,
+gifting, cheering. I think that sets us as a unique community-based platform where viewers are directly supporting creators in that way.
+
+Other services have tried it but from what I can tell them, what streamers have told me, is that Twitch is really the leader in that way. We’ve spent a lot of
+time on advertising, because there’s no social media, content distribution service in the world that doesn’t rely on advertising as a component. So ads have
+been a big focus.
+
+And the third piece, which is where we’re behind, is sponsorships. We’re now focused a lot on growing sponsorship opportunities for streamers and ensuring that
+we have three — based on what size you are, where you’re located, how experienced you are, what type of content you’re creating, where you’re located in the
+world — three options to support you as a creator.
+</item 2>
+
+<item 3>
+European consumer groups band together to fight Meta’s self-serving ad-free sub — branding it ‘unfair’ and ‘illegal’ (TechCrunch, 2023-11-30T05:00:57+00:00)
+In recent times, a raft of complaints to the CPC about TikTok led — just last year — to the video sharing social network pledging to improve user reporting and
+disclosure requirements around ads/sponsored content; and to boost transparency around its digital coins and virtual gifts. Although BEUC was not ecstatic about
+the outcome, saying significant concerns remained unaddressed.
+
+Still, the CPC network may be able to extract some ‘quick win’ concessions from Meta — such as requiring it to amend how it presents the available ‘Hobson’s
+choice’ to users. Meta could also potentially face pressure to lower the subscription fee to make it more more affordable for users to deny tracking. (Just
+spitballing here but imagine if it were offering a choice of tracking ads vs paying €1 a year not to be tracked which wouldn’t look so evidently self-serving.)
+</item 3>
+
+<item 4>
+Alexis Ohanian says he’s a ‘techno optimist,’ despite social media’s impact on society (TechCrunch, 2023-10-31T17:21:47+00:00)
+It won’t always be right, though. But it becomes the epicenter of where the conversation is. And then I’ll think what percentage of our population really wants
+to earnestly take the breath and say, let me stop doomscrolling, and let me just wait until people can do the work, synthesize it and then help me react?” he
+continued.
+
+“We are also so plugged into all these storylines, whether it’s from traditional media, whether it’s from user-generated — someone on their phone, you know,
+posting to a Telegram group. We are overwhelmed and overloaded, and it’s unfortunately appealing to the worst parts of a lot of our instincts,” Ohanian added.
+
+In part, some of the issues around how social media platforms developed had to do with how the companies were originally developed. Ohanian, for example, shared
+that Reddit grew out of his running of a forum site in college, when he believed that online community felt as real as offline.
+</item 4>
+
+<item 5>
+X (formerly Twitter) is worst for disinformation, per EU analysis (TechCrunch, 2023-09-26T13:02:43+00:00)
+Subscription revenues to a revamped Twitter Blue paid offering (now called X Premium) don’t appear to have been substantial enough to plug the ad gap — which
+may explain Musk’s recent suggestion he plans to charge all users a small fee. However ending free access to X could be the final nail in the coffin of the
+platform as a real-time information network if it triggers a further/final exodus of remaining legacy users whose knowledge and engagement lent Twitter its
+original value.
+
+Disinformation and spammers may rush in to fill the gap, generating a parody of activity, but without a critical mass of genuine users to pay attention and
+contribute value and vitality — aka the life-blood of a bona fide information network — X really will mark the spot of Twitter’s demise.
+
+Also today, a report by misinformation watcher NewsGuard found that a decision by Musk to remove labels denoting state-run or government-affiliated media
+accounts led to a surge in propaganda spreading on X, with Russia’s RT seeing the biggest gains per the analysis.
+
+From the report:
+</item 5>
+
+<item 6>
+Microsoft Activision: What does deal mean for gamers? (BBC News - Technology, 2023-10-13T23:01:24+00:00)
+Meanwhile Sophie, who was named Ubisoft's content creator of the year, told the BBC she "just wants the games to win".
+
+"We want everyone to be able to play video games that they want to play, we want them to be accessible for everyone," she said.
+
+"Obviously, we're going to have our opinions, but if the end result is good games, that's fine with us."
+
+This Instagram post cannot be displayed in your browser. Please enable Javascript or try a different browser. View original content on Instagram The BBC is not
+responsible for the content of external sites. Skip instagram post by cadaea Allow Instagram content? This article contains content provided by Instagram. We
+ask for your permission before anything is loaded, as they may be using cookies and other technologies. You may want to read Meta’s Instagram cookie policy,
+external and privacy policy, external before accepting. To view this content choose ‘accept and continue’. Accept and continue The BBC is not responsible for
+the content of external sites.
+</item 6>
+
+<item 7>
+Pebble, the Twitter alternative previously known as T2, is shutting down (TechCrunch, 2023-10-24T16:00:41+00:00)
+“I think the competitive landscape evolved faster than we had thought,” he explains. “I didn’t think that quite as many people — established organizations and
+newcomers — would try to do the same thing that we were doing and in very similar ways.”
+
+Today, the market for Twitter alternatives is a crowded one, to say the least. There are numerous services for consumers to try, including the open source-based
+platform Mastodon, a soon-to-be decentralized system from Bluesky, plus smaller startups like Spill, Spoutible and Post, as well as a new app from Meta called
+Instagram Threads.
+
+Then, of course, there’s the X factor to consider. The default platform for short posts retains some pull, despite — or perhaps because of — new owner Elon
+Musk’s antics. Though the company may not have yet succeeded from a business and financial perspective, it’s been hard for others to duplicate its function as a
+breaking news platform and place for spirited debates.
+</item 7>
+
+<item 8>
+Why Mozilla is betting on a decentralized social networking future (TechCrunch, 2023-11-03T17:43:00+00:00)
+As it learns from the publishers and other content creators what they want and need, it then intends to use that understanding to build features and drive
+efforts that can help them reach their audiences.
+
+So far, what Mozilla has learned is that publishers today feel somewhat resigned and pessimistic about social networks. Twitter isn’t driving much traffic and,
+even though Instagram Threads appears interesting, Meta specifically said it wasn’t going to prioritize news on that platform. What Mozilla wants to accomplish,
+then, is to help reconfigure the Mastodon onboarding process so that when someone — including a publisher or creator — joins its instance (or the fediverse in
+general) they’re able to build their audience with more ease.
+
+“The baseline is just better onboarding, better connecting with accounts and communities,” explains O’Hara. “You might be interested in spaces where you can
+have the kinds of conversations that you want to be able to have; trust and safety practices that make you feel safe in order to participate. And I think also
+then access to content that spurs those conversations and seeds those conversations.
+</item 8>
+
+<item 9>
+OpenAI hosts a dev day, TechCrunch reviews the M3 iMac and MacBook Pro, and Bumble gets a new CEO (TechCrunch, 2023-11-11T21:15:53+00:00)
+It has evolved into working in humanitarian aid, delivering emergency food supplies to people in need in Afghanistan and Turkey.
+
+TechCrunch+
+
+TC+ subscribers get access to in-depth commentary, analysis and surveys — which you know if you’re already a subscriber. If you’re not, consider signing up.
+Here are a few highlights from this week:
+
+Another superconductor disappointment: Tim writes that a new, supposedly room-temperature superconducting material isn’t what the scientific community hoped it
+would be. With the Nature-published paper detailing the material facing retraction, the odds of researchers discovering a room-temperature superconductor are
+looking even longer.
+
+Klarna inches toward an IPO: Mary Ann and Alex write that Swedish fintech Klarna is taking steps toward an eventual IPO. The company has initiated a process for
+a legal entity restructuring to set up a holding company in the U.K.
+</item 9>
+
+<item 10>
+Twitch’s money guy talks about the revenue split controversy and its monetization long game (TechCrunch, 2023-10-26T22:28:10+00:00)
+New features and policy changes announced during the convention’s keynote address, including granting streamers more control over ad breaks and allowing
+simulcasting to other livestreaming platforms, also appeased the Twitch community.
+
+In an interview with TechCrunch, Twitch’s Chief Monetization Officer Mike Minton discussed the unpopular policy decisions, supporting smaller creators through
+branded partnerships and what Twitch is doing to mend its relationship with its community.
+
+TechCrunch: I’m going to start with a maybe unpleasant question, but Twitch has made some unpopular decisions in terms of monetization. Is there anything that
+Twitch is doing to appease irate creators?
+
+Mike Minton: Two years ago, we said we’re no longer gonna do these deals that weren’t objective in terms of eligibility criteria. We ended that program. It
+affected a relatively small number of creators, but what it really impacted was the community going, “I don’t have anything to work for.” And that led to us
+recently announcing Partner Plus.
+</item 10>
+
+<item 11>
+OpenAI hosts a dev day, TechCrunch reviews the M3 iMac and MacBook Pro, and Bumble gets a new CEO (TechCrunch, 2023-11-11T21:15:53+00:00)
+The idea, O’Hara said, is to rethink social networking from the ground up.
+
+Ford shutters SaaS app for field work: Ford has shut down VIIZR, a software-as-a-service company that, along with Salesforce, built an app to help tradespeople
+like plumbers, locksmiths and electricians to schedule field appointments, send invoices and manage customers, Kirsten reports. VIIZR, which was announced in
+December 2021, was a separate company majority owned by Ford, with Salesforce as a minority investor.
+
+Apple bets on generative AI: Apple CEO Tim Cook pushed back against the notion that the company was behind in AI on Apple’s Q4 earnings call with investors, as
+he highlighted technology developments that Apple had made recently that “would not be possible without AI.” Cook also said that Apple was working on generative
+AI technologies, lending credence to reports suggesting the company is on track to spend $1 billion per year on developing generative AI products.
+</item 11>
+
+<item 12>
+Twitch’s money guy talks about the revenue split controversy and its monetization long game (TechCrunch, 2023-10-26T22:28:10+00:00)
+That allows us to focus on those streamers that are really at a point where it will matter most for them in terms of keeping them as a livestreaming creator.
+
+Right, and that decision to change the revenue split also came out of a decision to prioritize ad revenue. Creators and viewers have said that integrating ads
+in their streams is very frustrating. What kind of feedback is Twitch going to provide in response to that?
+
+Let’s level set a couple things. So one of the things we knew with ads, if we’re going to get streamers to buy into ads as a good way to monetize, is that we
+had to increase the rev share, which we did, and launch the ad incentive program.
+
+We’re helping streamers understand that with ad running, you have to think about it consistently over time in order to earn predictable revenue. It’s a very
+reliable source of income for many streamers.
+</item 12>
+
+<item 13>
+Sam Altman backs teens’ startup, Google unveils the Pixel 8 and TikTok tests an ad-free tier (TechCrunch, 2023-10-07T20:15:26+00:00)
+Hiya, folks, and welcome to Week in Review (WiR), TechCrunch’s digest of the past week in tech news. It’s TC’s column that highlights the major stories over the
+past few days, and — we humbly submit — it’s a darn useful resource for folks on the go.
+
+This week, we cover Sam Altman backing a teen’s AI startup, Google’s hardware event (and first impressions of the Pixel 8 Pro), Flexport drama, and the ongoing
+FTX fallout. Also on the agenda: Gmail’s harsher rules to prevent spam, TikTok testing an ad-free subscription plan, and LinkedIn going big on AI tools. And
+that’s not all.
+
+If you haven’t, sign up here to get WiR in your inbox every Saturday. And if you have, our thanks. Now, let’s get on with the news.
+</item 13>
+
+<item 14>
+Spill toasts one year with a 2.7M seed extension, Kerry Washington and champagne (TechCrunch, 2023-11-07T17:08:04+00:00)
+Another app that spun out from laid-off former Twitter employees, Pebble (formerly T2), recently shut down after a year, growing to just 20,000 registered
+users. Its CEO, Gabor Cselle, previously had exits to Google and Twitter, but accepted that Pebble simply wasn’t competitive enough to stay afloat. But while
+Pebble sought to essentially clone Twitter, Spill’s team is building something that looks very little like it.
+
+“People are looking for something new,” Terrell said. “I think things that have really defined, unique value propositions are going to win over the long term —
+it might not be like there’s one winner-take-all.”
+
+Earlier this year, TechCrunch covered the founding of Spill, piquing the interest of Kapor Capital, which ended up writing the company its first check.
+
+“We had over 25,000 people join our waiting list in less than 24 hours from that article,” Terrell said.
+</item 14>
+
+<item 15>
+How the conspiracy-fueled Epoch Times went mainstream and made millions (Hacker News, 2023-10-16T03:41:24+00:00)
+Most of the donors contacted by NBC News did not respond to interview requests; two declined.
+
+The Epoch Times is pouring its revenue back into its own organization and others connected to the Falun Gong religious movement.
+
+In the first half of this year, The Epoch Times spent 65% more on ads than in the first six months of 2022, with about half of its budget going to the X
+platform, formerly Twitter, according to the market intelligence firm Sensor Tower. Other recent ad buys were made on the right-wing sites Drudge Report,
+Breitbart and Rumble.
+
+The Epoch Times paid a company called Data Managing Corporation $2.7 million for advertising services in 2021, according to tax documents. The company’s listed
+address is a single-family home in New Jersey owned by a reporter for The Epoch Times, who did not return requests for comment.
+</item 15>
+
+<item 16>
+Flipboard becomes a federated app with support for ActivityPub (TechCrunch, 2023-12-18T16:00:49+00:00)
+“What are the implications of federation in the front end? How do we think about curation and all the things, all the capabilities and tools that we’ve created
+over the years? How does that work in a world that’s federated, and from a user experience point of view? That is a great question,” he said.
+
+Despite all the changes, Flipboard is not in need of raising funds to support its new developments. It’s running off the profits of its own business as it moves
+in this direction.
+
+The company is also betting on the fact that federated social media may only be the beginning of what’s to come for the web overall.
+
+“I saw what was happening with ActivityPub and it became very clear to me that this is the future of the web, period,” McCue said. “The social web is people
+linking to pages and people linking to people. So it’s a much more intricate web.”
+
+He sees Flipboard as a part of that opportunity.
+</item 16>
+
+<item 17>
+X plans to use payment, phone and ID verification to stop bots, in addition to the new $1/yr fee (TechCrunch, 2023-10-18T17:33:48+00:00)
+A report this week from market intelligence firm Similarweb, for example, found that X’s web traffic and monthly active users on mobile had declined
+post-acquisition.
+
+Users today have far more options for microblogging and public discourse, thanks to products from Twitter-like startups and tech companies such as Spill,
+Bluesky, Pebble, Countersocial, Spoutible, Hive and the open source platform Mastodon, as well as efforts from tech giants, like Meta’s new app Threads. Few of
+the other social apps currently charge a fee, unless it’s for premium features, like some of the third-party Mastodon apps do.
+
+In addition to presenting friction at sign-up, other critics have argued a fee could exclude genuine users and increase the digital divide.
+</item 17>
+
+<item 18>
+Twitch is the best way to watch sports, when you can actually watch sports on Twitch (Polygon, 2023-10-20T17:30:00+00:00)
+“I think what we’re looking at is either a very curated kind of managed channel, and more grassroots-like, creator-led experiences,” Casassovici says. “That’s
+clearly something that can be differentiated when it comes to streaming.”
+
+Twitch seems to see value when it comes to investing in sports streamers. A few years ago, the platform launched the Sports Accelerator Program to support
+sports content creators wanting to get into “sports talk,” like podcasts, talk shows, reaction streams, sidecasts, watch-alongs, and more, through live
+workshops and by providing opportunities to network and expand their viewership.
+
+U.K.-based Keira Megan, who goes by keirameganxx on Twitch and was previously part of the Sports Accelerator Program, has been on the platform for about a year
+and a half with a focus on soccer and motorsports like Formula 1.
+</item 18>
+
+<item 19>
+Founders, are events useful? (TechCrunch, 2023-10-13T19:05:37+00:00)
+A social social network network: Lauren reports that a former TikTok employee is building a social app for content creators to network and “spill the tea,” so
+creators can help each other out making better, more engaging content.
+
+X may go ad-free?: It appears that X (formerly Twitter) is testing three tiers of its Premium service, its CEO says. Under the hood, code shows one tier may be
+ad-free. If it’s also troll free, please take my money right now.
+
+Top reads on TechCrunch this week
+
+A lot of amazing news on the site this week, but if we go by the raw numbers, here are the most popular stories — the ones that I didn’t already cover above,
+that is.
+
+Passwords? We don’t need no steenkin’ passwords: Passkeys are a phishing-resistant alternative to passwords that allow users to sign in to accounts using the
+same biometrics or PINs they use to unlock their devices or with a physical security key. Google is now making it the default sign-in method for all users.
+</item 19>
+
+<item 20>
+Sam Altman backs teens’ startup, Google unveils the Pixel 8 and TikTok tests an ad-free tier (TechCrunch, 2023-10-07T20:15:26+00:00)
+Battery-boosting software tech: Tim covers Breathe Battery Technologies, a startup that’s developed a bit of software that can be slipped into just about any
+lithium-ion battery in use today — endowing it with either faster charging speeds or greater longevity.
+
+What lies beyond ChatGPT: Anna surveyed 10 investors about the future of AI and what they believe might be the next big thing. Among other topics, they touched
+on where startups still stand a chance, where oligopoly dynamics and first-mover advantages are shaping up and the value of proprietary data.
+</item 20>
+
+<item 21>
+Founders, are events useful? (TechCrunch, 2023-10-13T19:05:37+00:00)
+It is aiming to help any software play nice with ChatGPT and other LLM ecosystems.
+
+What big eyes you have: Adobe continues to push for easier image editing, showing off its Project Stardust as a sneak preview of its next-gen AI photo editing
+engine.
+
+Holding back the tide: Creatives across industries are strategizing in a campaign that targets potential corporate abuse of AI technology. The conglomeration is
+realistic about the ways that musicians and some other creatives could benefit on an individual level from automating parts of their work. The goal is that AI
+tools “become ways for individual humans to make more money, work less, and compete with the corporations that exploit them.”
+
+Tech you can touch
+
+A while back I argued that Apple’s new AR headset is a game-changer for startups. It seems that’s likely the case at the high end. But more in the realm of
+affordability, Meta Quest 3 takes a step closer to mainstream AR/VR, Brian reports.
+</item 21>
+
+<item 22>
+Google fakes an AI demo, Grand Theft Auto VI goes viral and Spotify cuts jobs (TechCrunch, 2023-12-09T21:16:17+00:00)
+Before Rogier launched MasterClass, he worked as a VC, and — through his connections — he received a $500,000 seed round before he even had an idea for a
+company.
+
+And on Chain Reaction, Jacquelyn interviewed David Pakman, managing partner and head of venture investments at CoinFund. Before CoinFund, David spent 14 years
+at the venture capital firm Venrock. He also led the Series A and B rounds at Dollar Shave Club, which was acquired by Unilever for $1 billion. And, in 1991,
+David co-created Apple Music when he was part of Apple’s system software product marketing group.
+
+TechCrunch+
+
+TC+ subscribers get access to in-depth commentary, analysis and surveys — which you know if you’re already a subscriber. If you’re not, consider signing up.
+</item 22>
+
+<item 23>
+OpenAI hosts a dev day, TechCrunch reviews the M3 iMac and MacBook Pro, and Bumble gets a new CEO (TechCrunch, 2023-11-11T21:15:53+00:00)
+He found the iMac to be lacking and not necessarily worth the upgrade from the 2021 model, excepting the M3 chip, which brings “impressive” performance gains
+over the already-powerful M1. As for the M3 Max MacBook Pro, Brian reports that, at $2,500 (plus some pricey add-ons), it successfully splits the difference
+between the Mac Studio and MacBook Air.
+
+Mozilla bets on a decentralized future: Sarah spoke with Mozilla senior director of content Carolyn O’Hara, who outlined Mozilla’s strategy where it concerns
+the “fediverse” — a collection of decentralized social networking applications, like Mastodon, that communicate with one another over the ActivityPub protocol.
+The idea, O’Hara said, is to rethink social networking from the ground up.
+</item 23>
+
+<item 24>
+Twitch’s money guy talks about the revenue split controversy and its monetization long game (TechCrunch, 2023-10-26T22:28:10+00:00)
+📣 We’re updating how we calculate progress toward the Partner Plus program. To recognize deeper support from your community, Tier 1, 2, and 3 subs will earn you
+1, 2, and 6 points respectively towards qualifying for the program. pic.twitter.com/HdOiLvg3qC — Twitch Support (@TwitchSupport) August 28, 2023
+
+Twitch also walked back its policy restricting embedded ads and other sponsored content, following fallout from streamers who depend on branded content as the
+bulk of their income.
+
+The company’s CEO Dan Clancy, who took over earlier this year, has prioritized engaging with Twitch streamers, and involving their perspectives in policy
+changes going forward. The company’s receptiveness to community feedback has marginally lessened animosity from its streamers, and community sentiment toward
+Twitch at this year’s TwitchCon in Las Vegas was significantly more positive than it was last year.
+</item 24>
+
+<item 25>
+Twitch’s money guy talks about the revenue split controversy and its monetization long game (TechCrunch, 2023-10-26T22:28:10+00:00)
+I have to wonder if those decisions to change these policies were in response to competition from other platforms.
+
+I would say it this way: I think they are an acknowledgement, and maybe a closer connectivity to the community via Dan specifically. I credit Dan in his short
+time as CEO to really make some big, hard decisions. Both the launch of Partner Plus, as well as simulcasting, the embed stuff we talked about in the keynote —
+these are three things that I think are very much an acknowledgement of the feedback from the community. We’ve made that change, so I wouldn’t call it out of
+competitive pressures. I would call it out of focus on the community.
+</item 25>
+
+<item 26>
+Meta to offer ad-free subscription in Europe in bid to keep tracking other users (TechCrunch, 2023-10-30T13:52:00+00:00)
+“We’re continuing to explore how to provide teens with a useful and responsible ad experience given this evolving regulatory landscape,” it writes on that.
+</item 26>
+
+<item 27>
+Kick streamers consider leaving over CEO’s comments in a sex worker ‘prank’ stream (TechCrunch, 2023-09-30T00:13:12+00:00)
+About a year ago, before Twitch axed the premium revenue deal, Kelly’s Twitch income was a little over $1,000 per month (up to $1,200 on a “really good month”)
+with over 700 paying subscribers. She supplemented her income with tips and OnlyFans subscriptions.
+
+When the revenue split changes went into effect earlier this year, Kelly’s monthly income fell to about $400. Since she stopped prioritizing her Twitch channel,
+her monthly Twitch income hovers around $120. That prompted her to start streaming on Kick, where she said she makes over $1,000 per month with only 145
+subscribers.
+
+“That’s covering all of my rent and groceries and then like a night out with my boyfriend,” Kelly said in a call with TechCrunch. “So I don’t care if it’s run
+by some gambling, underground Dark Web loser. It’s making people money and it’s helping them in the worst economic depression we have ever seen.”
+</item 27>
+
+<item 28>
+Spill toasts one year with a 2.7M seed extension, Kerry Washington and champagne (TechCrunch, 2023-11-07T17:08:04+00:00)
+Anne Griffin can attest to that. She’s a product manager based in New York and signed up for Bluesky, Spill and Threads last year. Out of those three, Spill is
+the only one she is still consistently using. “It feels much more rooted in authentic connection,” she told us about the app, praising its product features. “In
+a world where many social media algorithms focus on engagement at any cost, it’s refreshing to have an app that is focused on engagement around community in
+culture.”
+
+Washington, meanwhile, joined the platform organically; Spill has “not paid for a single acquisition to date,” Parham said, which speaks to the influence and
+respect that the app’s leadership has established in the entertainment and tech industries. Before Spill, Terrell led marketing teams at HBO and Showtime;
+Parham ran her own strategic communications consultancy, working with a laundry list of major production studios.
+</item 28>
+
+<item 29>
+Twitch’s money guy talks about the revenue split controversy and its monetization long game (TechCrunch, 2023-10-26T22:28:10+00:00)
+I’ve spoken to a lot of creators over the course of my career, and a common gripe seems to be that they can’t subsist off of just subs and ad revenue. They have
+to have these branded partnerships that are difficult to land for midsize creators and smaller creators. What is Twitch doing specifically to diversify its
+branded partnership content?
+
+We have this unique opportunity, being part of the third largest and fastest growing advertising business in the world, AKA Amazon. So what we’re actively
+working on is, as advertisers that come in through Amazon advertising, that they understand the magic of Twitch, that they can easily set up influencer deals
+programmatically. And ultimately, you don’t have the measurement that they expect.
+
+But because of Amazon’s diversity of advertisers, this is where before it was more focused on endemic advertisers, game publishers, et cetera.
+</item 29>
+
+<item 30>
+Kick streamers consider leaving over CEO’s comments in a sex worker ‘prank’ stream (TechCrunch, 2023-09-30T00:13:12+00:00)
+She started streaming on the platform because she was burning out on Twitch, and believed that Kick would figure out stronger moderation with time.
+
+“I can’t stand behind a platform that thinks it’s OK to view people as objects,” she said in a DM. “I am not saying if folks choose to stay on the platform that
+they are for encouraging this behavior. I am saying that for me, I can no longer say I stream on Kick. This will be a [financial] hit most definitely, not as
+much for some bigger streamers, but still enough to feel it with inflation being at its highest right now.”
+
+But others can’t afford to take the hit, and can’t rely on Twitch alone to pay their bills.
+
+The default sub (subscription) revenue split for Partners is 50/50, but select streamers were offered a premium 70/30 deal until last year. Twitch cut that deal
+in favor of the platform’s ad revenue program, which angered many of its most loyal creators.
+</item 30>
+
+<item 31>
+Twitch’s money guy talks about the revenue split controversy and its monetization long game (TechCrunch, 2023-10-26T22:28:10+00:00)
+There are a couple of things that I’ll point out. One is acknowledging what Dan has done as the CEO to get out and engage with streamers, hear their concerns,
+and really influence our priorities as a company, is really a consequence of him both being an active streamer as well as being extremely engaged within the
+community.
+
+And then, more broadly for both Jeremy [Jeremy Forrester is VP of Community Product] and myself as the product leaders, building the product is continuing to
+innovate and ensure that we are absolutely a unique service. Whether that’s features, like we’re working on Stories, whether that’s monetization — it’s all in
+service of ensuring that livestreaming creators can be more successful on Twitch.
+
+For a long time, there was a sort of exclusivity with Twitch, where there were exclusive deals, and simultaneous streaming on other platforms was forbidden. I
+have to wonder if those decisions to change these policies were in response to competition from other platforms.
+</item 31>
+
+<item 32>
+Why Mozilla is betting on a decentralized social networking future (TechCrunch, 2023-11-03T17:43:00+00:00)
+Under Musk, Twitter — now called X — has prioritized “free speech” managed by crowdsourced-based moderation. Its policies have resulted in increased hate speech
+and toxic content on the platform, some studies have shown.
+
+Mozilla believes there’s a better way forward and, more importantly, that now is exactly the right time to invest in that path. And, as a wholly owned
+subsidiary of a nonprofit, the company says it’s not motivated by generating earnings for shareholders or returning a VC investment, allowing it to progress
+with a collaborative approach where it takes in input from a lot of different voices.
+
+In an interview with TechCrunch, Mozilla Senior Director of Content Carolyn O’Hara explained why Mozilla has taken an interest in the fediverse and Mastodon,
+specifically, and how it expects to experiment in the months ahead.
+</item 32>
+
+<item 33>
+Twitch’s money guy talks about the revenue split controversy and its monetization long game (TechCrunch, 2023-10-26T22:28:10+00:00)
+It’s a very reliable source of income for many streamers.
+
+So I think the combination of making it easier to run, increasing the rev share and then recently in the keynote, we talked about two new features to allow
+moderators to know when an ad break is coming, and adjust the ad break around the content because the problem in livestreaming, as you’re aware, is that people
+don’t want to miss out. So we’re very focused on improving the ad experience by allowing the ad breaks to be synchronized with the content and enrolling
+moderations and eventually the community in adjusting those ad breaks.
+
+Like you said, livestreaming is very different from static content, and tactics for monetization that work for Instagram or TikTok just don’t really work for
+Twitch or any livestreaming platform. In those cases, what has Twitch done differently from those more standard platforms in terms of making monetization more
+seamless?
+</item 33>
+
+<item 34>
+Sam Altman backs teens’ startup, Google unveils the Pixel 8 and TikTok tests an ad-free tier (TechCrunch, 2023-10-07T20:15:26+00:00)
+For $4.99, subscribers get an ad-free experience on TikTok — no other strings attached. But don’t look for the option to arrive anytime soon. TikTok says that
+it’s piloting the plan in a single, English-speaking market outside the U.S. for now.
+
+LinkedIn leans into AI tools: LinkedIn this week unveiled a string of new AI features spanning its job hunting, marketing and sales products, Ingrid writes.
+They include a big update to its Recruiter talent sourcing platform, with AI assistance built into it throughout; an AI-powered LinkedIn Learning coach; and a
+new AI-powered tool for marketing campaigns.
+
+Musk comes clean about X’s metrics — maybe: In September, Elon Musk said that X users were generating a lot of content — creating 100 million to 200 million
+posts every day, excluding retweets. But speaking at an event this week, X CEO Linda Yaccarino offered a contradictory figure.
+</item 34>
+
+<item 35>
+Founders, are events useful? (TechCrunch, 2023-10-13T19:05:37+00:00)
+Google is now making it the default sign-in method for all users.
+
+2 sec, let me text you some cash: When questioned about Mastercard’s prospects in emerging markets such as India, Mastercard’s CFO Sachin Mehra praised UPI for
+helping with digitization but voiced reservations about its commercial sustainability, saying it is an “incredibly painful experience” for ecosystem
+participants.
+
+Bravely browsing — or searching — for a new job . . . : Brave Software, the maker of Brave Browser and Search, confirmed that it has laid off 9% of its
+workforce across departments.
+</item 35>
+
+<item 36>
+Founders, are events useful? (TechCrunch, 2023-10-13T19:05:37+00:00)
+Third-party Reddit app Narwhal says it hopes to survive Reddit’s app purge with a subscription plan.
+
+Apropos “getting together,” Amanda reports that VidCon is still kickin’. For the first time, the conference hosted an industry leadership summit, where creator
+economy experts and creators could hash out their grievances with the state of the business and share ideas to make the job of a creator more sustainable. That
+makes sense, unlike creators raising venture capital: It’s so eye-wateringly hard to make money as a creator, I’d love to see the pitch that convinces a VC to
+cut a check to a creator, with a realistic expectation of a venture-scale return.
+
+Maybe they were hiding behind the sofa?: Sarah reports that Mastodon actually has 407K+ more monthly users than it thought — and it seems like Twitter has a lot
+more traffic than Musk said. Still, the peak now is about the same as it was a decade ago, and it’s unclear what the social platform can do to encourage more
+growth.
+</item 36>
+
+<item 37>
+Kick streamers consider leaving over CEO’s comments in a sex worker ‘prank’ stream (TechCrunch, 2023-09-30T00:13:12+00:00)
+He also posted footage of a call allegedly asking the sex worker he could film her, which she approved for an extra fee. Later in the clip, he tells Andy that
+he can’t block the sex worker from leaving.
+
+“Where’s the mention that you two were hiding in the room? Creepy as fuck,” Repzion, another creator who streams on Kick, replied. “Did she consent to that?
+When she found that out, she left because she was uncomfortable. It’s shitty regardless.”
+
+Kick has lured disenchanted Twitch streamers away from the platform with non-exclusive streaming deals, light moderation and a coveted 95/5 revenue split. The
+platform is young, but its first year has been checkered with controversy — starting with its ties to a crypto gambling site also owned by Kick CEO Eddie
+Craven. The most recent scandal is a wake-up call for many of its streamers — especially women who question if the platform is safe for them at all.
+</item 37>
+
+<item 38>
+CEO David Baszucki’s mission to make Roblox a billion-player platform (The Verge, 2023-10-12T14:01:00+00:00)
+I do believe someday someone will build a dating app on Roblox. It’ll be very safe. It’ll be for 17-and-up people, and it’ll be an interesting way for people to
+connect.
+
+Talk to me about this advertising push you guys are also making and how it connects to the changing demographics of the user base. Are they related? And how big
+do you see the ads business becoming?
+
+I think it’s really interesting. The amount of engagement is north of 5 billion hours per month on the platform, and more and more of that is north of
+17-year-old engagement. And when we think about what advertising is, a lot of it is fandom. It’s seeing a poster of something I like, maybe historically seeing
+something in a newspaper. More recently seeing something as a web banner, and then more recently seeing something as a very native natural video segment or
+something like that. But we do believe there’s something beyond that, which is the 3D experience.
+</item 38>
+
+<item 39>
+Alexis Ohanian says he’s a ‘techno optimist,’ despite social media’s impact on society (TechCrunch, 2023-10-31T17:21:47+00:00)
+I think even swifter than we realize.” The war in the Middle East may even be the tipping point, he theorized, as it’s now “abundantly clear” that we need
+something better to figure out the world than the platforms we have today.
+
+The founder, as you may recall, notably resigned from Reddit’s board in 2020 over differences of opinion on moderation and wanting to crack down on communities
+about violence and hate. It was a moment where he seemed to be reckoning with what his platform had wrought. At the time, he asked for his board seat to be
+replaced by a Black board member. The company agreed, appointing its first Black board member with Y Combinator partner Michael Seibel.
+
+Reddit also later banned several toxic communities, including r/donaldtrup following violence at the U.S. Capitol, and Ohanian says that the site has “gotten
+demonstrably better,” since, as well as better as a business.
+</item 39>
+
+<item 40>
+Sam Altman backs teens’ startup, Google unveils the Pixel 8 and TikTok tests an ad-free tier (TechCrunch, 2023-10-07T20:15:26+00:00)
+She claimed X was seeing 500 million posts per day on the platform. So who’s right? Beats us.
+
+Former NSA director’s startup shutters: IronNet, a once-promising cybersecurity startup founded by a former NSA director, has shuttered and laid off its
+remaining staff following its collapse. The Virginia-based IronNet was founded in 2014 by retired four-star general Keith Alexander and had raised more than
+$400 million in funding. But IronNet failed to gain traction after going public in August 2021, and its stock price continued to steeply decline in the wake of
+an initial spike.
+
+Audio
+
+On the hunt for a new podcast to listen to while you work out, do the dishes or rake the leaves (now that fall’s arrived)? Look no further than TechCrunch’s
+roster, which covers the world of startups, the blockchain and more.
+</item 40>
+
+<item 41>
+Spill toasts one year with a 2.7M seed extension, Kerry Washington and champagne (TechCrunch, 2023-11-07T17:08:04+00:00)
+This weekend, as CEO, Terrell took the AfroTech stage twice: once to interview Mitch and Freida Kapor, the founders of Kapor Capital, and a second to reveal a
+new app feature: Tea Party, which is similar to Instagram Live. The first user to host a Tea Party was actress Kerry Washington. Terrell’s next dream Tea Party
+host? Keke Palmer, who is already on Spill. So are other cultural icons like Questlove, Ava DuVernay and Janelle Monáe.
+
+“Tea Parties reflect the communities that we have always spoken very clearly that we are here to center,” Kenya Parham, Spill’s Global VP of Community and
+Partnerships, told TechCrunch. “Black communities, queer communities, women, non-binary and femme stories are all the way at the forefront, and the community is
+just eating it up.”
+
+Anne Griffin can attest to that.
+</item 41>
+
+<item 42>
+Why Mozilla is betting on a decentralized social networking future (TechCrunch, 2023-11-03T17:43:00+00:00)
+Consumers are hungry for a new way of social networking, where trust and safety are paramount and power isn’t centralized with a Big Tech CEO in charge… or at
+least that’s what Mozilla believes. The mission-driven tech company behind the Firefox browser, Pocket reader and other apps is now investing its energy into
+the so-called “fediverse” — a collection of decentralized social networking applications, like Mastodon, that communicate with one another over the ActivityPub
+protocol.
+
+The idea is to rethink social networking from the ground up.
+
+Today, social networks are often run by large corporations — like Meta, Snap and Google — where advertisers pay the bills. This has created a world where modern
+social networks are profit-driven, and consumer needs aren’t always at the forefront, Mozilla believes. This disconnect between what people want and what
+today’s networks offer hit an inflection point last year, when billionaire Elon Musk bought Twitter, leading to a surge of interest in alternatives to
+centralized social networking, including apps like Mastodon and Bluesky.
+</item 42>
+
+<item 43>
+Twitch’s money guy talks about the revenue split controversy and its monetization long game (TechCrunch, 2023-10-26T22:28:10+00:00)
+Twitch has had a tense year, in part due to community backlash over policy changes that affect the way creators can monetize their content.
+
+Last year, the company announced that it would end the 70/30 subscription revenue split deal that it had offered select streamers in favor of prioritizing ad
+revenue. In June, Twitch launched the Partner Plus program, a new monetization tier that would grant eligible creators a 70/30 subscription revenue split on the
+first $100,000 they make per year. The program further strained its relationship with its community, because the requirements to qualify excluded the vast
+majority of streamers. Streamers need at least 350 monthly paid subscriptions, and gift subs and monthly subs that come with an Amazon Prime account don’t
+count.
+
+In response, Twitch pivoted eligibility to a points-based system, assigning a value to each subscription tier. The higher-priced subscriptions now count more
+toward the point total.
+
+📣 We’re updating how we calculate progress toward the Partner Plus program.
+</item 43>
+
+<item 44>
+OpenAI hosts a dev day, TechCrunch reviews the M3 iMac and MacBook Pro, and Bumble gets a new CEO (TechCrunch, 2023-11-11T21:15:53+00:00)
+So far, its plan to forgo the gigafactory for local microfactories has proved anything but, writes Harri — thanks to missed production targets, low cash
+reserves, layoffs and a pivot.
+
+Audio
+
+It’s winter, it ain’t getting warmer (at least here in NYC), and I’d argue that there’s no better place to be than snuggled up indoors with a podcast for
+company. If you’re in need of material, TechCrunch has a few that should definitely be on your radar.
+
+This week on Equity, the crew dove deep into the encouraging signs from the fintech startup market, starting with Klarna’s Q3 results. From there, they looked
+at buy now, pay later consumer behavior and fintech fundraising results with a 2021 flavor.
+
+Meanwhile, Found featured Nasrat Khalid of Aseel, which started as an e-commerce company making it possible for local artisans in Afghanistan to sell to
+customers across the world.
+</item 44>
+
+<item 45>
+OpenAI hosts a dev day, TechCrunch reviews the M3 iMac and MacBook Pro, and Bumble gets a new CEO (TechCrunch, 2023-11-11T21:15:53+00:00)
+as an important early step in its plans for an initial public offering, a Klarna spokesperson tells TechCrunch+.
+
+The unicorn’s legacy isn’t over: It’s been 10 years since Cowboy Ventures’ founder Aileen Lee coined an incredibly catchy nickname for what were very rare
+startups at the time: Unicorns. TechCrunch+ spoke with Lee about how she feels about the term 10 years later, now that her venture firm is also a decade old.
+</item 45>
+
+<item 46>
+Spill toasts one year with a 2.7M seed extension, Kerry Washington and champagne (TechCrunch, 2023-11-07T17:08:04+00:00)
+Threads, Instagram’s supposed “Twitter killer,” got 100 million sign-ups within five days; the decentralized platform Mastodon has 1.8 million monthly active
+users; and the smaller upstart Bluesky hit 1 million users in September. Though still in beta, Spill’s community of 200,000 users may seem small in comparison,
+but Spill’s rise has shown that quality matters just as much as quantity — that building a strong core community is just as valuable as high-speed growth, even
+if the traditional venture model may not always incentivize thoughtful product development.
+
+“If you have a great experience, you’re going to grow,” Terrell said. “Especially in a world where you have so many networks — there are all these choices that
+people conceivably have — you’re gonna go to the one where you have the greatest experience and want to invest your time.”
+</item 46>
+
+<item 47>
+Alexis Ohanian says he’s a ‘techno optimist,’ despite social media’s impact on society (TechCrunch, 2023-10-31T17:21:47+00:00)
+If anything, Ohanian credits Twitter (now called X) with coming up with the best system for moderation so far.
+
+“Community Notes, I personally think is a good — it’s the best measure I’ve seen yet. And frankly, I wish we had thought of it first,” he said.
+
+Still, he called out the notion that a platform, like X, can be a town square.
+
+“The public square [analogy]…falls flat. Because if that then implies that it’s a public square, which means like, what? a town or a city? If you’re the person
+in charge of it, you’re the mayor. But there’s no democratic election,” Ohanian pointed out. “You’re a CEO. So then you’re like the king? If you want to lean
+into the town square thing, fine. Just own it and say, yeah, it’s a town square and I am the infinite dictator, tyrant of it.”
+</item 47>
+
+<item 48>
+Meta to offer ad-free subscription in Europe in bid to keep tracking other users (TechCrunch, 2023-10-30T13:52:00+00:00)
+Meta is to offer an ad-free subscription version of Facebook and Instagram in the European Union, EEA (European Economic Area) and Switzerland, confirming the
+core of a report in the WSJ earlier this month. The new ad-free subscription will be available from next month, per a Meta blog post.
+
+The move follows years of privacy litigation, enforcements and court rulings in the EU — which have culminated in a situation where Meta can no longer claim a
+contractual right (nor legitimate interest) to track and profile users for ad targeting. (Although, at the time of writing, it is still doing the latter —
+meaning it is technically operating without a proper legal basis. But this summer Meta announced an intention to switch to consent.)
+
+Under regional data protection law the only available basis left for Meta’s tracking and profiling ad business is to obtain freely given consent from users.
+</item 48>
+
+<item 49>
+Sam Altman backs teens’ startup, Google unveils the Pixel 8 and TikTok tests an ad-free tier (TechCrunch, 2023-10-07T20:15:26+00:00)
+And if you have, our thanks. Now, let’s get on with the news.
+
+Most read
+
+Altman backs teen entrepreneurs: Sam Altman is among the backers of an AI startup, founded by two teenagers, that’s aiming to assist businesses in automating
+workflows in “previously unexplored” ways. Manish writes that Induced AI, founded this year, lets businesses input their back-office tasks in plain English and
+converts the instructions to pseudo-code in real time.
+
+Google unveils new hardware: This week was Google’s annual hardware event, where the search and consumer tech giant showed off what it’s been working on.
+Christine wrote up a thorough roundup of the news, which included updates on the Pixel 8 and Pixel 8 Pro, Pixel Fold, Android 14, Pixel Buds, Google Assistant,
+Bard, Pixel Watch 2 and other goodies.
+</item 49>
+
+<item 50>
+Sam Altman backs teens’ startup, Google unveils the Pixel 8 and TikTok tests an ad-free tier (TechCrunch, 2023-10-07T20:15:26+00:00)
+On Equity this week, the crew talked about the SBF trial; deals from VR firms Rainforest, At One Ventures, Section 32 and Greylock, where venture funding has
+declined; and how Fearless Fund, a firm founded to invest in women of color, is being barred from awarding grants to Black women founders.
+
+Meanwhile, Found featured Esther Rodriguez-Villegas from Acurable, a medical device company that makes patient-friendly wearable devices to diagnose and manage
+respiratory conditions at home. As a career-long academic, Rodriguez-Villegas talks about how she never intended to be a founder until she learned about how the
+currently available medical devices make it extremely difficult to detect and treat diseases like sleep apnea and epilepsy.
+
+And over on Chain Reaction, Jacquelyn did a crossover episode with Alex about the SBF trial.
+</item 50>
+=== END ITEM id=de4c2f0a138c67fd ===

@@ -1,0 +1,721 @@
+Prompt version 2026-11-10.haiku.2
+
+You check whether retrieved text states the facts of gold evidence sentences.
+
+Use only the retrieved items. Do not use outside knowledge and do not reason
+your way to a fact the text does not state; plain rewording, synonyms,
+abbreviations and different formatting are fine.
+
+For every fact give one status:
+- stated: some item says it, with every specific matching (names, numbers,
+  dates, places, who did what, qualifiers).
+- contradicted: some item gives a different value for the same specific, such
+  as another year or another person.
+- missing: neither of the above.
+If one item states the fact and another contradicts it, the status is contradicted.
+
+Evidence for stated or contradicted facts: copy one continuous passage from
+one item, character for character, with no ellipses or edits, and give that
+item's number. Never join separate words into a quote that does not appear as
+written; if the words are apart, quote the longer continuous passage that
+contains them. A fact spread across items may take several quotes. The quotes
+together must contain the words that state every specific of the fact (who,
+what, numbers, dates, reasons); a quote that only sets the topic, or stops
+before the specific, is not evidence. Missing facts take no evidence. Every quote is checked against the item text by a
+program, and a quote that does not appear there counts as missing.
+
+Write the verdict file named in your task as a JSON array with one object per
+item, in any order:
+{"id": "<item id>", "facts": [{"fact": "S.F", "status": "stated", "evidence": [{"item": 3, "quote": "..."}]}, ...]}
+where "S.F" is the fact's label as given (sentence number, fact number).
+Give exactly one entry for every fact label of the item. Use only ids from
+this file and do not skip any item.
+
+This file has 1 items.
+
+=== ITEM id=2bd41bfb44c499a3 ===
+Gold sentences and facts:
+Sentence 0: Al Saadi said that her frustration with Meta is common among Palestinians, both in occupied territories and across the diaspora.
+  Fact 0.0: Al Saadi said her frustration with Meta is common among Palestinians.
+  Fact 0.1: Al Saadi's frustration with Meta is common among Palestinians in occupied territories.
+  Fact 0.2: Al Saadi's frustration with Meta is common among Palestinians across the diaspora.
+Sentence 1: These cameras have created a chilling effect on not just the ability to protest but also on the daily lives of Palestinians who live under occupation, according to Amnesty investigators.
+  Fact 1.0: These cameras have created a chilling effect on the ability to protest.
+  Fact 1.1: These cameras have created a chilling effect on the daily lives of Palestinians who live under occupation.
+  Fact 1.2: Amnesty investigators are the source of this claim.
+
+Retrieved items:
+<item 1>
+Meta says it’s prioritizing livestreaming checks during Israel-Hamas war (TechCrunch, 2023-10-13T12:43:45+00:00)
+“In the three days following October 7, we removed or marked as disturbing more than 795,000 pieces of content for violating these policies in Hebrew and
+Arabic,” it wrote. “As compared to the two months prior, in the three days following October 7, we have removed seven times as many pieces of content on a daily
+basis for violating our Dangerous Organizations and Individuals policy in Hebrew and Arabic alone.”
+
+In light of the dialled up attention on and concern about the situation, Meta says it’s possible non-violating content may be removed “in error”.
+
+“To mitigate this, for some violations we are temporarily removing content without strikes, meaning these content removals won’t cause accounts to be disabled,”
+it notes. “We also continue to provide tools for users to appeal our decisions if they think we made a mistake.”
+
+Compliance with the bloc’s Digital Services Act (DSA) kicked in for Meta in August as the owner of a so-called very large online platform (VLOP).
+</item 1>
+
+<item 2>
+Meta says it’s prioritizing livestreaming checks during Israel-Hamas war (TechCrunch, 2023-10-13T12:43:45+00:00)
+The Commission designated 19 VLOPs back in April — including Meta owned Facebook and Instagram.
+
+The designation puts obligations on VLOPs to respond diligently to reports of illegal content, as well as clearly communicate their T&Cs to users and properly
+enforce their terms. But it also ranges more widely — requiring these larger platforms to take steps to identify and mitigate systemic risks such as
+disinformation.
+
+The regulation also contains a “crisis response” mechanism which the Commission may adopt on VLOPs in situations where use of their platforms could contribute
+to serious threats such as war. Although this aspect of the regulation won’t start operating until early next year (Feburary 17) as it requires an advisory
+body, called the European Board for Digital Services, to be operational so it can recommend the Commission to adopt a crisis response mechanism (and the set up
+of the Board is waiting on Member States to establish national Digital Services Coordinators, aka the bodies that will oversee DSA compliance for non-VLOPs).
+</item 2>
+
+<item 3>
+Meta has a moderation bias problem, not just a ‘bug,’ that’s suppressing Palestinian voices (TechCrunch, 2023-10-19T23:43:15+00:00)
+Responding to the escalating violence earlier this month, Meta stated that it established a “special operations center” staffed with fluent Hebrew and Arabic
+speakers to closely monitor and respond to violating content.
+
+Despite Meta’s apparent efforts to diversify its language resources, Arabic is still disproportionately flagged as violating — like in the case of journalists
+reporting news in multiple languages.
+
+“The balance of power is very fixed, in reality, between Israelis and Palestinians,” Abukhater said. “And this is something that today is reflected heavily on
+platforms like Meta, even though they have human rights teams releasing reports and trying to improve upon their policies. Whenever an escalation like the one
+we’re experiencing now happens, things just go back to zero.”
+
+And at times, Meta’s Arabic translations are completely inaccurate. This week, multiple Instagram users raised concerns over the platform mistranslating the
+relatively common Arabic phrase “Alhamdulillah,” or “Praise be to God.”
+</item 3>
+
+<item 4>
+After warning, the EU opens investigation into X over alleged disinformation (TechCrunch, 2023-10-13T00:38:56+00:00)
+They must also clearly communicate their T&Cs to users and be able to demonstrate proper enforcement.
+
+Larger platforms like X also have additional obligations to identify and mitigate systemic risks such as disinformation, gender-based violence or negative
+effects on the exercise of fundamental rights.
+
+Additionally, the regulation includes a “crisis response” mechanism (Article 36) which enables the Commission to adopt rapid-fire measures on larger platforms
+in situations of “serious threat”, such as war.
+
+Since Saturday’s attacks in Israel, posts identified as false have been spotted circulating on X — including, in one example, a clip that purported to show
+Hamas missile attacks on Israel but was actually footage from a video game.
+
+Meanwhile X’s ability to respond internally to reports of content problems have been drastically pared back after Musk’s takeover last year — which saw major
+layoffs, including in content moderation and human rights as part of the new billionaire owner’s bid to improve the platform’s profitability.
+</item 4>
+
+<item 5>
+How Chinese firm linked to repression of Uyghurs aids Israeli surveillance in West Bank (The Guardian, 2023-11-11T16:00:39+00:00)
+In the occupied Palestinian territories, there are cameras everywhere. In Silwan, in occupied East Jerusalem, residents say cameras were installed by Israeli
+police up and down their streets, peering into their homes. One resident named Sara said she and her family “could be detected as if the cameras were just in
+our house … we couldn’t feel at home in our own house and had to be fully dressed all the time.”
+
+Surveillance cameras now cover the Damascus Gate, the main entrance into the old city of Jerusalem and one of the only public areas for Palestinians to gather
+socially and hold demonstrations. It’s at that gate that “Palestinians are being watched and assessed at all times”, according to an Amnesty International
+report, Automated Apartheid. These cameras have created a chilling effect on not just the ability to protest but also on the daily lives of Palestinians who
+live under occupation, according to Amnesty investigators. The organization had previously concluded that Israel has established a system of apartheid against
+Palestinians.
+</item 5>
+
+<item 6>
+The collection covers tech, media, finance, law, conflict, climate and health. European rightsholders seek reciprocal royalties; Meta faces privacy,
+child-safety and alleged anti-Palestinian moderation scrutiny, while X faces EU investigations. AI copyright battles pit creator compensation against fair-use
+claims. Gaza coverage highlights civilian suffering and social-media moderation. Markets react to rates, inflation and geopolitical risks; major cases involve
+FTX, Binance, CFM and Trump. Youth safety concerns include fentanyl sales,
+</item 6>
+
+<item 7>
+People are turning to Snap Map for firsthand perspectives from Gaza (TechCrunch, 2023-11-03T17:24:18+00:00)
+“Snap Maps is a WEALTH of real-time information and is an important source for all journalists who aren’t on the ground right now,” X user inejmydarling posted.
+
+Snap didn’t provide TechCrunch with hard data, but confirmed to TechCrunch that since October 7, the company has seen a “moderate” increase in submissions to
+public Stories from Gaza. The company also said that more people from around the world are viewing content from the region. In the weeks since Israel’s blockade
+of the territory began, screen recordings of the map, which displays bright red hotspots throughout northern Gaza, have been shared online.
+
+In recent videos posted from Gaza City on Thursday night, for example, users recorded bombings from their windows. Videos posted from the previous morning
+showed smoke rising from remaining buildings, demolished neighborhoods and people crowding around medical vehicles for treatment.
+
+I’m begging you guys to please PLEASE check snap maps. Look at the difference between the living conditions just a few miles away.
+</item 7>
+
+<item 8>
+Meta has a moderation bias problem, not just a ‘bug,’ that’s suppressing Palestinian voices (TechCrunch, 2023-10-19T23:43:15+00:00)
+In an Instagram Story last year, supermodel and activist Bella Hadid, who is of Palestinian descent, alleged that Instagram “disabled” her from posting content
+on her Story “pretty much only when it is Palestine based.” She said she gets “immediately shadowbanned” when she posts about Palestine, and her Story views
+drop by “almost 1 million.”
+
+As soon as Kehlani got super vocal and changed her profile picture to “i stand with Palestine” she got shadowbanned.
+
+Just as they did to Bella Hadid. The propaganda is insane.
+
+THEY TRY TO SILENCE US. DON’T STOP!!
+
+FREE PALESTINE. 🇵🇸🇵🇸 pic.twitter.com/4lUvZsUbiA — Sabby Targaryen 🐉 (@whoisitbad) October 14, 2023
+
+Meta blamed technical errors for the removal of posts about Palestine during the 2021 conflict.
+</item 8>
+
+<item 9>
+Meta intensified Israel-Hamas war moderation, removing hostage imagery and threats, limiting recommendations and hashtags, and deploying Arabic- and
+Hebrew-speaking teams. However, users allege Palestinian and Arabic content is disproportionately flagged, hidden, mistranslated, or restricted; Meta cites
+technical bugs, while critics point to longstanding language and cultural gaps.
+
+The EU warned X to address illegal content and disinformation under the Digital Services Act, then formally requested information and opened an inquiry. False
+and graphic material circulated widely. X cited removal
+</item 9>
+
+<item 10>
+Meta has a moderation bias problem, not just a ‘bug,’ that’s suppressing Palestinian voices (TechCrunch, 2023-10-19T23:43:15+00:00)
+During the last violent outbreak between Hamas and Israel in 2021, a report commissioned by Meta and conducted by a third party concluded that the company’s
+actions had an “adverse human rights impact” on Palestinian users’ right to freedom of expression and political participation.
+
+Meta communications director Andy Stone declined to comment on the record, and pointed TechCrunch to Meta’s newsroom post about the conflict, which was updated
+on Oct. 18 with a statement addressing the shadowbanning claims.
+
+“Our policies are designed to keep people safe on our apps while giving everyone a voice,” the post stated. “We apply these policies equally around the world
+and there is no truth to the suggestion that we are deliberately suppressing voice … We can make errors and that is why there is an appeals process for people
+to tell us when they think we have made the wrong decision, so we can look into it.”
+
+The belief that Meta shadowbans, or limits the visibility of, content about Palestine is not new.
+</item 10>
+
+<item 11>
+Meta tightened Israel-Hamas content moderation, but users allege Palestinian and Arabic posts are disproportionately restricted; Meta cites technical bugs,
+critics language and cultural gaps. The EU formally queried and investigated X under the Digital Services Act over illegal content and disinformation. War
+coverage highlights civilian suffering, Gaza’s humanitarian and tech-sector crises, surveillance, Israel’s intelligence failures, hostages, displacement and
+social media’s role. The Epoch Times grew from a Falun Gong-linked newsletter into a conservative outlet through targeted marketing and political networks
+</item 11>
+
+<item 12>
+Meta seeks legislation that would require parents to approve teens’ app downloads (TechCrunch, 2023-11-15T17:13:10+00:00)
+Meta wants to shift the burden of monitoring social media usage among teens back to the app stores — and to parents. In a blog post published today, Meta’s
+global head of Safety, Antigone Davis, argues that parents should be responsible for approving their teens’ app downloads and staked Meta’s position in
+supporting federal legislation that would require parental approval for app downloads for users under the age of 16.
+
+Guiding its reasoning, Meta pointed to recent Pew research that indicated that 81% of U.S. adults were in favor of requiring parental consent for teens to
+create social media accounts. While this may speak to popular opinion around parental sentiment, it doesn’t mean that parents have thought through who should be
+responsible for preventing or allowing teens’ access to social media, or how those apps should operate to protect teens.
+
+A coalition of 42 states and D.C. are currently suing Meta over its harms to teens and young users, in part referencing findings from Meta whistleblower Frances
+Haugen.
+</item 12>
+
+<item 13>
+Meta says it’s prioritizing livestreaming checks during Israel-Hamas war (TechCrunch, 2023-10-13T12:43:45+00:00)
+“We’re also aware of Hamas’ threats to broadcast footage of the hostages and we’re taking these threats extremely seriously. Our teams are monitoring this
+closely, and would swiftly remove any such content (and the accounts behind it), banking the content in our systems to prevent copies being re-shared,” it
+added.
+
+Other steps taken by Meta to respond to the situation in Israel and Gaza include making it less likely that its systems will actively recommend potentially
+violating or borderline content and to reduce the visibility of potentially offensive comments; and applying hashtag blocking to render certain terms related to
+the conflict non-searchable on its platforms. Its blog post does not specify which hashtags Meta is blocking in relation to the Israel-Hamas war.
+
+Meta’s blog post also says it established a special operations center staffed with experts, including Arabic and Hebrew speakers, to dial up its ability to
+quickly respond to content report.
+
+It also says it’s taking feedback from local partners (such as NGOs) on emerging risks — and claiming to be “moving quickly to address them”.
+</item 13>
+
+<item 14>
+Meta has a moderation bias problem, not just a ‘bug,’ that’s suppressing Palestinian voices (TechCrunch, 2023-10-19T23:43:15+00:00)
+“As if there’s better moderation for those languages, and more careless moderation for Arabic content.”
+
+Stone declined to comment on allegations of Meta disproportionately flagging Arabic news content, instead directing TechCrunch to the updated newsroom post —
+which did not directly address the allegations.
+
+And as the Intercept reported, Instagram and Facebook are flagging images of the al-Ahli Hospital, claiming that the content violates Meta’s Community
+Guidelines on nudity or sexual activity.
+
+The Community Guidelines are enforced inconsistently, particularly when it comes to content related to Palestine. Al Saadi recently tried to report a comment
+that said she should be “raped” and “burned alive” — left in response to her comment on a CNN post about the conflict — but in screenshots reviewed by
+TechCrunch, Instagram said that it didn’t violate the platform’s Community Guidelines against violence or dangerous organizations.
+
+“The restrictions on content, especially the content that relates to Palestine, is heavily politicized,” Abukhater said. “It feeds into the bias against
+Palestinian narrative genuinely.
+</item 14>
+
+<item 15>
+Coverage of the Israel-Hamas war examines its broad human, technological and political effects: Gen Z’s distress amid relentless crisis coverage; surveillance
+of Palestinians; Gaza’s devastated tech sector and deepening humanitarian emergency; and Israel’s overreliance on technology before Hamas’s surprise attack.
+Other stories trace efforts to disrupt Hamas financing, social media’s role in documenting Gaza, Israel’s public messaging and intelligence failures, hostage
+Emily Hand’s family, Egypt’s rejection of mass displacement, and backlash against Web Summit’s
+</item 15>
+
+<item 16>
+Meta says it is intensifying moderation during the Israel-Hamas war, prioritizing Facebook and Instagram livestream reports and removing clearly identifiable
+hostage imagery, even when posted to raise awareness. It is monitoring threats to broadcast hostage footage and says it will remove such posts and accounts.
+Meta also reduced recommendations and comment visibility, blocked some conflict-related hashtags, and formed an Arabic- and Hebrew-speaking response team. In
+the three days after Oct. 7, it removed or labeled over 795,000 Hebrew-
+</item 16>
+
+<item 17>
+Meta has a moderation bias problem, not just a ‘bug,’ that’s suppressing Palestinian voices (TechCrunch, 2023-10-19T23:43:15+00:00)
+“And so I think that is what is the most problematic right now about that particular rule, and the way that it’s enforced.”
+
+Over the 13 days leading up to the ceasefire between Hamas and Israel, 7amleh documented more than 500 reports of Palestinian “digital rights violations,”
+including the removal and restriction of content, hashtags and accounts related to the conflict.
+
+Meta blamed some of the instances of perceived censorship to technical issues, like one that prevented users in Palestine and Colombia from posting Instagram
+Stories. It attributed others to human error, like blocking the hashtag for Al-Aqsa Mosque, the holy site where Israeli police clashed with Ramadan worshippers,
+because it was mistaken for a terrorist organization. The company also blocked journalists in Gaza from WhatsApp without explanation.
+
+The same month, a group of Facebook employees filed internal complaints accusing the company of bias against Arab and Muslim users. In internal posts obtained
+by BuzzFeed News, an employee attributed the bias to “years and years of implementing policies that just don’t scale globally.”
+</item 17>
+
+<item 18>
+TechCrunch reports widespread allegations that Meta platforms restrict Palestinian content amid the Gaza war: users describe reduced Story views, posting
+limits, removals, sensitive-content labels, and Palestinian-flag comments being hidden. Meta denies deliberate suppression, citing and fixing global technical
+bugs and pointing to appeals. Critics say these incidents reflect longstanding disproportionate moderation, worsened by weak Arabic-language expertise,
+automation, blunt rules against Hamas-related content, and possible political influence. A 2021 Meta-commissioned review found adverse human-rights
+</item 18>
+
+<item 19>
+Meta has a moderation bias problem, not just a ‘bug,’ that’s suppressing Palestinian voices (TechCrunch, 2023-10-19T23:43:15+00:00)
+Meta did not respond to TechCrunch’s request for comment about the mistranslation. Abukhater said that Meta told 7amleh that a “bug” caused the mistranslation.
+In a statement to 404 Media, a Meta spokesperson said that the issue had been fixed.
+
+“We fixed a problem that briefly caused inappropriate Arabic translations in some of our products,” the statement said, “We sincerely apologize that this
+happened.”
+
+As the war continues, social media users have tried to find ways around the alleged shadowbanning on Instagram. Supposed loopholes include misspelling certain
+words, like “p@lestine” instead of “Palestine,” in hopes of bypassing any content filters. Users also share information about Gaza in text superimposed over
+unrelated images, like a cat photo, so it won’t be flagged as graphic or violent content.
+</item 19>
+
+<item 20>
+Meta has a moderation bias problem, not just a ‘bug,’ that’s suppressing Palestinian voices (TechCrunch, 2023-10-19T23:43:15+00:00)
+Users report that Instagram has flagged comments containing the emoji as “potentially offensive,” hiding the comment.
+
+Meta initially did not respond to follow-up requests for comment. When asked for comment, Stone pointed TechCrunch to Meta’s updated newsroom post, which did
+not directly address issues related to comments containing the Palestinian flag.
+
+The organization has also received countless reports of Meta flagging and restricting Arabic content, even if it’s posted by news outlets. Jalal Abukhater,
+7amleh’s advocacy manager, said that the organization has documented multiple cases of journalists on Instagram reporting the same news in Arabic, Hebrew and
+English, but only getting flagged for their Arabic content.
+
+“It’s literally journalistic content, but the same wording in Hebrew and English does not get restricted,” Abukhater said. “As if there’s better moderation for
+those languages, and more careless moderation for Arabic content.”
+</item 20>
+
+<item 21>
+Meta has a moderation bias problem, not just a ‘bug,’ that’s suppressing Palestinian voices (TechCrunch, 2023-10-19T23:43:15+00:00)
+When reached for comment about these recent claims of shadowbanning, a representative for the company pointed TechCrunch to a Threads post by Stone.
+
+“We identified a bug impacting all Stories that re-shared Reels and Feed posts, meaning they weren’t showing up properly in people’s Stories tray, leading to
+significantly reduced reach,” Stone said. “This bug affected accounts equally around the globe and had nothing to do with the subject matter of the content —
+and we fixed it as quickly as possible.”
+
+But many are frustrated that Meta continues to disproportionately suppress Palestinian voices. Leen Al Saadi, a Palestinian journalist currently based in Jordan
+and host of the podcast “Preserving Palestine,” said she is used to “constantly being censored.” Her Instagram account was restricted last year after she posted
+a trailer for the podcast’s first episode, which discussed a documentary about Palestinian street art under occupation.
+
+“Palestinians are currently undergoing two wars,” Al Saadi said. “The first is with their legal occupier.
+</item 21>
+
+<item 22>
+Palestine’s growing tech industry has been literally blown apart by Israel’s war on Hamas (TechCrunch, 2023-10-14T07:46:27+00:00)
+Last time I was in Gaza a year ago, almost everyone I talked to asked me how they could get a job and leave Gaza. They were worried about more bombings and
+wanted to bring their children up in a place without such a high risk. These people just want to live normal lives.”
+
+Those who are living in the West Bank say the activity in Gaza has had an inevitable impact.
+
+“For a Palestinian young woman like me living in the West Bank, I can confirm that there has been a noticeable freeze in terms of activity,” said Leen Abubaker
+of Flow Accelerator and co-founder at Sawaed19. “Tech companies are either operating on a very limited scale, with employees struggling to reach their offices
+in the West Bank due to unsafe roads blocked by Israeli occupation forces and settlers, or they have been forced out of business entirely in Gaza.”
+</item 22>
+
+<item 23>
+How Chinese firm linked to repression of Uyghurs aids Israeli surveillance in West Bank (The Guardian, 2023-11-11T16:00:39+00:00)
+“Even their family life and the sort of very mundane everyday actions suddenly become acts of resistance in the face of this ubiquitous surveillance apparatus
+that underpins much of how apartheid is exacted on Palestinians,” Mahmoudi added.
+
+In addition to the daily impact on Palestinian life that the vast surveillance network in the West Bank has had, there have been longer-term ramifications.
+According to the report, Amnesty International’s Digital Verification Corps analyzed and verified the authenticity of 15 videos that showed Palestinians being
+detained “where surveillance technologies appeared to have been used for registration, identification or recording”. In one instance, Israeli police posted a
+video showing how they were able to identify a protester they had been monitoring through closed-circuit television (CCTV) cameras. They then showed that police
+officers were able to pick the particular individual out of a crowd, according to Mahmoudi.
+
+“In protests in particular, regardless of you being in a crowd, you’re subjected to potentially being picked out and identified and persecuted,” he said.
+</item 23>
+
+<item 24>
+Meta says it’s prioritizing livestreaming checks during Israel-Hamas war (TechCrunch, 2023-10-13T12:43:45+00:00)
+Penalties for failing to comply with the pan-EU regulation can reach as high as 6% of global annual turnover — which, in Meta’s case, could run to multiple
+billions.
+
+The social media giant is not alone in being warned by the bloc over content concerns attached to the Israel-Hamas war: Elon Musk’s X has been singled out for
+even greater attention here — with the bloc issuing both an “urgent” warning earlier this week and following that with a formal request for information about
+its compliance approach.
+
+TikTok has also received a warning from the EU about DSA content risks related to the conflict.
+
+This report was updated with details about the operational timeline for the DSA crisis response mechanism coming into operation
+</item 24>
+
+<item 25>
+Meta has a moderation bias problem, not just a ‘bug,’ that’s suppressing Palestinian voices (TechCrunch, 2023-10-19T23:43:15+00:00)
+Meta forbids support of terrorist organizations, like most social media companies based in the U.S., but struggles to moderate content around it, from user
+discourse to journalistic updates. This policy, along with the company’s partnership with Israel to monitor posts that incite violence, complicates things for
+Palestinians living under Hamas’ governance. As EFF points out, something as simple as Hamas’ flag in the background of an image can result in a strike.
+
+Jillian York, the director for international freedom of expression for EFF, blames automation and decisions made by “minimally trained humans” for the
+inconsistency. Meta’s zero tolerance policy and imprecise enforcement often suppress content from or about conflict zones, she said. The site’s moderation
+issues have negatively affected multiple non-English speaking regions, including Libya, Syria and Ukraine.
+
+“These rules can prevent people from sharing documentation of human rights violations, documentation of war crimes, even just news about what’s happening on the
+ground,” York continued.
+</item 25>
+
+<item 26>
+Palestine’s growing tech industry has been literally blown apart by Israel’s war on Hamas (TechCrunch, 2023-10-14T07:46:27+00:00)
+Sturgill said that as well as the intensely difficult conditions in Gaza, which is being hit by Israeli missiles, the situation in Ramallah is “super tense. I
+feel like the situation is going to get significantly worse there over the coming weeks.”
+
+Iliana Montauk, co-founder and CEO of Manara — a social impact startup funded by Y Combinator, Seedcamp, Reid Hoffman, Eric Ries, Marc Benioff, Paul Graham, and
+Jessica Livingston, among others — told TechCrunch via email that connectivity has decreased significantly in the past 24 hours.
+
+“Though Gaza has been bombed many times before, this time is completely different for the tech sector for several reasons. Electricity was cut off to the entire
+[Gaza] strip. A significant amount of infrastructure has been bombed (including both ISPs and many tall apartment buildings that hold cell phone towers). Entire
+middle-class neighborhoods are being destroyed.”
+</item 26>
+
+<item 27>
+Meta has a moderation bias problem, not just a ‘bug,’ that’s suppressing Palestinian voices (TechCrunch, 2023-10-19T23:43:15+00:00)
+Although harassment and abuse are still rampant on Instagram and Facebook, he said, the company has been responsive to suspending accounts with patterns of
+targeting other users.
+
+The company has also made more contact with regional Palestinian organizations since 2021, York added, but it’s been slow to implement recommendations from EFF
+and other advocacy groups. It’s “very clear” that Meta is not putting the same resources behind Arabic and other non-English languages, York said, compared to
+the attention Meta gives to countries that have the most regulatory pressure. Moderation of English and other European languages tends to be more comprehensive,
+for example, because the EU enforces the Digital Services Act.
+
+In Meta’s response to the report, Miranda Sissons, the company’s director of human rights, said that Meta was “assessing the feasibility” of reviewing Arabic
+content by dialect. Sissons said that the company has “large and diverse teams” who understand “local cultural context across the region,” including in
+Palestine.
+</item 27>
+
+<item 28>
+TechCrunch reports widespread allegations that Meta disproportionately flags, restricts, or mistranslates Palestinian and Arabic content: Arabic news posts are
+reportedly flagged more than identical Hebrew or English posts; Palestinian-flag comments and hospital images are hidden; and Instagram briefly translated
+“Alhamdulillah” alongside “Palestinian” into wording associating Palestinians with terrorism. A 2021 review found Arabic content more likely than Hebrew to be
+wrongly flagged or removed, citing language and cultural gaps. Meta says it has
+</item 28>
+
+<item 29>
+How Chinese firm linked to repression of Uyghurs aids Israeli surveillance in West Bank (The Guardian, 2023-11-11T16:00:39+00:00)
+Amnesty could not confirm definitively that facial recognition had been activated in all the products identified, but investigators said they were “concerned”
+the cameras “are potentially being used together with facial recognition tools”. Amnesty investigators said the cameras are at high risk of being connected to
+Mabat 2000, an Israeli police-run facial-recognition surveillance network that spans the entire city of East Jerusalem. The vast surveillance system “enables
+Israeli authorities to identify protesters and keep Palestinians under constant observation, even as they go about their ordinary daily activities”.
+
+Ultimately, Palestinians “don’t need to see” that the cameras are employing facial recognition to “know that they are being watched at every turn”, said Matthew
+Mahmoudi, an Amnesty International researcher on AI and human rights. Their fears are not unfounded. In 2021, the Washington Post revealed the existence of a
+vast database called Wolf Pack, which contained images of and all the information available on all 3 million Palestinians in the West Bank.
+</item 29>
+
+<item 30>
+Meta has a moderation bias problem, not just a ‘bug,’ that’s suppressing Palestinian voices (TechCrunch, 2023-10-19T23:43:15+00:00)
+“The first is with their legal occupier. The second war is with the entire Western media landscape, and when I say the entire landscape, I mean social media.”
+
+Meta’s alleged shadowbanning
+
+Instagram users accuse Meta of suppressing more than just Stories related to Palestine.
+
+Creators say engagement on their posts tanked specifically after they publicly condemned Israel’s response to the Hamas attack as excessively violent. Some,
+like Jabr, say they were restricted from posting or going live, while others say Instagram flagged their content as “sensitive,” limiting its reach. Users also
+allege their posts were flagged as “inappropriate” and removed, even if the content adhered to Instagram’s Community Guidelines.
+
+Meta’s representative didn’t address the other accusations of censorship beyond just Story visibility and did not respond to TechCrunch’s follow-up questions.
+When asked for comment, Stone directed TechCrunch to Meta’s updated newsroom post, which said Meta identified and fixed a “bug” that prevented users from going
+live.
+</item 30>
+
+<item 31>
+Meta seeks legislation that would require parents to approve teens’ app downloads (TechCrunch, 2023-11-15T17:13:10+00:00)
+His argument essentially was that the improvements and safety features Meta was implementing were not enough and not effective.
+
+However, a policy position like the one Meta announced today is not something that would have been rushed out in a matter of days as a PR response to Bejar’s
+claims, but something Meta has been stewing on for some time. After all, the app stores already have age guidelines, so it would seem to follow that they should
+also enforce them, if enforcement is to be regulated — or that seems to be Meta’s thinking.
+
+If anything, the call to bring the app stores into the fight is a response to the lack of action in Congress to pass online child safety regulations, like the
+hotly debated KOSA (the Kids Online Safety Act) leaving U.S. states to individually create laws due to a void of federal guidelines.
+
+Utah, for instance, passed a measure that will require social networks to give Utah parents access to their children’s posts, messages and comments, and would
+block social media access during certain hours.
+</item 31>
+
+<item 32>
+TechCrunch’s holiday picks span science fiction, privacy, data, leadership and photojournalism. Reddit co-founder Alexis Ohanian warned that social platforms
+reward speed, likes and misinformation, despite his techno-optimism. Mozilla is cautiously developing a moderated, user-centered Mastodon service. The fediverse
+could let people switch among competing apps while retaining connections and content. Flipboard is integrating ActivityPub so its publishers and nonprofits can
+reach fediverse users, with privacy controls for curated content.
+</item 32>
+
+<item 33>
+Meta has a moderation bias problem, not just a ‘bug,’ that’s suppressing Palestinian voices (TechCrunch, 2023-10-19T23:43:15+00:00)
+Meta has a moderation bias problem, not just a ‘bug,’ that’s suppressing Palestinian voices Instagram users suspect Meta of shadowbanning content about
+Palestine. The platform has a history of inherent bias.
+
+Earlier this year, Palestinian-American filmmaker Khitam Jabr posted a handful of Reels about her family’s trip to the West Bank. In the short travel vlogs,
+Jabr shared snippets of Palestinian culture, from eating decadent meals to dancing at her niece’s wedding.
+
+“I hadn’t been in a decade, so it’s just like, life abroad,” Jabr told TechCrunch.
+
+“I would get [anti-Palestine] comments,” she recalled. “And I couldn’t respond [to them] or use my account for 24 hours. I wasn’t even posting anything about
+the occupation. But fast forward to now and the same shit’s happening.”
+
+In the aftermath of Hamas’ attack on Israelis, Israel’s retaliatory airstrikes and total blockade — cutting access to electricity, water and vital supplies —
+have devastated Gaza.
+</item 33>
+
+<item 34>
+Meta seeks legislation that would require parents to approve teens’ app downloads (TechCrunch, 2023-11-15T17:13:10+00:00)
+Meta’s position that apps are somehow different, then, is a fairly extreme position to take.
+
+“Instead of designing its products with kids’ safety and privacy in mind, Meta would rather push blame onto parents and other companies to obscure the damage
+they’ve already done to young people,” said Sacha Haworth, executive director of the Tech Oversight Project, a nonprofit devoted to reigning in Big Tech, in
+reaction to the news. “No one disputes that Google and Apple need to do more to protect children on their platforms, apps and devices. That fact does not
+absolve Mark Zuckerberg or Meta for years of willful negligence, and this announcement shows that the company’s outright hostility toward protecting kids is
+sewn into the fabric of its profit model.”
+
+Apple and Google did not return requests for comment.
+
+Updated, 11/15/23, 4:40 PM ET, with comment from Tech Oversight Project.
+</item 34>
+
+<item 35>
+Meta has a moderation bias problem, not just a ‘bug,’ that’s suppressing Palestinian voices (TechCrunch, 2023-10-19T23:43:15+00:00)
+“This was also a global issue that was fixed within a few hours. We understand people rely on these tools and we’re sorry to anyone who felt the impact of these
+issues,” the post stated.
+
+It’s unclear if this “bug” impacted accounts posting content unrelated to Gaza. Instagram users have posted screenshots showing that Stories about Palestine
+have received significantly fewer views than other Stories posted on the same day, and allege that their view counts went back up when they posted content
+unrelated to the conflict.
+
+ofc IG’s hiding my stories about Palestine, y’all see the difference? lmaoaoaoao pic.twitter.com/1iYIIKBhtN — ༒︎ (@arxbprince) October 15, 2023
+
+A user based in Egypt, who asked to stay anonymous for fear of harassment, said her posts usually get around 300 views, but when she started posting
+pro-Palestine content after the Hamas attack earlier this month, her stories would only get one to two views.
+</item 35>
+
+<item 36>
+Palestine’s growing tech industry has been literally blown apart by Israel’s war on Hamas (TechCrunch, 2023-10-14T07:46:27+00:00)
+Many of my friends lost their houses in the Rimal area. There is no wifi internet, we connect to the cellular data on our phones but it’s only 2G and it
+connects for a few minutes then cuts off. We can only send Whatsapp messages. So we can’t really read news on social media. In the morning we saw these videos
+from our friends who shared it on whatsapp but it takes FOREVER to download a video of a few seconds.”
+
+Montauk said Awad had not responded to her in the past day.
+
+Montauk, a former director of Gaza Sky Geeks, said: “Before this escalation, the Gaza tech scene was growing. I was just in Riyadh and met companies that hire
+entire software development teams in Gaza. Upwork and other Silicon Valley companies are now hiring software engineers remotely from Gaza. In addition, some had
+left to work abroad at companies like Google, Amazon, Qualtrics, etc.
+</item 36>
+
+<item 37>
+Meta says it’s prioritizing livestreaming checks during Israel-Hamas war (TechCrunch, 2023-10-13T12:43:45+00:00)
+Meta also says it’s prioritizing checks on livestreaming functions on Facebook and Instagram — including watching for any attempts by Hamas to use the tools to
+broadcast footage of captured Israelis or other hostages.
+
+In a particularly disturbing report on Israeli media this week, which was widely recirculated on social media, a girl recounted how she and her family had
+learnt about the death of her grandmother after Hamas militants had uploaded a video of her dead body to Facebook, apparently using her own mobile phone to post
+the graphic content to the dead woman’s Facebook page.
+
+“We recognize that the immediacy of Live brings unique challenges, so we have restrictions in place on the use of Live for people who have previously violated
+certain policies. We’re prioritizing livestream reports related to this crisis, above and beyond our existing prioritization of Live videos,” Meta wrote,
+highlighting measure it took in the wake of the 2019 Christchurch attacks in New Zealand when a single shooter livestreamed a killing spree that targeted two
+mosques on Facebook.
+</item 37>
+
+<item 38>
+Meta has a moderation bias problem, not just a ‘bug,’ that’s suppressing Palestinian voices (TechCrunch, 2023-10-19T23:43:15+00:00)
+At the recommendation of its Oversight Board, Meta conducted a third-party due diligence report about the platform’s moderation during the May 2021 conflict.
+The report found that Arabic content was flagged as potentially violating at significantly higher rates than Hebrew content was, and was more likely to be
+erroneously removed. The report noted that Meta’s moderation system may not be as precise for Arabic content as it was for Hebrew content, because the latter is
+a “more standardized language,” and suggested that reviewers may lack the linguistic and cultural competence to understand less common Arabic dialects like
+Palestinian Arabic.
+
+Has anything improved?
+
+Meta committed to implementing policy changes based on the report’s recommendations, such as updating its keywords associated with dangerous organizations,
+disclosing government requests to remove content and launching a hostile speech classifier for Hebrew content. Abukhater added that Meta has improved its
+response to harassment, at least in comparison to other social media platforms like X (formerly Twitter).
+</item 38>
+
+<item 39>
+Palestine’s growing tech industry has been literally blown apart by Israel’s war on Hamas (TechCrunch, 2023-10-14T07:46:27+00:00)
+She added that a number of buildings in Gaza that are key to the tech industry there, such as Burj Al-Watan, had been destroyed by Israeli airstrikes and that
+the tech industry is not the first priority for people in the urgent situation. “How can you possibly detach from the distressing reality and cling to the
+remaining shreds of hope for your business?”
+
+Mohammad Alnobani is a Palestinian founder of The Middle Frame, an Arab stock image platform powered by AI tools that aims to shatter stereotypes about the Arab
+world through images and reducing bias in AI.
+
+He told me he was on his way back from the One Young World Summit in Belfast, speaking about peace and reconciliation, and about to reach the borders to cross
+to Palestine to get back to his family, when the war broke out.
+
+“The borders closed down and I had to turn around and go back to Jordan,” he said. “I am still there, continuously checking on my family in Jerusalem, and
+trying to reach out to my connections in Gaza.”
+</item 39>
+
+<item 40>
+Palestine’s growing tech industry has been literally blown apart by Israel’s war on Hamas (TechCrunch, 2023-10-14T07:46:27+00:00)
+Palestine’s growing tech industry has been literally blown apart by the war between Israel and Hamas
+
+Gaza, despite being one of the most economically challenged regions in the world, has ironically always been a tech hub — not only for Palestine and
+Palestinians, but also for the world: International companies have, for many years, sought out a presence there to collaborate with talented tech freelancers
+and the startups that gradually emerged from the region. For example, according to sources who helped build those bridges, Nvidia, famed for its role in the new
+AI boom, has been working with at least 100 engineers from the region for years. (Tragically, the initiative to employ Palestinians in this outsourcing was that
+of Mellanox founder Eyal Waldman, whose daughter was brutally murdered in the attacks by Hamas).
+
+Since at least 2008, TechCrunch been covering technology companies out of Palestine, some serving their direct audience, some serving the tech world
+internationally.
+</item 40>
+
+<item 41>
+Meta says it’s prioritizing livestreaming checks during Israel-Hamas war (TechCrunch, 2023-10-13T12:43:45+00:00)
+Following a content moderation warning from European Union regulators earlier this week, Meta has published an overview of how its responding to risks on its
+social media platforms stemming from the Israel-Hamas war.
+
+Its blog post covers what it frames as “ongoing efforts”, with some existing policies and tools for users rehashed. But the company confirms it’s made some
+changes in light of fast moving events in Israel and Gaza.
+
+These include what it says is a temporary expansion of its Violence and Incitement policy in order to prioritize the safety of Israelis kidnapped by Hamas.
+
+Under this change Meta says it will be removing content that “clearly identifies hostages when we’re made aware of it, even if it’s being done to condemn or
+raise awareness of their situation”. “We are allowing content with blurred images of the victims but, in line with standards established by the Geneva
+Convention, we will prioritize the safety and privacy of kidnapping victims if we are unsure or unable to make a clear assessment,” it added.
+</item 41>
+
+<item 42>
+Meta seeks legislation that would require parents to approve teens’ app downloads (TechCrunch, 2023-11-15T17:13:10+00:00)
+The former employee had provided to news outlets a treasure trove of documents that appeared to indicate Meta understood the harms it was causing — including
+things like body image issues among teens — but didn’t take action. Instagram head Adam Mosseri was later hauled before Congress in December 2021 to defend the
+app’s teen safety record, but so far, legislators have not come to any decision about how to regulate teen usage of these platforms.
+
+Instead, Meta began regulating itself, adding new defaults and features that would restrict teens’ access to content on its apps, protect their privacy and
+limit ad targeting to teens, as well as introducing parental controls.
+
+In more recent weeks, a second Meta whistleblower, Arturo Bejar, has come forward to express concerns that Instagram’s approach to protecting teens wasn’t
+working to keep them safe from sexual predators and unwanted sexual advances and harassment. Hired as a consultant on the matter, Bejar eventually blew the
+whistle on Meta after seeing issues remain unresolved following years of work.
+</item 42>
+
+<item 43>
+Meta turned a blind eye to kids on its platforms for years, unredacted lawsuit alleges (TechCrunch, 2023-11-27T21:20:32+00:00)
+This law created very specific restrictions around young folks online, limiting data collection and requiring things like parental consent for various actions,
+but a lot of tech companies seem to consider it more suggestion than requirement.
+
+You know it is bad news for the company when they request pages and pages of redactions:
+
+This recently happened with Amazon as well, and it turned out they were trying to hide the existence of a price-hiking algorithm that skimmed billions from
+consumers. But it’s much worse when you’re redacting COPPA complaints.
+
+“We’re very bullish and confident in our COPPA allegations. Meta is knowingly taking steps that harm children, and lying about it,” AG Bonta told TechCrunch in
+an interview. “In the unredacted complaint we see that Meta knows that its social media platforms are used by millions of kids under 13, and they unlawfully
+collect their personal info. It shows that common practice where Meta says one thing in its public-facing comments to Congress and other regulators, while
+internally it says something else.”
+</item 43>
+
+<item 44>
+Meta has a moderation bias problem, not just a ‘bug,’ that’s suppressing Palestinian voices (TechCrunch, 2023-10-19T23:43:15+00:00)
+“It feeds into the bias against Palestinian narrative genuinely. It really takes the balance against Palestinians in a situation where there’s a huge asymmetry
+of power.”
+
+A history of suppression
+
+Content about Palestine is disproportionately scrutinized, as demonstrated during the last severe violent outbreak between Hamas and Israel two years ago. Amid
+the violence following the May 2021 court ruling to evict Palestinian families from Sheikh Jarrah, a neighborhood in occupied East Jerusalem, users across
+Facebook and Instagram accused Meta of taking down posts and suspending accounts that voiced support for Palestinians.
+
+The digital rights nonprofit Electronic Frontier Foundation (EFF) described Meta’s actions in 2021 as “systemic censorship of Palestinian voices.” In its 2022
+report of Palestinian digital rights, 7amleh said that Meta is “still the most restricting company” compared to other social media giants in the extent of its
+moderation of the Palestinian digital space.
+</item 44>
+
+<item 45>
+Meta has a moderation bias problem, not just a ‘bug,’ that’s suppressing Palestinian voices (TechCrunch, 2023-10-19T23:43:15+00:00)
+“It happened to all my friends, too,” she continued. “Then we noticed that posting a random pic would get higher views. So by posting a random pic, then a
+pro-Palestine post, would increase the views.”
+
+Another Instagram user based in the United Kingdom, who also asked to stay anonymous out of fear of harassment, said that his view count returned to normal when
+he posted a cat photo.
+
+“My stories went from 100s of views to zero or a handful,” he said. “I’ve had to post intermittent non-Gaza content in order to ‘release’ my stories to be
+viewed again.”
+
+It isn’t just Stories. The Arab Center for Social Media Advancement (7amleh), which documents cases of Palestinian digital rights violations and works directly
+with social media companies to appeal violations, told TechCrunch it has received reports of Instagram inconsistently filtering comments containing the
+Palestinian flag emoji. Users report that Instagram has flagged comments containing the emoji as “potentially offensive,” hiding the comment.
+</item 45>
+
+<item 46>
+Meta has a moderation bias problem, not just a ‘bug,’ that’s suppressing Palestinian voices (TechCrunch, 2023-10-19T23:43:15+00:00)
+Most recently, Instagram users accused Meta of “shadowbanning” their Stories about Palestine.
+
+It’s the latest in a lengthy history of incidents on Meta platforms that reflect an inherent bias against Palestinian users in its processes, as documented by
+years of complaints from both inside and outside the company. The company may not intentionally suppress specific communities, but its moderation practices
+often disproportionately affect Palestinian users.
+
+For instance, Meta struggles to navigate the cultural and linguistic nuances of Arabic, a language with over 25 dialects, and has been criticized for neglecting
+to adequately diversify its language resources. The company’s black-and-white policies often preclude it from effectively moderating any nuanced topic, like
+content that discusses violence without condoning it. Advocacy groups have also raised concerns that Meta’s partnerships with government agencies, such as the
+Israeli Cyber Unit, politically influence the platform’s policy decisions.
+</item 46>
+
+<item 47>
+Meta has a moderation bias problem, not just a ‘bug,’ that’s suppressing Palestinian voices (TechCrunch, 2023-10-19T23:43:15+00:00)
+In response to the escalating violence, Meta said that it is closely monitoring its platforms for violations and may inadvertently flag certain content, but it
+never intends to “suppress a particular community or point of view.” Content praising or supporting Hamas, which governs Gaza and is designated as a terrorist
+organization by the United States and the European Union, is expressly forbidden on Meta’s platforms.
+
+As the humanitarian crisis in Gaza grows more dire, many social media users suspect Instagram of censoring content about the besieged Palestinian territory,
+even if that content doesn’t support Hamas. Users have also complained that they’ve been harassed and reported for posting content about Palestine, regardless
+of whether or not it violates Meta’s policies. Jabr, for example, suspects that Instagram restricted her for 24 hours because other users reported her Palestine
+travel videos. Most recently, Instagram users accused Meta of “shadowbanning” their Stories about Palestine.
+</item 47>
+
+<item 48>
+Meta has a moderation bias problem, not just a ‘bug,’ that’s suppressing Palestinian voices (TechCrunch, 2023-10-19T23:43:15+00:00)
+In screen recordings posted online, users found that if they included “Palestinian” and the corresponding flag emoji in their Instagram bio along with the
+Arabic phrase, Instagram automatically translated their bio to “Palestinian terrorists – Praise be to Allah” or “Praise be to God, Palestinian terrorists are
+fighting for their freedom.” When users removed “Palestinian” and the flag emoji, Instagram translated the Arabic phrase to “Thank God.” Instagram users
+complained that the offensive mistranslation was active for hours before Meta appeared to correct it.
+
+Shayaan Khan, a TikTok creator who posted a viral video about the mistranslation, told TechCrunch that Meta’s lack of cultural competence isn’t just offensive,
+it’s dangerous. He said that the “glitch” can fuel Islamophobic and racist rhetoric, which has already been exacerbated by the war in Gaza. Khan pointed to the
+fatal stabbing of Wadea Al-Fayoume, a Palestinian-American child whose death is being investigated as a hate crime.
+</item 48>
+
+<item 49>
+People are turning to Snap Map for firsthand perspectives from Gaza (TechCrunch, 2023-11-03T17:24:18+00:00)
+The submission guidelines say that the company looks for “Snaps that provide a window into everyday life.”
+
+Users are also turning to Snapchat for information about Gaza as accusations of shadowbanning Palestinian content fuel distrust in platforms like Instagram and
+Facebook. Meta’s policies aren’t dissimilar to Snap’s Community Guidelines, which prohibit pornographic content, content that advocates or advances terrorism
+and content that portrays gratuitous or graphic violence. Allegations of censorship against Snapchat aren’t as frequent as they are against Meta’s platforms,
+but many users are still urging others to screen record Stories posted from Gaza in case they are taken down.
+
+Some are also concerned that internet access in Gaza, which was partially restored after Israel imposed a communications blackout, will be cut again. TikTok
+creator divergentredhed posted that she watched the blackout happen in real time on Snapchat.
+
+“Right there in Gaza it was like a hotspot of Snapchat Stories. It was yellow and green and red … all of it just went dark. The entire Gaza Strip went dark
+before my very eyes,” she said.
+</item 49>
+
+<item 50>
+Meta has a moderation bias problem, not just a ‘bug,’ that’s suppressing Palestinian voices (TechCrunch, 2023-10-19T23:43:15+00:00)
+Creators have tried to include an emoji of the Israeli flag or tag their posts and Stories with #istandwithisrael, even if they don’t support the Israeli
+government, in hopes of gaming engagement.
+
+Al Saadi said that her frustration with Meta is common among Palestinians, both in occupied territories and across the diaspora.
+
+“All we’re asking for is to give us the exact same rights,” she said. “We’re not asking for more. We’re literally just asking Meta, Instagram, every single
+broadcast channel, every single media outlet, to just give us the respect that we deserve.”
+
+Dominic-Madori Davis contributed to this story’s reporting.
+</item 50>
+=== END ITEM id=2bd41bfb44c499a3 ===

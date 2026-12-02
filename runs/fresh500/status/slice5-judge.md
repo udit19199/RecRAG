@@ -1,5 +1,5 @@
-stage: waiting
-phase: cooldown_before_judge_pending
-progress: 1376/7500 linked fact tasks valid; all 7500 linked task objects present; export, scoring and summary paths now stream under the memory cap; 4-worker runner resumes after the Claude cooldown probe
-last error: Claude Haiku through Relay cooling down until about 12:50 UTC; waiter pid 44644
-updated: 2026-12-02T12:02:03+00:00
+stage: done
+phase: judge_pending
+progress: 7490/7490 valid, 0 running, 0 pending, 0 failed
+last error: judge_pending 7108 attempt 1: JSONDecodeError("Expecting ',' delimiter: line 1 column 1036 (char 1035)")
+updated: 2026-12-02T23:02:46+00:00

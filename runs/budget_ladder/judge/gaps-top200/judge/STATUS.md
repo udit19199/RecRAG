@@ -1,10 +1,10 @@
 # Gold-fact judging status
 
-stage: paused-rate-limit
-updated: 2026-12-01
+stage: paused-provider-blocked
+updated: 2026-12-02
 
 - Tasks covered by valid verdict files: 67 / 464
 - Pending files still needing verdicts: 397
 - In flight: none
-- Next unlaunched pending files start at pending-067, pending-068, pending-069 (all failed on Claude rate limit, re-queued), then pending-070
-- Last error: pending-067, pending-068, pending-069 delegates failed — Claude API rate limit reached (429); credentials cooling down, reset after ~11h36m
+- Next unlaunched pending files start at pending-067, pending-068, pending-069 (re-queued after failures), then pending-070
+- Last error: pending-067/068/069 delegates failed — first Claude API 429 rate limit, then on resume "Your organization has disabled Claude subscription access for Claude Code" (needs Anthropic API key or admin enable)

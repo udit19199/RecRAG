@@ -1,0 +1,724 @@
+Prompt version 2026-11-10.haiku.2
+
+You check whether retrieved text states the facts of gold evidence sentences.
+
+Use only the retrieved items. Do not use outside knowledge and do not reason
+your way to a fact the text does not state; plain rewording, synonyms,
+abbreviations and different formatting are fine.
+
+For every fact give one status:
+- stated: some item says it, with every specific matching (names, numbers,
+  dates, places, who did what, qualifiers).
+- contradicted: some item gives a different value for the same specific, such
+  as another year or another person.
+- missing: neither of the above.
+If one item states the fact and another contradicts it, the status is contradicted.
+
+Evidence for stated or contradicted facts: copy one continuous passage from
+one item, character for character, with no ellipses or edits, and give that
+item's number. Never join separate words into a quote that does not appear as
+written; if the words are apart, quote the longer continuous passage that
+contains them. A fact spread across items may take several quotes. The quotes
+together must contain the words that state every specific of the fact (who,
+what, numbers, dates, reasons); a quote that only sets the topic, or stops
+before the specific, is not evidence. Missing facts take no evidence. Every quote is checked against the item text by a
+program, and a quote that does not appear there counts as missing.
+
+Write the verdict file named in your task as a JSON array with one object per
+item, in any order:
+{"id": "<item id>", "facts": [{"fact": "S.F", "status": "stated", "evidence": [{"item": 3, "quote": "..."}]}, ...]}
+where "S.F" is the fact's label as given (sentence number, fact number).
+Give exactly one entry for every fact label of the item. Use only ids from
+this file and do not skip any item.
+
+This file has 1 items.
+
+=== ITEM id=892376ddd9011684 ===
+Gold sentences and facts:
+Sentence 0: James is seeking $250 million in penalties and a ban on Trump doing business in New York, his home state.
+  Fact 0.0: James is seeking $250 million in penalties.
+  Fact 0.1: James is seeking a ban on Trump doing business in New York.
+  Fact 0.2: New York is Trump's home state.
+Sentence 1: No apartment in New York City has ever sold for close to that amount, James said.
+  Fact 1.0: No apartment in New York City has ever sold for close to that amount, according to James.
+Sentence 2: The prosecution argues that was to mask a drop in the value of one of his other properties.
+  Fact 2.0: The prosecution argues that a transaction was meant to mask a drop in the value of one of Trump's other properties.
+
+Retrieved items:
+<item 1>
+The $777 million surprise: Donald Trump is getting richer (The Age, 2023-11-07T22:22:05+00:00)
+Consequently, Palm Beach values the property as a business on its tax rolls. In 2021, the county assessed it at $US27.6 million, lower than comparable
+residential properties. New York State argues that this appraisal is the one Trump should have been using. New York’s estimated value “was a shock to the real
+estate community and anybody with any understanding of the island and its values,” said Liza Pulitzer, a real estate agent at Brown Harris Stevens and a Palm
+Beach native. “It could easily fetch $US500 million or more.”
+
+That assumes a buyer views it as a single-family residence. It’s currently not zoned for such use, though Trump is able to reside there through a loophole
+designating himself an employee. Trump’s legal team engaged an expert witness who argued that a future buyer could do the same thing. And if they didn’t like
+the idea of sharing their property with others, they could reduce the club to a membership of one.
+</item 1>
+
+<item 2>
+Attorney general going after Jeffrey Epstein's estate says she was fired for her dogged pursuit: 'My bar license, my integrity were more important to me'
+(Fortune, 2023-11-17T21:59:14+00:00)
+She still can’t shake eerie absurdity of seeing a dentist’s chair inside the luxury island villa.
+
+In the end, the Epstein estate settled. The other battles would soon follow.
+
+George didn’t get much time to celebrate. Four weeks after that deal was struck – and four days after George filed the suit against JPMorgan – the official news
+arrived from the Office of the Governor.
+
+It was New Year’s Eve. George was cooking callaloo, Caribbean greens, at her father’s house. A security officer arrived at the door and handed her a letter.
+
+Denise George, the 16th attorney general of the US Virgin Islands, had been summarily dismissed.
+</item 2>
+
+<item 3>
+Donald Trump defrauded banks with 'fantasy' to build his real estate empire, judge rules in a major repudiation against the former president (Fortune,
+2023-09-26T21:11:15+00:00)
+James, who campaigned for office as a Trump critic and watchdog, started scrutinizing his business practices in March 2019 after his former personal lawyer
+Michael Cohen testified to Congress that Trump exaggerated his wealth on financial statements provided to Deutsche Bank while trying to obtain financing to buy
+the NFL’s Buffalo Bills.
+
+James’ office previously sued Trump for misusing his own charitable foundation to further his political and business interests. Trump was ordered to pay $2
+million to an array of charities as a fine and the charity, the Trump Foundation, was shut down.
+</item 3>
+
+<item 4>
+The $777 million surprise: Donald Trump is getting richer (The Age, 2023-11-07T22:22:05+00:00)
+But it’s also likely that the association with Trump would turn off some buyers. Trump Park Avenue Trump’s valuation (2021): $US90.9 million, Bloomberg
+valuation (2023): $US86.4 million, New York’s valuation (2021): $US80 million The residential condo tower on Manhattan’s Upper East Side, formerly the Hotel
+Delmonico, isn’t one of Trump’s best-known buildings, but it’s been the source of some significant asset inflations, according to the prosecution.
+
+Its value to Trump mostly stems from unsold condo units that are owned by the Trump Organisation and rented out. A varying number have been rent-stabilised,
+meaning tenants pay below market rates. Typically, these apartments are valued at a discount because tenants can stay indefinitely, sometimes even passing them
+on to children. In 2010, 12 rent-stabilised apartments owned by Trump were valued at an average of $US62,500 each in an appraisal provided by a real estate
+company.
+</item 4>
+
+<item 5>
+Attorney general going after Jeffrey Epstein's estate says she was fired for her dogged pursuit: 'My bar license, my integrity were more important to me'
+(Fortune, 2023-11-17T21:59:14+00:00)
+The place is empty. On the silver chain round her neck hangs a gift from her husband: a pendant in the shape of the scales of justice.
+
+Epstein’s estate was the first to settle with the Virgin Islands. A year ago, it agreed to pay $105 million, plus half the proceeds from the sale of Little St.
+James, AKA “Little St. Jeff,” the private island where authorities allege some of Epstein’s crimes took place.
+
+Then, last January, Wall Street billionaire Leon Black settled for $62.5 million. Next came JPMorgan Chase., in September, for $75 million. None of the parties
+admitted to wrongdoing. All of them declined to comment for this story.
+
+Without those cases, the world may have never glimpsed some of the secrets Epstein and his circle harbored, or the depths of his influence here in the
+Caribbean.
+</item 5>
+
+<item 6>
+Attorney general going after Jeffrey Epstein's estate says she was fired for her dogged pursuit: 'My bar license, my integrity were more important to me'
+(Fortune, 2023-11-17T21:59:14+00:00)
+Subject: The Epstein files. Message: Wrap them up — ASAP.
+
+One after another, the texts, calls and emails rolled in.
+
+Denise George knew from the beginning that she was going up against powerful players on Wall Street over their supposed links to Jeffrey Epstein. But she soon
+sensed that she was also up against forces here at home, in the US Virgin Islands, where the financier seemed to have preyed on women and girls with impunity.
+
+People in St. Thomas wanted the Epstein scandal — and the uncomfortable questions it was raising — to go away, and fast. But George says she needed time. She
+was fired as attorney general after spending more than three years trying to seek justice.
+
+Correspondence about the case obtained by Bloomberg News underscores the sense of urgency within the local government and the pressure George came under.
+Hundreds of pages of court documents offer a window into details about Epstein’s web of influence in the US territory.
+</item 6>
+
+<item 7>
+Attorney general going after Jeffrey Epstein's estate says she was fired for her dogged pursuit: 'My bar license, my integrity were more important to me'
+(Fortune, 2023-11-17T21:59:14+00:00)
+His office didn’t respond to requests for comment.
+
+This much is sure: Over all the years Epstein sex-trafficked and sexually abused dozens of underage girls and young women, he projected money and influence
+through Virgin Islands as if the territory were his private fief.
+
+He cultivated politicians, donated heavily to campaigns and forged close ties with a powerful and well-connected local law firm. Cecile de Jongh, wife of one of
+Bryan’s predecessors as governor, John de Jongh, even worked for Epstein. She served as his office manager and unofficial political emissary. Mrs de Jongh
+declined to comment for this story.
+
+During her deposition as part of the JPMorgan litigation, Mrs de Jongh was asked about seeking enrollment in English classes for women at Epstein’s request. She
+said she never saw anyone under distress and “would never do anything to harm anyone, or aid and abet anyone in harming someone.”
+</item 7>
+
+<item 8>
+Donald Trump defrauded banks with 'fantasy' to build his real estate empire, judge rules in a major repudiation against the former president (Fortune,
+2023-09-26T21:11:15+00:00)
+Engoron rejected that argument when the defense previously sought to have the case thrown out.
+
+The judge said the disclaimer on the financial statements “makes abundantly clear that Mr. Trump was fully responsible for the information contained within”
+them and that “allowing blanket disclaimers to insulate liars from liability would completely undercut” the “important function” that such statements serve “in
+the real world.”
+
+James’ lawsuit is one of several legal headaches for Trump as he campaigns for a return to the White House in 2024. He has been indicted four times in the last
+six months — accused in Georgia and Washington, D.C., of plotting to overturn his 2020 election loss, in Florida of hoarding classified documents, and in
+Manhattan of falsifying business records related to hush money paid on his behalf.
+
+The Trump Organization was convicted of tax fraud last year in an unrelated criminal case for helping executives dodge taxes on extravagant perks such as
+Manhattan apartments and luxury cars.
+</item 8>
+
+<item 9>
+Donald Trump defrauded banks with 'fantasy' to build his real estate empire, judge rules in a major repudiation against the former president (Fortune,
+2023-09-26T21:11:15+00:00)
+Engoron’s ruling, in a phase of the case known as summary judgment, resolves the key claim in James’ lawsuit, but six others remain.
+
+Engoron is slated to hold a non-jury trial starting Oct. 2 before deciding on those claims and any punishments he may impose. James is seeking $250 million in
+penalties and a ban on Trump doing business in New York, his home state. The trial could last into December, Engoron has said.
+
+Trump’s lawyers had asked the judge to throw out the case, which he denied. They contend that James wasn’t legally allowed to file the lawsuit because there
+isn’t any evidence that the public was harmed by Trump’s actions. They also argued that many of the allegations in the lawsuit were barred by the statute of
+limitations.
+
+Engoron, noting that he had “emphatically rejected” those arguments earlier in the case, equated them to the “time-loop in the film ‘Groundhog Day.'”
+</item 9>
+
+<item 10>
+Ahead of Sam Bankman-Fried’s fraud trial, Michael Lewis’s book *Going Infinite* and a 60 Minutes interview renewed debate over whether coverage portrays the FTX
+founder too sympathetically. Lewis described SBF’s rapid rise, celebrity endorsements, political fundraising, and an alleged $5 billion figure for persuading
+Trump not to run again; its source and whether any payment occurred are unclear. FTX and sister firm Alameda collapsed amid financial discrepancies, devastating
+customers and damaging crypto’s reputation. S
+</item 10>
+
+<item 11>
+Is Sam Bankman-Fried a bad ‘man’ or a good ‘boy’? Lawyers swap opening statements before first witnesses take the stand (Fortune, 2023-10-04T23:32:53+00:00)
+Rather, he was willing to give up his personal wealth to make customers whole, Cohen argued.
+
+“In the end, Sam started and built two billion-dollar businesses,” he concluded. “He didn’t steal any money.”
+
+A Frenchman who lives in London testifies in New York
+
+After lawyers from both sides depicted two very different Bankman-Frieds, the prosecution called its first two witnesses to the stand—and they weren’t
+blockbuster names or former lieutenants-turned-government-cooperators, like Ellison.
+
+The first was a victim: Marc-Antoine Julliard, a Paris-born cocoa trader who lives in London. In 2021, Julliard, who had coiffed hair and spoke with a strong
+French accent, decided to invest in crypto and landed on FTX as his exchange of choice, where he traded cryptocurrencies like Bitcoin and Dogecoin.
+
+On Nov. 8, in the crypto exchange’s final few days, he tried to pull out his cash and crypto.
+</item 11>
+
+<item 12>
+Sen. Robert Menendez, facing bribery charges, stumps bank CEOs by asking how much their firms paid in settlements for allegedly ripping off consumers (Fortune,
+2023-12-06T21:36:17+00:00)
+Though the executives didn’t know the answer, the numbers are large, even for top Wall Street firms: $360 million for JPMorgan Chase, $819 million for Bank of
+America, $1 billion for Citigroup, and “over $2 billion” for Wells Fargo. All in all, it amounts to nearly $4 billion.
+
+“It’s amazing you don’t know the number because they’re not small in nature,” Menendez said. “It’s over $4 billion returned to hardworking consumers in the past
+dozen years.”
+
+Menendez’s own adherence to the law happens to also be in question. In September, the Justice Department charged him and his wife Nadine with accepting bribes
+and allegedly using his Senate seat to improperly aid the Egyptian government. A raid of Menendez’s house turned up $100,000 in gold bars and bundles of cash
+stuffed into jacket pockets. Menendez pleaded not guilty.
+
+The Consumer Financial Protection Bureau is facing legal challenges of its own.
+</item 12>
+
+<item 13>
+Sex, Signal messages, and sabotaging FTX's code: SBF execs and Bahamas roommates tell all in court (Cnbc | World Business News Leader,
+2023-10-06T20:17:00+00:00)
+Witness Adam Yedidia answers questions during Sam Bankman-Fried fraud trial over the collapse of FTX, the bankrupt cryptocurrency exchange, at Federal Court in
+New York City, October 5, 2023, in this courtroom sketch. Jane Rosenberg | Reuters
+
+Two of Sam Bankman-Fried's former friends from MIT, who also worked at crypto exchange FTX while living with the company's founder in the Bahamas, took the
+stand in a Manhattan courtroom this week to testify against their former classmate, confidant, and boss — a man who allegedly ran a crypto empire that defrauded
+thousands of customers out of billions of dollars. Gary Wang, the lesser-known co-founder of FTX, was asked by Assistant U.S. Attorney Nicolas Roos on Thursday,
+"Did you commit financial crimes while working at FTX?" "Yes," responded Wang.
+</item 13>
+
+<item 14>
+The FTX trial is bigger than Sam Bankman-Fried (The Verge, 2023-09-28T12:00:00+00:00)
+Bankman-Fried is accused of using “billions of dollars in misappropriated FTX customer deposits” to help buy more than $200 million of real estate for himself,
+make billions of dollars of investments for his own interest, and repay Alameda’s lenders, according to the indictment, Additionally, Bankman-Fried allegedly
+used more than $100 million of customer funds to make political contributions; prosecutors can show evidence of those contributions in this trial, even though
+they aren’t part of the charges brought. A second trial is scheduled for March 2024, with additional charges.
+
+Before his fall, Bankman-Fried made himself out to be the Good Boy of crypto — the trustworthy face of a sometimes-shady industry. He was also very interested
+in publicity, sitting for many interviews both before and after the fall of FTX. The quick rise of FTX as an industry force was at least in part due to
+Bankman-Fried’s appetite for attention.
+</item 14>
+
+<item 15>
+USVI Attorney General Denise George says Governor Albert Bryan pressured her to quickly settle Epstein-related cases and fired her after she pursued them; Bryan
+denied the dismissal was tied to the JPMorgan suit. George had rejected Epstein’s request to ease sex-offender restrictions, then pursued his estate and alleged
+enablers after his 2019 death. Settlements included $105 million from the estate, plus tax repayments and half the proceeds from Little St. James’s sale; Leon
+Black paid $62.
+</item 15>
+
+<item 16>
+Attorney general going after Jeffrey Epstein's estate says she was fired for her dogged pursuit: 'My bar license, my integrity were more important to me'
+(Fortune, 2023-11-17T21:59:14+00:00)
+Governor Bryan told her that Epstein’s lawyers would be in touch, she said. They happened to work for Kellerhals Ferguson Kroblin, according to the former
+prosecutor, the same local firm that supported his gubernatorial campaign.
+
+Erika Kellerhals, who requested the waiver on Epstein’s behalf, had hosted a $1,000-a-head fundraiser for Bryan along with partner Greg Ferguson in 2018.
+Ferguson later was appointed to Bryan’s transition committee for economic regulation, according to a local press report.
+
+Governor Bryan texted George in May 2019, she testified in a deposition, telling her to make a decision. She denied Epstein’s request.
+
+George later testified that she thought Epstein was “flexing his political influence over or with the governor” rather than going through the usual channels.
+
+Given Epstein’s apparent influence in Virgin Islands, who would want to rock the boat? George says she was willing to try. Around St.
+</item 16>
+
+<item 17>
+Court exhibits shed light on Trump’s wealth and alleged asset inflation. His 2021 financial statement put net worth at $4.5 billion; Bloomberg’s estimates
+differ from both Trump’s and New York’s. For Mar-a-Lago, valuations were Trump $612.1m, Bloomberg $240m, state $27.6m; Fifth Avenue penthouse $131.3m versus
+Bloomberg $40m; Trump Park Avenue $90.9m versus Bloomberg $86.4m
+</item 17>
+
+<item 18>
+Attorney general going after Jeffrey Epstein's estate says she was fired for her dogged pursuit: 'My bar license, my integrity were more important to me'
+(Fortune, 2023-11-17T21:59:14+00:00)
+Emails that surfaced in the litigation, for instance, revealed Epstein’s unusually close relationship with Jes Staley, a top banker at JPMorgan Chase & Co. who
+went on to run Barclays Plc.
+
+JPMorgan had alleged in court that Staley failed to alert the bank of all he knew about Epstein. Staley – who swapped sexually suggestive emails about young
+women with Epstein and visited Little St. Jeff, according to emails filed in court — hasn’t been accused of wrongdoing by the authorities. Lawyers for Staley
+claim he had no decision-making authority over Epstein’s JPMorgan accounts.
+
+In a nutshell, George’s story behind these stories is this:
+
+She felt pressure from the territory’s governor to quickly settle the Epstein cases and move on. To George, the message was clear: Bury the Epstein scandal once
+and for all.
+</item 18>
+
+<item 19>
+Attorney general going after Jeffrey Epstein's estate says she was fired for her dogged pursuit: 'My bar license, my integrity were more important to me'
+(Fortune, 2023-11-17T21:59:14+00:00)
+To George, the message was clear: Bury the Epstein scandal once and for all.
+
+“It was very professional but we did have very different values and that created a lot of contention between us throughout the course of the Epstein
+investigation and other matters as well,” she said.
+
+After George was dismissed last December, Governor Albert Bryan Jr. was clear: He was eager to put the entire scandal behind the US Virgin Islands.
+
+“If we never mention Jeffrey Epstein again, that would be good for me,” Bryan told The St. Thomas Source. At the time, his office said George’s dismissal was
+unrelated to her pursuit of JPMorgan. But Bryan later said he couldn’t have an attorney general launching lawsuits he didn’t know about. His office didn’t
+respond to requests for comment.
+</item 19>
+
+<item 20>
+Is Sam Bankman-Fried a bad ‘man’ or a good ‘boy’? Lawyers swap opening statements before first witnesses take the stand (Fortune, 2023-10-04T23:32:53+00:00)
+“One year ago, it looked like the defendant was on the top of the world,” began Thane Rehn, a prosecutor for the government, in his opening statement. The
+former CEO of FTX oversaw a supposedly thriving crypto exchange, jetted between international locales, and hobnobbed with celebrities like Tom Brady and Larry
+David. He repeatedly emphasized to customers that their money was safe and secure.
+
+But “all of that, all of it, was built on lies,” Rehn declared to the jury. “Behind the curtains, he was not what he appeared to be.” What followed was a
+roughly 30-minute story that repeatedly emphasized how Bankman-Fried allegedly stole customer funds to facilitate his jet-setting lifestyle, donate millions to
+political candidates, and finance risky bets.
+
+The key to his alleged scheme? Alameda Research, a crypto hedge fund he also owned, argued Rehn.
+</item 20>
+
+<item 21>
+The FTX trial is bigger than Sam Bankman-Fried (The Verge, 2023-09-28T12:00:00+00:00)
+Whatever records the Southern District of New York has for the transactions will be shown.
+
+“What conversations happened between him and his co-conspirators that are now cooperating against him?”
+
+The second part is where all the drama is likely to come, says Christopher LaVigne, a litigation partner and co-chair of the cryptocurrency practice at the law
+firm Withers. Prosecutors have to connect those transactions to Bankman-Fried, show that he knew what he was doing was wrong, and prove that he lied about it
+anyway.
+
+“What was he saying to his parents and his other advisors about this?” LaVigne says. “What conversations happened between him and his co-conspirators that are
+now cooperating against him?”
+
+To further establish intent, the government can use Bankman-Fried’s own words. The indictment calls Bankman-Fried’s tweets in November 2022 “false and
+misleading.”
+
+“We had him going out directly to the internet,” LaVigne says.
+</item 21>
+
+<item 22>
+Attorney general going after Jeffrey Epstein's estate says she was fired for her dogged pursuit: 'My bar license, my integrity were more important to me'
+(Fortune, 2023-11-17T21:59:14+00:00)
+Epstein lobbied to relax rules that were imposed on him as a sex offender, with mixed success. He also received $300 million in tax breaks from the territory’s
+Economic Development Commission, some of them while now-Governor Bryan was EDC chairman. Neither Bryan nor any other official has been accused of any
+wrongdoing.
+
+Web of Influence
+
+Epstein spun his web influence over the islands in order to protect himself and hide his dark secrets, George says.
+
+Despite the lurid record and all the stories surrounding Epstein, George says she wasn’t aware of the scale of his crimes when she was named attorney general in
+2019, less than two months before Epstein was arrested at New Jersey’s Teterboro Airport after flying from Paris.
+
+It didn’t take her long to find out. She was only a few weeks into the job when news reporters began calling.
+</item 22>
+
+<item 23>
+The $777 million surprise: Donald Trump is getting richer (The Age, 2023-11-07T22:22:05+00:00)
+A better comparison would be a 9450-square-foot penthouse in Olympic Tower, five blocks south on Fifth Avenue, which has been on and off the market for $US35
+million since 2016. Then there’s Carl Icahn’s 14,000-square-foot penthouse at Museum Tower on West 53rd Street. It was listed for $US35 million in 2019 before
+he attempted to split the space and sell it as two separate apartments. Both were eventually delisted.
+
+It’s possible Trump would get a higher price because of his name. “There would be a Trump premium because the person that would want that property is likely to
+be a Trump supporter,” Beracha said. But it’s also likely that the association with Trump would turn off some buyers.
+</item 23>
+
+<item 24>
+Attorney general going after Jeffrey Epstein's estate says she was fired for her dogged pursuit: 'My bar license, my integrity were more important to me'
+(Fortune, 2023-11-17T21:59:14+00:00)
+George says she was willing to try. Around St. Thomas, she has a reputation as a straightshooter. The former public-corruption attorney stops short of pointing
+to official wrongdoing. But on this sticky August day, in her gold-buttoned blazer, she makes clear that she, for one, wouldn’t tolerate it.
+
+“If I have to lose my job to avoid being part of a conspiracy to cover something up, I would do it,” George says. “My bar license, my integrity were more
+important to me. I wasn’t going to compromise that.”
+
+When Epstein was found dead a few months later in his cramped Manhattan jail cell, George saw an opening. Epstein had quietly set up a trust in the Virgin
+Islands as a repository of his personal fortune, valued at $577 million at the time of his death. George decided to go after the estate and those who might have
+helped Epstein.
+</item 24>
+
+<item 25>
+Sex, Signal messages, and sabotaging FTX's code: SBF execs and Bahamas roommates tell all in court (Cnbc | World Business News Leader,
+2023-10-06T20:17:00+00:00)
+Assistant United States Attorney Nicolas Roos questions Gary Wang during Sam Bankman-Fried's fraud trial over the collapse of FTX, the bankrupt cryptocurrency
+exchange, at Federal Court in New York City, U.S., October 6, 2023, in this courtroom sketch. Jane Rosenberg | Reuters
+
+An $8 billion bug
+
+Adam Yedidia, who was the prosecution's second witness on Wednesday, continued his testimony on Thursday. Yedidia met Bankman-Fried in college at MIT, and the
+pair remained close friends. Yedidia, assuming a robotic posture on the stand, worked out of FTX's Hong Kong office from January to October of 2021 and then in
+the Bahamas until last year's collapse. In his testimony, he referred to a group Signal thread called "People of the House," referring to Bankman-Fried's $35
+million penthouse, where many employees lived.
+</item 25>
+
+<item 26>
+The $777 million surprise: Donald Trump is getting richer (The Age, 2023-11-07T22:22:05+00:00)
+Mar-a-Lago Trump’s valuation (2021): $US612.1 million , Bloomberg valuation (2023): $US240 million, New York’s valuation (2021): $US27.6 million It’s fair to
+say that Trump’s most famous property these days is no longer New York’s Trump Tower but his Mar-a-Lago Club, the historic Palm Beach estate built by Marjorie
+Merriweather Post in the 1920s that he now calls home. New York’s valuation of Donald Trump’s Mar-a-Lago estate has raised eyebrows. Credit: AP The sprawling
+resort has been at the centre of some publicised post-presidency scandals, from classified documents being kept in one of its bathrooms to the location where
+Trump is said to have shared nuclear submarine secrets with Australian businessman Anthony Pratt — something that Trump denies.
+
+It’s also a major focus in Trump’s fraud lawsuit. Trump made a series of agreements with Palm Beach County and the National Trust for Historic Preservation for
+Mar-a-Lago to be used only as a club, giving up any development rights.
+</item 26>
+
+<item 27>
+Donald Trump defrauded banks with 'fantasy' to build his real estate empire, judge rules in a major repudiation against the former president (Fortune,
+2023-09-26T21:11:15+00:00)
+Beyond mere bragging about his riches, Trump, his company and key executives repeatedly lied about them on his annual financial statements, reaping rewards such
+as favorable loan terms and lower insurance premiums, Engoron found.
+
+Those tactics crossed a line and violated the law, the judge said, rejecting Trump’s contention that a disclaimer on the financial statements absolved him of
+any wrongdoing.
+
+“In defendants’ world: rent regulated apartments are worth the same as unregulated apartments; restricted land is worth the same as unrestricted land;
+restrictions can evaporate into thin air; a disclaimer by one party casting responsibility on another party exonerates the other party’s lies,” Engoron wrote in
+his 35-page ruling. “That is a fantasy world, not the real world.”
+
+Manhattan prosecutors had looked into bringing a criminal case over the same conduct but declined to do so, leaving James to sue Trump and seek penalties that
+could disrupt his and his family’s ability to do business in the state.
+</item 27>
+
+<item 28>
+Attorney general going after Jeffrey Epstein's estate says she was fired for her dogged pursuit: 'My bar license, my integrity were more important to me'
+(Fortune, 2023-11-17T21:59:14+00:00)
+George decided to go after the estate and those who might have helped Epstein.
+
+“He is dead,” she thought to herself, “but his accomplices must be alive.”
+
+The law firm representing the estate: Kellerhals Ferguson Kroblin, the same one Epstein had used for years here, and the same one with connections to Governor
+Bryan. In court filings, the firm quickly blasted the Virgin Islands for sitting on its hands while Epstein was alive.
+
+Kellerhals did not respond to a request for comment.
+
+The governor gave his blessing when George indicated she wanted to launch a civil enforcement action against the estate. But the tone shifted when the
+litigation dragged on into a second year.
+
+Privately, Bryan expressed frustration. He wanted to know why it was taking so long to settle with Epstein’s estate.
+
+George claimed the civil racketeering case was complex and warranted a resolution that at least in part met Epstein’s myriad of wrongdoings in the USVI.
+</item 28>
+
+<item 29>
+Sen. Robert Menendez, facing bribery charges, stumps bank CEOs by asking how much their firms paid in settlements for allegedly ripping off consumers (Fortune,
+2023-12-06T21:36:17+00:00)
+Sen. Bob Menendez (D-N.J.), charged with bribery, gave Wall Street bank executives a pop quiz about their own corporate misbehavior that they all failed.
+
+On Wednesday, at a congressional hearing, the embattled Menendez grilled Wall Street executives about how much money the Consumer Financial Protection Bureau
+ordered each of their firms to pay back to consumers for allegedly violating federal laws including charging illegal junk fees and opening fake customer
+accounts. Through his questioning, the senator was attempting to show that, contrary to what the bank CEOs argued, new financial regulations do benefit everyday
+customers.
+
+Menendez directed his arrows at four retail bank CEOs—all of whom were unable to respond. He started with JPMorgan Chase CEO Jamie Dimon and moved down a long
+table asking Bank of America’s Brian Moynihan, Citigroup CEO Jane Fraser, and Wells Fargo CEO Charles Scharff how much each had “returned to customers in the
+form of redresses and payments at the direction of CFPB?”
+</item 29>
+
+<item 30>
+Donald Trump defrauded banks with 'fantasy' to build his real estate empire, judge rules in a major repudiation against the former president (Fortune,
+2023-09-26T21:11:15+00:00)
+Trump’s figure for the private club and residence was based on the idea that the property could be developed for residential use, but deed terms prohibit that,
+James said.
+
+Trump has denied wrongdoing, arguing in sworn testimony for the case that it didn’t matter what he put on his financial statements because they have a
+disclaimer that says they shouldn’t be trusted. He told James at the April deposition, “You don’t have a case and you should drop this case.”
+
+“Do you know the banks were fully paid? Do you know the banks made a lot of money?” Trump testified. “Do you know I don’t believe I ever got even a default
+notice, and even during COVID, the banks were all paid? And yet you’re suing on behalf of banks, I guess. It’s crazy. The whole case is crazy.”
+
+Engoron rejected that argument when the defense previously sought to have the case thrown out.
+</item 30>
+
+<item 31>
+Sex, Signal messages, and sabotaging FTX's code: SBF execs and Bahamas roommates tell all in court (Cnbc | World Business News Leader,
+2023-10-06T20:17:00+00:00)
+Sam Bankman-Fried, the founder of bankrupt cryptocurrency exchange FTX, is seen during a hearing as a U.S judge revoked his bail, at a courthouse in New York,
+U.S., August 11, 2023 in this courtroom sketch. Jane Rosenberg | Reuters
+
+$65 billion line of credit
+
+For months, Bankman-Fried has known that Wang and Ellison, who were integral members of his personal and professional inner circles, had turned on him. Both
+pleaded guilty in December and have since been cooperating with the U.S. attorney's office in Manhattan. Wang's testimony, which stretched into Friday, was
+given under a cooperation agreement with the government. Ellison is expected to take the stand under a similar arrangement.
+
+U.S.
+</item 31>
+
+<item 32>
+Donald Trump defrauded banks with 'fantasy' to build his real estate empire, judge rules in a major repudiation against the former president (Fortune,
+2023-09-26T21:11:15+00:00)
+A judge ruled Tuesday that Donald Trump committed fraud for years while building the real estate empire that catapulted him to fame and the White House.
+
+Judge Arthur Engoron, ruling in a civil lawsuit brought by New York’s attorney general, found that the former president and his company deceived banks, insurers
+and others by massively overvaluing his assets and exaggerating his net worth on paperwork used in making deals and securing financing.
+
+Engoron ordered that some of Trump’s business licenses be rescinded as punishment and said he would continue to have an independent monitor oversee the Trump
+Organization’s operations.
+
+A Trump spokesperson did not immediately respond to a request for comment on the ruling. Trump has long insisted he did nothing wrong.
+
+The decision, days before the start of a non-jury trial in Attorney General Letitia James’ lawsuit, is the strongest repudiation yet of Trump’s carefully
+coiffed image as a wealthy and shrewd real estate mogul turned political powerhouse.
+</item 32>
+
+<item 33>
+Donald Trump defrauded banks with 'fantasy' to build his real estate empire, judge rules in a major repudiation against the former president (Fortune,
+2023-09-26T21:11:15+00:00)
+The company was fined $1.6 million. One of the executives, Trump’s longtime finance chief Allen Weisselberg, pleaded guilty and served five months in jail. He
+is a defendant in James’ lawsuit and gave sworn deposition testimony for the case in May.
+
+James’ lawsuit does not carry the potential of prison time, but could complicate his ability to transact real estate deals. It could also stain his legacy as a
+developer.
+
+James has asked Engoron to ban Trump and his three eldest children from ever again running a company based New York. She also wants Trump and the Trump
+Organization barred from entering into commercial real estate acquisitions for five years, among other sanctions. The $250 million in penalties she is seeking
+is the estimated worth of benefits derived from the alleged fraud, she said.
+</item 33>
+
+<item 34>
+The $777 million surprise: Donald Trump is getting richer (The Age, 2023-11-07T22:22:05+00:00)
+The following year, Trump valued them at $US4.1 million each — more than 65 times greater. Trump has continued to value stabilised apartments in the building at
+market rates, including in his 2021 statement of financial condition. Rent-stabilised units “with a positive cash flow are often valued at 15-25 cents a dollar
+of the open market value, versus single digits for negative cash flow,” said Jonathan Miller, president of appraiser Miller Samuel. Still, Trump’s optimism was
+shown to be at least partially justified. By 2021, only five of the 12 apartments remained rent stabilised. The prosecution also claims two additional
+non-stabilised apartments in the building were overvalued because Trump ignored an option his daughter, Ivanka Trump, had to buy them at a price lower than the
+market value he used.
+</item 34>
+
+<item 35>
+Attorney general going after Jeffrey Epstein's estate says she was fired for her dogged pursuit: 'My bar license, my integrity were more important to me'
+(Fortune, 2023-11-17T21:59:14+00:00)
+In the end the estate returned $80 million in tax incentives, agreed to pay half a million to remediate environmental damage to one of Epstein’s islands,
+committed half the proceeds from the future sale of Little St James and established a victims’ compensation fund.
+
+Officially, George, not the governor, was in charge of making the legal calls. But Bryan was still her boss and held the purse strings. It was a delicate
+balance, George said.
+
+Trying to untangle a half-billion-dollar estate is a formidable task under the best of circumstances. It was even harder given the code of silence still
+surrounding the dead financier. Many of Epstein’s employees had signed nondisclosure agreements. Some alerted the estate’s lawyers the moment investigators
+reached out. On Little St. Jeff, groundskeepers avoided eye contact when authorities approached.
+
+George herself traveled to Little St. Jeff. She still can’t shake eerie absurdity of seeing a dentist’s chair inside the luxury island villa.
+</item 35>
+
+<item 36>
+The $777 million surprise: Donald Trump is getting richer (The Age, 2023-11-07T22:22:05+00:00)
+Trump’s Fifth Avenue penthouse Trump’s valuation (2021): $US131.3 million, Bloomberg valuation (2023): $US40 million, New York valuation: No current estimate
+available Trump’s penthouse apartment at Trump Tower has been an integral part of his image for 40 years, so it’s not surprising that one of the world’s masters
+of hyperbole exaggerated its size for most of that time. Trump’s penthouse apartment at Trump Tower has been an integral part of his image for 40 years. Credit:
+AP Between 2011 and 2016, Trump valued his apartment based on it being 30,000 square feet (2,787 square metres) in size — almost triple its actual measurement
+of 10,996 square feet. Because of this, New York State arrived at a valuation that was about a third of Trump’s in those years. They haven’t provided a more
+recent estimate.
+
+Space inflation wasn’t the only issue.
+</item 36>
+
+<item 37>
+Sex, Signal messages, and sabotaging FTX's code: SBF execs and Bahamas roommates tell all in court (Cnbc | World Business News Leader,
+2023-10-06T20:17:00+00:00)
+Zoom In Icon Arrows pointing outwards Exhibit from the prosecution shows Signal thread called "People of the House," referring to Bankman-Fried's $35 million
+penthouse, where many employees lived. Source: SDNY
+
+In terms of who was paying the rent, Yedidia recalled Bankman-Fried saying he "assumed it's just Alameda paying for it in the end." Yedidia said Bankman-Fried
+had told him, before he began working in the Bahamas in 2019, that he and Ellison had sex. Bankman-Fried asked Yedidia if it was a good idea for them to date,
+to which Yedidia said no. Bankman-Fried responded by saying he was expecting that answer. One of Yedidia's responsibilities was fixing the bug in the code that
+gave Alameda preferential treatment.
+</item 37>
+
+<item 38>
+The $777 million surprise: Donald Trump is getting richer (The Age, 2023-11-07T22:22:05+00:00)
+They haven’t provided a more recent estimate.
+
+Space inflation wasn’t the only issue. Between 2014 and 2015, Trump increased the value of the apartment to $US327 million from $US200 million. The prosecution
+argues that was to mask a drop in the value of one of his other properties. “A discrepancy of this order of magnitude, by a real estate developer sizing up his
+own living space of decades, can only be considered fraud,” Judge Arthur Engoron wrote in a September ruling. ‘The company has never been stronger and never
+been better.’ Eric Trump Bloomberg values the property using recent Trump Tower sales, as well as those of comparable Manhattan penthouses. While some splashy
+residences in much newer buildings on so-called Billionaires Row have listed for well in excess of $US100 million, they typically boast higher ceilings, more
+up-to-date finishes, contemporary layouts, outdoor space and better views.
+</item 38>
+
+<item 39>
+Donald Trump defrauded banks with 'fantasy' to build his real estate empire, judge rules in a major repudiation against the former president (Fortune,
+2023-09-26T21:11:15+00:00)
+James, a Democrat, sued Trump and the Trump Organization a year ago, alleging a pattern of duplicity that she dubbed “the art of the steal,” a twist on the
+title of Trump’s 1987 business memoir “The Art of the Deal.”
+
+The lawsuit accused Trump and his company of routinely inflating the value of assets like skyscrapers, golf courses and his Mar-a-Lago estate in Florida,
+padding his bottom line by billions.
+
+Among the allegations were that Trump claimed his Trump Tower apartment in Manhattan — a three-story penthouse replete with gold-plated fixtures — was nearly
+three times its actual size and valued the property at $327 million. No apartment in New York City has ever sold for close to that amount, James said.
+
+Trump valued Mar-a-Lago as high as $739 million — more than 10 times a more reasonable estimate of its worth.
+</item 39>
+
+<item 40>
+Attorney general going after Jeffrey Epstein's estate says she was fired for her dogged pursuit: 'My bar license, my integrity were more important to me'
+(Fortune, 2023-11-17T21:59:14+00:00)
+She was only a few weeks into the job when news reporters began calling. They wanted to know if authorities in the US Virgin Islands were investigating what
+Epstein had been up to for all those years on Little St. Jeff.
+
+They weren’t.
+
+Around the same time, Governor Bryan, who was sworn in in 2019, told George that Epstein had made a request: He wanted a new waiver to loosen certain
+restrictions placed on him as a convicted sex-offender, according to court filings. Epstein, for instance, had to give the Virgin Islands 21 days’ notice when
+he planned to travel.
+
+“In my head I am thinking, Relax?” George recalls. “If anything, wouldn’t you say, Tighten them?”
+
+A previous attorney general had granted such a waiver but later it had been revoked. Epstein wanted a new one, George testified during a deposition earlier this
+year.
+
+Governor Bryan told her that Epstein’s lawyers would be in touch, she said.
+</item 40>
+
+<item 41>
+The $777 million surprise: Donald Trump is getting richer (The Age, 2023-11-07T22:22:05+00:00)
+But 40 Wall Street has its own unique problems. Tenant departures meant occupancy slid to 77 per cent in June, down from 98 per cent in 2015. Its net operating
+income is only 61 per cent of what was projected by underwriters. Loading “There’s not a lot of leasing velocity down there,” said Albert Sultan, a broker at
+Kassin Sabbagh Realty. The financial district used to offer a lower cost for tenants, but with Midtown rents declining, “there’s no reason to go downtown.” The
+property is also subject to a ground lease that resets in 2032 at either 6 per cent of the land value or 85 per cent of its rent in the prior year. Based on
+current rent, that means the ground lease would jump to $US30 million from about $US2.6 million now.
+</item 41>
+
+<item 42>
+Is Sam Bankman-Fried a bad ‘man’ or a good ‘boy’? Lawyers swap opening statements before first witnesses take the stand (Fortune, 2023-10-04T23:32:53+00:00)
+How much? Almost $100,000, he said. And was he ever able to? “Never,” he told prosecutors.
+
+Shortly afterward, as the trial neared late afternoon, the government called Adam Yedidia to the stand. A fast-talking graduate of MIT, he and Bankman-Fried
+were close friends in college, he said. And after Bankman-Fried left Jane Street, the high-frequency trading firm where the former billionaire got his start in
+finance after MIT, he persuaded Yedidia to join him as a trader at Alameda and then as a developer at FTX.
+
+When Yedidia first took the stand, Danielle Sassoon, one of the lead prosecutors, said that the college friend of Bankman-Fried had legal immunity during his
+testimony. Why did he make such a deal with the government, she asked.
+
+“I was concerned that I had unwittingly written code that contributed to a crime,” he said.
+</item 42>
+
+<item 43>
+Sex, Signal messages, and sabotaging FTX's code: SBF execs and Bahamas roommates tell all in court (Cnbc | World Business News Leader,
+2023-10-06T20:17:00+00:00)
+Bankman-Fried faces seven federal charges, including wire fraud, securities fraud and money laundering, that could put him in prison for the rest of his life.
+Thus far, Bankman-Fried, 31, has remained mostly quiet in court intently listening to witnesses and at times writing notes to his attorneys. But as Wang
+testified against him, Bankman-Fried looked visibly upset, shifting his gaze from his former friend to the ground, and at one point putting his head in his
+hands.
+
+Sam Bankman-Fried listens as Assistant U.S. Attorney Nicolas Roos questions Gary Wang during Bankman-Fried's fraud trial over the collapse of FTX, the bankrupt
+cryptocurrency exchange, at Federal Court in New York City, U.S., October 6, 2023, in this courtroom sketch. Jane Rosenberg | Reuters
+
+Wang, 30, was technology chief for FTX, which spiraled into bankruptcy in November.
+</item 43>
+
+<item 44>
+SBF, riding high on FTX, reportedly offered $5B to Trump to cancel President re-run (TechCrunch, 2023-10-02T13:11:07+00:00)
+Come Tuesday, our eyes will be trained on the Manhattan Federal Court for the trial of Sam Bankman-Fried, the disgraced cryptocurrency entrepreneur accused of
+orchestrating “one of the biggest financial frauds in American history”: the multibillion-dollar collapse of FTX, the crypto exchange he founded and led.
+
+SBF, as he’s known, has pleaded not-guilty to some seven charges of fraud and conspiracy. But, as we wait to hear both his version and the government’s version
+of what happened, there will be another tale recounting how things played out: “Going Infinite,” a book by Michael Lewis chronicling the rise and fall of SBF,
+is set to debut on the first day of the trial.
+
+The episode has fired up a lot of people, indignant at what they feel was too-easy treatment for someone who many believe brought down the whole crypto house.
+
+60 Minutes got rightly community noted here.
+</item 44>
+
+<item 45>
+New York Judge Arthur Engoron ruled that Donald Trump, his company and executives committed years of fraud by inflating property values and net worth on
+financial statements to secure better loans and insurance terms. He rejected Trump’s disclaimer defense, ordered some business licenses rescinded and continued
+independent oversight of the Trump Organization. The ruling resolves a key claim in Attorney General Letitia James’ civil suit; six claims remain for a non-jury
+trial beginning Oct. 2. James seeks $250 million and restrictions on Trump
+</item 45>
+
+<item 46>
+Attorney general going after Jeffrey Epstein's estate says she was fired for her dogged pursuit: 'My bar license, my integrity were more important to me'
+(Fortune, 2023-11-17T21:59:14+00:00)
+George was the driving force behind three high-profile legal battles involving Epstein, the Svengali who courted a wide circle of rich and powerful men – from
+Bill Gates to Prince Andrew – even after he was branded a sex offender.
+
+On this rain-drenched Tuesday in the Caribbean, George is telling her story about those landmark cases, which reverberated like a thunderclap through the power
+corridors of business and politics. Even now, four years after Epstein died by suicide in a Manhattan jail cell, it’s hard to shake the feeling that a code of
+silence, a sort of omerta, hangs over his affairs here.
+
+George, 64, is sitting inside a poolside restaurant at a flamingo-pink hotel, overlooking the rooftops of St. Thomas. It’s mid-summer in the tropics, low season
+here. The place is empty.
+</item 46>
+
+<item 47>
+The $777 million surprise: Donald Trump is getting richer (The Age, 2023-11-07T22:22:05+00:00)
+40 Wall Street Trump’s valuation (2021): $US664 million, Bloomberg valuation (2023): $US270 million, New York’s valuation: No current estimate available In
+valuing his flagship lower Manhattan office tower, Trump consistently ignored more conservative appraisals he’d received from professionals, New York State
+argues. Trump has been accused of significantly over-valuing his flagship downtown New York property. Credit: Bloomberg For example, 40 Wall Street was
+appraised by a real estate company at $US200 million in 2011 and $US220 million in 2012. Despite this, Trump valued the property in financial statements at
+$US524.7 million and $US527.2 million, respectively, for those years.
+
+Bloomberg uses a capitalisation of net income approach in coming up with an estimate. Valuations for commercial offices across the board have taken a hit in the
+past 18 months amid rising interest rates and a lacklustre corporate leasing market. But 40 Wall Street has its own unique problems.
+</item 47>
+
+<item 48>
+The $777 million surprise: Donald Trump is getting richer (The Age, 2023-11-07T22:22:05+00:00)
+Thousands of pages of exhibits detailing the performance of his assets made available during the trial have provided a deeper look into his fortune. The former
+president’s 2021 statement of financial condition, filed as part of the lawsuit, pegged his net worth at $US4.5 billion. Bloomberg’s calculation has
+consistently been below Trump’s figures. At the same time, Bloomberg measured the value of some Trump properties higher than what New York state claims. Trump
+took the stand and testified that the properties whose values he’s accused of inflating were actually undervalued, based on the premium his “brand” adds. He
+also said that banks didn’t rely on his statements of financial condition when weighing loans. “They just weren’t a very important element in banks’
+decision-making process,” Trump told the court. “And we’ll explain that as this trial goes along.” Here’s a look at New York state’s valuation of four
+high-profile Trump properties where the prosecution alleges fraud occurred, along with Bloomberg’s own approach to assessing the assets.
+</item 48>
+
+<item 49>
+Sam Bankman-Fried didn’t ask where the $8 billion went (The Verge, 2023-10-31T19:52:07+00:00)
+But telling your side of the story opens you to a great many questions you might not want to answer on cross-examination. I have watched a lot of crosses. This
+was the nastiest I think I’ve ever seen.
+
+The charges in this case hinge on conspiracy and intentional deceit. Just losing $8 billion is not a crime, though it is very embarrassing. (Even losing $900
+million is very embarrassing because people will make jokes about it forever!) But if Bankman-Fried lied to customers and lenders about what he was doing and
+how safe FTX was, that’s a crime.
+
+Establishing that would have been enough, but Sassoon also managed to get in some flourishes about Bankman-Fried’s relationships to Bahamian power. For
+instance, she asked him if he’d made comments about paying off the Bahamian national debt. (You will be shocked, shocked to discover he didn’t recall.)
+</item 49>
+
+<item 50>
+HSF’s $440m catalog bid (26% above cost, 51% above market) may delay its continuation vote; results were postponed over disputed valuations. USVI AG George
+alleges Bryan fired her for pursuing Epstein cases; settlements included $105m from Epstein’s estate and $62m from Leon Black. A New York judge found Trump’s
+company committed years of asset fraud, ordered some licenses rescinded and oversight continued; James seeks $250m, with six claims for trial. Rogers
+</item 50>
+=== END ITEM id=892376ddd9011684 ===

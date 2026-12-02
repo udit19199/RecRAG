@@ -1,0 +1,787 @@
+Prompt version 2026-11-10.haiku.2
+
+You check whether retrieved text states the facts of gold evidence sentences.
+
+Use only the retrieved items. Do not use outside knowledge and do not reason
+your way to a fact the text does not state; plain rewording, synonyms,
+abbreviations and different formatting are fine.
+
+For every fact give one status:
+- stated: some item says it, with every specific matching (names, numbers,
+  dates, places, who did what, qualifiers).
+- contradicted: some item gives a different value for the same specific, such
+  as another year or another person.
+- missing: neither of the above.
+If one item states the fact and another contradicts it, the status is contradicted.
+
+Evidence for stated or contradicted facts: copy one continuous passage from
+one item, character for character, with no ellipses or edits, and give that
+item's number. Never join separate words into a quote that does not appear as
+written; if the words are apart, quote the longer continuous passage that
+contains them. A fact spread across items may take several quotes. The quotes
+together must contain the words that state every specific of the fact (who,
+what, numbers, dates, reasons); a quote that only sets the topic, or stops
+before the specific, is not evidence. Missing facts take no evidence. Every quote is checked against the item text by a
+program, and a quote that does not appear there counts as missing.
+
+Write the verdict file named in your task as a JSON array with one object per
+item, in any order:
+{"id": "<item id>", "facts": [{"fact": "S.F", "status": "stated", "evidence": [{"item": 3, "quote": "..."}]}, ...]}
+where "S.F" is the fact's label as given (sentence number, fact number).
+Give exactly one entry for every fact label of the item. Use only ids from
+this file and do not skip any item.
+
+This file has 1 items.
+
+=== ITEM id=3f95cda286efa305 ===
+Gold sentences and facts:
+Sentence 0: Quebec’s premier ski resort sits at the foot of the eponymous mountain, whose pistes cater well to all abilities.
+  Fact 0.0: Quebec's premier ski resort sits at the foot of the eponymous mountain.
+  Fact 0.1: The pistes of Quebec's premier ski resort cater well to all abilities.
+Sentence 1: From the Swiss slopes of Zermatt to the pistes of Vail in Colorado, it’s not just the snow that sparkles.
+  Fact 1.0: The Swiss slopes of Zermatt have pistes.
+  Fact 1.1: The pistes of Vail in Colorado are part of the described experience.
+  Fact 1.2: The snow at these resorts sparkles.
+
+Retrieved items:
+<item 1>
+Polygon’s coverage spans celebrity culture, nostalgia, and standout 2023 games. It examines *The Crown*’s mix of fact and fiction, Britney Spears’s
+conservatorship and struggles, Taylor Swift’s record-breaking year and reclaiming her music, and the Sphere. Game highlights include inventive, genre-defying
+titles such as *Hi-Fi Rush*, *Dredge*, *Venba*, *Chants of Sennaar*, *Tears of the Kingdom*, and *Bald
+</item 1>
+
+<item 2>
+Who Are Mikaela Shiffrin’s Parents? All You Need to Know About Skiing Legend’s Family (Essentially Sports, 2023-11-03T20:45:11+00:00)
+That’s when the epic love story began. Young Jeff and Eileen took their first vacation together as a couple and visited the snowy wonderland of Aspen. The snowy
+trails and scenic winter reignited the passionate old flame in Eileen’s heart for gliding down the soft powdery snow, and she even stated, “If it wasn’t for
+Jeff, I wouldn’t have kept skiing”. She even stated how Jeff reawakened the love of the sport that had remained in Eileen’s heart over the years.
+
+Growing up with skier parents
+
+In 1986, a year after they first met, the beautiful couple tied the knot. Five years later, realizing the incredible connection they felt to the snowy trails of
+Aspen, they moved to the world-class skiing city of Vail. A year after moving to Vail, Jeff and Eileen welcomed Taylor, Mikaela’s brother, in 1992. And three
+years later, Mikaela arrived in 1995.
+</item 2>
+
+<item 3>
+7 of the best luxury ski resorts for a five-star experience (The Independent - Travel, 2023-10-13T16:14:21+00:00)
+Bespoke adventure sports, including heliskiing, meet private ski instructors and pre-warmed boots in these prestigious resorts, while chalet board accommodation
+ensures there’s post-slope cake and canapes waiting, with a side of steamy hot tub sessions.
+
+Here are the world’s most exclusive ski resorts for a five-star holiday, and the lavish gondola-hugging chalets to book for unrivalled luxury off-piste.
+
+Zermatt, Switzerland
+
+At the foot of the Matterhorn Zermatt’s rustic charm and designer boutiques exude elegance (Getty Images/iStockphoto)
+
+With 360km of high-altitude slopes, Zermatt is an oasis for advanced skiers to cruise down linked blues and tackle advanced reds at the foot of the Matterhorn.
+Rustic charm oozes from the Swiss resort’s chalet lodgings and the car-free town is where you’ll find glitzy brands – Moncler to Omega – if you fancy a taste of
+the finer things in life.
+</item 3>
+
+<item 4>
+The best new TV series on every streaming service (Polygon, 2023-10-25T16:09:11+00:00)
+Instead, The Continental leans into action appropriate for the era it is set in, and builds surprisingly strong characters and relationships in our brief time
+at the hotel. —PV
+
+Also good: Poker Face, Rian Johnson’s inverted detective series starring Natasha Lyonne; Grand Crew, a sitcom about Black wine aficionados; Girls5Eva, a
+hilarious comedy about a girl group getting back together; The Resort, a dark mystery-comedy starring William Jackson Harper (The Good Place) and Cristin
+Milioti (Made for Love) as a couple on vacation who stumble across a deadly mystery.
+</item 4>
+
+<item 5>
+7 of the best luxury ski resorts for a five-star experience (The Independent - Travel, 2023-10-13T16:14:21+00:00)
+Plenty of French bistros, boutiques and Michelin-starred favourites are within walking distance of traditional five-star hotels, and views of Mont Blanc
+compliment al fresco morning coffees.
+
+How to ski in Megève
+
+Oxford Ski has a contemporary catered chalet in the heart of Megève, Chalet Ariana, that sleeps up to 10 adults and four children in six en-suite bedrooms.
+Standout features include an indoor swimming pool, boot warmers and proximity to the Chamois gondola. A seven-night stay in the luxury accommodation, including
+daily housekeeping and advice from a resort expert, will set groups back a hefty €14,750 (£12,720). Departing 3 December 2023.
+
+Return flights from London Luton to Geneva Airport from £51 with Wizz Air in December.
+</item 5>
+
+<item 6>
+7 of the best luxury ski resorts for a five-star experience (The Independent - Travel, 2023-10-13T16:14:21+00:00)
+Read more on ski holidays:
+
+How to ski in Zermatt
+
+Ski Solutions offers a seven-night stay at Ulysse 8, a five-star chalet in Zermatt, for £1,565pp, chalet board, and with a ski instructor available from Monday
+to Friday at no extra cost. Six cosy bedrooms sleep 12 keen skiers in the chalet opposite the charming Winkelmatten chapel, a short walk from the Matterhorn
+Express gondola, and wellness rooms that guarantee relaxation after a day on the slopes. Departing 13 January 2024.
+
+Return flights from London Luton to Zurich Airport from £107 with easyJet in January.
+
+Megève, France
+
+This exclusive destination in the Alps twinkles in front of Mont Blanc (Getty Images/iStockphoto)
+
+A popular French resort for cross-country trails, Megève guarantees great skiing on 400km of slopes while exuding luxury in extravagant chalets between
+adventures on the pistes.
+</item 6>
+
+<item 7>
+The articles cover luxury ski destinations and seven Canadian resorts, highlighting terrain, snow reliability and accommodation. Dubai offers seasonal
+activities, from winter desert adventures to summer waterparks and nightlife. The White Company’s Christmas range features décor, gifts and cosy homewear.
+Friendsgiving alternatives include markets, hikes and games, while acknowledging Thanksgiving’s contested history. Cranberries’ Indigenous uses, cultivation,
+biology and harvest are explored. Experts advise couples to discuss timing, family tensions and boundaries before holiday introductions. Thanksgiving
+</item 7>
+
+<item 8>
+The Independent highlights seven luxury ski destinations: Zermatt (360km of slopes; chalet stay £1,565pp), Megève (400km; chalet €14,750/week), Whistler (200+
+runs; Fairmont stay £1,559pp), Vail (ski-in/ski-out resort £1,888.50pp), Lech (305km; all-inclusive chalet €46,790/week), Iceland’s Ólafsf
+</item 8>
+
+<item 9>
+7 of the best luxury ski resorts for a five-star experience (The Independent - Travel, 2023-10-13T16:14:21+00:00)
+Return flights from London Luton to Geneva Airport from £51 with Wizz Air in December.
+
+Whistler, Canada
+
+North America’s largest ski resort oozes prestige (Getty Images/iStockphoto)
+
+Canada’s Whistler, North America’s largest ski resort at the base of the Whistler and Blackcomb Mountains, is legendary for its steep off-piste trails,
+peak-to-peak gondola ride and high-end après bars. Besides the sparkling layer of snow from November to April, prestige chalets house world-class spa
+facilities. Expect over 200 piste runs, oyster menus and live music sessions during a glam Whistler ski holiday.
+
+How to ski in Whistler
+
+Inghams is offering seven nights at the prestigious chateau-style Fairmont Chateau Whistler, below Whistler’s Blackcomb Mountain, from £1,559pp, based on four
+adults sharing, including return flights from London Heathrow, access to the hotel’s health club and a shuttle that runs into Whistler Village.
+</item 9>
+
+<item 10>
+Best Golf Betting Sites and Apps - Top Sportsbooks for Golf 2023 (Sporting News, 2023-10-13T21:38:36+00:00)
+2024 PGA Tour schedule
+
+The PGA Tour will revert back to a calendar-year schedule for the first time since 2012. The 2024 PGA Tour schedule is comprised of 36 events starting in
+January. There are eight "signature events" which are highlighted in bold. The 2024 FedEx Cup Champion will receive $25 million.
+
+Jan. 4-7 The Sentry
+
+Jan. 11-14 Sony Open in Hawaii
+
+Jan. 18-21 The American Express
+
+Jan. 24-27 Farmers Insurance Open
+
+Feb. 1-4 AT+T Pebble Beach Pro-Am
+
+Feb. 8-11 WM Phoenix Open
+
+Feb. 15-18 Genesis Invitational
+
+Feb. 22-25 Mexico Open
+
+Feb.
+</item 10>
+
+<item 11>
+7 of the best ski holidays in Canada (The Independent - Travel, 2023-10-25T11:51:09+00:00)
+Book it
+
+Book a stay at The Sutton Place hotel with Ski Safari. A refreshing blend of alpine facades and modern American interiors, it has large suites and impressive
+facilities including indoor and outdoor pools and three restaurants. Even better, it sits less than 50 metres from one of the main gondolas for easy access to
+the slopes.
+
+From £2,455pp, including 10 nights’ accommodation, room-only, return flights and airport transfers. Flights are arranged and quoted upon enquiry. Departing 15
+January 2024.
+
+Read our reviews of the best Canada hotels
+</item 11>
+
+<item 12>
+Vermont Sportsbook Promos and Sports Betting Launch News (Sporting News, 2023-09-26T22:53:28+00:00)
+The best sports betting sites in the country are focused on Vermont where the launch of legal online sports betting is now scheduled for January 2024. Once they
+do, they'll all be fighting for market share with exclusive Vermont sportsbook bonuses and promotions, including deposit match bonuses, bonus bets, first bet
+offers and more.
+
+Typically all you’ll have to do is sign up for a new account with a Vermont online sportsbook to become eligible to receive the welcome bonuses, although in
+some cases you'll need to enter promo codes when registering to receive the offers. After that, you can continue to claim other ongoing Vermont sportsbook
+promotional offers.
+
+Here’s a rundown of everything you need to know about the different sportsbook bonuses and promos coming to Vermont and how to claim them.
+
+Vermont sportsbook prelive offers
+
+Some Vermont sportsbooks are already offering "prelive" offers ahead of their launches. See below for the latest Vermont sportsbook prelive offers.
+</item 12>
+
+<item 13>
+7 of the best luxury ski resorts for a five-star experience (The Independent - Travel, 2023-10-13T16:14:21+00:00)
+With 51km of pistes, the powder playground is a maze of groomed runs and tree-weaving trails for skiers to enjoy before they retire to grand hotels with
+sprawling Mount Yotei views.
+
+How to ski in Niseko
+
+Crystal Ski Holidays has seven nights B&B at the Hilton Niseko Village, less than a minute’s walk to the Niseko gondola. It’s home to three Japanese
+restaurants, welcomes skiers enjoy après in the hotel’s onsen, and has views of the volcano, Mount Yōtei, from its elegant hotel rooms. From £1,994pp, including
+return flights from London Heathrow, 23kg luggage per person and airport coach transfers. Departing 26 February 2024.
+
+Read our reviews of the best ski hotels in Europe
+</item 13>
+
+<item 14>
+7 of the best luxury ski resorts for a five-star experience (The Independent - Travel, 2023-10-13T16:14:21+00:00)
+Return flights from London Heathrow to Eagle County Regional Airport from £868 with United in January.
+
+Lech, Austria
+
+High-end hotels in Alpine Austria’s Lech see shedloads of snow (and famous faces) (Getty Images)
+
+Almost 305km of pistes welcome – almost guaranteed – shedloads of snow each season in the Austrian Alpine resort of Lech, making it the deluxe spot for seasoned
+skiers to holiday in lavish hotels and chalets. An extensive lift network, the legendary White Ring circuit, transports skiers not only to well-groomed runs
+lined with firs but elegant apres ski haunts above the upmarket Alpine village.
+
+How to ski in Lech
+
+Bramble Ski offers a grand alpine retreat, Chalech M, with rich wooden interiors and just a three-minute walk from the Schlosskopf chairlift. Highlights of the
+all-inclusive stay include a complimentary ski instructor for the first two days, pre-dinner canapés and champagne, and an in-resort driver service until 1am.
+</item 14>
+
+<item 15>
+7 of the best ski holidays in Canada (The Independent - Travel, 2023-10-25T11:51:09+00:00)
+Marketed as ‘Canada’s favourite family resort’, Big White is also a great destination for a ski holiday with the kids. The ‘Happy Valley’ area at the bottom of
+the village provides several non-skiing activities, and there are enough good restaurants to fill your stay if needed.
+
+Book it
+
+Ski Safari offers February half-term getaways to Big White with a stay at the aptly named Chateau Big White in the centre of town. Close to the slopes and with
+convenient ski-in/ski-out access, it has the ideal location for exploring both the pistes and the local area. Guests can sample food at the on-site Swiss Bear
+restaurant or the Black Diamond Bar & Grill.
+
+Prices for two adults and two children under 12 years from £1,280pp, including seven nights’ accommodation, room-only, return flights and transfers. Flights are
+arranged and quoted upon enquiry. Departing 10 February 2024.
+</item 15>
+
+<item 16>
+Rollback Policy, a Boon or a Curse? The Controversial System That Might Redefine the Golfing World by the End of 2030 (Essentially Sports,
+2023-12-03T23:45:00+00:00)
+This just throws the world of golf into uncharted territory.
+
+Watch This Story: Is Tiger Woods Making Use Of Any Medical Aid After His Subtalar Fusion?
+</item 16>
+
+<item 17>
+Microsoft Activision: What does deal mean for gamers? (BBC News - Technology, 2023-10-13T23:01:24+00:00)
+Meanwhile Sophie, who was named Ubisoft's content creator of the year, told the BBC she "just wants the games to win".
+
+"We want everyone to be able to play video games that they want to play, we want them to be accessible for everyone," she said.
+
+"Obviously, we're going to have our opinions, but if the end result is good games, that's fine with us."
+
+This Instagram post cannot be displayed in your browser. Please enable Javascript or try a different browser. View original content on Instagram The BBC is not
+responsible for the content of external sites. Skip instagram post by cadaea Allow Instagram content? This article contains content provided by Instagram. We
+ask for your permission before anything is loaded, as they may be using cookies and other technologies. You may want to read Meta’s Instagram cookie policy,
+external and privacy policy, external before accepting. To view this content choose ‘accept and continue’. Accept and continue The BBC is not responsible for
+the content of external sites.
+</item 17>
+
+<item 18>
+7 of the best ski holidays in Canada (The Independent - Travel, 2023-10-25T11:51:09+00:00)
+Departing 20 January 2024.
+
+Sunshine Village
+
+Sunshine Village is one of three ski resorts in the Banff National Park (Getty Images)
+
+Sunshine Village lies around 20 minutes away from the town of Banff, with over 3,000 acres of ski area that is famed for its snow quality and reliable coverage,
+reflected in its long season that typically runs from mid-November to late May. It is another all-round area that caters almost equally to every level of skier,
+starting at the greens on the slopes of Mount Standish. Intermediates are at home in the areas served by the Continental Divide lift and the Tee Pee Town
+Express, while the more advanced should make a beeline for Goats Eye Mountain. The off-piste at Delirium Dive is also noteworthy.
+
+Banff is the place to stay for livelier evenings and decent accessibility, though due to the town’s distance from the ski area, there is less of an ‘apres’
+culture on the slopes.
+</item 18>
+
+<item 19>
+7 of the best luxury ski resorts for a five-star experience (The Independent - Travel, 2023-10-13T16:14:21+00:00)
+Sign up to Simon Calder’s free travel email for expert advice and money-saving discounts Get Simon Calder’s Travel email Please enter a valid email address
+Please enter a valid email address SIGN UP I would like to be emailed about offers, events and updates from The Independent. Read our privacy notice Thanks for
+signing up to the
+
+Simon Calder’s Travel email {{ #verifyErrors }} {{ message }} {{ /verifyErrors }} {{ ^verifyErrors }} Something went wrong. Please try again later {{
+/verifyErrors }}
+
+If the unbecoming lug of skis back from the slopes has you envious of the privately chauffeured other side of the mountain, it’s time to join in with your own
+glamorous winter getaway.
+
+Picture indulging in delectable regional dishes from personal chefs, Michelin-star dining and exhaustive pillow menus, or upgrading your après pints to
+champagne flutes as you peruse high-end Alpine boutiques. From the Swiss slopes of Zermatt to the pistes of Vail in Colorado, it’s not just the snow that
+sparkles.
+</item 19>
+
+<item 20>
+7 of the best ski holidays in Canada (The Independent - Travel, 2023-10-25T11:51:09+00:00)
+Some 55 per cent of these are marked as intermediate runs, though there are great beginner areas at the base of Blackcomb and mid-way up Whistler. There are
+several excellent advanced areas too, including the Flute Bowl, West Bowl and Spankey’s Ladder, with the longest runs offering a 1,500-metre vertical.
+
+The town of Whistler was purpose-built and has quickly developed into one of the world’s premier resorts. There are plenty of non-skiing activities available
+and several options for kids, while the apres is among some of the best in North America, centred around venues like Merlin’s, Dusty’s and BrewHouse.
+
+Book it
+
+Heidi offers packages to The Westin Resort & Spa, two minutes from the slopes and just over five away from the town centre. Inside, the rooms are spacious,
+modern and come with excellent views which are only beaten by those offered from the terrace and grill restaurant.
+</item 20>
+
+<item 21>
+Rollback Policy, a Boon or a Curse? The Controversial System That Might Redefine the Golfing World by the End of 2030 (Essentially Sports,
+2023-12-03T23:45:00+00:00)
+Why? Because the average driving distance on the LPGA Tour is still well within the accepted norm of the two regulatory bodies. We haven’t heard any noise from
+the female circuit, even though Lexi Thompson shot a 316-yard drive at the Shrines Children’s Open. But the PGA Tour Pros and LIV Golf Pros chimed in with their
+thoughts.
+
+What do players think of this?
+
+Most players are less than happy with the change. And that reaction cut across the LIV Golf-PGA Tour divide. Justin Thomas, a fifteen-time winner on the Tour
+who is also a part of the PGA Tour policy board, termed it “selfish” on the USGA’s part. “I think the USGA over the years has, in my eyes, it’s harsh but made
+some pretty selfish decisions,” he stated.
+</item 21>
+
+<item 22>
+When do the clocks change in 2023? (The Independent - Life and Style, 2023-10-24T05:50:17+00:00)
+Live your life healthier and happier with our free Living Well newsletter, packed with wellness advice, practical tips and nutritious recipes Live your life
+healthier and happier with our free weekly Living Well newsletter Please enter a valid email address Please enter a valid email address SIGN UP I would like to
+be emailed about offers, events and updates from The Independent. Read our privacy notice Thanks for signing up to the
+
+Living Well email {{ #verifyErrors }} {{ message }} {{ /verifyErrors }} {{ ^verifyErrors }} Something went wrong. Please try again later {{ /verifyErrors }}
+
+Winter is coming, as the clocks go backwards one hour at 2am on Sunday 29 October.
+
+This will give us an extra hour in bed as we prepare for the colder months when the sun sets earlier and days get significantly shorter.
+
+The clocks won’t go forward again until Sunday 31 March 2024.
+
+Even so, the debate as to whether we should continue to comply with Daylight Saving Time (DST) protocols continues to run rife.
+</item 22>
+
+<item 23>
+7 of the best ski holidays in Canada (The Independent - Travel, 2023-10-25T11:51:09+00:00)
+From £3,073pp, including seven nights’ accommodation, room-only, return flights from London Heathrow to Vancouver and airport transfers. Departing 13 January
+2024.
+
+Read more on ski holidays:
+
+Tremblant
+
+Tremblant is Quebec’s premier resort (Getty Images)
+
+Quebec’s premier ski resort sits at the foot of the eponymous mountain, whose pistes cater well to all abilities. Beginners can start their ski journey at the
+edge of the village before progressing onto a series of long greens, including the Flying Mile. There are a number blues for intermediates, especially in the
+areas around Le Soleil and the Lowell Thomas lift, while advanced skiers can enjoy several terrain parks and steep black runs on both the north and south side
+of the mountain.
+
+The idyllic, purpose-built village has been deliberately built in the style of Old Quebec, with plenty of colourful facades and French-Canadian charm. It offers
+lively apres and nightlife, often bolstered when locals flock in from Montreal.
+</item 23>
+
+<item 24>
+Who Are Mikaela Shiffrin’s Parents? All You Need to Know About Skiing Legend’s Family (Essentially Sports, 2023-11-03T20:45:11+00:00)
+Opinion: Are New Rules by Skiing Federation Enough to Protect the Environment Amid Audi FIS Alpine Ski World Cup
+
+He said his dad would use the phrase he often used when they were children, which was “When you’re going through hell, keep going. Don’t stop”. After a lengthy
+period of absence from the sport, she returned in 2021 for the first of the two slalom races at Levi.
+
+ADVERTISEMENT Article continues below this ad
+
+In 2022, when she set the record for the most World Cup wins in Alpine skiing history, she honored her dad by writing on Instagram, “Thank you. Dad, I hope you
+had a good view. Mom, your strength, love, support, and belief in me is the greatest treasure I’ll ever know”.
+
+Watch this story: 7x Skiing World Champion Mikaela Shiffrin’s Intense Workout Routine Challenges Michael B. Jordan’s ‘Creed’ Physique
+</item 24>
+
+<item 25>
+7 of the best ski holidays in Canada (The Independent - Travel, 2023-10-25T11:51:09+00:00)
+The mountain is divided into seven sections, the lowest of which offers groomed green slopes for beginners, but the real attraction in Fernie is the ungroomed,
+steep terrain and tree skiing.
+
+The most challenging runs are at Polar Peak and Currie Bowl, with tree skiing at Siberia or Timber Bowl. The runs around the Timber Bowl Express are more open
+and longer, with a 650-metre vertical.
+
+When picking accommodation, beware that Fernie’s resort village, while convenient, is fairly small and quiet. The town of Fernie itself is far more lively and
+has good bus links to the resort five miles away.
+
+Book it
+
+Welcome in the New Year in style with a stay in Fernie courtesy of Ski Solutions. Mark the celebrations at Lizard Creek Lodge, a ski-in/ski-out hotel where the
+views from the terrace and balconies are only rivalled by those on the slopes. Head into town in the evenings in a rental car, included in the package price.
+</item 25>
+
+<item 26>
+7 of the best ski holidays in Canada (The Independent - Travel, 2023-10-25T11:51:09+00:00)
+Book it
+
+Stay at the newest hotel in Banff with a package from Inghams. The four-star Moose Hotel & Suites sits in the downtown area, offering comfortable rooms – with
+balcony or patio areas that provide great views of the Rockies – and a spa that features two heated rooftop pools that remain open in winter. You’ll be a short
+shuttle away from Sunshine Village, or it’s a 40-minute journey over to neighbouring Lake Louise.
+
+From £1,482pp, including seven nights’ accommodation, room-only, return flights from London Heathrow to Calgary and transfers. Departing 27 January 2024.
+
+Fernie
+
+Fernie is paradise for more advanced skiers and snowboarders (Getty Images/iStockphoto)
+
+Though a little smaller than some rivals at 2,500 acres, Fernie has gained a reputation as an excellent area for advanced skiers, with the added bonus of an
+average of nine metres of snowfall annually.
+</item 26>
+
+<item 27>
+7 of the best luxury ski resorts for a five-star experience (The Independent - Travel, 2023-10-13T16:14:21+00:00)
+Departing 1 December 2023.
+
+Vail, USA
+
+Celebrated après and scenic gondola rides dot Colorado’s pistes (Getty Images)
+
+This Colorado resort is North America’s premium ski destination and the third-largest mountain ski resort in the US. Vail’s iconic peaks, celebrated après and
+glamorous villages foster an exclusive atmosphere for travellers to share piste stories over Swiss-style fondue, likely in the company of some famous faces.
+
+How to ski in Vail
+
+With Iglu Ski, sophisticated skiers can spend seven nights at the ski-in, ski-out Arrabelle in Lionshead Village from £1,888.50pp. On-site spa facilities, a
+rooftop pool and a lavish plaza of boutiques complement the old-world opulence, and the Eagle Bahn gondola is right outside. Departs 2 December 2023.
+
+Return flights from London Heathrow to Eagle County Regional Airport from £868 with United in January.
+</item 27>
+
+<item 28>
+7 of the best luxury ski resorts for a five-star experience (The Independent - Travel, 2023-10-13T16:14:21+00:00)
+The decadent six-bedroom space, complete with a spa, sleeps 10 for a cool €46,790 (£40,444) per week.
+
+Return flights from London Gatwick to Innsbruck Airport from £64 with easyJet in November.
+
+Ólafsfjörður, Iceland
+
+Ólafsfjörður offers thrillseekers heli adventures in north Iceland (Getty Images)
+
+Ólafsfjörður, a small fishing village on northern Iceland’s Troll Peninsula, is a haven for heliskiing across 4,000km of terrain, with over 256 marked landings.
+Wellness hotels can be found the rugged landscape, with geothermal pools ideal for decompressing. Intrepid skiers lusting for the ultimate exclusive adventure
+can fly between March and June, then ski from summit to sea on Ólafsfjörður’s bespoke backcountry journeys.
+</item 28>
+
+<item 29>
+7 of the best ski holidays in Canada (The Independent - Travel, 2023-10-25T11:51:09+00:00)
+It offers lively apres and nightlife, often bolstered when locals flock in from Montreal. Non-skiing activities include ice skating, ice fishing and long
+walking trails, plus there’s a village casino.
+
+Book it
+
+British Airways Holidays has trips to the Fairmont Tremblant, one of the more grand hotels in the resort, with an excellent ski-in/ski-out location that lies
+just a few metres from the lifts. The hotel has impressive spa, pool and sauna facilities, along with a large terrace, restaurant and outdoor hot tub.
+
+From £1,329pp, including seven nights’ accommodation, room-only, return flights from London Heathrow to Montreal and airport transfers. Departing 20 January
+2024.
+</item 29>
+
+<item 30>
+7 of the best ski holidays in Canada (The Independent - Travel, 2023-10-25T11:51:09+00:00)
+Families, couples and groups alike can enjoy varied, all-round resorts like charming Tremblant, beginner-friendly family resorts such as Big White and expert
+areas like Fernie, with some of North America’s steepest terrain, best runs and most challenging off-piste.
+
+Several of the resorts can be combined into one single trip too, offering exceptional variety and thousands of acres in areas of outstanding natural beauty,
+such as Banff National Park.
+
+Add to this reliable snow cover and some of the longest ski seasons in the world and there’s a compelling case for making your next ski trip to a Canadian
+resort. Below, we’ve rounded up the best.
+
+Whistler Blackcomb
+
+Whistler is Canada’s best-known resort (Getty Images)
+
+Undeniably Canada’s most famed ski resort, Whistler Blackcomb has a legendary reputation as an excellent ski area for all levels of skier. The largest ski
+resort in North America, it is home to over 8,100 acres of skiable terrain and over 200 runs.
+</item 30>
+
+<item 31>
+7 of the best ski holidays in Canada (The Independent - Travel, 2023-10-25T11:51:09+00:00)
+Head into town in the evenings in a rental car, included in the package price.
+
+From £1,795pp, including seven nights’ accommodation, room-only, return flights from a London airport, airport transfers and car hire. Departing 30 December
+2023.
+
+Big White
+
+Big White offers great tree runs (Getty Images)
+
+Big White is one of the best choices in the country for beginners, intermediates and those looking to learn to ski powder, with less steep terrain and plenty of
+shelter and tree runs. Located in the Okanagan Highlands, this 2,800-acre resort was purpose built for ski-in/ski-out access, providing easy access to the
+slopes from most of the accommodation.
+
+Some 18 per cent of its 119 runs designated as beginner, while intermediates have the pick of the slopes, with over 50 per cent catering to them. Though the
+resort is less advanced-friendly, there are challenging areas out in the open at the top of the mountain.
+</item 31>
+
+<item 32>
+When do the clocks change in 2023? (The Independent - Life and Style, 2023-10-24T05:50:17+00:00)
+Conversely, the switch from winter to summer time was found to have no effect.
+
+People frequently report an increase in SAD and depressive symptoms in winter (Getty/iStock)
+
+“This study shows that the transition from summer time to standard time was associated with an increase in the incidence rate of unipolar depressive episodes,”
+the study authors concluded. “Distress associated with the sudden advancement of sunset, marking the coming of a long period of short days, may explain this
+finding.”
+
+A drop in heart attacks
+
+Not everyone is convinced, however. Charlie Morley, author of Wake Up to Sleep, cites a 2014 study by the College of Cardiology, which reported a significant
+drop in heart attacks in the 24 hours immediately following turning back the clocks.
+
+“Fascinatingly, each year when the clocks go back for Daylight Saving and 1.6 billion people across 70 countries gain an extra hour in bed, there is a 21 per
+cent decrease in heart attacks the next day,” he says.
+</item 32>
+
+<item 33>
+When do the clocks change in 2023? (The Independent - Life and Style, 2023-10-24T05:50:17+00:00)
+“One of the most important aspects of a healthy sleep schedule is waking up around the same time each morning, so try to limit yourself to a one-hour window if
+you need to adjust when you get up in the morning and when you go to sleep at night. One hour sounds like an insignificant amount of time, but it can completely
+throw our circadian rhythm, or more simply known as internal clock, off balance,” he says.
+
+Despite this, a spokesperson for Sleep School, a science-based sleep education and therapy service, told The Independent that it is “impartial” on the extent to
+which the clocks changing impacts sleep, arguing that the important factor is the duration of time asleep and a consistent schedule.
+
+Fewer depressive episodes
+
+A Danish study from 2017 of more than 185,000 people over 15 years found that the transition from summer time to standard time was associated with an 11 per
+cent rise in depressive episodes. Conversely, the switch from winter to summer time was found to have no effect.
+</item 33>
+
+<item 34>
+Polygon’s coverage ranges from celebrity stories—including *The Crown*, Britney Spears, Taylor Swift, and the Sphere—to standout 2023 games such as *Hi-Fi
+Rush*, *Dredge*, and *Tears of the Kingdom*. It also explores Danny Elfman’s performances, Halloween and horror recommendations, classic and modern noir, and
+year-end film picks spanning horror, drama, animation, comedy, and fantasy, alongside TV recommendations.
+</item 34>
+
+<item 35>
+Microsoft Activision: What does deal mean for gamers? (BBC News - Technology, 2023-10-13T23:01:24+00:00)
+And critically, Microsoft has a habit of making its big blockbuster games available to play on Game Pass, for a monthly fee, on the first day they release.
+
+Image source, EPA-EFE Image caption, Bethesda, which is owned by Microsoft, launched its new game Starfield in 2023 - but only on Xbox and PC
+
+It's up to gamers to decide for themselves whether it's a better deal to buy the game or pay to access it.
+
+But it is worth noting this concerned the UK regulator so much it made sure Activision Blizzard games couldn't be streamed exclusively on Xbox for 15 years.
+
+That might be because Microsoft has form here - when the hotly anticipated Starfield came out in September 2023 to critical acclaim, it was available
+exclusively on PC and Xbox, and playable on Game Pass from day one.
+
+If games are still on PlayStation, what's in it for Microsoft?
+
+Even with games still able to appear on PlayStation, it's Microsoft who will be winning out.
+</item 35>
+
+<item 36>
+Who Are Mikaela Shiffrin’s Parents? All You Need to Know About Skiing Legend’s Family (Essentially Sports, 2023-11-03T20:45:11+00:00)
+And three years later, Mikaela arrived in 1995. Jeff and Eileen, both avid and passionate skiers from a tender age, introduced their children to their passion
+and the world of skiing. The couple would take little Mikaela and Taylor on family outings at Vail and teach the two the art of gliding over the snow. Later,
+when Taylor was 9 and Mikaela was 7, their parents enrolled them in Ski Club Vail.
+
+According to Aspen Sojourner, SCV’s Rika Moore began to coach the kids, and soon the two rapidly began to progress. When most coaches would not even let other
+kids try the slalom gates, Mikaela, on the other hand, cleared the slalom gates with her sheer talent. Later, the family moved to New England due to Jeff’s
+career, and the kids found their safe space at the Burke Mountain Academy.
+</item 36>
+
+<item 37>
+VTubers have reached their inevitable conclusion (Polygon, 2023-10-19T16:01:50+00:00)
+Brands, too: Remember the Tony the Tiger VTuber in August of 2022?
+
+Many creators that jumped on the trend have since stopped using their avatars, but at the start of the COVID-19 pandemic, there was a large increase in VTubers
+on Twitch and other streaming platforms, like YouTube, as models and equipment became more accessible to the general public. Twitch has since gone on to
+highlight a wide variety of VTubers through its VTuber Takeover promotion, which most recently ran in August. Twitch also reported that VTubing-related content
+on the platform shot up by some 350% between January and August 2022. Despite this, some have argued that the VTubing bubble has all but burst.
+
+Polygon is celebrating TwitchCon 2023 with a package of stories covering streaming trends and news from the show. Check it out!
+
+“I do feel that VTubing has become less novel as the market has become more saturated,” says a streamer with agency Nijisanji who is not approved to speak
+publicly.
+</item 37>
+
+<item 38>
+Rollback Policy, a Boon or a Curse? The Controversial System That Might Redefine the Golfing World by the End of 2030 (Essentially Sports,
+2023-12-03T23:45:00+00:00)
+Secondly, a league that thrives on thrills and excitement will lose its USP if the ball suddenly doesn’t travel 300 yards on most occasions. As of this year, 28
+of 48 LIV golfers average over 300 yards driving distance. Dustin Johnson and DeChambeau are both in the top five.
+
+ADVERTISEMENT Article continues below this ad
+
+But one crucial thing to remember here is that the golf ball rollback policy will render most balls totally ‘unplayable’. Moreover, the PGA Tour has
+contradicted itself several times in the past few years. It won’t be surprising if Monahan & Co. eventually decides to agree with the policy change sometime
+later. So, the question remains: how viable would it be for manufacturers to produce two types of balls, one for Majors and the other for LIV Golf? This just
+throws the world of golf into uncharted territory.
+</item 38>
+
+<item 39>
+7 of the best ski holidays in Canada (The Independent - Travel, 2023-10-25T11:51:09+00:00)
+A lift pass to the ‘Ski Big 3’ area covers Lake Louise, Sunshine Village and nearby Mount Norquay, but a stay in Lake Louise itself is a great option for a
+relaxing week split between skiing, the odd visit to Banff and seeing what this charming village has to offer.
+
+Book it
+
+Another offering from Fairmont is the magnificent Chateau Lake Louise, a historic hotel located right next to the shores of the lake itself. Crystal Ski offers
+the most affordable package here, with a stay in an elegant double room that boasts delightful views of the Rockies. You’ll be five minutes away from town, with
+the ski area accessible using a free, 10-minute shuttle bus.
+
+From £1,904pp, including seven nights’ accommodation, room-only, return flights from London Heathrow to Calgary and transfers. Departing 27 January 2024.
+</item 39>
+
+<item 40>
+7 of the best ski holidays in Canada (The Independent - Travel, 2023-10-25T11:51:09+00:00)
+Departing 27 January 2024.
+
+Revelstoke
+
+Revelstoke is one of Canada’s newest resorts (Getty Images/iStockphoto)
+
+Revelstoke has managed to gain a glowing reputation despite existing for much less time than most of its rivals (it opened in 2007). Another resort that is
+well-known for the quality and quantity of its snow, it is still a work in progress – you can currently explore around 3,000 of the intended 8,000 acres – but
+is already a highly regarded destination for those of an intermediate level or higher.
+
+Mount Mackenzie possesses everything from well-groomed, long blues like the 4km Snow Rodeo to steep open terrain or tree-skiing around the North and South
+Bowls, with a vertical of 1,700 metres that is the longest on the continent. Heli-skiing is also popular in Revelstoke, opening up access to 500,000 acres and
+400 runs.
+
+Book it
+
+Book a stay at The Sutton Place hotel with Ski Safari.
+</item 40>
+
+<item 41>
+7 of the best ski holidays in Canada (The Independent - Travel, 2023-10-25T11:51:09+00:00)
+Sign up to Simon Calder’s free travel email for expert advice and money-saving discounts Get Simon Calder’s Travel email Please enter a valid email address
+Please enter a valid email address SIGN UP I would like to be emailed about offers, events and updates from The Independent. Read our privacy notice Thanks for
+signing up to the
+
+Simon Calder’s Travel email {{ #verifyErrors }} {{ message }} {{ /verifyErrors }} {{ ^verifyErrors }} Something went wrong. Please try again later {{
+/verifyErrors }}
+
+It may be further afield than the Alps or the Dolomites, but a trip to Canada makes it onto on the bucket lists of ski lovers everywhere for good reason. From
+the world-famous Whistler Blackcomb and its attractive resort towns to the steep verticals of Revelstoke, there’s enough choice – for every level of skier – to
+keep you coming back for years.
+</item 41>
+
+<item 42>
+Check Point sees 'fantastic' year ahead even as rival report disappointing billings (Seeking Alpha, 2023-11-18T13:56:00+00:00)
+"We have the right level of redundancies and business continuity plans in place around the world," Hollenbeck said. "So we're okay."
+</item 42>
+
+<item 43>
+7 of the best luxury ski resorts for a five-star experience (The Independent - Travel, 2023-10-13T16:14:21+00:00)
+How to ski in Ólafsfjörður
+
+Scandic Guides offers a five-day heli-assisted ski touring package with professional mountain guides from €4,990pp (£4,314.69). There’ll be two summit heli
+drops per day and five nights of accommodation at the luxe Sigló Hotel, including of all meals and airport transfers.
+
+Return flights from London Gatwick to Akureyri Airport from £55 with easyJet in November.
+
+Niseko, Japan
+
+Japan’s premier ski destination blends year-round powder with ski chalet sushi (Getty Images/iStockphoto)
+
+A magnet for Asia’s elite, Niseko on Hokkaido Island is not short of deep “champagne” powder, traditional onsen hot springs and platters of après sushi at
+mountainside Michelin restaurants – there’s a reason it’s considered Japan’s best.
+</item 43>
+
+<item 44>
+Vermont Sportsbook Promos and Sports Betting Launch News (Sporting News, 2023-09-26T22:53:28+00:00)
+Again, we'll keep an eye out for any news regarding ESPN Bet Sportsbook VT.
+
+Other potential Vermont sportsbooks
+
+Vermont's new sports betting law allows for as many as six online sportsbooks, and while we know of a few of these we're still waiting to find out which ones go
+live in the state. Here are a couple of other online sports betting sites that are thriving in other states, one or both of which could potentially come to
+Vermont eventually.
+
+Caesars Vermont promo code
+
+Caesars Sportsbook has become one of the most popular online sportsbooks in the US in several states, and it should prove a favorite in Vermont as well. We
+expect Caesars to offer the same offer in VT is has elsewhere, with new sign-ups eligible to receive up to a $1,000 Bonus Bet if their first bet loses.
+
+Caesars covers wide range of markets and different bet types while also featuring a terrific live betting platform.
+</item 44>
+
+<item 45>
+Canada’s reliable snow and long seasons suit every ability. The seven picks are Whistler Blackcomb (North America’s largest, 8,100 acres, varied terrain and
+lively après); Tremblant (French-Canadian village, all levels); Sunshine Village (Banff-area snow, long season and challenging Delirium Dive); Fernie (deep
+snowfall, steep expert and tree runs); Big White (family-friendly, sheltered and ski-in/ski-out); Lake Louise (vast
+</item 45>
+
+<item 46>
+7 of the best ski holidays in Canada (The Independent - Travel, 2023-10-25T11:51:09+00:00)
+Flights are arranged and quoted upon enquiry. Departing 10 February 2024.
+
+Lake Louise
+
+Lake Louise is the largest of the resorts in Banff National Park (Getty Images/iStockphoto)
+
+Lake Louise lies a little further away from Banff than Sunshine Village, but offers a larger ski area and some of the most amazing views in Banff National Park,
+including that of the famed Mount Assiniboine. Beginners will find the area around the foot of the hill a good start, while the area around the Grizzly Express
+and Larch Express lifts contains good beginner runs and some top-to-bottom greens. Much of the rest suits intermediates, while the Back Bowls are good for the
+more advanced.
+
+Most people will choose to base themselves in Banff, though the 45-minute drive to Lake Louise may put some off.
+</item 46>
+
+<item 47>
+OpenAI hosts a dev day, TechCrunch reviews the M3 iMac and MacBook Pro, and Bumble gets a new CEO (TechCrunch, 2023-11-11T21:15:53+00:00)
+It has evolved into working in humanitarian aid, delivering emergency food supplies to people in need in Afghanistan and Turkey.
+
+TechCrunch+
+
+TC+ subscribers get access to in-depth commentary, analysis and surveys — which you know if you’re already a subscriber. If you’re not, consider signing up.
+Here are a few highlights from this week:
+
+Another superconductor disappointment: Tim writes that a new, supposedly room-temperature superconducting material isn’t what the scientific community hoped it
+would be. With the Nature-published paper detailing the material facing retraction, the odds of researchers discovering a room-temperature superconductor are
+looking even longer.
+
+Klarna inches toward an IPO: Mary Ann and Alex write that Swedish fintech Klarna is taking steps toward an eventual IPO. The company has initiated a process for
+a legal entity restructuring to set up a holding company in the U.K.
+</item 47>
+
+<item 48>
+Rollback Policy, a Boon or a Curse? The Controversial System That Might Redefine the Golfing World by the End of 2030 (Essentially Sports,
+2023-12-03T23:45:00+00:00)
+The distance golf balls travel has increased multifold. So a change is necessary to address the issue. Otherwise, the golf courses need to be perpetually
+extended. Not us. This is the opinion of both Royal & Ancient (R&A) and United States Golf Association (USGA) officials who decided it’s time to bring in the
+golf ball rollback policy. According to them, with new technologies, golf balls are covering far more distance, resulting in lengthening the courses and
+incurring a greater financial burden on the golf clubs. Moreover, there are a growing number of voices who feel golf has become way less competitive nowadays.
+
+America’s Favorite Video Today
+
+On the other hand, there is a chance this might create bifurcation, which no one likes. The rules are non-binding in nature. So, tours and regional governing
+bodies can decide for themselves whether to implement them or not.
+</item 48>
+
+<item 49>
+Is the Coverage on Taylor Swift and Travis Kelce’s Romance Nothing but Hype or a Pivotal Shift in NFL’s Century-Old Game Plan Towards Global Recognition?
+(Essentially Sports, 2023-10-25T21:30:41+00:00)
+The hardcore football fans are pretty much done with the NFL harping about Travis Kelce and Taylor Swift. Reality TV star Rachel Lindsay, a longtime NFL fan,
+recently slammed the “obnoxious” coverage, highlighting the “exhausting” uptick in Swifties obsessing over football. But that’s just one example of how fans are
+finding this fixation a little too disrespectful towards the sport.
+
+America’s Favorite Video Today
+
+From the league’s humble beginnings in 1920 to the $18 billion juggernaut that it is today, the ride has been rocky with more than just a few small bumps along
+the road. But with the ambitious target that NFL Commissioner, Roger Goodell, has set for 2027, is there a new strategy in the 104-year-old league’s master plan
+to dominate the world sporting scene?
+
+Why the ‘Traylor’ saga will be the key to Roger Goodell’s $27 billion target?
+</item 49>
+
+<item 50>
+Is the Coverage on Taylor Swift and Travis Kelce’s Romance Nothing but Hype or a Pivotal Shift in NFL’s Century-Old Game Plan Towards Global Recognition?
+(Essentially Sports, 2023-10-25T21:30:41+00:00)
+The October 1 matchup between the Chiefs and the Jets drew 27 million viewers. And became the most-watched Sunday TV show since the last Super Bowl! And the
+last Super Bowl had an actual concert by Rihanna.
+
+Revealed: The Dark Side Of Pat McAfee & Why Rob Gronkowski Is In The Firing Line
+
+Kaepernick, who? Deflategate, what? In the media frenzy surrounding the two lovebirds, other issues get thrown out of the window. How can fans forget that the
+NFL is also organizing games outside the American borders with a view to garnering international appeal? The NFL has scheduled 5 games abroad this season. It is
+also addressing the concussion controversies. It recently added both new concussion rules and a new $100 million initiative called “Play Smart, Play Safe,” to
+make the sport safer for players. And all the effort is showing.
+</item 50>
+=== END ITEM id=3f95cda286efa305 ===
