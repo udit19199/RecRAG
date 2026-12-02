@@ -118,8 +118,42 @@ def shard_status(path: Path, stage: str, progress: str, error: str = "none") -> 
     }, indent=1))
 
 
+def relay_overload_seconds(exc: BaseException) -> int | None:
+    text = str(exc).lower()
+    if "server_is_overloaded" in text or "servers are currently overloaded" in text:
+        return 120
+    return None
+
+
+def relay_pause_seconds(exc: BaseException) -> int | None:
+    return relay_reset_seconds(exc) or relay_overload_seconds(exc)
+
+
+def patch_answer_overload_cooldown() -> None:
+    from rag_retrieval import ResponsesLLM
+
+    if getattr(ResponsesLLM.infer, "_slice6_overload_cooldown", False):
+        return
+    original = ResponsesLLM.infer
+
+    def infer(self, messages, *, max_output_tokens: int = 4096):
+        for attempt in range(10):
+            try:
+                return original(self, messages, max_output_tokens=max_output_tokens)
+            except Exception as exc:
+                seconds = relay_overload_seconds(exc)
+                if seconds is None or attempt == 9:
+                    raise
+                print(f"Relay upstream overload: sleeping {seconds}s before retrying the answer", flush=True)
+                time.sleep(seconds)
+
+    infer._slice6_overload_cooldown = True  # type: ignore[attr-defined]
+    ResponsesLLM.infer = infer
+
+
 def prepare_graphoff() -> None:
     prepare_relay_high()
+    patch_answer_overload_cooldown()
     patch_graph_index_for_existing_medium_index()
     os.environ["RECRAG_AGENT_NO_GRAPH"] = "1"
     os.environ.pop("RECRAG_RUN_NAMESPACE", None)
@@ -225,7 +259,7 @@ def retrieve(cell: str, shard: int, shards: int, limit: int | None) -> None:
                         if embedding_credits_exhausted(exc):
                             shard_status(status_path, "failed", f"{position}/{len(indices)}", "OpenAI embedding credits exhausted")
                             raise
-                        cooldown = relay_reset_seconds(exc)
+                        cooldown = relay_pause_seconds(exc)
                         if cooldown is not None:
                             shard_status(status_path, "running", f"{len(done)}/{len(indices)}; Relay cooldown {cooldown}s")
                             print(f"Relay cooldown: sleeping {cooldown}s before retrying {record.id}", flush=True)
