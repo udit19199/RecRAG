@@ -512,7 +512,7 @@ def progress(path: Path) -> tuple[int, int, int]:
 
 def answer() -> None:
     prepare_live_agent()
-    os.environ["RECRAG_ANSWER_WORKERS"] = "3"
+    os.environ["RECRAG_ANSWER_WORKERS"] = "6"
     import benchmark
 
     for k in CELL_KS:
@@ -693,7 +693,7 @@ def precheck() -> dict:
 
 def drive() -> None:
     precheck()
-    shards = 3
+    shards = 6
     logs = SHARD_ROOT / "logs"
     logs.mkdir(parents=True, exist_ok=True)
     processes = []
@@ -708,7 +708,9 @@ def drive() -> None:
             env={**os.environ, "PYTHONPATH": "."},
         )
         processes.append((process, output, log, shard))
-    write_status("running", "live Agentic Hybrid RAG retrieval: 3 shards launched")
+    write_status(
+        "running", f"live Agentic Hybrid RAG retrieval: {shards} shards launched"
+    )
     while any(process.poll() is None for process, _, _, _ in processes):
         counts = [
             lines(work_dir(shard, shards) / "retrieval.jsonl")
