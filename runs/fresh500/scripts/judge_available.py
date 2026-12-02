@@ -1,0 +1,67 @@
+"""Export every complete fresh500 cell for answer and gold-fact judging."""
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "runs/fresh500/scripts"))
+
+from judge_export_fresh import export_answers, export_facts  # noqa: E402
+
+FRESH = ROOT / "runs/fresh500"
+BUDGET = ROOT / "runs/budget_ladder/cells/multihop_rag"
+METHODS = ["rag", "graphrag", "raptor", "hipporag"]
+LEVELS = [10, 20, 50, 100]
+
+
+def rows(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+
+
+def complete(path: Path, expected: int) -> bool:
+    retrieval = rows(path / "retrieval.jsonl")
+    results = rows(path / "results.jsonl")
+    if len(retrieval) != expected or len({row["record_id"] for row in retrieval}) != expected:
+        return False
+    wanted = {row["record_id"] for row in retrieval}
+    upstream_failed = {row["record_id"] for row in retrieval if row.get("retrieval_error")}
+    usable = {
+        row["record_id"]
+        for row in results
+        if row["record_id"] in wanted and (row.get("answer") or row["record_id"] in upstream_failed)
+    }
+    return usable == wanted
+
+
+def main() -> None:
+    fact_dirs = [BUDGET / method / f"k{k}" for method in METHODS for k in (20, 50, 100)]
+    answer_dirs = [BUDGET / method / f"k{k}" for method in METHODS for k in (50, 100)]
+    fresh_fact_dirs = []
+    fresh_answer_dirs = []
+    for method in METHODS:
+        for k in LEVELS:
+            path = FRESH / "cells/multihop_rag" / method / f"k{k}"
+            if complete(path, 500):
+                fresh_fact_dirs.append(path)
+                fresh_answer_dirs.append(path)
+        earlier = FRESH / "cells/multihop_rag_earlier" / method / "k20"
+        if complete(earlier, 500):
+            fresh_answer_dirs.append(earlier)
+    for cell, expected in [("new500", 500), ("earlier250", 250)]:
+        path = FRESH / "cells/multihop_rag/graphrag_nograph" / cell
+        if complete(path, expected):
+            fresh_fact_dirs.append(path)
+            fresh_answer_dirs.append(path)
+    fact_dirs.extend(fresh_fact_dirs)
+    answer_dirs.extend(fresh_answer_dirs)
+    print("fact cells", len(fact_dirs), "answer cells", len(answer_dirs))
+    export_facts(fact_dirs)
+    export_answers(answer_dirs)
+
+
+if __name__ == "__main__":
+    main()
