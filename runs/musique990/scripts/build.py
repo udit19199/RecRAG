@@ -22,18 +22,22 @@ sys.path.insert(0, str(ROOT))
 method = sys.argv[1] if len(sys.argv) > 1 else ""
 if method not in {"rag", "graphrag"}:
     raise SystemExit("method must be rag or graphrag")
+route = sys.argv[2] if len(sys.argv) > 2 else "flex"
+if route not in {"flex", "relay"}:
+    raise SystemExit("route must be flex or relay")
 
 MUSIQUE = ROOT / "runs/musique990"
 DATASET = "musique"
 ROWS = MUSIQUE / "questions_rows.json"
 RELAY_CONFIG = ROOT / "runs/fresh500/config.relay.toml"
-EXTRACTION_CONCURRENCY = 3
+EXTRACTION_CONCURRENCY = int(os.environ.get("RECRAG_EXTRACTION_CONCURRENCY", "3"))
 os.environ["RECRAG_RUN_NAMESPACE"] = "musique990"
 os.environ["RECRAG_MUSIQUE_ROWS"] = str(ROWS)
 os.environ["RECRAG_CONFIG"] = str(RELAY_CONFIG)
-os.environ["RECRAG_BUILD_SERVICE_TIER"] = "flex"
+if route == "flex":
+    os.environ["RECRAG_BUILD_SERVICE_TIER"] = "flex"
 os.environ["RECRAG_BUILD_NO_DEFAULT_FALLBACK"] = "1"
-BUILD_HARD_CAP_USD = 4.40
+BUILD_HARD_CAP_USD = 4.40 if route == "flex" else 15.0
 PRIOR_BUILD_COST_USD = float(os.environ.get("RECRAG_BUILD_PRIOR_COST_USD", "0"))
 if PRIOR_BUILD_COST_USD >= BUILD_HARD_CAP_USD:
     raise SystemExit(f"prior build cost ${PRIOR_BUILD_COST_USD:.4f} reaches the cap")
@@ -168,7 +172,9 @@ def purge_map_properties() -> None:
     ).write_text(json.dumps(rows, indent=1))
 
 
-write_status("running", f"building {method}", "none")
+if route == "relay":
+    relay_env()
+write_status("running", f"building {method} on {route}", "none")
 with metering_builds(settings.pricing) as build_cost:
     for attempt in range(ATTEMPTS):
         try:
@@ -200,14 +206,8 @@ with metering_builds(settings.pricing) as build_cost:
                 attempt + 1 == ATTEMPTS
                 or "cost cap" in text
                 or "cooldown" in text
-                or (
-                    "429" in text
-                    and os.environ.get("RECRAG_BUILD_SERVICE_TIER") != "flex"
-                )
-                or (
-                    "rate limit" in text
-                    and os.environ.get("RECRAG_BUILD_SERVICE_TIER") != "flex"
-                )
+                or ("429" in text and route == "default")
+                or ("rate limit" in text and route == "default")
             ):
                 write_status("failed", f"building {method}", repr(exc)[:300])
                 raise
@@ -242,6 +242,7 @@ seconds = perf_counter() - started
                 EXTRACTION_CONCURRENCY if method == "graphrag" else None
             ),
             "relay_config": str(RELAY_CONFIG),
+            "route": route,
             "restarts": errors,
             "missing_usage_calls": build_cost.missing_usage_calls,
             "prior_cost_usd": PRIOR_BUILD_COST_USD,
