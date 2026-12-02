@@ -64,7 +64,7 @@ def missing_portion(series, measure, row, kind, epoch):
     series[measure][(row, kind)][epoch] = {"count": 0, "complete": False}
 
 
-def answer_portions_from_rows(rows: list[dict], expected: dict[str, set[str]], verdicts: dict[str, bool]):
+def answer_portions_from_rows(rows, expected: dict[str, set[str]], verdicts: dict[str, bool]):
     by_type = {kind: {} for kind in TYPES}
     missing_verdict = set()
     for row in rows:
@@ -87,12 +87,18 @@ def answer_portions_from_rows(rows: list[dict], expected: dict[str, set[str]], v
     return portions
 
 
+def iter_jsonl(path: Path):
+    with path.open() as handle:
+        for line in handle:
+            if line.strip():
+                yield json.loads(line)
+
+
 def answer_portions(run_dir: Path, expected: dict[str, set[str]], verdicts: dict[str, bool]):
     path = run_dir / "results.jsonl"
     if not path.exists():
         return None
-    rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
-    return answer_portions_from_rows(rows, expected, verdicts)
+    return answer_portions_from_rows(iter_jsonl(path), expected, verdicts)
 
 
 def read_fact_rows():
@@ -185,11 +191,13 @@ def build_series():
     row = "Agentic Hybrid RAG graph-off"
     # Earlier comparison and temporal: runs/nograph repeat 1 (two run folders, one per type).
     registry = json.loads((ROOT / "runs/nograph/run_registry.json").read_text())["1"]
-    nograph_answer_rows = []
-    for run in registry:
-        path = Path(run) / "results.jsonl"
-        if path.exists():
-            nograph_answer_rows.extend(json.loads(line) for line in path.read_text().splitlines() if line.strip())
+    nograph_paths = [Path(run) / "results.jsonl" for run in registry]
+    nograph_answer_rows = (
+        row
+        for path in nograph_paths
+        if path.exists()
+        for row in iter_jsonl(path)
+    )
     portions = answer_portions_from_rows(nograph_answer_rows, EARLIER, verdicts)
     for kind in ["comparison_query", "temporal_query"]:
         if portions and kind in portions:
