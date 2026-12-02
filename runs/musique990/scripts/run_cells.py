@@ -46,6 +46,7 @@ RAG_KS = (100, 50, 20, 10)
 AGENT_SHARDS = 3
 FLEX_ANSWER_CAP_USD = 2.50
 FLEX_RAG_SETUPS = {"k10", "k50", "k100"}
+RELAY_NOT_BEFORE = datetime(2026, 12, 2, 12, 45, tzinfo=UTC)
 os.environ["RECRAG_MUSIQUE_ROWS"] = str(ROWS_FILE)
 os.environ["RECRAG_CONFIG"] = str(RELAY_CONFIG)
 
@@ -293,6 +294,16 @@ def relay_reset_seconds(exc: BaseException) -> int | None:
     return max(5, int(match.group(1)) + 5)
 
 
+def wait_for_relay_window() -> None:
+    seconds = (RELAY_NOT_BEFORE - datetime.now(UTC)).total_seconds()
+    if seconds > 0:
+        print(
+            f"Relay cells wait for the cooldown window: sleeping {round(seconds)}s",
+            flush=True,
+        )
+        time.sleep(seconds)
+
+
 def prepare_agent(variant: str) -> None:
     if variant not in {"live", "nograph"}:
         raise ValueError("variant must be live or nograph")
@@ -350,6 +361,7 @@ def shard_status(path: Path, stage: str, progress: str, error: str = "none") -> 
 
 def retrieve_agent(variant: str, shard: int, shards: int, limit: int | None) -> None:
     load_dotenv(ROOT / ".env", override=True)
+    wait_for_relay_window()
     prepare_agent(variant)
     os.environ["RECRAG_CONCURRENCY"] = str(shards)
     settings = load_settings()
@@ -625,6 +637,7 @@ def flex_env() -> None:
 
 def prepare_answers(workers: int, route: str) -> None:
     if route == "relay":
+        wait_for_relay_window()
         patch_answer_cooldown()
         relay_env()
         os.environ.pop("RECRAG_QUESTION_SERVICE_TIER", None)
