@@ -643,7 +643,7 @@ def reasoning_row_counts(name: str, answered: int) -> tuple[int, int]:
 def validate() -> None:
     expected_ids = [record_id(index) for index in QUESTION_IDS]
     problems: list[str] = []
-    checks: dict[str, dict[str, int | bool]] = {}
+    checks: dict[str, dict[str, object]] = {}
     for method in METHODS:
         for k in K_LEVELS:
             name = f"{method}/k{k}"
@@ -671,6 +671,20 @@ def validate() -> None:
             }
             checks[name]["high_rows"], checks[name]["medium_rows"] = reasoning_row_counts(
                 name, int(checks[name]["answered_rows"])
+            )
+            reasoning_values = []
+            if result_path.exists():
+                for line in result_path.open():
+                    if not line.strip():
+                        continue
+                    calls = (json.loads(line).get("question_cost") or {}).get("calls", [])
+                    reasoning_values.extend(
+                        call.get("reasoning_tokens", 0)
+                        for call in calls
+                        if call.get("kind") == "responses"
+                    )
+            checks[name]["median_reasoning_tokens"] = (
+                statistics.median(reasoning_values) if reasoning_values else None
             )
             if len(rows) != len(expected_ids) or len({row.record_id for row in rows}) != len(expected_ids):
                 problems.append(f"{name}: row count or unique question count differs")
