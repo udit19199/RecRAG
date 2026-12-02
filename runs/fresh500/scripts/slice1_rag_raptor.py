@@ -51,6 +51,7 @@ METHODS = ("rag", "raptor")
 K_LEVELS = (10, 20, 50, 100)
 RETRIEVAL_ORDER = (100, 50, 20, 10)
 SLICE_STATUS = FRESH / "status/slice1.md"
+RUN_STATUS = FRESH / "status/slice1-run/STATUS.md"
 REASONING_CHECK = FRESH / "status/slice1_reasoning_check.json"
 VALIDATION = FRESH / "status/slice1_validation.json"
 K_VARIATION = FRESH / "status/slice1_k_variation.json"
@@ -66,11 +67,13 @@ def record_id(index: int) -> str:
 
 
 def write_status(stage: str, progress: str, error: str = "") -> None:
-    SLICE_STATUS.parent.mkdir(parents=True, exist_ok=True)
-    SLICE_STATUS.write_text(
+    text = (
         f"stage: {stage}\nprogress: {progress}\nlast error: {error or 'none'}\n"
         f"updated: {datetime.now(UTC).strftime('%Y-%m-%d %H:%M:%S UTC')}\n"
     )
+    for path in (SLICE_STATUS, RUN_STATUS):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
 
 
 def cell_path(method: str, k: int) -> Path:
