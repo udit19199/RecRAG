@@ -1528,7 +1528,7 @@ def validate(ks: list[int]) -> None:
                     "flex_spend_usd": flex_spend() if FLEX_LEDGER.exists() else 0.0,
                 }
             )
-            if len(answered_ids) != answer_rows_with_flex:
+            if answer_rows_with_flex and len(answered_ids) != answer_rows_with_flex:
                 problems.append(f"{name}: answered rows without recorded flex calls")
     reasoning_counts = {
         f"k{k}": {

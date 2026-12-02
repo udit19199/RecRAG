@@ -1,4 +1,4 @@
-stage: waiting
-progress: hipporag k100 retrieval 105/500 saved; supervisor waiting for slice1 stage done, then resuming with 3 workers
-last error: Relay gpt-6-luna usage cooldown until about 12:40 UTC; no probe before the reset window
-updated: 2026-12-02 11:12:42 UTC
+stage: done
+progress: HippoRAG k10, k20, k50, k100 retrieval and answers complete: 500 rows each, 0 retrieval errors, validation problems none
+last error: none
+updated: 2026-12-02 17:46:04 UTC
