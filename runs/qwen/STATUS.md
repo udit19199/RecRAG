@@ -1,4 +1,4 @@
 stage: running
-progress: writing the runner and Modal server
+progress: endpoint verified and pilot passed; full 750-answer run starting
 last error: none
-updated: 2026-12-02 15:55:00 UTC
+updated: 2026-12-02 10:41:21 UTC
