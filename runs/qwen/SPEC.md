@@ -66,3 +66,14 @@ cost_baseline_first_run: $5.07 for 750 answers
 gpu_seconds_per_answer_baseline: 39.4 GPU-seconds per answer (2953.8 H100 seconds / 750 answers, from run_report.json)
 driver_location: Instabox VM through vm-run --sh
 judging: none in this run
+
+## Measured serving parameters, 2 Dec 2026
+
+modal_app: ap-ezG1jbBBSgYOsawyfGHMGO
+weight_load_seconds: 22.71 from the Modal Hugging Face cache volume; no 54 GB download repeated
+model_memory_gib: 50.13
+gpu_kv_cache_tokens: 262144
+vllm_maximum_concurrency_at_32768_tokens: 8.00x
+prompt_length_check: exact Qwen tokenizer for every ready prompt; maximum input 25873 tokens, input limit 28672, over-limit rows 0
+parallel_requests_first_wave: 32
+parallelism_calculation: real mix is mostly below 32768 tokens; the measured K=10/K=100 first-run medians and exact K=20/K=50/K=100 maxima give roughly 20 concurrent sequences in 262144 KV tokens for the planned mix, and 1.5x is about 30, so the first wave uses 32 rather than 64

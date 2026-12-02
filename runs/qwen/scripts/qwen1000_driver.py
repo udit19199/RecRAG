@@ -452,7 +452,7 @@ class CellState:
 
 def metric_values(text: str) -> dict[str, float]:
     keys = {
-        "vllm:gpu_cache_usage_perc": "kv_cache_usage",
+        "vllm:kv_cache_usage_perc": "kv_cache_usage",
         "vllm:num_requests_running": "requests_running",
         "vllm:num_requests_waiting": "requests_waiting",
         "vllm:prompt_tokens_total": "prompt_tokens_total",
