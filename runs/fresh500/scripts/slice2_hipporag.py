@@ -767,6 +767,233 @@ def check_reasoning() -> None:
         raise SystemExit(1)
 
 
+def iter_lines(path: Path):
+    with path.open(encoding="utf-8") as file:
+        for line in file:
+            if line.strip():
+                yield line
+
+
+def upstream_failed_ids(path: Path) -> set[str]:
+    failed = set()
+    for line in iter_lines(path / "retrieval.jsonl"):
+        row = json.loads(line)
+        if row.get("retrieval_error"):
+            failed.add(row["record_id"])
+    return failed
+
+
+def compact_results(path: Path) -> set[str]:
+    results_path = path / "results.jsonl"
+    if not results_path.exists():
+        return set()
+    upstream_failed = upstream_failed_ids(path)
+    kept = set()
+    temporary = path / "results.jsonl.slice2tmp"
+    with temporary.open("w", encoding="utf-8") as out:
+        for line in iter_lines(results_path):
+            row = json.loads(line)
+            record_id = row["record_id"]
+            if (
+                row.get("answer") or record_id in upstream_failed
+            ) and record_id not in kept:
+                out.write(line if line.endswith("\n") else line + "\n")
+                kept.add(record_id)
+    temporary.replace(results_path)
+    return kept
+
+
+def light_progress(path: Path) -> ladder.Progress:
+    upstream_failed = upstream_failed_ids(path)
+    answered = set()
+    failed = []
+    results_path = path / "results.jsonl"
+    if results_path.exists():
+        for line in iter_lines(results_path):
+            row = json.loads(line)
+            record_id = row["record_id"]
+            if row.get("answer") or record_id in upstream_failed:
+                answered.add(record_id)
+            elif record_id not in upstream_failed:
+                failed.append(row)
+    total = count_lines(path / "retrieval.jsonl")
+    return ladder.Progress(
+        answered=len(answered),
+        failed=len(failed),
+        total=total,
+        last_error=(failed[-1].get("retrieval_error") or "") if failed else "",
+    )
+
+
+def pending_retrieval_batches(path: Path, done: set[str], batch_size: int):
+    batch = []
+    for line in iter_lines(path / "retrieval.jsonl"):
+        record_id = json.loads(line)["record_id"]
+        if record_id in done:
+            continue
+        batch.append(line if line.endswith("\n") else line + "\n")
+        if len(batch) == batch_size:
+            yield batch
+            batch = []
+    if batch:
+        yield batch
+
+
+def append_batch_results(path: Path, batch_dir: Path) -> None:
+    batch_results = batch_dir / "results.jsonl"
+    if not batch_results.exists():
+        return
+    with (path / "results.jsonl").open("a", encoding="utf-8") as out:
+        for line in iter_lines(batch_results):
+            out.write(line if line.endswith("\n") else line + "\n")
+
+
+def write_streaming_summary(path: Path) -> None:
+    count = 0
+    first = None
+    metric_sums = {}
+    metric_counts = {}
+    construction_total = 0.0
+    retrieval_seconds_total = 0.0
+    answer_seconds_total = 0.0
+    retrieved_tokens_total = 0.0
+    retrieval_answer_seconds_total = 0.0
+    cost_total = 0.0
+    cost_missing = False
+    category_counts = {}
+    category_accuracy_sums = {}
+    category_accuracy_counts = {}
+    metric_names = (
+        "precision",
+        "recall",
+        "f1",
+        "exact_match",
+        "overlap_accuracy",
+        "retrieval_accuracy",
+    )
+    for line in iter_lines(path / "results.jsonl"):
+        row = json.loads(line)
+        if first is None:
+            first = row
+        count += 1
+        for name in metric_names:
+            value = row.get(name)
+            if value is not None:
+                metric_sums[name] = metric_sums.get(name, 0.0) + value
+                metric_counts[name] = metric_counts.get(name, 0) + 1
+        construction_total += row.get("construction_seconds") or 0
+        retrieval_seconds_total += row.get("retrieval_seconds") or 0
+        answer_seconds_total += row.get("answer_seconds") or 0
+        retrieved_tokens_total += row.get("retrieved_tokens") or 0
+        retrieval_answer_seconds_total += row.get("retrieval_and_answer_seconds") or 0
+        cost = row.get("estimated_question_cost_usd")
+        if cost is None:
+            cost_missing = True
+        else:
+            cost_total += cost
+        question_type = row.get("question_type")
+        if question_type:
+            category_counts[question_type] = category_counts.get(question_type, 0) + 1
+            accuracy = row.get("overlap_accuracy")
+            if accuracy is not None:
+                category_accuracy_sums[question_type] = (
+                    category_accuracy_sums.get(question_type, 0.0) + accuracy
+                )
+                category_accuracy_counts[question_type] = (
+                    category_accuracy_counts.get(question_type, 0) + 1
+                )
+    if first is None:
+        return
+
+    def mean_metric(name: str) -> float | None:
+        if not metric_counts.get(name):
+            return None
+        return metric_sums[name] / metric_counts[name]
+
+    categories = [
+        {
+            "question_type": question_type,
+            "count": category_counts[question_type],
+            "accuracy": (
+                category_accuracy_sums[question_type]
+                / category_accuracy_counts[question_type]
+                if category_accuracy_counts.get(question_type)
+                else None
+            ),
+            "complexity": None,
+        }
+        for question_type in sorted(category_counts)
+    ]
+    summary = {
+        "method": first["method"],
+        "dataset": first["dataset"],
+        "count": count,
+        "precision": mean_metric("precision"),
+        "recall": mean_metric("recall"),
+        "f1": mean_metric("f1"),
+        "exact_match": mean_metric("exact_match"),
+        "overlap_accuracy": mean_metric("overlap_accuracy"),
+        "retrieval_accuracy": mean_metric("retrieval_accuracy"),
+        "total_construction_seconds": construction_total,
+        "mean_retrieval_seconds": retrieval_seconds_total / count,
+        "mean_answer_seconds": answer_seconds_total / count,
+        "mean_retrieved_tokens": retrieved_tokens_total / count,
+        "total_storage_mb": first.get("storage_mb") or 0,
+        "categories": categories,
+        "total_question_cost_usd": None if cost_missing else cost_total,
+        "mean_question_cost_usd": None if cost_missing else cost_total / count,
+        "mean_retrieval_and_answer_seconds": retrieval_answer_seconds_total / count,
+        "options": first.get("options") or {},
+        "novelqa_categories": [],
+    }
+    (path / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+
+
+def answer_batch(batch_dir: Path, route: str, workers: int) -> None:
+    allow_high_reasoning_in_this_process()
+    patch_answer_cooldown()
+    route_env(route)
+    os.environ["RECRAG_ANSWER_WORKERS"] = str(workers)
+    os.environ["RECRAG_ANSWER_RESUME"] = "1"
+    from benchmark import answer_saved
+
+    answer_saved(batch_dir / "retrieval.jsonl")
+
+
+def answer_cell_in_batches(path: Path, workers: int, route: str) -> None:
+    if route == "flex":
+        sync_flex_ledger()
+    done = compact_results(path)
+    batch_dir = FRESH / "status/slice2-run/answer-batch"
+    batch_dir.mkdir(parents=True, exist_ok=True)
+    (batch_dir / "settings.json").write_text((path / "settings.json").read_text())
+    script = str(Path(__file__).resolve())
+    for number, batch in enumerate(pending_retrieval_batches(path, done, 25), start=1):
+        with (batch_dir / "retrieval.jsonl").open("w", encoding="utf-8") as file:
+            file.writelines(batch)
+        (batch_dir / "results.jsonl").write_text("")
+        write_status(
+            "running",
+            f"answering {path.relative_to(ROOT)} batch {number}: {len(done)}/{count_lines(path / 'retrieval.jsonl')} done"
+            + (f"; flex spend ${flex_spend():.4f}" if route == "flex" else ""),
+        )
+        child(
+            script,
+            "answer-batch",
+            "--batch-dir",
+            str(batch_dir),
+            "--route",
+            route,
+            "--workers",
+            str(workers),
+        )
+        append_batch_results(path, batch_dir)
+        if route == "flex":
+            sync_flex_ledger()
+        done = compact_results(path)
+    write_streaming_summary(path)
+
+
 def check_flex(smoke_k: int) -> None:
     if FLEX_CHECK.exists() and json.loads(FLEX_CHECK.read_text()).get("passed"):
         print(json.dumps(json.loads(FLEX_CHECK.read_text()), indent=1))
@@ -885,8 +1112,6 @@ def answer(workers: int, ks: list[int], route: str) -> None:
     route_env(route)
     os.environ["RECRAG_ANSWER_WORKERS"] = str(workers)
     os.environ["RECRAG_ANSWER_RESUME"] = "1"
-    from benchmark import answer_saved
-
     plan = [cell_path(k) for k in ks]
     current: list[Path] = []
     stop = threading.Event()
@@ -911,7 +1136,7 @@ def answer(workers: int, ks: list[int], route: str) -> None:
                 raise SystemExit(f"missing {path}")
             cooldowns = 0
             while True:
-                progress = ladder.progress_of(path)
+                progress = light_progress(path)
                 if progress.answered == progress.total:
                     break
                 current[:] = [path]
@@ -919,12 +1144,26 @@ def answer(workers: int, ks: list[int], route: str) -> None:
                     "running",
                     f"answering {path.relative_to(ROOT)} with {workers} workers: {progress.answered}/{progress.total}",
                 )
-                answer_saved(path / "retrieval.jsonl")
+                answer_cell_in_batches(path, workers, route)
                 if route == "flex":
                     sync_flex_ledger()
-                progress = ladder.progress_of(path)
+                progress = light_progress(path)
                 if progress.answered == progress.total:
                     break
+                if (
+                    route == "flex"
+                    and flex_unavailable_error(progress.last_error)
+                    and cooldowns < 5
+                ):
+                    cooldowns += 1
+                    wait = 60 * cooldowns
+                    write_status(
+                        "running",
+                        f"OpenAI flex capacity wait {wait}s before resuming {path.relative_to(ROOT)}: {progress.answered}/{progress.total}",
+                        progress.last_error,
+                    )
+                    time.sleep(wait)
+                    continue
                 wait = relay_reset_seconds(progress.last_error)
                 if wait is not None and cooldowns < 30:
                     cooldowns += 1
@@ -1192,6 +1431,7 @@ def main() -> None:
             "check-reasoning",
             "check-flex",
             "answer",
+            "answer-batch",
             "validate",
         ],
     )
@@ -1200,6 +1440,7 @@ def main() -> None:
     parser.add_argument("--ks")
     parser.add_argument("--route", choices=["relay", "flex"], default="relay")
     parser.add_argument("--smoke-k", type=int, default=50)
+    parser.add_argument("--batch-dir", type=Path)
     args = parser.parse_args()
     ks = parse_ks(args.ks)
     if args.command == "run":
@@ -1214,6 +1455,10 @@ def main() -> None:
         check_flex(args.smoke_k)
     elif args.command == "answer":
         answer(args.workers, ks, args.route)
+    elif args.command == "answer-batch":
+        if args.batch_dir is None:
+            raise ValueError("answer-batch needs --batch-dir")
+        answer_batch(args.batch_dir, args.route, args.workers)
     else:
         validate(ks)
 
