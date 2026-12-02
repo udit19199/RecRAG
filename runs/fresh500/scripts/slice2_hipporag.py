@@ -12,6 +12,7 @@ Usage (repo root):
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -53,6 +54,13 @@ RUN_STATUS = FRESH / "status/slice2-run/STATUS.md"
 REASONING_CHECK = FRESH / "status/slice2_reasoning_check.json"
 VARIATION = FRESH / "status/slice2_k_variation.json"
 VALIDATION = FRESH / "status/slice2_validation.json"
+FLEX_CHECK = FRESH / "status/slice2_flex_check.json"
+FLEX_LEDGER = FRESH / "status/slice2_flex_ledger.jsonl"
+FLEX_OVERFLOW = FRESH / "status/slice2_flex_overflow.json"
+FLEX_MARKER = FRESH / "status/slice2_flex_started_at.txt"
+FLEX_SMOKE = FRESH / "status/slice2-flex-smoke"
+FLEX_CAP_USD = 0.80
+FLEX_KS = (50, 10)
 QUESTIONS = json.loads((FRESH / "questions.json").read_text())["multihop_rag"]
 QUESTION_IDS = QUESTIONS["new500"]
 CREDIT_MARKERS = ("credit_balance_exhausted", "insufficient_quota")
@@ -186,6 +194,181 @@ def count_lines(path: Path) -> int:
     return sum(bool(line.strip()) for line in path.open())
 
 
+def parse_ks(text: str | None) -> list[int]:
+    if not text:
+        return list(RETRIEVAL_ORDER)
+    ks = [int(part.strip()) for part in text.split(",") if part.strip()]
+    if not ks or any(k not in K_LEVELS for k in ks):
+        raise ValueError(f"bad K list {text!r}")
+    return ks
+
+
+def flex_env() -> None:
+    load_dotenv(ROOT / ".env", override=True)
+    for name in (
+        "RECRAG_LLM_BASE_URL",
+        "RECRAG_RESPONSES_BASE_URL",
+        "RECRAG_CHAT_BASE_URL",
+    ):
+        os.environ.pop(name, None)
+    os.environ["RECRAG_LLM_API_KEY"] = os.environ["OPENAI_API_KEY"]
+    os.environ["RECRAG_QUESTION_SERVICE_TIER"] = "flex"
+    os.environ["RECRAG_BUILD_SERVICE_TIER"] = "flex"
+
+
+def route_env(route: str) -> None:
+    if route == "flex":
+        flex_env()
+        return
+    os.environ.pop("RECRAG_QUESTION_SERVICE_TIER", None)
+    os.environ.pop("RECRAG_BUILD_SERVICE_TIER", None)
+    ladder.relay_env()
+
+
+def flex_started_at() -> datetime:
+    if not FLEX_MARKER.exists():
+        FLEX_MARKER.parent.mkdir(parents=True, exist_ok=True)
+        FLEX_MARKER.write_text(datetime.now(UTC).isoformat() + "\n")
+    return datetime.fromisoformat(FLEX_MARKER.read_text().strip())
+
+
+def flex_response_usd(cost) -> float:
+    if cost is None:
+        return 0.0
+    return sum(
+        call.estimated_usd or 0
+        for call in cost.calls
+        if call.kind == "responses" and call.service_tier == "flex"
+    )
+
+
+def model_hash(row) -> str:
+    return hashlib.sha256(row.model_dump_json().encode()).hexdigest()
+
+
+def ledger_hashes() -> set[str]:
+    if not FLEX_LEDGER.exists():
+        return set()
+    hashes = set()
+    for line in FLEX_LEDGER.read_text().splitlines():
+        if line.strip():
+            hashes.add(json.loads(line)["row_hash"])
+    return hashes
+
+
+def append_flex_ledger(source: str, row, usd: float, seen: set[str]) -> None:
+    if usd <= 0:
+        return
+    row_hash = model_hash(row)
+    if row_hash in seen:
+        return
+    FLEX_LEDGER.parent.mkdir(parents=True, exist_ok=True)
+    with FLEX_LEDGER.open("a") as file:
+        file.write(
+            json.dumps(
+                {
+                    "source": source,
+                    "row_hash": row_hash,
+                    "record_id": row.record_id,
+                    "flex_usd": usd,
+                }
+            )
+            + "\n"
+        )
+    seen.add(row_hash)
+
+
+def sync_flex_ledger() -> None:
+    from benchmark import BaselineResult
+
+    seen = ledger_hashes()
+    for k in FLEX_KS:
+        path = ranking_path(k)
+        if path.exists():
+            for row in ladder.read_jsonl(path):
+                append_flex_ledger(
+                    f"retrieval/k{k}", row, flex_response_usd(row.question_cost), seen
+                )
+        retrieval_file = cell_path(k) / "retrieval.jsonl"
+        results_file = cell_path(k) / "results.jsonl"
+        if retrieval_file.exists() and results_file.exists():
+            saved = {row.record_id: row for row in ladder.read_jsonl(retrieval_file)}
+            for line in results_file.read_text().splitlines():
+                if not line.strip():
+                    continue
+                try:
+                    result = BaselineResult.model_validate_json(line)
+                except ValueError:
+                    continue
+                saved_row = saved.get(result.record_id)
+                if saved_row is None or result.question_cost is None:
+                    continue
+                prefix = len(saved_row.question_cost.calls)
+                answer_cost = type(result.question_cost)(
+                    calls=result.question_cost.calls[prefix:],
+                    missing_usage_calls=0,
+                    failed_calls=[],
+                )
+                append_flex_ledger(
+                    f"answers/k{k}", result, flex_response_usd(answer_cost), seen
+                )
+    smoke_results = FLEX_SMOKE / "results.jsonl"
+    smoke_retrieval = FLEX_SMOKE / "retrieval.jsonl"
+    if smoke_results.exists() and smoke_retrieval.exists():
+        saved = {row.record_id: row for row in ladder.read_jsonl(smoke_retrieval)}
+        for line in smoke_results.read_text().splitlines():
+            if not line.strip():
+                continue
+            try:
+                result = BaselineResult.model_validate_json(line)
+            except ValueError:
+                continue
+            saved_row = saved.get(result.record_id)
+            if saved_row is None or result.question_cost is None:
+                continue
+            prefix = len(saved_row.question_cost.calls)
+            answer_cost = type(result.question_cost)(
+                calls=result.question_cost.calls[prefix:],
+                missing_usage_calls=0,
+                failed_calls=[],
+            )
+            append_flex_ledger(
+                "answers/flex-smoke", result, flex_response_usd(answer_cost), seen
+            )
+
+
+def flex_spend() -> float:
+    sync_flex_ledger()
+    if not FLEX_LEDGER.exists():
+        return 0.0
+    return sum(
+        json.loads(line)["flex_usd"]
+        for line in FLEX_LEDGER.read_text().splitlines()
+        if line.strip()
+    )
+
+
+def estimate_flex_cell_usd(k: int) -> float:
+    retrieval_per_question = 0.00025
+    answer_input_tokens = k * 240 + 150
+    answer_output_tokens = 250
+    answer_per_question = (
+        answer_input_tokens * 0.05 + answer_output_tokens * 0.25
+    ) / 1_000_000
+    return len(QUESTION_IDS) * (retrieval_per_question + answer_per_question)
+
+
+def record_flex_overflow(k: int, spend: float, estimate: float) -> None:
+    data = json.loads(FLEX_OVERFLOW.read_text()) if FLEX_OVERFLOW.exists() else {}
+    data[f"k{k}"] = {
+        "spend_before_cell": spend,
+        "estimated_cell_usd": estimate,
+        "cap_usd": FLEX_CAP_USD,
+        "decision": "run whole cell on Relay after the cooldown",
+    }
+    FLEX_OVERFLOW.write_text(json.dumps(data, indent=1) + "\n")
+
+
 def row_has_degraded_rerank(row: SavedRetrieval) -> bool:
     cost = row.question_cost
     return (
@@ -203,16 +386,27 @@ def retrieve_one_k(
     run_settings: Settings,
     limit: int | None,
     retrieve_hippo,
+    route: str,
 ) -> None:
     out = ranking_path(k)
     out.parent.mkdir(parents=True, exist_ok=True)
     latest: dict[str, SavedRetrieval] = {}
     for row in ladder.read_jsonl(out):
         latest[row.record_id] = row
+    flex_cutoff = flex_started_at() if route == "flex" else None
     done = {
         rid
         for rid, row in latest.items()
-        if not row.retrieval_error and not row_has_degraded_rerank(row)
+        if not row.retrieval_error
+        and not row_has_degraded_rerank(row)
+        and (
+            route != "flex"
+            or (
+                row.started_at is not None
+                and flex_cutoff is not None
+                and row.started_at >= flex_cutoff
+            )
+        )
     }
     write_status("running", f"hipporag k{k} retrieval {len(done)}/{len(records)}")
     for record in records:
@@ -313,10 +507,12 @@ def retrieve_one_k(
             file.write(row.model_dump_json() + "\n")
         if context is not None:
             done.add(record.id)
-        write_status(
-            "running",
-            f"hipporag k{k} retrieval {len(done)}/{len(records)}; last {record.id}",
+        progress = (
+            f"hipporag k{k} retrieval {len(done)}/{len(records)}; last {record.id}"
         )
+        if route == "flex" and len(done) % 25 == 0:
+            progress += f"; flex spend ${flex_spend():.4f}"
+        write_status("running", progress)
         print(
             f"hipporag k{k} {record.id}: {len(row.retrieval.passages)} passages",
             flush=True,
@@ -341,9 +537,9 @@ def pipeline_index_dir(pipeline) -> Path:
     return Path(pipeline.config.save_dir)
 
 
-def retrieve(limit: int | None) -> None:
+def retrieve(limit: int | None, ks: list[int], route: str) -> None:
     load_dotenv(ROOT / ".env", override=True)
-    ladder.relay_env()
+    route_env(route)
     run_settings = settings()
     template = template_row()
     index_dir = clone_index_dir()
@@ -356,21 +552,28 @@ def retrieve(limit: int | None) -> None:
             metering_builds(run_settings.pricing),
             method_setup(METHOD)(run_settings, index_dir, DATASET) as pipeline,
         ):
-            for k in RETRIEVAL_ORDER:
+            for k in ks:
                 retrieve_one_k(
-                    k, records, pipeline, template, run_settings, limit, retrieve_hippo
+                    k,
+                    records,
+                    pipeline,
+                    template,
+                    run_settings,
+                    limit,
+                    retrieve_hippo,
+                    route,
                 )
     except FatalRetrievalError as exc:
         write_status("blocked", "hipporag retrieval stopped", str(exc))
         raise
     if limit is None:
-        write_status("running", "all 4 separate HippoRAG searches complete")
+        write_status("running", f"separate HippoRAG searches complete for {ks}")
 
 
 def mark_settings_reasoning(path: Path, k: int) -> None:
     settings_path = path / "settings.json"
     data = json.loads(settings_path.read_text())
-    data["llm"]["reasoning_effort"] = "medium" if k == 20 else "high"
+    data["llm"]["reasoning_effort"] = "medium"
     data["retrieval"]["top_k"] = k
     settings_path.write_text(json.dumps(data, indent=2) + "\n")
 
@@ -393,7 +596,8 @@ def write_cells(ks: list[int] | tuple[int, ...]) -> None:
 def write_variation() -> dict:
     reference_rows = ranking_rows(100)
     if len(reference_rows) != len(QUESTION_IDS):
-        raise RuntimeError("top-100 search is incomplete")
+        print("top-100 search is incomplete; skipping the variation report")
+        return {}
     reference = {row.record_id: row for row in reference_rows}
     report: dict[str, dict] = {}
     for k in K_LEVELS:
@@ -435,10 +639,10 @@ def write_variation() -> dict:
     return report
 
 
-def build() -> None:
-    write_cells(K_LEVELS)
+def build(ks: list[int]) -> None:
+    write_cells(ks)
     write_variation()
-    write_status("running", "all 4 separate-search HippoRAG cells written")
+    write_status("running", f"separate-search HippoRAG cells written for {ks}")
 
 
 def check_reasoning() -> None:
@@ -472,7 +676,7 @@ def check_reasoning() -> None:
                 Message(role="system", content=NEWS_QA_INSTRUCTION).model_dump(),
                 Message(role="user", content=prompt).model_dump(),
             ],
-            reasoning={"effort": "high"},
+            reasoning={"effort": "medium"},
             max_output_tokens=4096,
             store=False,
         )
@@ -509,23 +713,123 @@ def check_reasoning() -> None:
         raise SystemExit(1)
 
 
-def answer(workers: int) -> None:
+def check_flex(smoke_k: int) -> None:
+    if FLEX_CHECK.exists() and json.loads(FLEX_CHECK.read_text()).get("passed"):
+        print(json.dumps(json.loads(FLEX_CHECK.read_text()), indent=1))
+        return
+    path = cell_path(smoke_k)
+    rows = ladder.read_jsonl(path / "retrieval.jsonl")[:5]
+    if len(rows) != 5:
+        raise RuntimeError(f"{path} does not have five rows for the flex check")
+    FLEX_SMOKE.mkdir(parents=True, exist_ok=True)
+    (FLEX_SMOKE / "settings.json").write_text((path / "settings.json").read_text())
+    with (FLEX_SMOKE / "retrieval.jsonl").open("w") as file:
+        for row in rows:
+            file.write(row.model_dump_json() + "\n")
+    allow_high_reasoning_in_this_process()
+    route_env("flex")
+    os.environ["RECRAG_ANSWER_WORKERS"] = "3"
+    os.environ["RECRAG_ANSWER_RESUME"] = "1"
+    from benchmark import BaselineResult, answer_saved
+
+    answer_saved(FLEX_SMOKE / "retrieval.jsonl")
+    result_lines = [
+        line
+        for line in (FLEX_SMOKE / "results.jsonl").read_text().splitlines()
+        if line.strip()
+    ]
+    results = [BaselineResult.model_validate_json(line) for line in result_lines]
+    saved = {row.record_id: row for row in rows}
+    report_rows = []
+    problems = []
+    for result in results:
+        prefix = len(saved[result.record_id].question_cost.calls)
+        response_calls = [
+            call
+            for call in result.question_cost.calls[prefix:]
+            if call.kind == "responses"
+        ]
+        service_tiers = [call.service_tier for call in response_calls]
+        reasoning_tokens = sum(call.reasoning_tokens for call in response_calls)
+        report_rows.append(
+            {
+                "record_id": result.record_id,
+                "service_tiers": service_tiers,
+                "reasoning_tokens": reasoning_tokens,
+                "answer": result.answer,
+                "flex_usd": sum(
+                    call.estimated_usd or 0
+                    for call in response_calls
+                    if call.service_tier == "flex"
+                ),
+            }
+        )
+        if not result.answer or result.answer.startswith("ERROR"):
+            problems.append(f"{result.record_id}: no answer")
+        if not response_calls:
+            problems.append(f"{result.record_id}: no answer response call")
+        elif any(tier != "flex" for tier in service_tiers):
+            problems.append(f"{result.record_id}: service tiers {service_tiers}")
+        if reasoning_tokens <= 0:
+            problems.append(f"{result.record_id}: no reasoning tokens")
+    if len(results) != 5:
+        problems.append(f"only {len(results)}/5 smoke answers")
+    report = {
+        "questions": len(results),
+        "smoke_k": smoke_k,
+        "passed": not problems,
+        "problems": problems,
+        "flex_usd": sum(row["flex_usd"] for row in report_rows),
+        "rows": report_rows,
+    }
+    FLEX_CHECK.parent.mkdir(parents=True, exist_ok=True)
+    FLEX_CHECK.write_text(json.dumps(report, indent=1) + "\n")
+    print(json.dumps({k: v for k, v in report.items() if k != "rows"}, indent=1))
+    if not report["passed"]:
+        write_status(
+            "failed", "flex service-tier or reasoning check failed", "; ".join(problems)
+        )
+        raise SystemExit(1)
+    target = path / "results.jsonl"
+    existing = set()
+    if target.exists():
+        existing = {
+            BaselineResult.model_validate_json(line).record_id
+            for line in target.read_text().splitlines()
+            if line.strip()
+        }
+    with target.open("a") as file:
+        for line, result in zip(result_lines, results, strict=True):
+            if result.record_id not in existing:
+                file.write(line + "\n")
+    write_status(
+        "running",
+        f"flex check passed on k{smoke_k}: 5 answers, ${report['flex_usd']:.6f}",
+    )
+
+
+def answer(workers: int, ks: list[int], route: str) -> None:
     if workers > 3:
         raise ValueError("at most 3 answer workers")
-    if not REASONING_CHECK.exists() or not json.loads(REASONING_CHECK.read_text()).get(
-        "passed"
-    ):
+    if route == "flex":
+        if not FLEX_CHECK.exists() or not json.loads(FLEX_CHECK.read_text()).get(
+            "passed"
+        ):
+            raise RuntimeError("run check-flex first and do not answer until it passes")
+    elif not REASONING_CHECK.exists() or not json.loads(
+        REASONING_CHECK.read_text()
+    ).get("passed"):
         raise RuntimeError(
             "run check-reasoning first and do not answer cells until it passes"
         )
     allow_high_reasoning_in_this_process()
     patch_answer_cooldown()
-    ladder.relay_env()
+    route_env(route)
     os.environ["RECRAG_ANSWER_WORKERS"] = str(workers)
     os.environ["RECRAG_ANSWER_RESUME"] = "1"
     from benchmark import answer_saved
 
-    plan = [cell_path(k) for k in (100, 50, 20, 10)]
+    plan = [cell_path(k) for k in ks]
     current: list[Path] = []
     stop = threading.Event()
 
@@ -533,11 +837,13 @@ def answer(workers: int) -> None:
         while not stop.wait(60):
             if current:
                 path = current[0]
-                write_status(
-                    "running",
+                progress = (
                     f"answering {path.relative_to(ROOT)}: "
-                    f"{count_lines(path / 'results.jsonl')}/{count_lines(path / 'retrieval.jsonl')}",
+                    f"{count_lines(path / 'results.jsonl')}/{count_lines(path / 'retrieval.jsonl')}"
                 )
+                if route == "flex":
+                    progress += f"; flex spend ${flex_spend():.4f}"
+                write_status("running", progress)
 
     threading.Thread(target=watch, daemon=True).start()
     try:
@@ -582,16 +888,17 @@ def answer(workers: int) -> None:
                 "running",
                 f"answered {path.relative_to(ROOT)}: {progress.answered}/{progress.total}",
             )
-        write_status("done", "all 4 HippoRAG cells answered")
+        suffix = f"; flex spend ${flex_spend():.4f}" if route == "flex" else ""
+        write_status("done", f"HippoRAG cells answered for {ks}{suffix}")
     finally:
         stop.set()
 
 
-def validate() -> None:
+def validate(ks: list[int]) -> None:
     expected_ids = [record_id(index) for index in QUESTION_IDS]
     problems: list[str] = []
     checks: dict[str, dict] = {}
-    rankings = {k: ranking_rows(k) for k in K_LEVELS}
+    rankings = {k: ranking_rows(k) for k in ks}
     for k, ranking in rankings.items():
         checks[f"hipporag/top{k}_search"] = {
             "questions": len(ranking),
@@ -613,7 +920,7 @@ def validate() -> None:
             problems.append(f"top{k}: retrieval errors")
         if checks[f"hipporag/top{k}_search"]["degraded_rerank_failures"]:
             problems.append(f"top{k}: degraded rerank rows")
-    for k in K_LEVELS:
+    for k in ks:
         name = f"hipporag/k{k}"
         path = cell_path(k)
         rows = ladder.read_rows(path)
@@ -637,7 +944,7 @@ def validate() -> None:
             cell_settings = json.loads((path / "settings.json").read_text())
             settings_reasoning = cell_settings["llm"]["reasoning_effort"]
             settings_top_k = cell_settings["retrieval"]["top_k"]
-        expected_reasoning = "medium" if k == 20 else "high"
+        expected_reasoning = "medium"
         checks[name] = {
             "questions": len(rows),
             "id_order_exact": [row.record_id for row in rows] == expected_ids,
@@ -670,7 +977,7 @@ def validate() -> None:
             problems.append(f"{name}: answers are incomplete")
     if VARIATION.exists():
         checks["hipporag/k_variation"] = json.loads(VARIATION.read_text())
-    else:
+    elif set(ks) == set(K_LEVELS):
         problems.append("missing k variation report")
     report = {"checks": checks, "problems": problems}
     VALIDATION.parent.mkdir(parents=True, exist_ok=True)
@@ -680,21 +987,80 @@ def validate() -> None:
         raise SystemExit(1)
 
 
-def run(workers: int) -> None:
+def flex_cell_started(k: int) -> bool:
+    cutoff = flex_started_at()
+    path = ranking_path(k)
+    if path.exists():
+        for row in ladder.read_jsonl(path):
+            if row.started_at is not None and row.started_at >= cutoff:
+                return True
+    return (cell_path(k) / "retrieval.jsonl").exists() or (
+        cell_path(k) / "results.jsonl"
+    ).exists()
+
+
+def child(script: str, *args: str) -> None:
+    subprocess.run([sys.executable, script, *args], cwd=ROOT, check=True)
+
+
+def run_flex(workers: int, ks: list[int], script: str) -> None:
+    overflowed: list[int] = []
+    completed: list[int] = []
+    for k in ks:
+        spend = flex_spend()
+        estimate = estimate_flex_cell_usd(k)
+        started = flex_cell_started(k)
+        if not started and spend + estimate > FLEX_CAP_USD:
+            record_flex_overflow(k, spend, estimate)
+            overflowed.append(k)
+            write_status(
+                "waiting",
+                f"k{k} would exceed the flex cap; it waits for Relay. spend ${spend:.4f}, estimate ${estimate:.4f}",
+            )
+            continue
+        ks_arg = str(k)
+        child(script, "retrieve", "--ks", ks_arg, "--route", "flex")
+        child(script, "build", "--ks", ks_arg)
+        child(script, "check-flex", "--smoke-k", ks_arg)
+        child(
+            script,
+            "answer",
+            "--ks",
+            ks_arg,
+            "--route",
+            "flex",
+            "--workers",
+            str(workers),
+        )
+        completed.append(k)
+    if completed:
+        child(script, "validate", "--ks", ",".join(str(k) for k in completed))
+    spend = flex_spend()
+    write_status(
+        "done" if completed and not overflowed else "waiting",
+        f"flex cells completed {completed}; overflow to Relay {overflowed}; flex spend ${spend:.4f}/${FLEX_CAP_USD:.2f}",
+    )
+
+
+def run(workers: int, ks: list[int], route: str) -> None:
     try:
+        script = str(Path(__file__).resolve())
+        if route == "flex":
+            run_flex(workers, ks, script)
+            return
         if not REASONING_CHECK.exists() or not json.loads(
             REASONING_CHECK.read_text()
         ).get("passed"):
             check_reasoning()
-        script = str(Path(__file__).resolve())
+        ks_arg = ",".join(str(k) for k in ks)
         phases = [
-            [sys.executable, script, "retrieve"],
-            [sys.executable, script, "build"],
-            [sys.executable, script, "answer", "--workers", str(workers)],
-            [sys.executable, script, "validate"],
+            ["retrieve", "--ks", ks_arg, "--route", route],
+            ["build", "--ks", ks_arg],
+            ["answer", "--workers", str(workers), "--ks", ks_arg, "--route", route],
+            ["validate", "--ks", ks_arg],
         ]
         for phase in phases:
-            subprocess.run(phase, cwd=ROOT, check=True)
+            child(script, *phase)
         write_status(
             "done",
             "separate retrieval, variation report, answers and validation complete",
@@ -710,23 +1076,37 @@ def main() -> None:
     )
     parser.add_argument(
         "command",
-        choices=["run", "retrieve", "build", "check-reasoning", "answer", "validate"],
+        choices=[
+            "run",
+            "retrieve",
+            "build",
+            "check-reasoning",
+            "check-flex",
+            "answer",
+            "validate",
+        ],
     )
     parser.add_argument("--limit", type=int)
     parser.add_argument("--workers", type=int, default=3)
+    parser.add_argument("--ks")
+    parser.add_argument("--route", choices=["relay", "flex"], default="relay")
+    parser.add_argument("--smoke-k", type=int, default=50)
     args = parser.parse_args()
+    ks = parse_ks(args.ks)
     if args.command == "run":
-        run(args.workers)
+        run(args.workers, ks, args.route)
     elif args.command == "retrieve":
-        retrieve(args.limit)
+        retrieve(args.limit, ks, args.route)
     elif args.command == "build":
-        build()
+        build(ks)
     elif args.command == "check-reasoning":
         check_reasoning()
+    elif args.command == "check-flex":
+        check_flex(args.smoke_k)
     elif args.command == "answer":
-        answer(args.workers)
+        answer(args.workers, ks, args.route)
     else:
-        validate()
+        validate(ks)
 
 
 if __name__ == "__main__":
