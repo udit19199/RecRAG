@@ -185,13 +185,11 @@ def count_lines(path: Path) -> int:
     return sum(bool(line.strip()) for line in path.open())
 
 
-def row_has_cooldown_failure(row: SavedRetrieval) -> bool:
+def row_has_degraded_rerank(row: SavedRetrieval) -> bool:
     cost = row.question_cost
     return (
         cost is not None
-        and any(
-            relay_reset_seconds(call.error) is not None for call in cost.failed_calls
-        )
+        and any(call.kind == "responses" for call in cost.failed_calls)
         and not any(call.kind == "responses" for call in cost.calls)
     )
 
@@ -213,7 +211,7 @@ def retrieve_one_k(
     done = {
         rid
         for rid, row in latest.items()
-        if not row.retrieval_error and not row_has_cooldown_failure(row)
+        if not row.retrieval_error and not row_has_degraded_rerank(row)
     }
     write_status("running", f"hipporag k{k} retrieval {len(done)}/{len(records)}")
     for record in records:
@@ -237,18 +235,18 @@ def retrieve_one_k(
                         question=record.question,
                         top_k=k,
                     )
-                    cooldown_failure = next(
+                    rerank_failure = next(
                         (
                             call
                             for call in cost.failed_calls[failed_before:]
-                            if relay_reset_seconds(call.error) is not None
+                            if call.kind == "responses"
                         ),
                         None,
                     )
-                    if cooldown_failure is None:
+                    if rerank_failure is None:
                         break
                     context = None
-                    error = cooldown_failure.error[:500]
+                    error = rerank_failure.error[:500]
                     wait = relay_reset_seconds(error)
                     if wait is not None and cooldowns < 30:
                         cooldowns += 1
@@ -260,7 +258,7 @@ def retrieve_one_k(
                         time.sleep(wait)
                         continue
                     failures.append(
-                        FailedAttempt(error=error, seconds=cooldown_failure.seconds)
+                        FailedAttempt(error=error, seconds=rerank_failure.seconds)
                     )
                     attempts += 1
                 except Exception as exc:
@@ -326,7 +324,7 @@ def retrieve_one_k(
         rows = ranking_rows(k)
         expected = len(source_records())
         failed = sum(
-            bool(row.retrieval_error) or row_has_cooldown_failure(row) for row in rows
+            bool(row.retrieval_error) or row_has_degraded_rerank(row) for row in rows
         )
         if len(rows) != expected or failed:
             write_status(
@@ -597,7 +595,9 @@ def validate() -> None:
             "questions": len(ranking),
             "id_order_exact": [row.record_id for row in ranking] == expected_ids,
             "retrieval_errors": sum(bool(row.retrieval_error) for row in ranking),
-            "cooldown_failures": sum(row_has_cooldown_failure(row) for row in ranking),
+            "degraded_rerank_failures": sum(
+                row_has_degraded_rerank(row) for row in ranking
+            ),
             "fewer_than_k_passages": sum(
                 len(row.retrieval.passages) < k for row in ranking
             ),
@@ -609,8 +609,8 @@ def validate() -> None:
             problems.append(f"top{k}: row count or question order differs")
         if checks[f"hipporag/top{k}_search"]["retrieval_errors"]:
             problems.append(f"top{k}: retrieval errors")
-        if checks[f"hipporag/top{k}_search"]["cooldown_failures"]:
-            problems.append(f"top{k}: cooldown-degraded rows")
+        if checks[f"hipporag/top{k}_search"]["degraded_rerank_failures"]:
+            problems.append(f"top{k}: degraded rerank rows")
     for k in K_LEVELS:
         name = f"hipporag/k{k}"
         path = cell_path(k)
