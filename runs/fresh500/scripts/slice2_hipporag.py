@@ -471,20 +471,6 @@ def retrieve_one_k(
                         )
                         time.sleep(wait)
                         continue
-                    if (
-                        route == "flex"
-                        and flex_unavailable_error(error)
-                        and flex_waits < 5
-                    ):
-                        flex_waits += 1
-                        wait = 60 * flex_waits
-                        write_status(
-                            "running",
-                            f"OpenAI flex capacity wait {wait}s during k{k} retrieval at {len(done)}/{len(records)}; last {record.id}",
-                            error,
-                        )
-                        time.sleep(wait)
-                        continue
                     wait = relay_reset_seconds(error)
                     if wait is not None and cooldowns < 30:
                         cooldowns += 1
@@ -503,6 +489,20 @@ def retrieve_one_k(
                     error = repr(exc)[:500]
                     if credit_error(error):
                         raise FatalRetrievalError(error) from exc
+                    if (
+                        route == "flex"
+                        and flex_unavailable_error(error)
+                        and flex_waits < 5
+                    ):
+                        flex_waits += 1
+                        wait = 60 * flex_waits
+                        write_status(
+                            "running",
+                            f"OpenAI flex capacity wait {wait}s during k{k} retrieval at {len(done)}/{len(records)}; last {record.id}",
+                            error,
+                        )
+                        time.sleep(wait)
+                        continue
                     wait = relay_reset_seconds(error)
                     if wait is not None and cooldowns < 30:
                         cooldowns += 1
