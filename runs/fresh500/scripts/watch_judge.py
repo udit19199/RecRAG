@@ -111,7 +111,7 @@ def main() -> None:
             answer_valid, answer_total = coverage("answers")
             answer_pid = runner.JUDGE / "answers/runner.pid"
             if answer_valid < answer_total and not pid_running(answer_pid):
-                launch("answers", 1)
+                launch("answers", 4)
             fact_valid, fact_total = coverage("judge_pending")
             fact_pid = runner.JUDGE / "judge_pending/runner.pid"
             if fact_valid < fact_total and not pid_running(fact_pid):

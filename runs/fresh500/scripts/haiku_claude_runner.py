@@ -230,14 +230,31 @@ def run_stage(stage: str, workers: int, only: set[int] | None = None) -> bool:
         except Exception:
             pass
     pending = deque(number for number in numbers if number not in valid)
+    known = set(numbers)
     counts.update(
         done=len(valid), failed=0, running=0, pending=len(pending), total=len(numbers)
     )
     write_status("running", stage)
     failed: dict[int, str] = {}
+
+    def scan_new_files() -> None:
+        if only is not None:
+            return
+        for path in item_files(stage):
+            number = number_of(path)
+            if number in known:
+                continue
+            known.add(number)
+            try:
+                validate(stage, number)
+                valid.add(number)
+            except Exception:
+                pending.append(number)
+
     with ThreadPoolExecutor(max_workers=workers) as pool:
         running = {}
-        while pending or running:
+        while True:
+            scan_new_files()
             while pending and len(running) < workers:
                 number = pending.popleft()
                 attempt = failures.get(number, 0) + 1
@@ -256,7 +273,10 @@ def run_stage(stage: str, workers: int, only: set[int] | None = None) -> bool:
             )
             write_status("running", stage)
             if not running:
-                break
+                scan_new_files()
+                if not pending:
+                    break
+                continue
             done_futures, _ = wait(running, return_when=FIRST_COMPLETED)
             for future in done_futures:
                 number, attempt = running.pop(future)

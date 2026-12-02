@@ -1,5 +1,6 @@
 """Export every complete fresh500 cell for answer and gold-fact judging."""
 
+import fcntl
 import json
 import sys
 from pathlib import Path
@@ -43,6 +44,10 @@ def complete(path: Path, expected: int) -> bool:
 
 
 def main() -> None:
+    lock_path = FRESH / "judge/export.lock"
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    lock = lock_path.open("w")
+    fcntl.flock(lock, fcntl.LOCK_EX)
     fact_dirs = [BUDGET / method / f"k{k}" for method in METHODS for k in (20, 50, 100)]
     answer_dirs = [BUDGET / method / f"k{k}" for method in METHODS for k in (20, 50, 100)]
     fresh_fact_dirs = []
