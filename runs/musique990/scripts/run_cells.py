@@ -5,7 +5,7 @@ Usage (repo root):
   PYTHONPATH=. .venv/bin/python runs/musique990/scripts/run_cells.py retrieve-agent live SHARD SHARDS [LIMIT]
   PYTHONPATH=. .venv/bin/python runs/musique990/scripts/run_cells.py retrieve-agent nograph SHARD SHARDS [LIMIT]
   PYTHONPATH=. .venv/bin/python runs/musique990/scripts/run_cells.py merge-agent live SHARDS
-  PYTHONPATH=. .venv/bin/python runs/musique990/scripts/run_cells.py smoke METHOD SETUP
+  PYTHONPATH=. .venv/bin/python runs/musique990/scripts/run_cells.py smoke METHOD SETUP ROUTE
   PYTHONPATH=. .venv/bin/python runs/musique990/scripts/run_cells.py answer-cell METHOD SETUP [--workers 3]
   PYTHONPATH=. .venv/bin/python runs/musique990/scripts/run_cells.py validate
 """
@@ -951,7 +951,7 @@ def main() -> None:
     elif args.command == "merge-agent":
         merge_agent(args.args[0], int(args.args[1]))
     elif args.command == "smoke":
-        smoke(args.args[0], args.args[1])
+        smoke(args.args[0], args.args[1], args.args[2])
     elif args.command == "answer-cell":
         answer_cell(args.args[0], args.args[1], args.workers or 3)
     elif args.command == "validate":
