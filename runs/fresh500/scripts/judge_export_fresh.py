@@ -89,8 +89,6 @@ def verdict_rows(folder: Path, pattern: str):
     if not folder.exists():
         return
     for path in sorted(folder.glob(pattern)):
-        if path.name == "verdict-reused.json":
-            continue
         try:
             for row in json.loads(path.read_text()):
                 yield path, row
