@@ -13,73 +13,91 @@ from evals.haiku_fact_judge import JudgeTask, JudgeVerdict, _verified  # noqa: E
 OUT = ROOT / "runs/fresh500/judge"
 
 
+def verdict_files(folder: Path):
+    if not folder.exists():
+        return
+    for path in sorted(folder.glob("verdict-*.json")):
+        if path.name == "verdict-reused.json":
+            continue
+        try:
+            rows = json.loads(path.read_text())
+        except json.JSONDecodeError:
+            continue
+        for row in rows:
+            yield path, row
+
+
+def add_verdicts(verdicts: dict[str, JudgeVerdict], folder: Path) -> int:
+    duplicates = 0
+    for _, row in verdict_files(folder) or []:
+        verdict = JudgeVerdict.model_validate(row)
+        if verdict.id in verdicts:
+            duplicates += 1
+            continue
+        verdicts[verdict.id] = verdict
+    reused_path = folder / "verdict-reused.json"
+    if reused_path.exists():
+        for row in json.loads(reused_path.read_text()):
+            verdict = JudgeVerdict.model_validate(row)
+            if verdict.id in verdicts:
+                duplicates += 1
+                continue
+            verdicts[verdict.id] = verdict
+    return duplicates
+
+
 def main() -> None:
     central = OUT / "judge"
-    tasks = {}
+    links = [
+        json.loads(line)
+        for line in (central / "links.jsonl").read_text().splitlines()
+        if line.strip()
+    ]
+    needed = {link["task"] for link in links}
+    verdicts: dict[str, JudgeVerdict] = {}
+    duplicates = add_verdicts(verdicts, central)
+    duplicates += add_verdicts(verdicts, OUT / "judge_pending")
+
+    seen_tasks = set()
+    per_task = {}
     for folder in (OUT / "judge_pending", central):
         if not folder.exists():
             continue
         for path in sorted(folder.glob("items-*.json")):
             for item in json.loads(path.read_text())["items"]:
-                tasks[item["id"]] = JudgeTask.model_validate(item)
-    verdicts: dict[str, JudgeVerdict] = {}
-    duplicates = 0
-    for folder in (central, OUT / "judge_pending"):
-        if not folder.exists():
-            continue
-        for path in sorted(folder.glob("verdict-*.json")):
-            if path.name == "verdict-reused.json":
-                continue
-            try:
-                rows = json.loads(path.read_text())
-            except json.JSONDecodeError:
-                continue
-            for row in rows:
-                verdict = JudgeVerdict.model_validate(row)
-                if verdict.id not in tasks:
+                task_id = item["id"]
+                if task_id not in needed:
                     continue
-                labels = sorted(label for gold in tasks[verdict.id].gold for label in gold["facts"])
+                seen_tasks.add(task_id)
+                if task_id in per_task or task_id not in verdicts:
+                    continue
+                task = JudgeTask.model_validate(item)
+                verdict = verdicts[task_id]
+                labels = sorted(label for gold in task.gold for label in gold["facts"])
                 if sorted(fact.fact for fact in verdict.facts) != labels:
-                    raise ValueError(f"{path}: {verdict.id} fact labels differ")
-                if verdict.id in verdicts:
-                    duplicates += 1
-                    continue
-                verdicts[verdict.id] = verdict
-    reused_path = central / "verdict-reused.json"
-    if reused_path.exists():
-        for row in json.loads(reused_path.read_text()):
-            verdict = JudgeVerdict.model_validate(row)
-            if verdict.id not in tasks:
-                continue
-            labels = sorted(label for gold in tasks[verdict.id].gold for label in gold["facts"])
-            if sorted(fact.fact for fact in verdict.facts) != labels:
-                raise ValueError(f"{reused_path}: {verdict.id} fact labels differ")
-            if verdict.id in verdicts:
-                duplicates += 1
-                continue
-            verdicts[verdict.id] = verdict
-    missing = set(tasks) - set(verdicts)
+                    raise ValueError(f"{path}: {task_id} fact labels differ")
+                facts = []
+                for fact in verdict.facts:
+                    checks = [_verified(quote, task.items) for quote in fact.evidence]
+                    facts.append(
+                        {
+                            "fact": fact.fact,
+                            "judged": fact.status,
+                            "found": fact.status == "stated" and any(checks),
+                            "quotes": len(checks),
+                            "unverified_quotes": checks.count(False),
+                        }
+                    )
+                per_task[task_id] = facts
+    missing_objects = needed - seen_tasks
+    if missing_objects:
+        raise ValueError(f"linked task objects missing: {sorted(missing_objects)[:3]}")
+
+    missing = needed - set(per_task)
     if missing:
         print(f"warning: no verdict for {len(missing)} tasks yet; scoring the completed ones")
-    per_task = {}
-    for task_id, verdict in verdicts.items():
-        items = tasks[task_id].items
-        facts = []
-        for fact in verdict.facts:
-            checks = [_verified(quote, items) for quote in fact.evidence]
-            facts.append(
-                {
-                    "fact": fact.fact,
-                    "judged": fact.status,
-                    "found": fact.status == "stated" and any(checks),
-                    "quotes": len(checks),
-                    "unverified_quotes": checks.count(False),
-                }
-            )
-        per_task[task_id] = facts
     rows = []
-    for line in (central / "links.jsonl").read_text().splitlines():
-        link = json.loads(line)
+    for link in links:
         if link["task"] not in per_task:
             continue
         facts = per_task[link["task"]]
