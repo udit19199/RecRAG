@@ -22,7 +22,7 @@ from statistics import mean
 ROOT = Path(__file__).resolve().parents[2]
 HOP_ORDER = ["2hop", "3hop", "4hop"]
 FIELDS = ["record_id", "question_type", "question", "expected_answers", "answer",
-          "answered_right", "exact_match", "f1"]
+          "answered_right"]
 
 
 def rows(path: Path):
@@ -64,7 +64,6 @@ def compact(cell: Path, judged: dict[str, bool]) -> dict:
         writer = csv.DictWriter(file, fieldnames=FIELDS)
         writer.writeheader()
         for row in rows(cell):
-            exact = row.get("exact_match")
             answer = row.get("answer") or ""
             key = answer_key(row["question"], answer) if answer.strip() else None
             right = judged.get(key) if key else None
@@ -76,8 +75,6 @@ def compact(cell: Path, judged: dict[str, bool]) -> dict:
                     "expected_answers": "; ".join(row.get("expected_answers") or []),
                     "answer": answer,
                     "answered_right": "" if right is None else int(right),
-                    "exact_match": "" if exact is None else int(exact),
-                    "f1": "" if row.get("f1") is None else round(row["f1"], 3),
                 }
             )
             if right is not None:

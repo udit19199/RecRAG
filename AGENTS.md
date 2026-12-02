@@ -53,6 +53,10 @@ can be deleted; run results in `runs/` are committed.
   - A shortcut that lets any answer skip the judge — an exact-match shortcut, an
     abstention rule, reusing another run's or another model's verdict — is
     Udit's decision, never the agent's (Udit, 3 Dec 2026).
+  - **Exact match is not a result** (Udit, 3 Dec 2026). It must not appear on the
+    Excalidraw deck, in the paper, in a report, in a table or a committed
+    summary, and it is not mentioned anywhere. Scorers may compute it; nothing
+    quotes it.
   - Retrieval: **gold facts found** at three thresholds, **≥50%**, **≥75%**
     and **100%** of a question's gold facts. The facts are the claims the
     Claude Haiku judge extracts from the gold sentences (`evals/haiku_fact_judge.py`,

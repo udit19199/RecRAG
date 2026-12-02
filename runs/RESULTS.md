@@ -4,9 +4,16 @@ This file is the map. It names the cells that count, the answer model, the
 repeats, the two measures, where the judge verdicts live, and how far judging
 has got. If a number is not reachable from here, it is not a result.
 
-Measures, exact labels only: **Answered right** (Claude Haiku, every answered
+Measures, exact labels only: **Answered right** (Claude Haiku on every answered
 question) and **gold facts found** at **≥50%**, **≥75%** and **100%** of a
-question's gold facts. Exact match and abstention are recorded, never scored.
+question's gold facts. Nothing else is a result.
+
+Every cell on disk has `results_compact.csv`: question, type, gold answers, the
+answer given and `answered_right`. That file is committed for every cell; the raw
+`results.jsonl` stays on disk because several cells are over GitHub's per-file
+limit. The tables `runs/multihop_results_by_passages.csv`,
+`runs/fresh500/results_by_passages.csv`, `runs/musique990/results_by_hop.csv`
+and `runs/qwen/results_by_type.csv` are answered right per type.
 
 Split every result by question type. The older-500 and new-500 split is retired
 (Udit, 3 Dec 2026): MultiHop-RAG is one set of 1,000 questions.
@@ -25,8 +32,7 @@ Split every result by question type. The older-500 and new-500 split is retired
   `earlier250`).
 - Agent's picks filled to 100: the agent's k100 cell in the two cell trees above.
 - Qwen cells, both halves: `runs/qwen/cells/multihop_rag/earlier_*` and
-  `fresh_*`; exact-match summaries in `runs/qwen/summary1000.json` (not a
-  measure) and per-question answers in `*/results_compact.csv`.
+  `fresh_*`; per-question answers in `*/results_compact.csv`.
 - Answer verdicts: `runs/answer_verdicts/multihop/answers` now holds a verdict for
   **every answer row** of both models. The per-run stores it was built from are
   `runs/final500/judge/answers`, `runs/budget_ladder/judge/answers`,
