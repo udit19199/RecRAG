@@ -680,13 +680,14 @@ class _RaisingNeo4jWriter(Neo4jWriter):
 
 
 class _PreparedChunksSplitter(TextSplitter):
-    def __init__(self, chunks: Sequence[str]) -> None:
+    def __init__(self, chunks: Sequence[str], *, index_offset: int = 0) -> None:
         self._chunks = list(chunks)
+        self._index_offset = index_offset
 
     async def run(self, text: str) -> TextChunks:
         return TextChunks(
             chunks=[
-                TextChunk(text=chunk, index=index)
+                TextChunk(text=chunk, index=self._index_offset + index)
                 for index, chunk in enumerate(self._chunks)
             ]
         )
@@ -707,6 +708,15 @@ MATCH (inline:Document) DELETE inline
 WITH count(*) AS deleted
 UNWIND range(0, size($titles) - 1) AS page
 CREATE (:__KGBuilder__:Document {page: page, title: $titles[page], name: $titles[page]})
+"""
+
+_LINK_CHUNK_SEQUENCE = """
+MATCH (chunk:Chunk)
+WITH chunk ORDER BY chunk.index
+WITH collect(chunk) AS chunks
+UNWIND range(0, size(chunks) - 2) AS position
+WITH chunks[position] AS previous, chunks[position + 1] AS next
+MERGE (previous)-[:NEXT_CHUNK]->(next)
 """
 
 _LINK_CHUNKS_TO_PAGES = """
@@ -776,6 +786,7 @@ def rebuild_graph(
     schema: GraphSchema,
     index_timeout: float,
     extraction_concurrency: int,
+    extraction_batch_size: int | None = None,
 ) -> None:
     pages = [page for page in pages if page.chunks]
     if not pages:
@@ -791,25 +802,36 @@ def rebuild_graph(
         "FOR (n:__KGBuilder__) ON (n.__tmp_internal_id)",
         database_=database,
     )
-    pipeline = SimpleKGPipeline(
-        llm=llm,
-        driver=driver,
-        embedder=embedder,
-        schema=schema,
-        prompt_template=ONTOLOGY_EXTRACTION_PROMPT,
-        on_error="RAISE",
-        from_file=False,
-        kg_writer=_RaisingNeo4jWriter(driver, neo4j_database=database, clean_db=False),
-        text_splitter=_PreparedChunksSplitter(chunks),
-        lexical_graph_config=LexicalGraphConfig(),
-        perform_entity_resolution=False,
-        neo4j_database=database,
-    )
-    extractor = pipeline.runner.pipeline.get_node_by_name("extractor").component
-    if not isinstance(extractor, LLMEntityRelationExtractor):
-        raise TypeError("SimpleKGPipeline has no LLM extractor to configure.")
-    extractor.max_concurrency = extraction_concurrency
-    asyncio.run(_run_pipeline(pipeline, extraction_concurrency))
+    batch_size = extraction_batch_size or len(chunks)
+    for start in range(0, len(chunks), batch_size):
+        batch = chunks[start : start + batch_size]
+        pipeline = SimpleKGPipeline(
+            llm=llm,
+            driver=driver,
+            embedder=embedder,
+            schema=schema,
+            prompt_template=ONTOLOGY_EXTRACTION_PROMPT,
+            on_error="RAISE",
+            from_file=False,
+            kg_writer=_RaisingNeo4jWriter(
+                driver, neo4j_database=database, clean_db=False
+            ),
+            text_splitter=_PreparedChunksSplitter(batch, index_offset=start),
+            lexical_graph_config=LexicalGraphConfig(),
+            perform_entity_resolution=False,
+            neo4j_database=database,
+        )
+        extractor = pipeline.runner.pipeline.get_node_by_name("extractor").component
+        if not isinstance(extractor, LLMEntityRelationExtractor):
+            raise TypeError("SimpleKGPipeline has no LLM extractor to configure.")
+        extractor.max_concurrency = extraction_concurrency
+        asyncio.run(_run_pipeline(pipeline, extraction_concurrency))
+        print(
+            f"Agentic Hybrid RAG extraction batch {start // batch_size + 1}: "
+            f"{len(batch)} chunks ({min(start + batch_size, len(chunks))}/{len(chunks)}).",
+            file=sys.stderr,
+            flush=True,
+        )
 
     with driver.session(database=database) as session:
         session.run(_CLEAR_TEMPORARY_IDS).consume()
@@ -818,6 +840,7 @@ def rebuild_graph(
         session.run(
             _CREATE_PAGE_DOCUMENTS, titles=[page.title for page in pages]
         ).consume()
+        session.run(_LINK_CHUNK_SEQUENCE).consume()
         session.run(_LINK_CHUNKS_TO_PAGES, pages=page_of_chunk).consume()
         session.run(_UNLINK_CROSS_PAGE_CHUNKS, pages=page_of_chunk).consume()
         session.run("MATCH (document:Document) SET document.page = null").consume()
