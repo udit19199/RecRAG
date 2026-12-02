@@ -8,6 +8,7 @@ model is checked in every worker reply and must be claude-haiku-5-5.
 from __future__ import annotations
 
 import argparse
+import fcntl
 import json
 import os
 import subprocess
@@ -243,7 +244,12 @@ def run_stage(stage: str, workers: int, only: set[int] | None = None) -> bool:
     def scan_new_files() -> None:
         if only is not None:
             return
-        for path in item_files(stage):
+        lock_path = JUDGE / "export.lock"
+        lock_path.parent.mkdir(parents=True, exist_ok=True)
+        with lock_path.open("w") as lock:
+            fcntl.flock(lock, fcntl.LOCK_SH)
+            paths = item_files(stage)
+        for path in paths:
             number = number_of(path)
             if number in known:
                 continue
