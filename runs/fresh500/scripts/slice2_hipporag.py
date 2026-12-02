@@ -83,7 +83,7 @@ _reasoning_status_text = ""
 def write_status(stage: str, progress: str, error: str = "") -> None:
     global _reasoning_status_at, _reasoning_status_text
     now = time.time()
-    if now - _reasoning_status_at >= REASONING_STATUS_SECONDS:
+    if stage == "done" or now - _reasoning_status_at >= REASONING_STATUS_SECONDS:
         reasoning = []
         for k in K_LEVELS:
             path = cell_path(k)
