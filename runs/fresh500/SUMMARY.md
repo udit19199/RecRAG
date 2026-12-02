@@ -18,40 +18,40 @@ Every number is the percent of 250 questions of that type: 125 from the earlier 
 
 | Row | Normal RAG | Agentic Hybrid RAG | RAPTOR | HippoRAG |
 |---|---:|---:|---:|---:|
-| K=10 | missing | missing | missing | missing |
-| K=20 | missing | missing | missing | missing |
-| K=50 | missing | missing | missing | missing |
-| K=100 | 82.4 | missing | missing | missing |
+| K=10 | missing | missing | 45.6 | missing |
+| K=20 | 62.8 | missing | missing | missing |
+| K=50 | 76.8 | missing | 78.8 | missing |
+| K=100 | 82.4 | missing | 84.0 | missing |
 | agent graph-off | — | missing | — | — |
 
 ### Answered right, temporal questions
 
 | Row | Normal RAG | Agentic Hybrid RAG | RAPTOR | HippoRAG |
 |---|---:|---:|---:|---:|
-| K=10 | missing | missing | missing | missing |
-| K=20 | missing | missing | missing | missing |
-| K=50 | missing | missing | missing | missing |
-| K=100 | 82.8 | missing | missing | missing |
+| K=10 | missing | missing | 46.8 | missing |
+| K=20 | 56.0 | missing | missing | missing |
+| K=50 | 76.0 | missing | 75.2 | missing |
+| K=100 | 82.8 | missing | 81.6 | missing |
 | agent graph-off | — | missing | — | — |
 
 ### Answered right, inference questions
 
 | Row | Normal RAG | Agentic Hybrid RAG | RAPTOR | HippoRAG |
 |---|---:|---:|---:|---:|
-| K=10 | missing | missing | missing | missing |
-| K=20 | missing | missing | missing | missing |
-| K=50 | missing | missing | missing | missing |
-| K=100 | 99.6 | missing | missing | missing |
+| K=10 | missing | missing | 97.2 | missing |
+| K=20 | 96.8 | missing | missing | missing |
+| K=50 | 99.6 | missing | 99.2 | missing |
+| K=100 | 99.6 | missing | 99.6 | missing |
 | agent graph-off | — | missing | — | — |
 
 ### Answered right, null questions
 
 | Row | Normal RAG | Agentic Hybrid RAG | RAPTOR | HippoRAG |
 |---|---:|---:|---:|---:|
-| K=10 | missing | missing | missing | missing |
-| K=20 | missing | missing | missing | missing |
-| K=50 | missing | missing | missing | missing |
-| K=100 | 91.2 | missing | missing | missing |
+| K=10 | missing | missing | 94.0 | missing |
+| K=20 | 93.2 | missing | missing | missing |
+| K=50 | 93.6 | missing | 91.6 | missing |
+| K=100 | 91.2 | missing | 90.0 | missing |
 | agent graph-off | — | missing | — | — |
 
 
