@@ -115,7 +115,7 @@ def main() -> None:
             fact_valid, fact_total = coverage("judge_pending")
             fact_pid = runner.JUDGE / "judge_pending/runner.pid"
             if fact_valid < fact_total and not pid_running(fact_pid):
-                launch("judge_pending", 24)
+                launch("judge_pending", 4)
             run_command(
                 [sys.executable, "runs/fresh500/scripts/score_fact_judge.py"],
                 runner.JUDGE / "score-facts.log",

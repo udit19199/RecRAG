@@ -196,12 +196,15 @@ def run_one(stage: str, number: int, attempt: int) -> tuple[bool, str]:
         )
         logbase.with_suffix(".stdout.json").write_text(finished.stdout)
         logbase.with_suffix(".stderr.txt").write_text(finished.stderr)
-        if finished.returncode != 0:
-            return False, f"claude exited {finished.returncode}: {finished.stderr[-200:]}"
         try:
             result = json.loads(finished.stdout)
         except json.JSONDecodeError:
+            if finished.returncode != 0:
+                return False, f"claude exited {finished.returncode}: {finished.stderr[-200:]}"
             return False, "claude output was not JSON"
+        if finished.returncode != 0:
+            detail = result.get("result") or finished.stderr[-200:]
+            return False, f"claude exited {finished.returncode}: {str(detail)[-240:]}"
         if result.get("is_error"):
             return False, f"claude error {result.get('api_error_code') or result.get('terminal_reason')}: {str(result.get('result'))[-200:]}"
         usage = result.get("modelUsage") or {}
@@ -290,7 +293,11 @@ def run_stage(stage: str, workers: int, only: set[int] | None = None) -> bool:
                 else:
                     failures[number] = attempt
                     last_error = f"{stage} {number:03d} attempt {attempt}: {message}"
-                    if attempt < MAX_ATTEMPTS:
+                    rate_limited = "429" in message or "cooling down" in message or "rate_limit" in message
+                    if rate_limited:
+                        pending.clear()
+                        failed[number] = f"stopped at rate limit: {message}"
+                    elif attempt < MAX_ATTEMPTS:
                         pending.append(number)
                     else:
                         failed[number] = message
@@ -318,8 +325,8 @@ def main() -> None:
     parser.add_argument("--only", help="comma-separated three-digit file numbers")
     args = parser.parse_args()
     only = {int(part) for part in args.only.split(",")} if args.only else None
-    if args.workers < 1 or args.workers > 24:
-        raise SystemExit("workers must be 1-24")
+    if args.workers < 1 or args.workers > 4:
+        raise SystemExit("workers must be 1-4")
     ok = run_stage(args.stage, args.workers, only)
     print(("done" if ok else "failed"), args.stage, counts, "last error:", last_error)
     sys.exit(0 if ok else 1)
