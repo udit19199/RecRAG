@@ -120,11 +120,12 @@ def corpus_parts():
 def read_saved(path: Path) -> list[benchmark.SavedRetrieval]:
     if not path.exists():
         return []
-    return [
-        benchmark.SavedRetrieval.model_validate_json(line)
-        for line in path.read_text(encoding="utf-8").splitlines()
-        if line.strip()
-    ]
+    with path.open(encoding="utf-8") as file:
+        return [
+            benchmark.SavedRetrieval.model_validate_json(line)
+            for line in file
+            if line.strip()
+        ]
 
 
 def write_settings(path: Path, top_k: int) -> None:
@@ -652,7 +653,8 @@ def prepare_answers(workers: int, route: str) -> None:
 def rows_json(path: Path) -> list[dict]:
     if not path.exists():
         return []
-    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    with path.open(encoding="utf-8") as file:
+        return [json.loads(line) for line in file if line.strip()]
 
 
 def response_calls(row: dict) -> list[dict]:

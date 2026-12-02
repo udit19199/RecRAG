@@ -682,11 +682,12 @@ def answer_saved(retrieval_path: Path) -> Path:
     run_dir = retrieval_path.parent
     settings = Settings.model_validate_json((run_dir / "settings.json").read_text())
     load_dotenv(ROOT / ".env", override=True)
-    saved_records = [
-        SavedRetrieval.model_validate_json(line)
-        for line in retrieval_path.read_text(encoding="utf-8").splitlines()
-        if line.strip()
-    ]
+    with retrieval_path.open(encoding="utf-8") as retrieval_file:
+        saved_records = [
+            SavedRetrieval.model_validate_json(line)
+            for line in retrieval_file
+            if line.strip()
+        ]
     if not saved_records:
         raise ValueError("The retrieval file contains no questions.")
     method = saved_records[0].method
@@ -706,13 +707,15 @@ def answer_saved(retrieval_path: Path) -> Path:
     # RECRAG_ANSWER_RESUME=1 keeps answered rows of results.jsonl and answers the
     # rest; RECRAG_ANSWER_WORKERS answers that many questions at once. Both are
     # off by default (runs/budget_ladder/SPEC.md).
-    retrieval_failed = {saved.record_id for saved in saved_records if saved.retrieval_error}
+    retrieval_failed = {
+        saved.record_id for saved in saved_records if saved.retrieval_error
+    }
     results: list[BaselineResult] = (
         [
             result
             for result in map(
                 BaselineResult.model_validate_json,
-                filter(str.strip, results_path.read_text().splitlines()),
+                filter(str.strip, results_path.open(encoding="utf-8")),
             )
             if result.answer or result.record_id in retrieval_failed
         ]
@@ -763,9 +766,11 @@ def answer_saved(retrieval_path: Path) -> Path:
                             [
                                 Message(
                                     role="system",
-                                    content=(NEWS_QA_FORCED_INSTRUCTION
-                                             if os.environ.get("RECRAG_FORCED_ANSWER") == "1"
-                                             else NEWS_QA_INSTRUCTION)
+                                    content=(
+                                        NEWS_QA_FORCED_INSTRUCTION
+                                        if os.environ.get("RECRAG_FORCED_ANSWER") == "1"
+                                        else NEWS_QA_INSTRUCTION
+                                    )
                                     if dataset == "multihop_rag"
                                     else NOVELQA_QA_INSTRUCTION
                                     if dataset == "novelqa"
@@ -878,9 +883,7 @@ def answer_saved(retrieval_path: Path) -> Path:
             return result
 
         answered = (
-            map(answer_one, pending)
-            if workers == 1
-            else pool.map(answer_one, pending)
+            map(answer_one, pending) if workers == 1 else pool.map(answer_one, pending)
         )
         for index, result in enumerate(answered, start=len(results)):
             results.append(result)
