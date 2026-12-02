@@ -370,6 +370,7 @@ def mark_settings_reasoning(path: Path, k: int) -> None:
     settings_path = path / "settings.json"
     data = json.loads(settings_path.read_text())
     data["llm"]["reasoning_effort"] = "medium" if k == 20 else "high"
+    data["retrieval"]["top_k"] = k
     settings_path.write_text(json.dumps(data, indent=2) + "\n")
 
 
@@ -630,10 +631,11 @@ def validate() -> None:
             ladder.progress_of(path) if (path / "retrieval.jsonl").exists() else None
         )
         settings_reasoning = None
+        settings_top_k = None
         if (path / "settings.json").exists():
-            settings_reasoning = json.loads((path / "settings.json").read_text())[
-                "llm"
-            ]["reasoning_effort"]
+            cell_settings = json.loads((path / "settings.json").read_text())
+            settings_reasoning = cell_settings["llm"]["reasoning_effort"]
+            settings_top_k = cell_settings["retrieval"]["top_k"]
         expected_reasoning = "medium" if k == 20 else "high"
         checks[name] = {
             "questions": len(rows),
@@ -647,6 +649,7 @@ def validate() -> None:
                 for row in rows
             ),
             "settings_reasoning": settings_reasoning,
+            "settings_top_k": settings_top_k,
             "results_rows": len(results),
             "answered": progress.answered if progress else 0,
             "answer_failures": progress.failed if progress else 0,
@@ -660,6 +663,8 @@ def validate() -> None:
             problems.append(
                 f"{name}: settings.json requests {settings_reasoning}, not {expected_reasoning}"
             )
+        if settings_top_k != k:
+            problems.append(f"{name}: settings.json retrieval top_k is not {k}")
         if not progress or progress.answered != len(expected_ids) or progress.failed:
             problems.append(f"{name}: answers are incomplete")
     if VARIATION.exists():
