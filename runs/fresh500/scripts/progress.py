@@ -32,5 +32,5 @@ for root in roots:
 print("## status")
 for status in sorted([*(ROOT / "runs/fresh500/status").glob("*.md"), *(ROOT / "runs").glob("musique*/STATUS.md"), ROOT / "runs/qwen/STATUS.md"]):
     if status.exists():
-        lines = [line for line in status.read_text().splitlines() if line.startswith(("stage:", "progress:", "last error:"))]
+        lines = [line for line in status.read_text().splitlines() if line.startswith(("stage:", "progress:", "last error:", "needs lead:"))]
         print(f"{status.relative_to(ROOT)}: " + " | ".join(line[:200] for line in lines))
