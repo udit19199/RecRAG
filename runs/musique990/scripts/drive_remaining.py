@@ -155,6 +155,17 @@ def run_agent_shards_with_resume(variant: str) -> None:
         run_agent_shards(variant)
 
 
+def rag_retrieval_complete() -> bool:
+    for setup in ("k10", "k20", "k50", "k100"):
+        path = MUSIQUE / "cells" / "rag" / setup / "retrieval.jsonl"
+        if not path.exists():
+            return False
+        with path.open(encoding="utf-8") as file:
+            if sum(1 for _ in file) != 990:
+                return False
+    return True
+
+
 def graph_complete() -> bool:
     build_json = MUSIQUE / "graphrag" / "build" / "build.json"
     if not build_json.exists():
@@ -190,18 +201,19 @@ def main() -> None:
         run_with_one_resume(
             "answer-rag-k100-final", ["answer-cell", "rag", "k100", "--workers", "3"]
         )
+        if not rag_retrieval_complete():
+            write_status("running", "finishing Normal RAG retrieval")
+            run_with_one_resume("retrieve-rag-full", ["retrieve-rag", "--workers", "3"])
+        for setup in ["k10", "k50", "k100", "k20"]:
+            run_with_one_resume(
+                f"answer-rag-{setup}", ["answer-cell", "rag", setup, "--workers", "3"]
+            )
         wait_for_pid(read_pid("build-graphrag.pid"), "graph build")
         if not graph_complete():
             write_status(
                 "failed", "graph build ended", "graph.complete or build.json missing"
             )
             raise SystemExit("graph build did not complete")
-        write_status("running", "graph complete; finishing Normal RAG retrieval")
-        run_with_one_resume("retrieve-rag-full", ["retrieve-rag", "--workers", "3"])
-        for setup in ["k10", "k50", "k100", "k20"]:
-            run_with_one_resume(
-                f"answer-rag-{setup}", ["answer-cell", "rag", setup, "--workers", "3"]
-            )
         finish_agent_variant("live")
         finish_agent_variant("nograph")
         with (LOGS / "validate.log").open("ab") as validate_out:
