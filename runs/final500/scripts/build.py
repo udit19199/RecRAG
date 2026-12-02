@@ -72,49 +72,6 @@ out = run_root / method / "build"
 out.mkdir(parents=True, exist_ok=True)
 
 seeded = None
-if method == "graphrag" and dataset == "natural_questions":
-    # Reuse the NQ 100 pilot's graph-extraction results. The cache key is the
-    # hash of the construction identity and the full extraction prompt, which
-    # holds the exact chunk text, so only identical requests can hit.
-    database = f"recrag-benchmark-{index_dir.name[:24]}"
-    target = run_root / "graphrag" / "construction-cache" / f"{database}.sqlite"
-    if not target.exists():
-        sources = sorted(
-            (ROOT / "runs/nq100/graphrag/construction-cache").glob("*.sqlite")
-        )
-        target.parent.mkdir(parents=True, exist_ok=True)
-        with sqlite3.connect(target) as db:
-            db.execute(
-                "CREATE TABLE IF NOT EXISTS chat_generations ("
-                "key TEXT PRIMARY KEY, result TEXT NOT NULL)"
-            )
-            db.execute(
-                "CREATE TABLE IF NOT EXISTS embeddings ("
-                "key TEXT PRIMARY KEY, vector BLOB NOT NULL)"
-            )
-            for source in sources:
-                # ATTACH reads through SQLite, so rows still in a source's
-                # write-ahead log are included.
-                db.execute("ATTACH DATABASE ? AS src", [str(source)])
-                db.execute(
-                    "INSERT OR IGNORE INTO chat_generations "
-                    "SELECT key, result FROM src.chat_generations"
-                )
-                db.execute(
-                    "INSERT OR IGNORE INTO embeddings "
-                    "SELECT key, vector FROM src.embeddings"
-                )
-                db.commit()
-                db.execute("DETACH DATABASE src")
-            seeded = {
-                "sources": len(sources),
-                "generations": db.execute(
-                    "SELECT count(*) FROM chat_generations"
-                ).fetchone()[0],
-                "embeddings": db.execute("SELECT count(*) FROM embeddings").fetchone()[
-                    0
-                ],
-            }
 
 started_at = datetime.now(UTC)
 started = perf_counter()
