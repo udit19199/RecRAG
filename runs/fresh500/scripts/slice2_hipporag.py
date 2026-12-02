@@ -262,10 +262,10 @@ def retrieve(limit: int | None) -> None:
         )
 
 
-def mark_settings_high(path: Path) -> None:
+def mark_settings_reasoning(path: Path, k: int) -> None:
     settings_path = path / "settings.json"
     data = json.loads(settings_path.read_text())
-    data["llm"]["reasoning_effort"] = "high"
+    data["llm"]["reasoning_effort"] = "medium" if k == 20 else "high"
     settings_path.write_text(json.dumps(data, indent=2) + "\n")
 
 
@@ -290,7 +290,7 @@ def write_cells(ks: list[int] | tuple[int, ...]) -> None:
         ]
         path = cell_path(k)
         ladder.write_cell(path, ladder.final500_dirs(DATASET, METHOD)[0], cell_rows)
-        mark_settings_high(path)
+        mark_settings_reasoning(path, k)
         print(f"wrote {path.relative_to(ROOT)}: {len(cell_rows)} rows", flush=True)
 
 
@@ -532,14 +532,12 @@ def validate() -> None:
         progress = (
             ladder.progress_of(path) if (path / "retrieval.jsonl").exists() else None
         )
-        settings_high = False
+        settings_reasoning = None
         if (path / "settings.json").exists():
-            settings_high = (
-                json.loads((path / "settings.json").read_text())["llm"][
-                    "reasoning_effort"
-                ]
-                == "high"
-            )
+            settings_reasoning = json.loads((path / "settings.json").read_text())[
+                "llm"
+            ]["reasoning_effort"]
+        expected_reasoning = "medium" if k == 20 else "high"
         checks[name] = {
             "questions": len(rows),
             "id_order_exact": [row.record_id for row in rows] == expected_ids,
@@ -551,7 +549,7 @@ def validate() -> None:
                 and row.retrieval.scores == by_id[row.record_id].retrieval.scores[:k]
                 for row in rows
             ),
-            "settings_reasoning_high": settings_high,
+            "settings_reasoning": settings_reasoning,
             "results_rows": len(results),
             "answered": progress.answered if progress else 0,
             "answer_failures": progress.failed if progress else 0,
@@ -561,8 +559,10 @@ def validate() -> None:
             problems.append(f"{name}: row count or question order differs")
         if checks[name]["prefix_of_top100_exact"] != len(expected_ids):
             problems.append(f"{name}: not every row is the unchanged top-{k} prefix")
-        if not settings_high:
-            problems.append(f"{name}: settings.json does not request Relay high")
+        if settings_reasoning != expected_reasoning:
+            problems.append(
+                f"{name}: settings.json requests {settings_reasoning}, not {expected_reasoning}"
+            )
         if not progress or progress.answered != len(expected_ids) or progress.failed:
             problems.append(f"{name}: answers are incomplete")
     if K10_CHECK.exists():
