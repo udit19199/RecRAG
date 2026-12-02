@@ -36,7 +36,7 @@ REASONING_CHECK = FRESH / "status/slice7_reasoning_check.json"
 VALIDATION = FRESH / "status/slice7_validation.json"
 EXPECTED_ROWS = 500
 K = 20
-MAX_WORKERS = 6
+MAX_WORKERS = 3
 
 os.environ["RECRAG_HOTPOTQA_ROWS"] = str(ROOT / "runs/final500/hotpotqa/questions_rows.json")
 os.environ["RECRAG_NQ_CORPUS_ROWS"] = "0-499"
