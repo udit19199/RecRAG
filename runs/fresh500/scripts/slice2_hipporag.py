@@ -17,6 +17,7 @@ import os
 import re
 import statistics
 import sys
+import threading
 import time
 import tomllib
 from datetime import UTC, datetime
@@ -138,9 +139,50 @@ def cooldown_error(text: str) -> bool:
     return any(marker in lowered for marker in COOLDOWN_MARKERS)
 
 
-def reset_seconds(error: str) -> int | None:
-    match = re.search(r"reset_seconds['\" ]*:\s*(\d+)", error)
-    return int(match.group(1)) if match else None
+def relay_reset_seconds(exc_or_text: object) -> int | None:
+    text = str(exc_or_text)
+    lowered = text.lower()
+    if (
+        not cooldown_error(lowered)
+        and "429" not in lowered
+        and "rate_limit" not in lowered
+    ):
+        return None
+    match = re.search(r"reset_seconds[^0-9]*(\d+)", text)
+    if not match:
+        return 30
+    return max(5, int(match.group(1)) + 5)
+
+
+def patch_answer_cooldown() -> None:
+    from rag_retrieval import ResponsesLLM
+
+    if getattr(ResponsesLLM.infer, "_slice2_cooldown", False):
+        return
+    original = ResponsesLLM.infer
+
+    def infer(self, messages, *, max_output_tokens: int = 4096):
+        for attempt in range(20):
+            try:
+                return original(self, messages, max_output_tokens=max_output_tokens)
+            except Exception as exc:
+                seconds = relay_reset_seconds(exc)
+                if seconds is None or attempt == 19:
+                    raise
+                print(
+                    f"Relay cooldown: sleeping {seconds}s before retrying the answer",
+                    flush=True,
+                )
+                time.sleep(seconds)
+
+    infer._slice2_cooldown = True  # type: ignore[attr-defined]
+    ResponsesLLM.infer = infer
+
+
+def count_lines(path: Path) -> int:
+    if not path.exists():
+        return 0
+    return sum(bool(line.strip()) for line in path.open())
 
 
 def retrieve_one_k(
@@ -184,9 +226,7 @@ def retrieve_one_k(
                     error = repr(exc)[:500]
                     if credit_error(error):
                         raise FatalRetrievalError(error) from exc
-                    wait = (
-                        (reset_seconds(error) or 60) if cooldown_error(error) else None
-                    )
+                    wait = relay_reset_seconds(error)
                     if wait is not None and cooldowns < 30:
                         cooldowns += 1
                         write_status(
@@ -436,52 +476,72 @@ def answer(workers: int) -> None:
             "run check-reasoning first and do not answer cells until it passes"
         )
     allow_high_reasoning_in_this_process()
+    patch_answer_cooldown()
     ladder.relay_env()
     os.environ["RECRAG_ANSWER_WORKERS"] = str(workers)
+    os.environ["RECRAG_ANSWER_RESUME"] = "1"
     from benchmark import answer_saved
 
     plan = [cell_path(k) for k in (100, 50, 20, 10)]
-    for path in plan:
-        if not (path / "retrieval.jsonl").exists():
-            write_status("failed", f"missing {path.relative_to(ROOT)}")
-            raise SystemExit(f"missing {path}")
-        cooldowns = 0
-        while True:
-            progress = ladder.progress_of(path)
-            if progress.answered == progress.total:
-                break
-            write_status(
-                "running",
-                f"answering {path.relative_to(ROOT)} with {workers} workers: {progress.answered}/{progress.total}",
-            )
-            answer_saved(path / "retrieval.jsonl")
-            progress = ladder.progress_of(path)
-            if progress.answered == progress.total:
-                break
-            wait = reset_seconds(progress.last_error)
-            if wait is not None and cooldowns < 30:
-                cooldowns += 1
-                if cooldowns >= 2 and workers > 3:
-                    workers = 3
-                    os.environ["RECRAG_ANSWER_WORKERS"] = "3"
+    current: list[Path] = []
+    stop = threading.Event()
+
+    def watch() -> None:
+        while not stop.wait(60):
+            if current:
+                path = current[0]
                 write_status(
                     "running",
-                    f"Relay cooldown {wait + 5}s before resuming {path.relative_to(ROOT)} with {workers} workers: {progress.answered}/{progress.total}",
+                    f"answering {path.relative_to(ROOT)}: "
+                    f"{count_lines(path / 'results.jsonl')}/{count_lines(path / 'retrieval.jsonl')}",
+                )
+
+    threading.Thread(target=watch, daemon=True).start()
+    try:
+        for path in plan:
+            if not (path / "retrieval.jsonl").exists():
+                write_status("failed", f"missing {path.relative_to(ROOT)}")
+                raise SystemExit(f"missing {path}")
+            cooldowns = 0
+            while True:
+                progress = ladder.progress_of(path)
+                if progress.answered == progress.total:
+                    break
+                current[:] = [path]
+                write_status(
+                    "running",
+                    f"answering {path.relative_to(ROOT)} with {workers} workers: {progress.answered}/{progress.total}",
+                )
+                answer_saved(path / "retrieval.jsonl")
+                progress = ladder.progress_of(path)
+                if progress.answered == progress.total:
+                    break
+                wait = relay_reset_seconds(progress.last_error)
+                if wait is not None and cooldowns < 30:
+                    cooldowns += 1
+                    if cooldowns >= 2 and workers > 3:
+                        workers = 3
+                        os.environ["RECRAG_ANSWER_WORKERS"] = "3"
+                    write_status(
+                        "running",
+                        f"Relay cooldown {wait}s before resuming {path.relative_to(ROOT)} with {workers} workers: {progress.answered}/{progress.total}",
+                        progress.last_error,
+                    )
+                    time.sleep(wait)
+                    continue
+                write_status(
+                    "failed",
+                    f"{path.relative_to(ROOT)} answered {progress.answered}/{progress.total}",
                     progress.last_error,
                 )
-                time.sleep(wait + 5)
-                continue
+                raise SystemExit(1)
             write_status(
-                "failed",
-                f"{path.relative_to(ROOT)} answered {progress.answered}/{progress.total}",
-                progress.last_error,
+                "running",
+                f"answered {path.relative_to(ROOT)}: {progress.answered}/{progress.total}",
             )
-            raise SystemExit(1)
-        write_status(
-            "running",
-            f"answered {path.relative_to(ROOT)}: {progress.answered}/{progress.total}",
-        )
-    write_status("done", "all 4 HippoRAG cells answered")
+        write_status("done", "all 4 HippoRAG cells answered")
+    finally:
+        stop.set()
 
 
 def validate() -> None:
