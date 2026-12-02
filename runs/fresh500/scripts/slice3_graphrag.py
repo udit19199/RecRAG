@@ -645,6 +645,16 @@ def command(args: list[str]) -> list[str]:
 
 
 def precheck() -> dict:
+    report_path = FRESH / "status/slice3_reasoning_check.json"
+    if report_path.exists():
+        report = json.loads(report_path.read_text())
+        if report.get("passed"):
+            write_status(
+                "running",
+                "reasoning precheck already passed: "
+                f"median {report['median']}, zero {report['zero']}/{report['answers']}",
+            )
+            return report
     shards = 3
     limits = {0: 3, 1: 1, 2: 1}
     logs = SHARD_ROOT / "logs"
