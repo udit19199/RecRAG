@@ -43,7 +43,7 @@ vllm_cache_vol = modal.Volume.from_name("recrag-qwen-vllm-cache", create_if_miss
     },
     port=VLLM_PORT,
     routing_region="us-east",
-    target_concurrency=16,
+    target_concurrency=128,
     unauthenticated=True,
 )
 class Server:
@@ -72,9 +72,9 @@ class Server:
             "--reasoning-parser",
             "qwen3",
             "--max-model-len",
-            "65536",
+            "32768",
             "--max-num-seqs",
-            "16",
+            "128",
             "--gpu-memory-utilization",
             "0.92",
             "--enable-prefix-caching",
