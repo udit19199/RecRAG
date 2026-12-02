@@ -22,11 +22,16 @@ def rows(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
 
+def retrieval_complete(path: Path, expected: int) -> bool:
+    retrieval = rows(path / "retrieval.jsonl")
+    return len(retrieval) == expected and len({row["record_id"] for row in retrieval}) == expected
+
+
 def complete(path: Path, expected: int) -> bool:
+    if not retrieval_complete(path, expected):
+        return False
     retrieval = rows(path / "retrieval.jsonl")
     results = rows(path / "results.jsonl")
-    if len(retrieval) != expected or len({row["record_id"] for row in retrieval}) != expected:
-        return False
     wanted = {row["record_id"] for row in retrieval}
     upstream_failed = {row["record_id"] for row in retrieval if row.get("retrieval_error")}
     usable = {
@@ -45,16 +50,18 @@ def main() -> None:
     for method in METHODS:
         for k in LEVELS:
             path = FRESH / "cells/multihop_rag" / method / f"k{k}"
-            if complete(path, 500):
+            if retrieval_complete(path, 500):
                 fresh_fact_dirs.append(path)
+            if complete(path, 500):
                 fresh_answer_dirs.append(path)
         earlier = FRESH / "cells/multihop_rag_earlier" / method / "k20"
         if complete(earlier, 500):
             fresh_answer_dirs.append(earlier)
     for cell, expected in [("new500", 500), ("earlier250", 250)]:
         path = FRESH / "cells/multihop_rag/graphrag_nograph" / cell
-        if complete(path, expected):
+        if retrieval_complete(path, expected):
             fresh_fact_dirs.append(path)
+        if complete(path, expected):
             fresh_answer_dirs.append(path)
     fact_dirs.extend(fresh_fact_dirs)
     answer_dirs.extend(fresh_answer_dirs)
