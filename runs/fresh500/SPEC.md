@@ -58,3 +58,6 @@ frozen_gold_facts_final500: `runs/final500/judge/claims/verdict-*.json`, 124 fil
 reachability_check_2dec: the original Claude Code OAuth route failed on one tiny `claude -p --model haiku` call with HTTP 403 `oauth_not_allowed_for_organization` ("payment is past due" in the CLI message). A tiny Claude Code CLI call using `--bare --model haiku` with Relay as its Anthropic backend (`ANTHROPIC_BASE_URL=http://127.0.0.1:8317`) succeeded and resolved to canonical `claude-haiku-5-5`; this proves the exact model is reachable through Relay-backed Claude Code, but not through the original OAuth route.
 fresh500_route: because the original OAuth route fails, fresh500 judging uses the same Claude Haiku model through `claude --bare -p --model haiku` with Relay as the Anthropic backend; every worker reply is checked for canonical `claude-haiku-5-5`.
 fresh500_claims: 375 non-null new questions, 38 files, 2,947 facts in 994 gold sentences, all valid on 2 Dec 2026.
+
+# Slice 1 retrieval decision, 2 Dec 2026
+separate_search_per_k: Normal RAG and RAPTOR each make one retrieval call per question per K, asking for exactly K passages; K cells are not cut from the top-100 ranking, and the run records how often each K exactly matches the first K passages of the K=100 search
