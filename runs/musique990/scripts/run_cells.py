@@ -851,6 +851,20 @@ def validate() -> dict:
                 "llm"
             ]["reasoning_effort"]
         reasoning = [answer_reasoning(row) for row in results if row.get("answer")]
+        response_tiers = sorted(
+            {
+                str(call.get("service_tier"))
+                for row in results
+                for call in response_calls(row)
+            }
+        )
+        route_path = path / "answer_route.json"
+        answer_route = (
+            json.loads(route_path.read_text()).get("route")
+            if route_path.exists()
+            else "relay"
+        )
+        cell_flex_cost = sum(flex_cost(row) for row in results)
         cypher = sum(
             1
             for row in retrieval
@@ -875,6 +889,9 @@ def validate() -> dict:
                 for row in results
             ),
             "settings_reasoning": settings_reasoning,
+            "answer_route": answer_route,
+            "response_service_tiers": response_tiers,
+            "flex_cost_usd": cell_flex_cost,
             "smoke_passed": (path / "smoke_reasoning.json").exists()
             and bool(
                 json.loads((path / "smoke_reasoning.json").read_text()).get("passed")
@@ -895,12 +912,18 @@ def validate() -> dict:
             and item["answered_nonempty"] == QUESTION_COUNT
             and item["settings_reasoning"] == "medium"
             and item["smoke_passed"]
+            and (answer_route != "flex" or response_tiers == ["flex"])
             and (spec.method != "graphrag_nograph" or cypher == 0)
         )
         if not item["complete"]:
             problems.append(name)
         report["cells"][name] = item
-    report["complete"] = not problems
+    report["shared_flex_cost_usd"] = flex_spent()
+    report["flex_cap_usd"] = FLEX_ANSWER_CAP_USD
+    report["within_flex_cap"] = report["shared_flex_cost_usd"] <= FLEX_ANSWER_CAP_USD
+    report["complete"] = not problems and report["within_flex_cap"]
+    if not report["within_flex_cap"] and "flex answer cap" not in problems:
+        problems.append("flex answer cap")
     (MUSIQUE / "validation.json").write_text(json.dumps(report, indent=1) + "\n")
     print(json.dumps(report, indent=1), flush=True)
     return report
