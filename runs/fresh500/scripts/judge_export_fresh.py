@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import random
 import sys
 from pathlib import Path
@@ -26,7 +27,7 @@ from evals.haiku_fact_judge import (  # noqa: E402
 from benchmark import SavedRetrieval  # noqa: E402
 from evals.subagent_judge import JudgeItems, _Result, answer_key, needs_answer_judge  # noqa: E402
 
-OUT = ROOT / "runs/fresh500/judge"
+OUT = Path(os.environ.get("RECRAG_FACT_OUT") or (ROOT / "runs/fresh500/judge"))
 FACT_SOURCES = [
     ROOT / "runs/final500/judge/judge",
     ROOT / "runs/nograph/judge/judge",
@@ -129,6 +130,8 @@ def covered_fact_tasks() -> set[str]:
 
 
 def fact_reuse_index() -> dict[str, dict]:
+    if os.environ.get("RECRAG_FACT_NO_REUSE") == "1":
+        return {}
     cache = OUT / "fact-reuse-index.json"
     if cache.exists():
         return json.loads(cache.read_text())
