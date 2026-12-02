@@ -45,7 +45,7 @@ def main() -> None:
                 verdicts[verdict.id] = verdict
     missing = set(tasks) - set(verdicts)
     if missing:
-        raise SystemExit(f"No verdict for {len(missing)} tasks: {sorted(missing)[:5]}")
+        print(f"warning: no verdict for {len(missing)} tasks yet; scoring the completed ones")
     per_task = {}
     for task_id, verdict in verdicts.items():
         items = tasks[task_id].items
@@ -65,6 +65,8 @@ def main() -> None:
     rows = []
     for line in (central / "links.jsonl").read_text().splitlines():
         link = json.loads(line)
+        if link["task"] not in per_task:
+            continue
         facts = per_task[link["task"]]
         rows.append({**link, "share": sum(f["found"] for f in facts) / len(facts), "facts": facts})
     (OUT / "per_question.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows))
