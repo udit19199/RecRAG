@@ -102,8 +102,10 @@ Split every result by question type. The older-500 and new-500 split is retired
 
 | Dataset | Answers | Answer judging | Gold facts |
 |---|---|---|---|
-| MultiHop-RAG, gpt-6-luna | 20,750 | done | older 10 passages done; 20/50/100 partial; new cells running |
-| MultiHop-RAG, Qwen | 6,500 | done | 0 of 6,500, pending |
-| HotpotQA | 2,000 | queued | older run only |
-| Natural Questions | 2,000 | queued | older run only |
-| MuSiQue, Normal RAG | 3,960 | queued | not started |
+| MultiHop-RAG, gpt-6-luna | 20,750 | done | done, every cell from 10 to 100 passages |
+| MultiHop-RAG, Qwen | 6,500 | done | same passages as the matching gpt-6-luna cell |
+| HotpotQA, Normal RAG | 2,000 | done | done |
+| HotpotQA, agent, RAPTOR, HippoRAG | 1,500 | done | not started |
+| Natural Questions, Normal RAG | 2,000 | done | 1,068 of 1,500 |
+| Natural Questions, agent, RAPTOR, HippoRAG | 1,500 | done | not started |
+| MuSiQue, Normal RAG | 3,960 | done | not started; agent cells deferred |
