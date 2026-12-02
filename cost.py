@@ -264,6 +264,17 @@ def record_response(response, seconds: float = 0.0) -> None:
                 seconds=seconds,
             )
         )
+        cap = os.environ.get("RECRAG_BUILD_COST_CAP_USD")
+        if (
+            cap
+            and meter is (_build_meter.get() or _active_build)
+            and meter.cost.estimated_usd is not None
+            and meter.cost.estimated_usd > float(cap)
+        ):
+            raise RuntimeError(
+                f"Build cost cap ${float(cap):.2f} reached "
+                f"(${meter.cost.estimated_usd:.4f}); stopping before the hard cap."
+            )
     except (ValueError, TypeError, AttributeError):
         meter.cost.missing_usage_calls += 1
 
@@ -346,6 +357,8 @@ def _question_tier(request) -> str | None:
 def _tier_plan(request) -> list[str | None]:
     tier = _build_tier(request)
     if tier is not None:
+        if os.environ.get("RECRAG_BUILD_NO_DEFAULT_FALLBACK") == "1":
+            return [tier] * FLEX_ATTEMPTS
         return [tier] * FLEX_ATTEMPTS + ["default"]
     tier = _question_tier(request)
     if tier is None:
