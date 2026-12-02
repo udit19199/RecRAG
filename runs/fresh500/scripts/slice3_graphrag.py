@@ -51,10 +51,14 @@ QUESTION_IDS = json.loads((FRESH / "questions.json").read_text())["multihop_rag"
 
 def write_status(stage: str, progress: str, error: str = "none") -> None:
     STATUS.parent.mkdir(parents=True, exist_ok=True)
-    STATUS.write_text(
+    text = (
         f"stage: {stage}\nprogress: {progress}\nlast error: {error or 'none'}\n"
         f"updated: {datetime.now(UTC).strftime('%Y-%m-%d %H:%M:%S UTC')}\n"
     )
+    STATUS.write_text(text)
+    run_status = STATUS.parent / "slice3-run/STATUS.md"
+    run_status.parent.mkdir(parents=True, exist_ok=True)
+    run_status.write_text(text)
 
 
 def cell_dir(k: int) -> Path:
@@ -432,7 +436,6 @@ def build() -> None:
     agents = {
         row.record_id: row for row in read_saved(cell_dir(10) / "retrieval.jsonl")
     }
-    normal_path = FRESH / "cells" / DATASET / "rag/k100/retrieval.jsonl"
     if len(agents) != len(QUESTION_IDS):
         write_status(
             "blocked",
@@ -440,26 +443,27 @@ def build() -> None:
             f"live agent k10 has {len(agents)}/{len(QUESTION_IDS)} rows",
         )
         raise SystemExit(f"live agent k10 has {len(agents)}/{len(QUESTION_IDS)} rows")
-    if not normal_path.exists():
-        write_status(
-            "blocked",
-            "building K=20/50/100",
-            "Normal RAG k100 retrieval.jsonl is missing",
-        )
-        raise SystemExit(
-            "Normal RAG k100 retrieval.jsonl is missing; slice 1 must write it first"
-        )
-    normal = {row.record_id: row for row in read_saved(normal_path)}
-    missing = sorted(set(agents) - set(normal))
-    if missing:
-        raise SystemExit(
-            f"Normal RAG k100 lacks {len(missing)} agent questions, first {missing[:5]}"
-        )
     settings = benchmark.Settings.model_validate(
         tomllib.loads((FRESH / "config.relay.toml").read_text())
     )
     checks = {}
     for k in (20, 50, 100):
+        normal_path = FRESH / "cells" / DATASET / f"rag/k{k}/retrieval.jsonl"
+        if not normal_path.exists():
+            write_status(
+                "blocked",
+                "building K=20/50/100",
+                f"Normal RAG k{k} retrieval.jsonl is missing",
+            )
+            raise SystemExit(
+                f"Normal RAG k{k} retrieval.jsonl is missing; slice 1 must write it first"
+            )
+        normal = {row.record_id: row for row in read_saved(normal_path)}
+        missing = sorted(set(agents) - set(normal))
+        if missing:
+            raise SystemExit(
+                f"Normal RAG k{k} lacks {len(missing)} agent questions, first {missing[:5]}"
+            )
         cell_settings = settings.model_copy(deep=True)
         if k == 20:
             cell_settings.llm.reasoning_effort = "medium"
