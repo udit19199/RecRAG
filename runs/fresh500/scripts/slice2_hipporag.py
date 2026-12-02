@@ -90,7 +90,7 @@ def write_status(stage: str, progress: str, error: str = "") -> None:
             if (path / "results.jsonl").exists() and (
                 path / "retrieval.jsonl"
             ).exists():
-                progress_of_cell = ladder.progress_of(path)
+                progress_of_cell = light_progress(path)
                 reasoning.append(f"k{k}: high 0, medium {progress_of_cell.answered}")
         _reasoning_status_text = (
             "reasoning rows: " + "; ".join(reasoning) + "\n" if reasoning else ""
@@ -988,9 +988,14 @@ def answer_cell_in_batches(path: Path, workers: int, route: str) -> None:
             str(workers),
         )
         append_batch_results(path, batch_dir)
+        batch_results = batch_dir / "results.jsonl"
+        if batch_results.exists():
+            for line in iter_lines(batch_results):
+                row = json.loads(line)
+                if row.get("answer"):
+                    done.add(row["record_id"])
         if route == "flex":
             sync_flex_ledger()
-        done = compact_results(path)
     write_streaming_summary(path)
 
 
