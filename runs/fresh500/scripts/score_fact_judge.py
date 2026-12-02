@@ -45,6 +45,19 @@ def main() -> None:
                     duplicates += 1
                     continue
                 verdicts[verdict.id] = verdict
+    reused_path = central / "verdict-reused.json"
+    if reused_path.exists():
+        for row in json.loads(reused_path.read_text()):
+            verdict = JudgeVerdict.model_validate(row)
+            if verdict.id not in tasks:
+                continue
+            labels = sorted(label for gold in tasks[verdict.id].gold for label in gold["facts"])
+            if sorted(fact.fact for fact in verdict.facts) != labels:
+                raise ValueError(f"{reused_path}: {verdict.id} fact labels differ")
+            if verdict.id in verdicts:
+                duplicates += 1
+                continue
+            verdicts[verdict.id] = verdict
     missing = set(tasks) - set(verdicts)
     if missing:
         print(f"warning: no verdict for {len(missing)} tasks yet; scoring the completed ones")
