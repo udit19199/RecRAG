@@ -198,6 +198,7 @@ with metering_builds(settings.pricing) as build_cost:
             text = str(exc).lower()
             if (
                 attempt + 1 == ATTEMPTS
+                or "cost cap" in text
                 or "cooldown" in text
                 or (
                     "429" in text
