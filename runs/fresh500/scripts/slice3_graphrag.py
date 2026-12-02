@@ -698,7 +698,7 @@ def verify() -> dict:
             ]["reasoning_effort"]
             if (path / "settings.json").exists()
             else None,
-            "expected_reasoning": "medium" if k == 20 else "high",
+            "expected_reasoning": "medium",
         }
         item["complete"] = (
             item["retrieval_rows"] == len(QUESTION_IDS)
