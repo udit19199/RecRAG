@@ -33,7 +33,11 @@ os.environ["RECRAG_MUSIQUE_ROWS"] = str(ROWS)
 os.environ["RECRAG_CONFIG"] = str(RELAY_CONFIG)
 os.environ["RECRAG_BUILD_SERVICE_TIER"] = "flex"
 os.environ["RECRAG_BUILD_NO_DEFAULT_FALLBACK"] = "1"
-os.environ["RECRAG_BUILD_COST_CAP_USD"] = "4.40"
+BUILD_HARD_CAP_USD = 4.40
+PRIOR_BUILD_COST_USD = float(os.environ.get("RECRAG_BUILD_PRIOR_COST_USD", "0"))
+if PRIOR_BUILD_COST_USD >= BUILD_HARD_CAP_USD:
+    raise SystemExit(f"prior build cost ${PRIOR_BUILD_COST_USD:.4f} reaches the cap")
+os.environ["RECRAG_BUILD_COST_CAP_USD"] = str(BUILD_HARD_CAP_USD - PRIOR_BUILD_COST_USD)
 
 from dotenv import load_dotenv
 
@@ -239,7 +243,13 @@ seconds = perf_counter() - started
             "relay_config": str(RELAY_CONFIG),
             "restarts": errors,
             "missing_usage_calls": build_cost.missing_usage_calls,
-            "billed_usd": build_cost.estimated_usd,
+            "prior_cost_usd": PRIOR_BUILD_COST_USD,
+            "billed_usd": (
+                None
+                if build_cost.estimated_usd is None
+                else build_cost.estimated_usd + PRIOR_BUILD_COST_USD
+            ),
+            "process_billed_usd": build_cost.estimated_usd,
             "list_usd": build_cost.list_usd(settings.pricing),
         },
         indent=1,

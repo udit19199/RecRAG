@@ -26,6 +26,7 @@ from neo4j_graphrag.components.schema import (
 )
 from neo4j_graphrag.components.text_splitters.base import TextSplitter
 from neo4j_graphrag.components.types import (
+    GeoPoint,
     LexicalGraphConfig,
     Neo4jGraph,
     Neo4jNode,
@@ -539,6 +540,10 @@ class _Property:
 
     def add(self, value: PropertyValue) -> None:
         for item in value if isinstance(value, list) else [value]:
+            if isinstance(item, GeoPoint):
+                item = json.dumps(
+                    item.model_dump(), sort_keys=True, separators=(",", ":")
+                )
             if isinstance(item, str):
                 item = item.strip()
             if item == "" or item is None or item in self.values:
