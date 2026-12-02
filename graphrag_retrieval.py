@@ -8,6 +8,7 @@ import os
 import re
 import sqlite3
 import threading
+import time
 import tomllib
 from array import array
 from collections.abc import Callable, Iterator, Sequence
@@ -1169,6 +1170,15 @@ class GraphRAGChatLLM(LLMBase):
         )
         return model.invoke(messages, **kwargs)
 
+    @staticmethod
+    def _transient_connection_error(exc: Exception) -> bool:
+        text = str(exc).lower()
+        return (
+            "upstream connect error" in text
+            or "connection termination" in text
+            or "connection reset" in text
+        )
+
     def invoke(
         self,
         input: LLMInput,
@@ -1178,17 +1188,24 @@ class GraphRAGChatLLM(LLMBase):
         **kwargs: Any,
     ) -> LLMResponse:
         try:
-            return LLMResponse(
-                content=self._content(
-                    self._invoke(
-                        input,
-                        message_history,
-                        system_instruction,
-                        response_format,
-                        **kwargs,
+            for attempt in range(2):
+                try:
+                    return LLMResponse(
+                        content=self._content(
+                            self._invoke(
+                                input,
+                                message_history,
+                                system_instruction,
+                                response_format,
+                                **kwargs,
+                            )
+                        )
                     )
-                )
-            )
+                except Exception as exc:
+                    if attempt or not self._transient_connection_error(exc):
+                        raise
+                    time.sleep(5)
+            raise RuntimeError("unreachable")
         except Exception as exc:
             raise LLMGenerationError(exc) from exc
 
@@ -1365,7 +1382,8 @@ class GraphRAG:
         model = self._construction_llm._model
         original_cache = model.cache
         cache_root = Path(
-            os.environ.get("RECRAG_CACHE_ROOT") or Path(__file__).resolve().parent / "runs"
+            os.environ.get("RECRAG_CACHE_ROOT")
+            or Path(__file__).resolve().parent / "runs"
         )
         namespace = os.environ.get("RECRAG_RUN_NAMESPACE")
         if namespace:
