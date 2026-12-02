@@ -203,7 +203,8 @@ def write_cells(method: str, ks: list[int] | tuple[int, ...]) -> None:
         ]
         path = cell_path(method, k)
         ladder.write_cell(path, ladder.final500_dirs(DATASET, method)[0], cell_rows)
-        mark_settings_high(path)
+        if k != 20:
+            mark_settings_high(path)
         shown = path.relative_to(ROOT) if path.is_relative_to(ROOT) else path
         print(f"wrote {shown}: {len(cell_rows)} rows", flush=True)
 
@@ -405,17 +406,19 @@ def validate() -> None:
                     and row.retrieval.scores == by_id[row.record_id].retrieval.scores[:k]
                     for row in rows
                 ),
-                "settings_reasoning_high": int(
+                "settings_reasoning_correct": int(
                     (cell_path(method, k) / "settings.json").exists()
-                    and json.loads((cell_path(method, k) / "settings.json").read_text())["llm"]["reasoning_effort"] == "high"
+                    and json.loads((cell_path(method, k) / "settings.json").read_text())["llm"]["reasoning_effort"]
+                    == ("medium" if k == 20 else "high")
                 ),
             }
             if len(rows) != len(expected_ids) or checks[name]["id_order_exact"] is not True:
                 problems.append(f"{name}: row count or question order differs")
             if checks[name]["prefix_of_top100_exact"] != len(expected_ids):
                 problems.append(f"{name}: not every row is the unchanged top-{k} prefix")
-            if checks[name]["settings_reasoning_high"] != 1:
-                problems.append(f"{name}: settings.json does not request Relay high")
+            if checks[name]["settings_reasoning_correct"] != 1:
+                expected = "medium" if k == 20 else "high"
+                problems.append(f"{name}: settings.json does not request Relay {expected}")
     report = {"checks": checks, "problems": problems}
     VALIDATION.parent.mkdir(parents=True, exist_ok=True)
     VALIDATION.write_text(json.dumps(report, indent=1) + "\n")
