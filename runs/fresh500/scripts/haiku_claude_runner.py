@@ -210,8 +210,8 @@ def run_one(stage: str, number: int, attempt: int) -> tuple[bool, str]:
         if result.get("is_error"):
             return False, f"claude error {result.get('api_error_code') or result.get('terminal_reason')}: {str(result.get('result'))[-200:]}"
         usage = result.get("modelUsage") or {}
-        if usage and MODEL not in usage:
-            return False, f"wrong model in usage: {sorted(usage)}"
+        if MODEL not in usage:
+            return False, f"wrong or missing model in usage: {sorted(usage)}"
         validate(stage, number)
         return True, "ok"
     except subprocess.TimeoutExpired:
