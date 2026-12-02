@@ -5,7 +5,6 @@ Usage (repo root):
   PYTHONPATH=. .venv-hipporag/bin/python runs/fresh500/scripts/slice2_hipporag.py retrieve [--limit N]
   PYTHONPATH=. .venv-hipporag/bin/python runs/fresh500/scripts/slice2_hipporag.py build
   PYTHONPATH=. .venv-hipporag/bin/python runs/fresh500/scripts/slice2_hipporag.py check-reasoning
-  PYTHONPATH=. .venv-hipporag/bin/python runs/fresh500/scripts/slice2_hipporag.py check-k10
   PYTHONPATH=. .venv-hipporag/bin/python runs/fresh500/scripts/slice2_hipporag.py answer --workers 6
   PYTHONPATH=. .venv-hipporag/bin/python runs/fresh500/scripts/slice2_hipporag.py validate
 """
@@ -46,10 +45,10 @@ FRESH = ROOT / "runs/fresh500"
 DATASET = "multihop_rag"
 METHOD = "hipporag"
 K_LEVELS = (10, 20, 50, 100)
-RANKING_K = 100
+RETRIEVAL_ORDER = (100, 50, 20, 10)
 SLICE_STATUS = FRESH / "status/slice2-hipporag.md"
 REASONING_CHECK = FRESH / "status/slice2_reasoning_check.json"
-K10_CHECK = FRESH / "status/slice2_k10_check.json"
+VARIATION = FRESH / "status/slice2_k_variation.json"
 VALIDATION = FRESH / "status/slice2_validation.json"
 QUESTIONS = json.loads((FRESH / "questions.json").read_text())["multihop_rag"]
 QUESTION_IDS = QUESTIONS["new500"]
@@ -73,8 +72,8 @@ def write_status(stage: str, progress: str, error: str = "") -> None:
     )
 
 
-def ranking_path() -> Path:
-    return FRESH / "retrieval" / DATASET / f"{METHOD}_top{RANKING_K}.jsonl"
+def ranking_path(k: int) -> Path:
+    return FRESH / "retrieval" / DATASET / f"{METHOD}_top{k}.jsonl"
 
 
 def cell_path(k: int) -> Path:
@@ -116,9 +115,9 @@ def settings() -> Settings:
     )
 
 
-def ranking_rows() -> list[SavedRetrieval]:
+def ranking_rows(k: int) -> list[SavedRetrieval]:
     latest: dict[str, SavedRetrieval] = {}
-    for row in ladder.read_jsonl(ranking_path()):
+    for row in ladder.read_jsonl(ranking_path(k)):
         latest[row.record_id] = row
     return [
         latest[record_id(index)] for index in QUESTION_IDS if record_id(index) in latest
@@ -135,17 +134,134 @@ def cooldown_error(text: str) -> bool:
     return any(marker in lowered for marker in COOLDOWN_MARKERS)
 
 
+def reset_seconds(error: str) -> int | None:
+    match = re.search(r"reset_seconds['\" ]*:\s*(\d+)", error)
+    return int(match.group(1)) if match else None
+
+
+def retrieve_one_k(
+    k: int,
+    records,
+    pipeline,
+    template: SavedRetrieval,
+    run_settings: Settings,
+    limit: int | None,
+    retrieve_hippo,
+) -> None:
+    out = ranking_path(k)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    latest: dict[str, SavedRetrieval] = {}
+    for row in ladder.read_jsonl(out):
+        latest[row.record_id] = row
+    done = {rid for rid, row in latest.items() if not row.retrieval_error}
+    write_status("running", f"hipporag k{k} retrieval {len(done)}/{len(records)}")
+    for record in records:
+        if record.id in done:
+            continue
+        started_at = datetime.now(UTC)
+        failures: list[FailedAttempt] = []
+        context = None
+        with measure(run_settings.pricing) as cost:
+            attempts = 0
+            cooldowns = 0
+            while attempts < QUESTION_ATTEMPTS:
+                started = time.perf_counter()
+                try:
+                    context = retrieve_hippo(
+                        pipeline=pipeline,
+                        documents=[],
+                        corpus_key=template.corpus_sha256 or "",
+                        indexed_corpora=set(),
+                        question=record.question,
+                        top_k=k,
+                    )
+                    break
+                except Exception as exc:
+                    error = repr(exc)[:500]
+                    if credit_error(error):
+                        raise FatalRetrievalError(error) from exc
+                    wait = (
+                        (reset_seconds(error) or 60) if cooldown_error(error) else None
+                    )
+                    if wait is not None and cooldowns < 30:
+                        cooldowns += 1
+                        write_status(
+                            "running",
+                            f"Relay cooldown {wait + 5}s during k{k} retrieval at {len(done)}/{len(records)}; last {record.id}",
+                            error,
+                        )
+                        time.sleep(wait + 5)
+                        continue
+                    failures.append(
+                        FailedAttempt(
+                            error=error, seconds=time.perf_counter() - started
+                        )
+                    )
+                    attempts += 1
+        row = SavedRetrieval(
+            method=METHOD,
+            dataset=DATASET,
+            record_id=record.id,
+            question_type=record.question_type,
+            question=record.question,
+            canonical_answer=record.answer,
+            expected_answers=record.answer_aliases(),
+            supporting_sentences=record.supporting_sentences(),
+            retrieval=context
+            or RetrievedContext(
+                passages=[],
+                scores=[],
+                construction_seconds=0,
+                retrieval_seconds=0,
+            ),
+            index_dir=pipeline_index_dir(pipeline),
+            storage_mb=template.storage_mb,
+            llm_usage=[],
+            question_cost=cost,
+            options=template.options.model_copy(update={"top_k": k}),
+            corpus_sha256=template.corpus_sha256,
+            retrieval_error=None if context else failures[-1].error,
+            failed_attempts=failures,
+            started_at=started_at,
+            concurrency=1,
+        )
+        with out.open("a") as file:
+            file.write(row.model_dump_json() + "\n")
+        if context is not None:
+            done.add(record.id)
+        write_status(
+            "running",
+            f"hipporag k{k} retrieval {len(done)}/{len(records)}; last {record.id}",
+        )
+        print(
+            f"hipporag k{k} {record.id}: {len(row.retrieval.passages)} passages",
+            flush=True,
+        )
+    if limit is None:
+        rows = ranking_rows(k)
+        expected = len(source_records())
+        failed = sum(bool(row.retrieval_error) for row in rows)
+        if len(rows) != expected or failed:
+            write_status(
+                "failed",
+                f"hipporag k{k} retrieval {len(rows)}/{expected}, {failed} failed",
+            )
+            raise SystemExit(
+                f"{ranking_path(k)}: {len(rows)}/{expected} questions, {failed} failed; resume after fixing the cause"
+            )
+
+
+def pipeline_index_dir(pipeline) -> Path:
+    return Path(pipeline.config.save_dir)
+
+
 def retrieve(limit: int | None) -> None:
     load_dotenv(ROOT / ".env", override=True)
     ladder.relay_env()
     run_settings = settings()
     template = template_row()
     index_dir = clone_index_dir()
-    out = ranking_path()
-    out.parent.mkdir(parents=True, exist_ok=True)
-    done = {row.record_id for row in ladder.read_jsonl(out) if not row.retrieval_error}
     records = source_records(limit)
-    write_status("running", f"hipporag retrieval {len(done)}/{len(records)}")
     from hipporag_retrieval import retrieve as retrieve_hippo
 
     ladder.patch_hipporag_memory()
@@ -154,112 +270,15 @@ def retrieve(limit: int | None) -> None:
             metering_builds(run_settings.pricing),
             method_setup(METHOD)(run_settings, index_dir, DATASET) as pipeline,
         ):
-            for record in records:
-                if record.id in done:
-                    continue
-                started_at = datetime.now(UTC)
-                failures: list[FailedAttempt] = []
-                context = None
-                with measure(run_settings.pricing) as cost:
-                    attempts = 0
-                    cooldowns = 0
-                    while attempts < QUESTION_ATTEMPTS:
-                        started = time.perf_counter()
-                        try:
-                            context = retrieve_hippo(
-                                pipeline=pipeline,
-                                documents=[],
-                                corpus_key=template.corpus_sha256 or "",
-                                indexed_corpora=set(),
-                                question=record.question,
-                                top_k=RANKING_K,
-                            )
-                            break
-                        except Exception as exc:
-                            error = repr(exc)[:500]
-                            if credit_error(error):
-                                raise FatalRetrievalError(error) from exc
-                            wait = (
-                                (reset_seconds(error) or 60)
-                                if cooldown_error(error)
-                                else None
-                            )
-                            if wait is not None and cooldowns < 30:
-                                cooldowns += 1
-                                write_status(
-                                    "running",
-                                    f"Relay cooldown {wait + 5}s during retrieval at {len(done)}/{len(records)}; last {record.id}",
-                                    error,
-                                )
-                                time.sleep(wait + 5)
-                                continue
-                            failures.append(
-                                FailedAttempt(
-                                    error=error, seconds=time.perf_counter() - started
-                                )
-                            )
-                            attempts += 1
-                row = SavedRetrieval(
-                    method=METHOD,
-                    dataset=DATASET,
-                    record_id=record.id,
-                    question_type=record.question_type,
-                    question=record.question,
-                    canonical_answer=record.answer,
-                    expected_answers=record.answer_aliases(),
-                    supporting_sentences=record.supporting_sentences(),
-                    retrieval=context
-                    or RetrievedContext(
-                        passages=[],
-                        scores=[],
-                        construction_seconds=0,
-                        retrieval_seconds=0,
-                    ),
-                    index_dir=index_dir,
-                    storage_mb=template.storage_mb,
-                    llm_usage=[],
-                    question_cost=cost,
-                    options=template.options.model_copy(update={"top_k": RANKING_K}),
-                    corpus_sha256=template.corpus_sha256,
-                    retrieval_error=None if context else failures[-1].error,
-                    failed_attempts=failures,
-                    started_at=started_at,
-                    concurrency=1,
-                )
-                with out.open("a") as file:
-                    file.write(row.model_dump_json() + "\n")
-                if context is not None:
-                    done.add(record.id)
-                write_status(
-                    "running",
-                    f"hipporag retrieval {len(done)}/{len(records)}; last {record.id}",
-                )
-                print(
-                    f"hipporag {record.id}: {len(row.retrieval.passages)} passages",
-                    flush=True,
+            for k in RETRIEVAL_ORDER:
+                retrieve_one_k(
+                    k, records, pipeline, template, run_settings, limit, retrieve_hippo
                 )
     except FatalRetrievalError as exc:
-        write_status(
-            "blocked",
-            f"hipporag retrieval stopped at {len(done)}/{len(records)}",
-            str(exc),
-        )
+        write_status("blocked", "hipporag retrieval stopped", str(exc))
         raise
-    rows = ranking_rows()
-    expected = len(source_records())
-    failed = sum(bool(row.retrieval_error) for row in rows)
-    if limit is None and (len(rows) != expected or failed):
-        write_status(
-            "failed", f"hipporag retrieval {len(rows)}/{expected}, {failed} failed"
-        )
-        raise SystemExit(
-            f"{ranking_path()}: {len(rows)}/{expected} questions, {failed} failed; resume after fixing the cause"
-        )
     if limit is None:
-        write_cells([RANKING_K])
-        write_status(
-            "running", f"hipporag top-{RANKING_K} retrieval complete; k100 cell written"
-        )
+        write_status("running", "all 4 separate HippoRAG searches complete")
 
 
 def mark_settings_reasoning(path: Path, k: int) -> None:
@@ -270,33 +289,69 @@ def mark_settings_reasoning(path: Path, k: int) -> None:
 
 
 def write_cells(ks: list[int] | tuple[int, ...]) -> None:
-    rows = ranking_rows()
-    if len(rows) != len(QUESTION_IDS):
-        raise RuntimeError(
-            f"hipporag ranking has {len(rows)}/{len(QUESTION_IDS)} questions"
-        )
-    if any(row.retrieval_error for row in rows):
-        raise RuntimeError("hipporag ranking has retrieval errors")
     for k in ks:
-        cell_rows = [
-            ladder.at_k(
-                row,
-                row.retrieval.passages[:k],
-                row.retrieval.scores[:k],
-                k,
-                f"{METHOD}_top{k}",
+        rows = ranking_rows(k)
+        if len(rows) != len(QUESTION_IDS):
+            raise RuntimeError(
+                f"hipporag k{k} search has {len(rows)}/{len(QUESTION_IDS)} questions"
             )
-            for row in rows
-        ]
+        if any(row.retrieval_error for row in rows):
+            raise RuntimeError(f"hipporag k{k} search has retrieval errors")
         path = cell_path(k)
-        ladder.write_cell(path, ladder.final500_dirs(DATASET, METHOD)[0], cell_rows)
+        ladder.write_cell(path, ladder.final500_dirs(DATASET, METHOD)[0], rows)
         mark_settings_reasoning(path, k)
-        print(f"wrote {path.relative_to(ROOT)}: {len(cell_rows)} rows", flush=True)
+        print(f"wrote {path.relative_to(ROOT)}: {len(rows)} rows", flush=True)
+
+
+def write_variation() -> dict:
+    reference_rows = ranking_rows(100)
+    if len(reference_rows) != len(QUESTION_IDS):
+        raise RuntimeError("top-100 search is incomplete")
+    reference = {row.record_id: row for row in reference_rows}
+    report: dict[str, dict] = {}
+    for k in K_LEVELS:
+        rows = ranking_rows(k)
+        entries = []
+        for row in rows:
+            first_k = reference[row.record_id].retrieval.passages[:k]
+            entries.append(
+                {
+                    "record_id": row.record_id,
+                    "question_type": row.question_type,
+                    "same_order_as_first_k_of_top100": row.retrieval.passages
+                    == first_k,
+                    "same_set_as_first_k_of_top100": set(row.retrieval.passages)
+                    == set(first_k),
+                }
+            )
+        report[f"k{k}"] = {
+            "questions": len(entries),
+            "same_order_as_first_k_of_top100": sum(
+                row["same_order_as_first_k_of_top100"] for row in entries
+            ),
+            "same_set_as_first_k_of_top100": sum(
+                row["same_set_as_first_k_of_top100"] for row in entries
+            ),
+            "rows": entries,
+        }
+    VARIATION.parent.mkdir(parents=True, exist_ok=True)
+    VARIATION.write_text(json.dumps(report, indent=1) + "\n")
+    print(
+        json.dumps(
+            {
+                k: {key: value for key, value in part.items() if key != "rows"}
+                for k, part in report.items()
+            },
+            indent=1,
+        )
+    )
+    return report
 
 
 def build() -> None:
     write_cells(K_LEVELS)
-    write_status("running", "all 4 HippoRAG retrieval cells written")
+    write_variation()
+    write_status("running", "all 4 separate-search HippoRAG cells written")
 
 
 def check_reasoning() -> None:
@@ -367,76 +422,6 @@ def check_reasoning() -> None:
         raise SystemExit(1)
 
 
-def k10_sample_records():
-    picked: list[int] = []
-    for question_type in sorted(QUESTIONS["new500_by_type"]):
-        picked.extend(QUESTIONS["new500_by_type"][question_type][:5])
-    return [load_multihop_rag_record(index) for index in picked]
-
-
-def check_k10() -> None:
-    rows = {row.record_id: row for row in ranking_rows()}
-    if len(rows) != len(QUESTION_IDS):
-        raise RuntimeError("run full top-100 retrieval before check-k10")
-    load_dotenv(ROOT / ".env", override=True)
-    ladder.relay_env()
-    run_settings = settings()
-    index_dir = clone_index_dir()
-    from hipporag_retrieval import retrieve as retrieve_hippo
-
-    ladder.patch_hipporag_memory()
-    comparisons = []
-    with (
-        metering_builds(run_settings.pricing),
-        method_setup(METHOD)(run_settings, index_dir, DATASET) as pipeline,
-    ):
-        for record in k10_sample_records():
-            direct = retrieve_hippo(
-                pipeline=pipeline,
-                documents=[],
-                corpus_key=rows[record.id].corpus_sha256 or "",
-                indexed_corpora=set(),
-                question=record.question,
-                top_k=10,
-            )
-            prefix = rows[record.id].retrieval.passages[:10]
-            comparisons.append(
-                {
-                    "record_id": record.id,
-                    "question_type": record.question_type,
-                    "same_order_as_native_top10": direct.passages == prefix,
-                    "same_set_as_native_top10": set(direct.passages) == set(prefix),
-                    "direct_passages": len(direct.passages),
-                }
-            )
-            print(
-                record.id,
-                "order",
-                comparisons[-1]["same_order_as_native_top10"],
-                "set",
-                comparisons[-1]["same_set_as_native_top10"],
-                flush=True,
-            )
-    report = {
-        "method": "native HippoRAG retrieval at top_k=10, the final500 K=10 formation",
-        "questions": len(comparisons),
-        "same_order": sum(row["same_order_as_native_top10"] for row in comparisons),
-        "same_set": sum(row["same_set_as_native_top10"] for row in comparisons),
-        "rows": comparisons,
-    }
-    K10_CHECK.write_text(json.dumps(report, indent=1) + "\n")
-    write_status(
-        "running",
-        f"k10 native check: order {report['same_order']}/{len(comparisons)}, set {report['same_set']}/{len(comparisons)}",
-    )
-    print(json.dumps({k: v for k, v in report.items() if k != "rows"}, indent=1))
-
-
-def reset_seconds(error: str) -> int | None:
-    match = re.search(r"reset_seconds['\" ]*:\s*(\d+)", error)
-    return int(match.group(1)) if match else None
-
-
 def answer(workers: int) -> None:
     if workers > 6:
         raise ValueError("at most 6 answer workers")
@@ -463,7 +448,7 @@ def answer(workers: int) -> None:
                 break
             write_status(
                 "running",
-                f"answering {path.relative_to(ROOT)}: {progress.answered}/{progress.total}",
+                f"answering {path.relative_to(ROOT)} with {workers} workers: {progress.answered}/{progress.total}",
             )
             answer_saved(path / "retrieval.jsonl")
             progress = ladder.progress_of(path)
@@ -472,9 +457,12 @@ def answer(workers: int) -> None:
             wait = reset_seconds(progress.last_error)
             if wait is not None and cooldowns < 30:
                 cooldowns += 1
+                if cooldowns >= 2 and workers > 3:
+                    workers = 3
+                    os.environ["RECRAG_ANSWER_WORKERS"] = "3"
                 write_status(
                     "running",
-                    f"Relay cooldown {wait + 5}s before resuming {path.relative_to(ROOT)}: {progress.answered}/{progress.total}",
+                    f"Relay cooldown {wait + 5}s before resuming {path.relative_to(ROOT)} with {workers} workers: {progress.answered}/{progress.total}",
                     progress.last_error,
                 )
                 time.sleep(wait + 5)
@@ -496,29 +484,28 @@ def validate() -> None:
     expected_ids = [record_id(index) for index in QUESTION_IDS]
     problems: list[str] = []
     checks: dict[str, dict] = {}
-    ranking = ranking_rows()
-    checks["hipporag/top100"] = {
-        "questions": len(ranking),
-        "id_order_exact": [row.record_id for row in ranking] == expected_ids,
-        "retrieval_errors": sum(bool(row.retrieval_error) for row in ranking),
-        "fewer_than_100_passages": sum(
-            len(row.retrieval.passages) < RANKING_K for row in ranking
-        ),
-    }
-    if (
-        len(ranking) != len(expected_ids)
-        or not checks["hipporag/top100"]["id_order_exact"]
-    ):
-        problems.append(
-            f"top100: {len(ranking)}/{len(expected_ids)} rows or wrong question order"
-        )
-    if checks["hipporag/top100"]["retrieval_errors"]:
-        problems.append("top100 has retrieval errors")
-    by_id = {row.record_id: row for row in ranking}
+    rankings = {k: ranking_rows(k) for k in K_LEVELS}
+    for k, ranking in rankings.items():
+        checks[f"hipporag/top{k}_search"] = {
+            "questions": len(ranking),
+            "id_order_exact": [row.record_id for row in ranking] == expected_ids,
+            "retrieval_errors": sum(bool(row.retrieval_error) for row in ranking),
+            "fewer_than_k_passages": sum(
+                len(row.retrieval.passages) < k for row in ranking
+            ),
+        }
+        if (
+            len(ranking) != len(expected_ids)
+            or not checks[f"hipporag/top{k}_search"]["id_order_exact"]
+        ):
+            problems.append(f"top{k}: row count or question order differs")
+        if checks[f"hipporag/top{k}_search"]["retrieval_errors"]:
+            problems.append(f"top{k}: retrieval errors")
     for k in K_LEVELS:
         name = f"hipporag/k{k}"
         path = cell_path(k)
         rows = ladder.read_rows(path)
+        by_id = {row.record_id: row for row in rankings[k]}
         results_path = path / "results.jsonl"
         results = []
         if results_path.exists():
@@ -542,11 +529,11 @@ def validate() -> None:
             "questions": len(rows),
             "id_order_exact": [row.record_id for row in rows] == expected_ids,
             "retrieval_errors": sum(bool(row.retrieval_error) for row in rows),
-            "prefix_of_top100_exact": sum(
+            "exact_separate_search": sum(
                 row.record_id in by_id
-                and row.retrieval.passages
-                == by_id[row.record_id].retrieval.passages[:k]
-                and row.retrieval.scores == by_id[row.record_id].retrieval.scores[:k]
+                and row.retrieval.passages == by_id[row.record_id].retrieval.passages
+                and row.retrieval.scores == by_id[row.record_id].retrieval.scores
+                and row.options.top_k == k
                 for row in rows
             ),
             "settings_reasoning": settings_reasoning,
@@ -557,30 +544,18 @@ def validate() -> None:
         }
         if len(rows) != len(expected_ids) or not checks[name]["id_order_exact"]:
             problems.append(f"{name}: row count or question order differs")
-        if checks[name]["prefix_of_top100_exact"] != len(expected_ids):
-            problems.append(f"{name}: not every row is the unchanged top-{k} prefix")
+        if checks[name]["exact_separate_search"] != len(expected_ids):
+            problems.append(f"{name}: rows differ from the separate top-{k} search")
         if settings_reasoning != expected_reasoning:
             problems.append(
                 f"{name}: settings.json requests {settings_reasoning}, not {expected_reasoning}"
             )
         if not progress or progress.answered != len(expected_ids) or progress.failed:
             problems.append(f"{name}: answers are incomplete")
-    if K10_CHECK.exists():
-        checks["hipporag/k10_native_check"] = json.loads(K10_CHECK.read_text())
-    budget_checks = ROOT / "runs/budget_ladder/checks.json"
-    if budget_checks.exists():
-        reference = json.loads(budget_checks.read_text()).get(
-            "multihop_rag/hipporag/top200", {}
-        )
-        checks["hipporag/final500_k10_reference"] = {
-            "top10_same_order_as_final500_r1": reference.get(
-                "top10_same_order_as_final500_r1"
-            ),
-            "top10_same_set_as_final500_r1": reference.get(
-                "top10_same_set_as_final500_r1"
-            ),
-            "questions": reference.get("questions"),
-        }
+    if VARIATION.exists():
+        checks["hipporag/k_variation"] = json.loads(VARIATION.read_text())
+    else:
+        problems.append("missing k variation report")
     report = {"checks": checks, "problems": problems}
     VALIDATION.parent.mkdir(parents=True, exist_ok=True)
     VALIDATION.write_text(json.dumps(report, indent=1) + "\n")
@@ -597,11 +572,12 @@ def run(workers: int) -> None:
             check_reasoning()
         retrieve(None)
         build()
-        if not K10_CHECK.exists():
-            check_k10()
         answer(workers)
         validate()
-        write_status("done", "retrieval, k10 check, answers and validation complete")
+        write_status(
+            "done",
+            "separate retrieval, variation report, answers and validation complete",
+        )
     except Exception as exc:
         write_status("failed", "run stopped", repr(exc)[:500])
         raise
@@ -613,15 +589,7 @@ def main() -> None:
     )
     parser.add_argument(
         "command",
-        choices=[
-            "run",
-            "retrieve",
-            "build",
-            "check-reasoning",
-            "check-k10",
-            "answer",
-            "validate",
-        ],
+        choices=["run", "retrieve", "build", "check-reasoning", "answer", "validate"],
     )
     parser.add_argument("--limit", type=int)
     parser.add_argument("--workers", type=int, default=6)
@@ -634,8 +602,6 @@ def main() -> None:
         build()
     elif args.command == "check-reasoning":
         check_reasoning()
-    elif args.command == "check-k10":
-        check_k10()
     elif args.command == "answer":
         answer(args.workers)
     else:
