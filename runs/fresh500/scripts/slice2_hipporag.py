@@ -47,6 +47,7 @@ METHOD = "hipporag"
 K_LEVELS = (10, 20, 50, 100)
 RETRIEVAL_ORDER = (100, 50, 20, 10)
 SLICE_STATUS = FRESH / "status/slice2-hipporag.md"
+RUN_STATUS = FRESH / "status/slice2-run/STATUS.md"
 REASONING_CHECK = FRESH / "status/slice2_reasoning_check.json"
 VARIATION = FRESH / "status/slice2_k_variation.json"
 VALIDATION = FRESH / "status/slice2_validation.json"
@@ -65,11 +66,14 @@ def record_id(index: int) -> str:
 
 
 def write_status(stage: str, progress: str, error: str = "") -> None:
-    SLICE_STATUS.parent.mkdir(parents=True, exist_ok=True)
-    SLICE_STATUS.write_text(
+    text = (
         f"stage: {stage}\nprogress: {progress}\nlast error: {error or 'none'}\n"
         f"updated: {datetime.now(UTC).strftime('%Y-%m-%d %H:%M:%S UTC')}\n"
     )
+    SLICE_STATUS.parent.mkdir(parents=True, exist_ok=True)
+    SLICE_STATUS.write_text(text)
+    RUN_STATUS.parent.mkdir(parents=True, exist_ok=True)
+    RUN_STATUS.write_text(text)
 
 
 def ranking_path(k: int) -> Path:
