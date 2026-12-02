@@ -102,7 +102,65 @@ def k20_progress() -> str:
     return "K=20 re-answers: " + ", ".join(parts)
 
 
-def precheck() -> dict:
+def embedding_credit_available() -> bool:
+    from dotenv import load_dotenv
+    from openai import OpenAI
+
+    load_dotenv(ROOT / ".env", override=True)
+    try:
+        OpenAI(timeout=30, max_retries=0).embeddings.create(
+            input="embedding availability check",
+            model="text-embedding-3-small",
+            dimensions=1536,
+        )
+        return True
+    except Exception as exc:  # noqa: BLE001 - only the named credit failure is a planned skip
+        if "credit_balance_exhausted" in str(exc):
+            return False
+        raise
+
+
+def reasoning_report(smoke: Path) -> dict:
+    prepare_relay_high()
+    import benchmark
+
+    benchmark.answer_saved(smoke / "retrieval.jsonl")
+    results = [json.loads(line) for line in (smoke / "results.jsonl").read_text().splitlines() if line.strip()]
+    reasoning = []
+    for row in results:
+        calls = (row.get("question_cost") or {}).get("calls", [])
+        if row.get("answer") and calls and calls[-1].get("kind") == "responses":
+            reasoning.append(calls[-1].get("reasoning_tokens", 0))
+    report = {
+        "answers": len(results),
+        "reasoning_tokens": reasoning,
+        "median": median(reasoning) if reasoning else 0,
+        "zero": sum(value == 0 for value in reasoning),
+        "zero_share": (sum(value == 0 for value in reasoning) / len(reasoning)) if reasoning else 1,
+        "passed": bool(reasoning) and median(reasoning) > 0 and sum(value == 0 for value in reasoning) / len(reasoning) < 0.1,
+    }
+    (FRESH / "status/slice4_reasoning_check.json").write_text(json.dumps(report, indent=1))
+    if not report["passed"]:
+        write_slice_status("failed", "Relay-high reasoning precheck failed", json.dumps(report))
+        raise RuntimeError(f"Relay-high reasoning precheck failed: {report}")
+    write_slice_status("running", f"reasoning precheck passed: median {report['median']}, zero {report['zero']}/{len(reasoning)}")
+    return report
+
+
+def answer_only_precheck() -> dict:
+    """Five-answer Relay-high check when live retrieval is embedding-blocked."""
+    source = ROOT / "runs/budget_ladder/cells/multihop_rag/rag/k20"
+    smoke = FRESH / "work/slice4/reasoning-precheck-answer-only"
+    smoke.mkdir(parents=True, exist_ok=True)
+    rows = (source / "retrieval.jsonl").read_text().splitlines()[:5]
+    (smoke / "retrieval.jsonl").write_text("".join(line + "\n" for line in rows))
+    settings = json.loads((source / "settings.json").read_text())
+    settings["llm"]["reasoning_effort"] = "high"
+    (smoke / "settings.json").write_text(json.dumps(settings, indent=2) + "\n")
+    return reasoning_report(smoke)
+
+
+def graphoff_precheck() -> dict:
     write_slice_status("running", "reasoning precheck: graph-off retrieval for 5 questions")
     tasks = [
         (["slice4_graphoff.py", "retrieve", "new500", "0", "3", "3"], "s0"),
@@ -133,32 +191,18 @@ def precheck() -> dict:
     if len(rows) != 5:
         raise RuntimeError(f"precheck has {len(rows)} retrieval rows, expected 5")
     (smoke / "retrieval.jsonl").write_text("".join(line + "\n" for line in rows))
-    shutil_source = inputs[0] / "settings.json"
-    (smoke / "settings.json").write_text(shutil_source.read_text())
-    prepare_relay_high()
-    import benchmark
+    (smoke / "settings.json").write_text((inputs[0] / "settings.json").read_text())
+    return reasoning_report(smoke)
 
-    benchmark.answer_saved(smoke / "retrieval.jsonl")
-    results = [json.loads(line) for line in (smoke / "results.jsonl").read_text().splitlines() if line.strip()]
-    reasoning = []
-    for row in results:
-        calls = (row.get("question_cost") or {}).get("calls", [])
-        if row.get("answer") and calls and calls[-1].get("kind") == "responses":
-            reasoning.append(calls[-1].get("reasoning_tokens", 0))
-    report = {
-        "answers": len(results),
-        "reasoning_tokens": reasoning,
-        "median": median(reasoning) if reasoning else 0,
-        "zero": sum(value == 0 for value in reasoning),
-        "zero_share": (sum(value == 0 for value in reasoning) / len(reasoning)) if reasoning else 1,
-        "passed": bool(reasoning) and median(reasoning) > 0 and sum(value == 0 for value in reasoning) / len(reasoning) < 0.1,
-    }
-    (FRESH / "status/slice4_reasoning_check.json").write_text(json.dumps(report, indent=1))
-    if not report["passed"]:
-        write_slice_status("failed", "Relay-high reasoning precheck failed", json.dumps(report))
-        raise RuntimeError(f"Relay-high reasoning precheck failed: {report}")
-    write_slice_status("running", f"reasoning precheck passed: median {report['median']}, zero {report['zero']}/{len(reasoning)}")
-    return report
+
+def precheck() -> tuple[dict, str]:
+    if embedding_credit_available():
+        return graphoff_precheck(), "ready"
+    write_slice_status(
+        "running",
+        "direct OpenAI embedding credits exhausted; graph-off retrieval is blocked, checking Relay answers on saved retrieval rows",
+    )
+    return answer_only_precheck(), "embedding-credits-exhausted"
 
 
 def graphoff_cell(cell: str, total: int) -> None:
@@ -186,9 +230,17 @@ def graphoff_cell(cell: str, total: int) -> None:
 
 def all_work() -> None:
     write_slice_status("running", "starting slice 4")
-    precheck()
-    graphoff_cell("new500", 500)
-    graphoff_cell("earlier250", 250)
+    _, mode = precheck()
+    graphoff_blocked = mode == "embedding-credits-exhausted"
+    if graphoff_blocked:
+        (FRESH / "status/slice4_graphoff_blocked.json").write_text(json.dumps({
+            "blocked": "credit_balance_exhausted",
+            "detail": "The no-graph agent needs a new query embedding for every vector_search call. The direct OpenAI embedding key is out of credits, and Relay has no /v1/embeddings route (404).",
+            "unblock": "Restore OpenAI embedding credits, then rerun drive_slice4.py all; retrieval shards resume from saved rows.",
+        }, indent=1))
+    else:
+        graphoff_cell("new500", 500)
+        graphoff_cell("earlier250", 250)
     run_one(["slice4_k20.py", "copy"], "k20-copy", lambda: "copying the four earlier K=20 cells")
     env = dict(os.environ)
     env["PYTHONPATH"] = "."
@@ -197,11 +249,20 @@ def all_work() -> None:
     with log.open("a") as output:
         process = subprocess.Popen(command(["slice4_k20.py", "answer"]), cwd=ROOT, stdout=output, stderr=subprocess.STDOUT, env=env)
     wait_one(process, log, "k20-answer", k20_progress)
+    k20_report = verify_k20()
+    if graphoff_blocked:
+        final = {
+            "graphoff": "blocked: direct OpenAI embedding credits exhausted; Relay has no embeddings route",
+            "k20": k20_report,
+            "complete": False,
+        }
+        (FRESH / "status/slice4_final.json").write_text(json.dumps(final, indent=1))
+        write_slice_status("failed", "four K=20 cells finished; graph-off cells blocked by embedding credits", "credit_balance_exhausted")
+        raise SystemExit(1)
     graph_reports = {
         cell: json.loads((cell_dir(cell) / "slice4_verify.json").read_text())
         for cell in ("new500", "earlier250")
     }
-    k20_report = verify_k20()
     final = {
         "graphoff": graph_reports,
         "k20": k20_report,
