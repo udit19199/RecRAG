@@ -594,6 +594,11 @@ def variation_report() -> dict:
     return report
 
 
+def reasoning_row_counts(name: str, answered: int) -> tuple[int, int]:
+    high = min(answered, HIGH_ROW_BASELINE.get(name, 0))
+    return high, answered - high
+
+
 def validate() -> None:
     expected_ids = [record_id(index) for index in QUESTION_IDS]
     problems: list[str] = []
@@ -623,6 +628,9 @@ def validate() -> None:
                     if line.strip()
                 ) if result_path.exists() else 0,
             }
+            checks[name]["high_rows"], checks[name]["medium_rows"] = reasoning_row_counts(
+                name, int(checks[name]["answered_rows"])
+            )
             if len(rows) != len(expected_ids) or len({row.record_id for row in rows}) != len(expected_ids):
                 problems.append(f"{name}: row count or unique question count differs")
             if checks[name]["id_order_exact"] is not True:
