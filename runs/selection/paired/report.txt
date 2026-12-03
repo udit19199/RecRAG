@@ -49,11 +49,11 @@ CHECK 1 and 6: paired differences (A minus B), answered right, points; 2x2 by ma
   graphrag vs A2_graph_top10 temp: diff +9.6 (95% +4.0 to +15.5)  both 79 only-graphrag 18 only-A2_graph_top10 5 neither 23  sign-test p=0.01
   graphrag vs B1       comp: diff +10.7 (95% +2.9 to +18.4)  both 63 only-graphrag 22 only-B1 13 neither 27  sign-test p=0.18
   graphrag vs B1       temp: diff +13.9 (95% +6.4 to +21.6)  both 71 only-graphrag 26 only-B1 8 neither 20  sign-test p=0.00
-    B4_200 vs B4_100   comp: diff +3.2 (95% -1.1 to +7.7)  both 102 only-B4_200 6 only-B4_100 4 neither 13  sign-test p=0.75
+    B4_200 vs B4_100   comp: diff +2.9 (95% -1.3 to +7.5)  both 102 only-B4_200 6 only-B4_100 4 neither 13  sign-test p=0.75
     B4_200 vs B4_100   temp: diff +0.5 (95% -2.9 to +4.0)  both 102 only-B4_200 6 only-B4_100 3 neither 14  sign-test p=0.51
-    B4_200 vs B2       comp: diff +5.9 (95% -0.8 to +12.8)  both 94 only-B4_200 14 only-B2 6 neither 11  sign-test p=0.12
+    B4_200 vs B2       comp: diff +5.6 (95% -1.1 to +12.5)  both 94 only-B4_200 14 only-B2 6 neither 11  sign-test p=0.12
     B4_200 vs B2       temp: diff +8.3 (95% +2.7 to +14.1)  both 93 only-B4_200 15 only-B2 4 neither 13  sign-test p=0.02
-    B4_200 vs graphrag comp: diff +15.5 (95% +8.8 to +22.4)  both 81 only-B4_200 27 only-graphrag 4 neither 13  sign-test p=0.00
+    B4_200 vs graphrag comp: diff +15.2 (95% +8.5 to +21.9)  both 81 only-B4_200 27 only-graphrag 4 neither 13  sign-test p=0.00
     B4_200 vs graphrag temp: diff +8.8 (95% +3.5 to +14.4)  both 93 only-B4_200 15 only-graphrag 4 neither 13  sign-test p=0.02
     B2_100 vs B4_100   comp: diff +1.1 (95% -2.4 to +4.5)  both 102 only-B2_100 4 only-B4_100 4 neither 15  sign-test p=1.00
     B2_100 vs B4_100   temp: diff -2.9 (95% -6.7 to +0.8)  both 99 only-B2_100 4 only-B4_100 6 neither 16  sign-test p=0.75
@@ -79,6 +79,8 @@ Repeat range of answered right (lowest-highest of 3 repeats), per setup
   A2_graph_top10           temp 64.0-72.0 (mean 66.9)
   A3_picks_no_graph_rows   comp 69.6-73.6 (mean 71.7)
   A3_picks_no_graph_rows   temp 72.8-79.2 (mean 76.5)
+  AGENT_FILL100            comp 84.0-87.2 (mean 85.6)
+  AGENT_FILL100            temp 84.0-88.0 (mean 85.6)
   B0_milvus                comp 48.8-52.0 (mean 50.9)
   B0_milvus                temp 49.6-52.0 (mean 50.7)
   B1                       comp 59.2-60.8 (mean 59.7)
@@ -97,7 +99,7 @@ Repeat range of answered right (lowest-highest of 3 repeats), per setup
   B4_100                   temp 83.2-86.4 (mean 84.8)
   B4_20                    comp 64.0-65.6 (mean 64.8)
   B4_20                    temp 55.2-56.0 (mean 55.5)
-  B4_200                   comp 84.8-86.4 (mean 85.9)
+  B4_200                   comp 84.8-86.4 (mean 85.6)
   B4_200                   temp 83.2-88.0 (mean 85.3)
   B4_200_rev:multihop_rag  comp 0.0-87.2 (mean 29.1)
   B4_200_rev:multihop_rag  temp 0.0-85.6 (mean 28.5)
@@ -109,6 +111,10 @@ Repeat range of answered right (lowest-highest of 3 repeats), per setup
   B4_shuf                  temp 73.6-79.2 (mean 76.8)
   CLOSED                   comp 0.0-1.6 (mean 0.5)
   CLOSED                   temp 4.0-5.6 (mean 4.5)
+  FORCED_CLOSED            comp 72.8-79.2 (mean 76.8)
+  FORCED_CLOSED            temp 75.2-80.8 (mean 78.7)
+  FORCED_TOP10             comp 67.2-68.8 (mean 67.7)
+  FORCED_TOP10             temp 81.6-85.6 (mean 83.5)
   WRONG10                  comp 0.0-0.0 (mean 0.0)
   WRONG10                  temp 0.0-0.0 (mean 0.0)
   agent_milvus             comp 69.6-74.4 (mean 71.7)
@@ -281,7 +287,7 @@ Answer mix per setup (all questions of the type, mean of repeats): right / Insuf
   B4         temp right  73.3  insufficient  13.9  wrong  12.8
   B4_100     comp right  82.7  insufficient   0.8  wrong  16.5
   B4_100     temp right  84.8  insufficient   4.3  wrong  10.9
-  B4_200     comp right  85.9  insufficient   0.3  wrong  13.9
+  B4_200     comp right  85.6  insufficient   0.3  wrong  14.1
   B4_200     temp right  85.3  insufficient   2.4  wrong  12.3
   graphrag   comp right  70.4  insufficient   9.1  wrong  20.5
   graphrag   temp right  76.5  insufficient  11.5  wrong  12.0
@@ -335,7 +341,7 @@ How answers change: Normal RAG answer -> other setup answer, same question and r
   rag->B4 temp right->right:168  right->insufficient:0  right->wrong:11  insufficient->right:95  insufficient->insufficient:51  insufficient->wrong:20  wrong->right:12  wrong->insufficient:1  wrong->wrong:17
   rag->B4_100 comp right->right:185  right->insufficient:1  right->wrong:8  insufficient->right:85  insufficient->insufficient:1  insufficient->wrong:33  wrong->right:40  wrong->insufficient:1  wrong->wrong:21
   rag->B4_100 temp right->right:170  right->insufficient:1  right->wrong:8  insufficient->right:135  insufficient->insufficient:14  insufficient->wrong:17  wrong->right:13  wrong->insufficient:1  wrong->wrong:16
-  rag->B4_200 comp right->right:185  right->insufficient:1  right->wrong:8  insufficient->right:95  insufficient->insufficient:0  insufficient->wrong:24  wrong->right:42  wrong->insufficient:0  wrong->wrong:20
+  rag->B4_200 comp right->right:185  right->insufficient:1  right->wrong:8  insufficient->right:94  insufficient->insufficient:0  insufficient->wrong:25  wrong->right:42  wrong->insufficient:0  wrong->wrong:20
   rag->B4_200 temp right->right:172  right->insufficient:0  right->wrong:7  insufficient->right:133  insufficient->insufficient:9  insufficient->wrong:24  wrong->right:15  wrong->insufficient:0  wrong->wrong:15
   rag->graphrag comp right->right:174  right->insufficient:9  right->wrong:11  insufficient->right:65  insufficient->insufficient:22  insufficient->wrong:32  wrong->right:25  wrong->insufficient:3  wrong->wrong:34
   rag->graphrag temp right->right:169  right->insufficient:1  right->wrong:9  insufficient->right:104  insufficient->insufficient:42  insufficient->wrong:20  wrong->right:14  wrong->insufficient:0  wrong->wrong:16
@@ -361,7 +367,7 @@ CHECK 4: does a question whose Normal RAG top 50 lacks gold still get answered r
      B4         incomplete n= 41 right  53.7%  | yes/no n= 41  53.7%  other n=  0   nan%  | insufficient   8.9%
      B4_100     complete   n= 84 right  86.1%  | yes/no n= 80  85.8%  other n=  4  91.7%  | insufficient   0.0%
      B4_100     incomplete n= 41 right  75.6%  | yes/no n= 41  75.6%  other n=  0   nan%  | insufficient   2.4%
-     B4_200     complete   n= 84 right  86.1%  | yes/no n= 80  86.7%  other n=  4  75.0%  | insufficient   0.0%
+     B4_200     complete   n= 84 right  85.7%  | yes/no n= 80  86.2%  other n=  4  75.0%  | insufficient   0.0%
      B4_200     incomplete n= 41 right  85.4%  | yes/no n= 41  85.4%  other n=  0   nan%  | insufficient   0.8%
      graphrag   complete   n= 84 right  79.4%  | yes/no n= 80  80.0%  other n=  4  66.7%  | insufficient   4.0%
      graphrag   incomplete n= 41 right  52.0%  | yes/no n= 41  52.0%  other n=  0   nan%  | insufficient  19.5%

@@ -34,19 +34,38 @@ QS = {f"multihop-rag-{i}" for i in json.load(open("runs/nograph/questions.json")
 TYPES = ["comparison_query", "temporal_query"]
 ABSTAIN = normalize_answer("Insufficient Information")
 
-verd = {}
-for p in (glob.glob("runs/final500/judge/answers/verdicts-answers-*.json")
-          + glob.glob("runs/nograph/judge/answers/verdicts-answers-*.json")
-          + glob.glob("runs/judge_paper/answers/verdicts-answers-*.json")):
-    for v in json.load(open(p)):
-        verd[v["id"]] = v["correct"]
+STORES = (
+    "runs/final500/judge/answers/verdicts-answers-*.json",
+    "runs/budget_ladder/judge/answers/verdicts-answers-*.json",
+    "runs/nograph/judge/answers/verdicts-answers-*.json",
+    "runs/fresh500/judge/answers/verdicts-answers-*.json",
+    "runs/judge_paper/answers/verdicts-answers-*.json",
+    "runs/answer_verdicts/multihop/answers/verdicts-answers-*.json",
+    "runs/answer_verdicts/other/answers/verdicts-answers-*.json",
+    "runs/answer_verdicts/paper_backfill/answers/verdicts-answers-*.json",
+    "runs/qwen/judge/answers/verdicts-answers-*.json",
+    "runs/qwen/judge_fair/answers/verdicts-answers-*.json",
+)
+
+verd: dict[str, bool] = {}
+for pattern in STORES:
+    if "no_answer_gold" in pattern:
+        continue
+    for path in glob.glob(pattern):
+        for v in json.load(open(path)):
+            if type(v.get("correct")) is bool:
+                verd.setdefault(v["id"], v["correct"])
+for path in glob.glob("runs/answer_verdicts/no_answer_gold/answers/verdicts-answers-*.json"):
+    for v in json.load(open(path)):
+        if type(v.get("correct")) is bool:
+            verd[v["id"]] = v["correct"]
 
 
 def right(row):
-    if row.get("exact_match") == 1:
-        return True
-    r = _Result.model_validate({k: row[k] for k in ("record_id", "question", "answer", "expected_answers", "exact_match")})
-    return needs_answer_judge(r) and verd[answer_key(row["question"], row["answer"])]
+    """Every answer is decided by the Haiku verdict; an empty reply counts as wrong."""
+    if not row["answer"].strip():
+        return False
+    return verd[answer_key(row["question"], row["answer"])]
 
 
 def loc(d):

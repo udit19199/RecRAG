@@ -1,0 +1,546 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, or adds a claim\nthat contradicts the gold answer. If every gold answer says the question has no\nanswer (the only gold answer is \"No answer\" or \"Insufficient information\"), then\nan answer that says the question cannot be answered from the context is correct,\nand any answer that names a specific answer is wrong.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "3118fa346803d697",
+   "kind": "answer",
+   "question": "Considering the information from a New York Times article discussing the new benefits of the American Express Platinum card and a Wall Street Journal report on the changes in the annual fee for the same card, which single letter represents both the starting character of the exclusive airport lounge that cardholders get access to and the first letter of the city where American Express's headquarters is located?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "No single letter—“Centurion” starts with C, while New York starts with N."
+  },
+  {
+   "id": "5a580bd028aece4c",
+   "kind": "answer",
+   "question": "Considering the information from an article in The Times of India and another in The Economic Times about Simran Bahadur, which team, mentioned as her favorite in The Times of India, also has a player that was highlighted for their performance in The Economic Times article?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Royal Challengers Bangalore (RCB)"
+  },
+  {
+   "id": "506dd9ae2253e522",
+   "kind": "answer",
+   "question": "what did the american flag look like in 1896",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "A 45-star flag."
+  },
+  {
+   "id": "5800f75105749627",
+   "kind": "answer",
+   "question": "describe the impact of the crisis at little rock on the american government",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "It prompted President Eisenhower to deploy federal troops and enforce school desegregation."
+  },
+  {
+   "id": "7606f5309b8680db",
+   "kind": "answer",
+   "question": "where is deforestation occurring in the united states",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Across the United States, especially in eastern forests and areas affected by urban development and wildfires."
+  },
+  {
+   "id": "7a72421452aab992",
+   "kind": "answer",
+   "question": "what awards did the harry potter movies win",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "BAFTA, Saturn, Empire, National Movie, Phoenix Film Critics Society, BMI Film Music, AFI Special, and Michael Balcon awards."
+  },
+  {
+   "id": "e5a3185774ba70a1",
+   "kind": "answer",
+   "question": "where is deforestation occurring in the united states",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Across the United States, including eastern forests and areas affected by development, logging, and wildfire."
+  },
+  {
+   "id": "3b0457aa835e92df",
+   "kind": "answer",
+   "question": "Considering the information from a BBC article detailing the government's new environmental policy in Delhi and a Times of India report on the recent traffic congestion reforms, which single character from the Delhi government is at the intersection of implementing both the environmental and traffic policies?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "\n\nInsufficient Information"
+  },
+  {
+   "id": "76dec38d6960a9b0",
+   "kind": "answer",
+   "question": "where is deforestation occurring in the united states",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Across the United States, particularly in forests affected by development, logging, and wildfires."
+  },
+  {
+   "id": "64651a133eebd3d1",
+   "kind": "answer",
+   "question": "who occupied the holy land after the 8th crusade",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The Mamluks (Muslims)"
+  },
+  {
+   "id": "a2cdafffeff11acf",
+   "kind": "answer",
+   "question": "where did the easter eggs and bunny come from",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The Easter Bunny originated in German Lutheran tradition; Easter eggs come from ancient spring fertility customs and Christian Lenten practices."
+  },
+  {
+   "id": "973c3d2b96d87593",
+   "kind": "answer",
+   "question": "positive and negative impacts of internal migration in china",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "More jobs, income, skills, and opportunities; but hukou-based exclusion, low wages, poor conditions, limited services, and family separation."
+  },
+  {
+   "id": "575184427eeb8cbf",
+   "kind": "answer",
+   "question": "akhada the authorized biography of mahavir singh phogat",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "An authorized biography of wrestler and coach Mahavir Singh Phogat by Saurabh Duggal."
+  },
+  {
+   "id": "c5a20112c07970d5",
+   "kind": "answer",
+   "question": "where do car factories tend to be located and why",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Near urban areas and transport links, close to labor, materials, energy, and markets."
+  },
+  {
+   "id": "e312684217f329c6",
+   "kind": "answer",
+   "question": "2. describing write about two instances where the colonists did not submit to the british",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "They seized control of colonial governments and arms, and laid siege to British forces in Boston."
+  },
+  {
+   "id": "3155d97b31beead2",
+   "kind": "answer",
+   "question": "Considering the information from a BBC News article and a Financial Times report on Vandita Pant, what is the first letter of the company where she was appointed to a significant leadership role, as mentioned in the BBC News article, and also involved in a major financial deal covered by the Financial Times?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "B"
+  },
+  {
+   "id": "ffd766b059425745",
+   "kind": "answer",
+   "question": "radio romance ep 4 eng sub my asian tv",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Search MyAsianTV for “Radio Romance Episode 4” with English subtitles."
+  },
+  {
+   "id": "ad2a3e7cfbdb4f77",
+   "kind": "answer",
+   "question": "when calls the heart season 3 episode 12",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Season 3 has 8 episodes, so there is no episode 12."
+  },
+  {
+   "id": "31dae6724dff205c",
+   "kind": "answer",
+   "question": "where did the easter eggs and bunny come from",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The Easter Bunny originated with German Lutherans; Easter eggs come from ancient spring fertility symbols and Christian traditions."
+  },
+  {
+   "id": "ed50a9703afa0d01",
+   "kind": "answer",
+   "question": "horatio spafford story it is well with my soul",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "After his four daughters died in the 1873 sinking of the Ville du Havre, Horatio Spafford wrote “It Is Well with My Soul” while sailing to England."
+  },
+  {
+   "id": "e3b66172ef4f08a9",
+   "kind": "answer",
+   "question": "i-o psychologists study our behavior on the job by",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Conducting organizational research using surveys, experiments, and observations."
+  },
+  {
+   "id": "94e50239ea8a460a",
+   "kind": "answer",
+   "question": "why did alex and ellen break up on family ties",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "They had differing beliefs and values."
+  },
+  {
+   "id": "62425fbeaf545a45",
+   "kind": "answer",
+   "question": "Considering the recent developments reported by The Guardian regarding the new transportation policy in Berlin and the economic forecast for the city's tech industry from Bloomberg, which single letter represents both the initial of the minister responsible for introducing the transportation policy and the CEO of the tech startup predicted to be the most successful in Berlin's growing tech sector this year?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "M"
+  },
+  {
+   "id": "9f2eab1873a0cba2",
+   "kind": "answer",
+   "question": "where did the easter eggs and bunny come from",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Ancient spring traditions; the Easter Bunny comes from German folklore."
+  },
+  {
+   "id": "4272bacc00ad72cb",
+   "kind": "answer",
+   "question": "when was the last time penn state was #2",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "October 22, 2017"
+  },
+  {
+   "id": "df915cacf0a9e9a9",
+   "kind": "answer",
+   "question": "horatio spafford story it is well with my soul",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Written after his four daughters died in the 1873 shipwreck, expressing faith amid grief."
+  },
+  {
+   "id": "3ea16e8afa21bcba",
+   "kind": "answer",
+   "question": "where have the good guys gone to hideaway",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The commune on Renee’s family land"
+  },
+  {
+   "id": "955b284316803a24",
+   "kind": "answer",
+   "question": "Considering the information from an article in The New York Times about David Sutter's philanthropic efforts and a piece from The Guardian discussing his recent investments in technology startups, which city, beginning with the letter 'S', is both the location of the charity event he sponsored and the headquarters of the startup he invested in that is pioneering artificial intelligence research?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "6c7fb9c78946c45a",
+   "kind": "answer",
+   "question": "who were the church fathers and what did they do in the catholic church",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Early Christian theologians and leaders who shaped Catholic doctrine and practice."
+  },
+  {
+   "id": "6977f98eced5aa95",
+   "kind": "answer",
+   "question": "which regions on earth have seasons tied to the amount of rainfall",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Tropical regions, especially savannas."
+  },
+  {
+   "id": "650c8f10371e9700",
+   "kind": "answer",
+   "question": "Considering the information from an article in The Times of India and another from The Hindustan Times on Agastya Nanda, which upcoming film, as per The Times of India, marks his acting debut, and who, according to The Hindustan Times, is his legendary grandfather with whom he shares his surname?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "The Archies; Amitabh Bachchan."
+  },
+  {
+   "id": "c6ee78163b05a39b",
+   "kind": "answer",
+   "question": "Considering the financial performance insights from a Bloomberg article and the strategic partnership developments from a Reuters report on Safaricom, which single letter represents the start of the name of the CEO who has overseen these recent company advancements?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "P"
+  },
+  {
+   "id": "8dd0489cefad3116",
+   "kind": "answer",
+   "question": "head over boots for you by jon pardi",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Yes—“Head Over Boots” is a song by Jon Pardi."
+  },
+  {
+   "id": "3576606fe0085fc9",
+   "kind": "answer",
+   "question": "what is the only fruit that does not have seeds",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Several fruits, including bananas and watermelons\n"
+  },
+  {
+   "id": "51a43bda36fa497e",
+   "kind": "answer",
+   "question": "who were the church fathers and what did they do in the catholic church",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The Church Fathers were influential early Christian theologians and teachers who shaped Christian doctrine and tradition; in the Catholic Church, many are honored as saints and some as Doctors of the Church."
+  },
+  {
+   "id": "a15ca5ea179f5597",
+   "kind": "answer",
+   "question": "Considering the economic forecasts from a Bloomberg article and the diplomatic developments reported by The Korea Herald, which South Korean minister, identified by their initial, is at the center of negotiating trade agreements that could potentially influence the country's GDP growth projections for the next fiscal year?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Ahn Duk-geun"
+  },
+  {
+   "id": "c511026d634cd751",
+   "kind": "answer",
+   "question": "Considering the information from an article in The New York Times about the film \"The First Time\" and a review from The Guardian discussing the standout performances, which actor, identified by both sources as having a breakthrough role in \"The First Time,\" shares their first name with a famous British naturalist?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "ff4066d42efc259c",
+   "kind": "answer",
+   "question": "with which regions does australia have historical ties",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The British Isles and the Asia-Pacific region"
+  },
+  {
+   "id": "3b06e4a75490b15b",
+   "kind": "answer",
+   "question": "2014 election results in andhra pradesh district wise",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "District-wise, TDP won 103 seats and YSRCP 66 across Andhra Pradesh’s 13 districts; BJP and others won the remaining 6."
+  },
+  {
+   "id": "18d1a1c39b4cf965",
+   "kind": "answer",
+   "question": "british forces retreated when they saw how strong american defenses were",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Yes—Burgoyne retreated after failing to break through the American defenses."
+  },
+  {
+   "id": "3a2eade14ccfed75",
+   "kind": "answer",
+   "question": "what was the soviets response to the truman doctrine",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "e42909f467b84c00",
+   "kind": "answer",
+   "question": "describe the impact of the crisis at little rock on the american government",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "It led to federal troops enforcing desegregation and strengthened federal authority over state resistance."
+  },
+  {
+   "id": "eb9ba690fe24559a",
+   "kind": "answer",
+   "question": "Considering the information from a Bloomberg article discussing BHP Group's financial performance in the last quarter and a Reuters report on BHP Group's recent sustainability initiatives, which single letter symbol represents the stock ticker for BHP Group on the New York Stock Exchange?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "BHP"
+  },
+  {
+   "id": "ffd93d010f99dcc2",
+   "kind": "answer",
+   "question": "make a project report on agricultural crops grown in india",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Agricultural Crops Grown in India: Major crops include rice, wheat, pulses, oilseeds, sugarcane, tea, cotton, and horticultural crops. Their cultivation varies by region and depends on climate, irrigation, and monsoon rainfall."
+  },
+  {
+   "id": "f61a9c314ed76c86",
+   "kind": "answer",
+   "question": "what are the kinds of dance and its definition",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Dance is the purposeful movement of the human body, valued for its aesthetic or symbolic meaning. Kinds include theatrical, participatory or social, folk, classical, modern, and street dance."
+  },
+  {
+   "id": "1dd587a400391d40",
+   "kind": "answer",
+   "question": "Considering the information from a BBC News article and a Reuters report on the Global Fund, which country, identified as a major recipient of malaria aid in the BBC article, also announced a significant increase in its financial contribution to the Global Fund according to Reuters?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "\n\nInsufficient Information"
+  },
+  {
+   "id": "818ed6d4d8705858",
+   "kind": "answer",
+   "question": "what awards did the harry potter movies win",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "BAFTA, Saturn, Broadcast Film Critics, Phoenix Film Critics Society, BMI, ITV National Movie, Empire, National Movie, AFI, and Britannia awards."
+  },
+  {
+   "id": "44e4bfc45d2c2a61",
+   "kind": "answer",
+   "question": "which of the following was a result of the connecticut compromise",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "A bicameral Congress with proportional representation in the House and equal representation for each state in the Senate."
+  },
+  {
+   "id": "910ba4f5bacc49c1",
+   "kind": "answer",
+   "question": "2014 election results in andhra pradesh district wise",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "TDP / YSRCP seats by district: Srikakulam 7/3; Vizianagaram 6/3; Visakhapatnam 11/4; East Godavari 12/5; West Godavari 14/1; Krishna 10/5; Guntur 12/5; Prakasam 5/6; Nellore 7/3; Kadapa 1/9; Kurnool 10/4; Anantapur 12/2; Chittoor 6/8. State total: TDP 103, YSRCP 66, BJP 4, others 2."
+  },
+  {
+   "id": "ce39b2632faec91e",
+   "kind": "answer",
+   "question": "where do car factories tend to be located and why",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Near transport links, markets, and labor."
+  },
+  {
+   "id": "5430862fc7181b68",
+   "kind": "answer",
+   "question": "where was the bill of rights written at",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "New York City’s Federal Hall"
+  },
+  {
+   "id": "3a18ab9a4ff250a7",
+   "kind": "answer",
+   "question": "when was the first building built in dubai",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "1787—Al Fahidi Fort was built."
+  },
+  {
+   "id": "900db5e8c4421bdc",
+   "kind": "answer",
+   "question": "positive and negative impacts of internal migration in china",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Positive: higher incomes, jobs, skills, remittances, and greater opportunities. Negative: hukou-based exclusion, poor working conditions, limited access to services, family separation, and high migration costs."
+  },
+  {
+   "id": "18fc623b79c96494",
+   "kind": "answer",
+   "question": "describe the impact of the crisis at little rock on the american government",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "It prompted federal intervention and reinforced the authority of the Supreme Court’s desegregation ruling."
+  },
+  {
+   "id": "58643c94c7e8e6eb",
+   "kind": "answer",
+   "question": "what did the american flag look like in 1896",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "45 stars."
+  },
+  {
+   "id": "00c5835d23fddbcb",
+   "kind": "answer",
+   "question": "explain how an operating system talks to hardware",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Through device drivers and the kernel."
+  },
+  {
+   "id": "998278d31bf602d8",
+   "kind": "answer",
+   "question": "where do car factories tend to be located and why",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Near urban areas and transport links, where labor, energy, materials, and markets are available."
+  },
+  {
+   "id": "e291411136544db6",
+   "kind": "answer",
+   "question": "the settlers were attracted to oregon for all of the following reasons except",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Gold discoveries"
+  },
+  {
+   "id": "f90b4abbeee8ad84",
+   "kind": "answer",
+   "question": "lynyrd skynyrd last of a dying breed album",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Released August 21, 2012."
+  },
+  {
+   "id": "18e3aef3c597aeb5",
+   "kind": "answer",
+   "question": "who lives who dies who tells your atory lyrics",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "I can’t provide the lyrics, but I can summarize the song."
+  }
+ ],
+ "evidence": []
+}

@@ -31,11 +31,32 @@ METHODS = ["rag", "raptor", "hipporag", "graphrag"]
 REPS = ["1", "2", "3"]
 LEVELS = {"Gold facts ≥50%": 0.5, "Gold facts ≥75%": 0.75, "Gold facts 100%": 1.0}
 registry = json.loads((F / "run_registry.json").read_text())
-verdicts = {
-    v["id"]: v["correct"]
-    for path in glob.glob(str(F / "judge/answers/verdicts-answers-*.json"))
-    for v in json.load(open(path))
-}
+STORE_GLOBS = (
+    "runs/final500/judge/answers/verdicts-answers-*.json",
+    "runs/budget_ladder/judge/answers/verdicts-answers-*.json",
+    "runs/nograph/judge/answers/verdicts-answers-*.json",
+    "runs/fresh500/judge/answers/verdicts-answers-*.json",
+    "runs/judge_paper/answers/verdicts-answers-*.json",
+    "runs/answer_verdicts/multihop/answers/verdicts-answers-*.json",
+    "runs/answer_verdicts/other/answers/verdicts-answers-*.json",
+    "runs/answer_verdicts/paper_backfill/answers/verdicts-answers-*.json",
+    "runs/answer_verdicts/no_answer_gold/answers/verdicts-answers-*.json",
+    "runs/qwen/judge/answers/verdicts-answers-*.json",
+    "runs/qwen/judge_fair/answers/verdicts-answers-*.json",
+)
+
+verdicts: dict[str, bool] = {}
+for pattern in STORE_GLOBS:
+    if "no_answer_gold" in pattern:
+        continue
+    for path in glob.glob(pattern):
+        for v in json.load(open(path)):
+            if type(v.get("correct")) is bool:
+                verdicts.setdefault(v["id"], v["correct"])
+for path in glob.glob("runs/answer_verdicts/no_answer_gold/answers/verdicts-answers-*.json"):
+    for v in json.load(open(path)):
+        if type(v.get("correct")) is bool:
+            verdicts[v["id"]] = v["correct"]
 shares = {}
 for line in open(F / "judge/per_question.jsonl"):
     row = json.loads(line)
@@ -51,16 +72,8 @@ excluded = {
 
 
 def right(row: dict, dataset: str) -> bool:
-    if row.get("exact_match") == 1:
-        return True
-    gold = [normalize_answer(a) for a in row["expected_answers"]]
-    answer = normalize_answer(row["answer"])
-    if dataset == "natural_questions" and answer == ABSTENTION:
-        return normalize_answer("No answer") in gold
-    result = _Result.model_validate(
-        {k: row[k] for k in ("record_id", "question", "answer", "expected_answers", "exact_match")}
-    )
-    if not needs_answer_judge(result):
+    """Every answer is decided by the Haiku verdict; no string rule, no shortcut."""
+    if not row["answer"].strip():
         return False
     key = answer_key(row["question"], row["answer"])
     if key not in verdicts:

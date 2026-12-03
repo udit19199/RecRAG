@@ -1,0 +1,546 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, or adds a claim\nthat contradicts the gold answer. If every gold answer says the question has no\nanswer (the only gold answer is \"No answer\" or \"Insufficient information\"), then\nan answer that says the question cannot be answered from the context is correct,\nand any answer that names a specific answer is wrong.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "435237b74a56da4d",
+   "kind": "answer",
+   "question": "who's playing the late game on sunday night football",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The Ravens and Bills."
+  },
+  {
+   "id": "4aca5920608feb06",
+   "kind": "answer",
+   "question": "when does karev die in grey's anatomy",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Karev does not die in the provided context."
+  },
+  {
+   "id": "42da1b912ed22ed6",
+   "kind": "answer",
+   "question": "2. describing write about two instances where the colonists did not submit to the british",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "They seized colonial governments and expelled royal officials."
+  },
+  {
+   "id": "a741a9a65b30a2c3",
+   "kind": "answer",
+   "question": "which regions on earth have seasons tied to the amount of rainfall",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Tropical and monsoon regions, including parts of Africa, Asia, and Australia."
+  },
+  {
+   "id": "eeace4682cd969b7",
+   "kind": "answer",
+   "question": "Based on the information from a New York Times article discussing Power On's recent funding round and a Forbes article detailing Power On's strategic partnership with a major tech company, which letter represents both the first initial of Power On's CEO who led the funding round and the first initial of the tech company's CEO who finalized the partnership?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "S"
+  },
+  {
+   "id": "4d89c4bb24881353",
+   "kind": "answer",
+   "question": "curious incident of the dog in the nighttime singapore wikipedia",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "A 2003 mystery novel by Mark Haddon."
+  },
+  {
+   "id": "8dd7e753fedbed65",
+   "kind": "answer",
+   "question": "positive and negative impacts of internal migration in china",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Positive: higher incomes, new opportunities, skills, mobility, and remittances that support rural development. Negative: hukou-based exclusion from services, low wages, labor-market disadvantages, and reduced overall productivity."
+  },
+  {
+   "id": "36baa6cf3d6800bf",
+   "kind": "answer",
+   "question": "differentiate between dot matrix printer and daisy wheel printer",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Dot-matrix printers print with dots and can produce graphics; daisy-wheel printers strike preformed characters for sharper text but limited graphics."
+  },
+  {
+   "id": "60f6705abb04eee8",
+   "kind": "answer",
+   "question": "2. describing write about two instances where the colonists did not submit to the british",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Patriots laid siege to Boston and seized colonial governments and weapons."
+  },
+  {
+   "id": "706c204373e0e559",
+   "kind": "answer",
+   "question": "Considering the information from a New York Times article detailing DH Corporation's latest strategic partnership and a Wall Street Journal report on the financial performance of DH Corporation in the last quarter, which division head, known for their innovative approach and also mentioned as the key speaker at the recent industry conference covered by Forbes, is expected to lead the company's expansion into new markets?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Don Layden"
+  },
+  {
+   "id": "3916a3c127e6a41a",
+   "kind": "answer",
+   "question": "dean koontz dark rivers of the heart summary",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Spencer Grant and Valerie Keene flee a secret government agency, confront Spencer’s abusive father, and begin a new life helping a resistance group."
+  },
+  {
+   "id": "f49f2647785d3013",
+   "kind": "answer",
+   "question": "describe the impact of the crisis at little rock on the american government",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "It prompted federal intervention to enforce school desegregation and uphold federal authority over state resistance."
+  },
+  {
+   "id": "c9c93065b5346287",
+   "kind": "answer",
+   "question": "akhada the authorized biography of mahavir singh phogat",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "An authorized biography of wrestler and coach Mahavir Singh Phogat, written by Saurabh Duggal."
+  },
+  {
+   "id": "3d3f43023ec30d80",
+   "kind": "answer",
+   "question": "akhada the authorized biography of mahavir singh phogat",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "An authorized biography of Indian wrestling coach Mahavir Singh Phogat by Saurabh Duggal."
+  },
+  {
+   "id": "39bbef8562998e23",
+   "kind": "answer",
+   "question": "what was the relationship between japan’s emperors and military leaders",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The military reported directly to the emperor and operated independently of civilian government."
+  },
+  {
+   "id": "6d23bcfffec42e2e",
+   "kind": "answer",
+   "question": "dean koontz dark rivers of the heart summary",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Spencer Grant and his dog Rocky search for Valerie Keene while fleeing a secret government agency, eventually joining a resistance group together."
+  },
+  {
+   "id": "713a188920852de0",
+   "kind": "answer",
+   "question": "describe the impact of the crisis at little rock on the american government",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "It led to federal troops enforcing school integration and the Supreme Court reaffirming desegregation in Cooper v. Aaron."
+  },
+  {
+   "id": "eea899fcb6edb59d",
+   "kind": "answer",
+   "question": "Given that Junction Analytics has been featured in a recent Forbes article highlighting their innovative use of AI in market analysis, and a Bloomberg piece discussing their strategic partnership with a major tech firm, which CEO, as per these articles, has led the company through both advancements and is known for their unique approach to data science?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "I can’t verify a CEO for Junction Analytics from those descriptions."
+  },
+  {
+   "id": "a8dc797b3ef00c7c",
+   "kind": "answer",
+   "question": "where have you been all my life arthur alexander",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "A 1962 Arthur Alexander song written by Barry Mann and Cynthia Weil."
+  },
+  {
+   "id": "5765f146dd7c6cdb",
+   "kind": "answer",
+   "question": "where is most vascular tissue found in plants",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Throughout the plant’s roots, stems, and leaves"
+  },
+  {
+   "id": "2006e28c229c01c2",
+   "kind": "answer",
+   "question": "who's playing the late game on sunday night football",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Chiefs vs. Steelers"
+  },
+  {
+   "id": "5ada0117af8199b5",
+   "kind": "answer",
+   "question": "who plays eddie's father on blue bloods",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Michael O’Keefe"
+  },
+  {
+   "id": "6bb1d084202df5b9",
+   "kind": "answer",
+   "question": "what was the relationship between japan’s emperors and military leaders",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Military leaders reported directly to the emperor and operated largely free from civilian control."
+  },
+  {
+   "id": "c5e8cd4826a2851e",
+   "kind": "answer",
+   "question": "i hope that you don't fall in love with me",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Tom Waits’s “I Hope That I Don’t Fall in Love with You”"
+  },
+  {
+   "id": "372692dba72a6b18",
+   "kind": "answer",
+   "question": "when does season 2 of wolf hall start",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "November 10, 2024 (UK)"
+  },
+  {
+   "id": "f6fab463e5bc72b6",
+   "kind": "answer",
+   "question": "i-o psychologists study our behavior on the job by",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Applying psychological research methods to workplace behavior"
+  },
+  {
+   "id": "11ce9587f1b55079",
+   "kind": "answer",
+   "question": "2. describing write about two instances where the colonists did not submit to the british",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "They seized control of colonial governments and arms; they fought British forces at Saratoga."
+  },
+  {
+   "id": "872ef4ff7a5f7156",
+   "kind": "answer",
+   "question": "when is the next tangled the series episode coming out",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "No new episodes are scheduled."
+  },
+  {
+   "id": "931c491eff4a9510",
+   "kind": "answer",
+   "question": "where did they film high school musical two",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Salt Lake City"
+  },
+  {
+   "id": "6549683d7513d3fa",
+   "kind": "answer",
+   "question": "discuss the impact of devaluation on foreign exchange reserve",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Devaluation can reduce the value of foreign-exchange reserves."
+  },
+  {
+   "id": "432b2ede28ca658e",
+   "kind": "answer",
+   "question": "Based on a report by Bloomberg and an analysis by The Verge, which company's executive, known for leading a significant shift in software strategy as per Bloomberg, was also highlighted by The Verge for their involvement in a controversial decision affecting user privacy?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Apple (Eddy Cue)"
+  },
+  {
+   "id": "8bd1418083edb135",
+   "kind": "answer",
+   "question": "Considering the information from an article in The New York Times about the film \"The First Time\" and a review from The Guardian discussing the standout performances, which actor, identified by both sources as having a breakthrough role in \"The First Time,\" shares their first name with a famous British naturalist?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Dylan O’Brien"
+  },
+  {
+   "id": "39ecd842f1f641cf",
+   "kind": "answer",
+   "question": "Considering the economic strategies discussed in the first article from The Australian Financial Review and the technological advancements highlighted in the second article from the same source, which company, represented by a single letter on the stock exchange, is positioned to benefit from both the economic and technological trends mentioned?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "f094b60027e35c25",
+   "kind": "answer",
+   "question": "where did the easter eggs and bunny come from",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The Easter Bunny came from German Lutheran folklore; Easter eggs came from ancient spring fertility symbols and traditions of breaking the Lenten fast."
+  },
+  {
+   "id": "f4438fddb166aeaa",
+   "kind": "answer",
+   "question": "discuss the impact of devaluation on foreign exchange reserve",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Reduces reserve value; Switzerland lost CHF 27 billion in 2010."
+  },
+  {
+   "id": "9fe1a3ec9257d4e7",
+   "kind": "answer",
+   "question": "what are the five pillars of islam in arabic",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "الشهادتان، الصلاة، الزكاة، الصوم، الحج"
+  },
+  {
+   "id": "b5b05ce8df10043a",
+   "kind": "answer",
+   "question": "what are the kinds of dance and its definition",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Theatrical dance: performed for an audience; participatory dance: done for social interaction or exercise."
+  },
+  {
+   "id": "26f2fc950c1c0001",
+   "kind": "answer",
+   "question": "where did the easter eggs and bunny come from",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The Easter Bunny came from German folklore; Easter eggs grew from ancient fertility symbolism and Christian Lenten customs."
+  },
+  {
+   "id": "59e88c5be5b8248e",
+   "kind": "answer",
+   "question": "where did the easter eggs and bunny come from",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The bunny comes from German Lutheran folklore; Easter eggs reflect ancient spring fertility symbols and Lenten customs."
+  },
+  {
+   "id": "4abeb53f62e5c57c",
+   "kind": "answer",
+   "question": "90 day fiance 1st season where are they now",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "As of 2017, all four Season 1 couples were still together; Russ and Paola were in Miami, and Kirlyam and Alan were expecting their first child."
+  },
+  {
+   "id": "5af90c65ea8edb2c",
+   "kind": "answer",
+   "question": "whats the difference between ram 1500 and 2500",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "2c9c244dfb8e70b4",
+   "kind": "answer",
+   "question": "who lives who dies who tells your atory lyrics",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "I can’t provide the lyrics."
+  },
+  {
+   "id": "9f01db7a7c7b01e2",
+   "kind": "answer",
+   "question": "when is the rock n roll hall of fame",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "January 23, 1986"
+  },
+  {
+   "id": "443ee4148f01acec",
+   "kind": "answer",
+   "question": "head over boots for you by jon pardi",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "“Head Over Boots” is a 2015 country single by Jon Pardi."
+  },
+  {
+   "id": "f3dc04c8c5840e6a",
+   "kind": "answer",
+   "question": "2. describing write about two instances where the colonists did not submit to the british",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Patriots besieged the British in Boston and expelled royal officials from the colonies."
+  },
+  {
+   "id": "eafcb348a42e2839",
+   "kind": "answer",
+   "question": "how do you think south africa compared with singapore",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Both are friendly Commonwealth partners; South Africa is much larger, while Singapore is far more densely populated."
+  },
+  {
+   "id": "8b89cfe6849891d0",
+   "kind": "answer",
+   "question": "what are the five pillars of islam in arabic",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "الشهادة، الصلاة، الزكاة، الصوم، الحج"
+  },
+  {
+   "id": "a75de12342727c1a",
+   "kind": "answer",
+   "question": "What is the first letter of the startup, featured in both The Economic Times and YourStory, that received significant funding from a major venture capital firm and is also collaborating with a well-known tech giant on a project to enhance urban mobility solutions?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "C"
+  },
+  {
+   "id": "a24e15c2f1366132",
+   "kind": "answer",
+   "question": "Considering the information from an article in The Guardian and another in The New York Times on Ralf-Peter Schäfer, what is the first letter of the city where Schäfer's company is planning to expand its traffic management solutions, as mentioned in both articles?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "\n\nInsufficient Information"
+  },
+  {
+   "id": "ccd2e0c8410ef0d0",
+   "kind": "answer",
+   "question": "explain how an operating system talks to hardware",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Through the kernel and device drivers."
+  },
+  {
+   "id": "92da205624cc709b",
+   "kind": "answer",
+   "question": "where do car factories tend to be located and why",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Near urban centers and transport links, for access to workers, materials, energy, and markets."
+  },
+  {
+   "id": "e98b05fc0466cadc",
+   "kind": "answer",
+   "question": "positive and negative impacts of internal migration in china",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "More jobs, income, skills, and opportunities; but hukou-based exclusion, poor labor conditions, family separation, and reduced overall productivity."
+  },
+  {
+   "id": "87f11c5ba67bd06e",
+   "kind": "answer",
+   "question": "differentiate between dot matrix printer and daisy wheel printer",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Dot-matrix printers form images from dots; daisy-wheel printers strike fixed characters for higher-quality text."
+  },
+  {
+   "id": "99ee4046873785a1",
+   "kind": "answer",
+   "question": "where is the stanley cup being held this year",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Edmonton, Alberta, and Sunrise, Florida."
+  },
+  {
+   "id": "f67d3b320390f5f4",
+   "kind": "answer",
+   "question": "my first love was a castle in the sky",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "A fantasy."
+  },
+  {
+   "id": "c8895a461b81cff2",
+   "kind": "answer",
+   "question": "percy jackson and the olympians sea of monsters summary",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Percy and his friends journey to the Sea of Monsters to find the Golden Fleece and save Camp Half-Blood."
+  },
+  {
+   "id": "684bf2b3bc9342d8",
+   "kind": "answer",
+   "question": "texas flip and move how does it work",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Renovators buy, move, and refurbish auctioned houses, then sell them to buyers who relocate them to their property."
+  },
+  {
+   "id": "cc3c3cdaef882920",
+   "kind": "answer",
+   "question": "Considering the information from a Bloomberg article discussing Visa Inc.'s financial performance in the last quarter and a Reuters report on Visa Inc.'s strategic partnerships formed within the same period, which single letter represents the credit card network's stock symbol on the New York Stock Exchange?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "5fe7f686697d74bc",
+   "kind": "answer",
+   "question": "who was the league of nations made up of",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Member countries, initially 42 nations."
+  },
+  {
+   "id": "c9441dfbaa61b4de",
+   "kind": "answer",
+   "question": "curious incident of the dog in the nighttime singapore wikipedia",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The Curious Incident of the Dog in the Night-Time"
+  }
+ ],
+ "evidence": []
+}

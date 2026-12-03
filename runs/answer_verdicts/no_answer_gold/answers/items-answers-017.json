@@ -1,0 +1,546 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, or adds a claim\nthat contradicts the gold answer. If every gold answer says the question has no\nanswer (the only gold answer is \"No answer\" or \"Insufficient information\"), then\nan answer that says the question cannot be answered from the context is correct,\nand any answer that names a specific answer is wrong.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "7576ee1eeb5b025c",
+   "kind": "answer",
+   "question": "how big is the celebrity big brother house",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "About 18,000 square feet."
+  },
+  {
+   "id": "8d0f4c476e9c5d86",
+   "kind": "answer",
+   "question": "spike jones and his city slickers two front teeth",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "They recorded it in 1947."
+  },
+  {
+   "id": "8f5929db7aa41101",
+   "kind": "answer",
+   "question": "when does the i come before the e",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Usually, except after C when it has the “ee” sound."
+  },
+  {
+   "id": "eb1e6f704601edb2",
+   "kind": "answer",
+   "question": "where have the good guys gone to hideaway",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The jail"
+  },
+  {
+   "id": "1369fc3cb73b85dc",
+   "kind": "answer",
+   "question": "Based on the information from a Bloomberg article discussing Microsoft's latest strategic business move and a Wall Street Journal report on the company's financial performance in the last quarter, which division within Microsoft, represented by a single letter, is both central to the new strategy and was the top-performing revenue segment?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Azure (A)"
+  },
+  {
+   "id": "72667bcf5ae9fd8f",
+   "kind": "answer",
+   "question": "make a project report on agricultural crops grown in india",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Agricultural Crops in India: rice, wheat, maize, pulses, cotton, sugarcane, oilseeds, tea, coffee, and jute."
+  },
+  {
+   "id": "2513d491730b5548",
+   "kind": "answer",
+   "question": "what was going on in 1954 in the us",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Major civil-rights and Cold War events, including Brown v. Board of Education and the Army–McCarthy hearings."
+  },
+  {
+   "id": "6950e712b25b29ce",
+   "kind": "answer",
+   "question": "akhada the authorized biography of mahavir singh phogat",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "An autobiography by Saurabh Duggal about Mahavir Singh Phogat."
+  },
+  {
+   "id": "7994e31562c33db1",
+   "kind": "answer",
+   "question": "which of the following is the federal governments biggest source of tax revenue",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Individual income taxes"
+  },
+  {
+   "id": "5d4fab1931a69f3d",
+   "kind": "answer",
+   "question": "where do honey bees live in the world",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "They are native to South and Southeast Asia, while western honey bees have spread worldwide."
+  },
+  {
+   "id": "a0a86872905c2deb",
+   "kind": "answer",
+   "question": "what guides santa home after he has delivered presents",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Rudolph the Red-Nosed Reindeer"
+  },
+  {
+   "id": "d0e12dd824788d7b",
+   "kind": "answer",
+   "question": "who was the league of nations made up of",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Representatives of its member nations"
+  },
+  {
+   "id": "5ef3d26036343b8c",
+   "kind": "answer",
+   "question": "steps party on the dance floor tour review",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Belfast Live rated it four out of five stars; The Irish Times gave it five out of five."
+  },
+  {
+   "id": "3b9317d792b1a2cf",
+   "kind": "answer",
+   "question": "what was the relationship between japan’s emperors and military leaders",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Military leaders reported directly to the emperor and pledged him unquestioning loyalty."
+  },
+  {
+   "id": "8cbf9676ef1271e9",
+   "kind": "answer",
+   "question": "where was the bill of rights written at",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Federal Hall in New York City"
+  },
+  {
+   "id": "cfe50b663e676e51",
+   "kind": "answer",
+   "question": "how does the romanesque bust reliquary reflect another culture's influence",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "It reflects Byzantine influence in its frontal, idealized portrait style."
+  },
+  {
+   "id": "ea393e1e29f86f1d",
+   "kind": "answer",
+   "question": "Considering the information from an article in The Economic Times about the recent infrastructure developments in Koramangala and another from The Hindu reporting on the new traffic management system implemented in the same area, which letter of the alphabet is the starting character of the name of the company that has been awarded the contract for both projects?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "L"
+  },
+  {
+   "id": "09a8f56b2097bfbd",
+   "kind": "answer",
+   "question": "What is the name of the company that Jay Brown, as reported by The Wall Street Journal, recently joined as a board member and, according to Forbes, is also planning to invest in?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Professional Fighters League (PFL)"
+  },
+  {
+   "id": "c09f316df4ea8ecb",
+   "kind": "answer",
+   "question": "what was going on in 1954 in the us",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Brown v. Board, the McCarthy hearings, and major Cold War events."
+  },
+  {
+   "id": "5b40429a145bc36d",
+   "kind": "answer",
+   "question": "Considering the economic strategies discussed in the first article from The Australian Financial Review and the technological advancements highlighted in the second article from the same source, which company, represented by a single letter on the stock exchange, is positioned to benefit from both the economic and technological trends mentioned?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "U.S. Steel (NYSE: X)"
+  },
+  {
+   "id": "ea46332d4b7a3eed",
+   "kind": "answer",
+   "question": "where is episode 13 of attack on titan",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Season 1, episode 13: “Primal Desire: The Struggle for Trost, Part 9.”"
+  },
+  {
+   "id": "77e844643ecc855b",
+   "kind": "answer",
+   "question": "Considering the information from an ESPN article discussing Ross Atkins' strategy for player acquisition and a Sports Illustrated piece analyzing his approach to team development, which position, represented by a single character, did Ross Atkins prioritize strengthening during the off-season?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "P"
+  },
+  {
+   "id": "423438afbed36d34",
+   "kind": "answer",
+   "question": "in opera buffa what key usually signifies peasants",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "5bf3462a43bd4032",
+   "kind": "answer",
+   "question": "make a project report on agricultural crops grown in india",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "**Project Report: Agricultural Crops Grown in India**\n\nIndia grows a wide range of crops, supported by varied climates, soils, irrigation and monsoon rainfall. Major food crops include rice, wheat, millets and pulses. Important cash crops include cotton, sugarcane, jute, tea, coffee and oilseeds. India also produces many fruits, vegetables, spices and nuts.\n\nAgriculture provides livelihoods for a large share of India’s population and contributes significantly to food production and exports. However, crop yields and farmers’ incomes are limited by uneven irrigation, small landholdings, poor storage and transport, and dependence on monsoons.\n\nImproving irrigation, seeds, farming practices, roads and storage can reduce crop losses and raise productivity. Horticulture, organic farming and better market access also offer opportunities for growth."
+  },
+  {
+   "id": "4a9d8fbcae02907c",
+   "kind": "answer",
+   "question": "spike jones and his city slickers two front teeth",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Yes, they recorded it in 1947."
+  },
+  {
+   "id": "ea5f204ea04d5a31",
+   "kind": "answer",
+   "question": "Given that Junction Analytics has been featured in a recent Forbes article highlighting their innovative use of AI in market analysis, and a Bloomberg piece discussing their strategic partnership with a major tech firm, which CEO, as per these articles, has led the company through both advancements and is known for their unique approach to data science?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "I can’t verify a CEO matching those articles."
+  },
+  {
+   "id": "25dc5e0792ffd8f3",
+   "kind": "answer",
+   "question": "akhada the authorized biography of mahavir singh phogat",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "An authorized autobiography of Mahavir Singh Phogat by Saurabh Duggal."
+  },
+  {
+   "id": "ab9efda020109108",
+   "kind": "answer",
+   "question": "head over boots for you by jon pardi",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "“Head Over Boots” is a song by Jon Pardi."
+  },
+  {
+   "id": "e020cb3911ba9075",
+   "kind": "answer",
+   "question": "what was taking place before the industrial revolution",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Commercial agriculture and mercantilism were developing."
+  },
+  {
+   "id": "987df13e1c8833ba",
+   "kind": "answer",
+   "question": "differentiate between dot matrix printer and daisy wheel printer",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Dot-matrix printers form text and graphics from dots; daisy-wheel printers strike preformed characters for sharper text but limited graphics."
+  },
+  {
+   "id": "49e3520d9984204b",
+   "kind": "answer",
+   "question": "what did the american flag look like in 1896",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "45 stars and 13 red-and-white stripes."
+  },
+  {
+   "id": "cb8e48ca5ca6af05",
+   "kind": "answer",
+   "question": "what awards did the harry potter movies win",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "BAFTA, Saturn, Empire, Phoenix Film Critics Society, BMI Film Music, ITV National Movie, and National Movie Awards; plus AFI and BAFTA special honors."
+  },
+  {
+   "id": "2eb2b3e75289d7df",
+   "kind": "answer",
+   "question": "Considering the information from an article in The Wall Street Journal about the recent surge in Open Interest for tech stocks and a report by Bloomberg on the unusual spike in Open Interest for a specific tech company following a major product announcement, which letter represents the stock symbol of the company that is common to both articles?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "NVDA"
+  },
+  {
+   "id": "8796081c672fcc75",
+   "kind": "answer",
+   "question": "my girl don't lie to me american gods",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "“My Girl” by The Temptations."
+  },
+  {
+   "id": "f3fc079cbf9b8f20",
+   "kind": "answer",
+   "question": "florence and the machine i am not a robot",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "No, it’s by Marina and the Diamonds."
+  },
+  {
+   "id": "e230fa197eb41187",
+   "kind": "answer",
+   "question": "90 day fiance 1st season where are they now",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "As of 2017, all four couples were still together; Kirlyam and Alan were expecting their first child."
+  },
+  {
+   "id": "63cdb2b4e63b9009",
+   "kind": "answer",
+   "question": "ye mera dil pyar ka deewana old song free download",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "YouTube Music ya Spotify par legally suno/download karo."
+  },
+  {
+   "id": "2578c801ddd25104",
+   "kind": "answer",
+   "question": "where do honey bees live in the world",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Primarily in South and Southeast Asia; western honey bees also live across Europe, Africa, and Asia."
+  },
+  {
+   "id": "e5972854ac84db10",
+   "kind": "answer",
+   "question": "Considering the economic reforms discussed in a Bloomberg article and the agricultural advancements mentioned in a Reuters report on Zambia, which minister's initial of their first name would be central to both implementing fiscal policies and promoting technological innovations in farming?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "\n\nInsufficient Information"
+  },
+  {
+   "id": "68cbe7fb5bd92b7f",
+   "kind": "answer",
+   "question": "who were the church fathers and what did they do in the catholic church",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Ancient Christian theologians and teachers who shaped Catholic doctrine and biblical interpretation."
+  },
+  {
+   "id": "7f0c89d3b5870377",
+   "kind": "answer",
+   "question": "Based on the information from a New York Times article and a report by The Verge on Microsoft Project, which feature, identified by a single letter, was highlighted as a significant addition in the New York Times piece and was also noted for its potential impact on collaboration in The Verge's analysis?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "\n\nInsufficient Information"
+  },
+  {
+   "id": "89cb1afb1d3b7dd5",
+   "kind": "answer",
+   "question": "Considering the information from a BBC News article and a Reuters report on TomTom Junction Analytics, which city, identified as having the most congested traffic in both reports, also implemented a new traffic management system using TomTom's technology as mentioned in the BBC News article?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "94ea414de55a723f",
+   "kind": "answer",
+   "question": "Who, according to articles from The New York Times and The Washington Post, was the 44th President of the United States and also won the Nobel Peace Prize in 2009?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Barack Obama"
+  },
+  {
+   "id": "8fcac04ce88ad06d",
+   "kind": "answer",
+   "question": "make a project report on agricultural crops grown in india",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "India’s major crops include rice, wheat, pulses, cotton, sugarcane, oilseeds, fruits, vegetables, tea, and spices."
+  },
+  {
+   "id": "eba974017843302b",
+   "kind": "answer",
+   "question": "where is the stanley cup being held this year",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Pittsburgh and Nashville"
+  },
+  {
+   "id": "7ee480c5e046b81f",
+   "kind": "answer",
+   "question": "results of the large-scale women's health initiative released in 2002 revealed hormone therapy may",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Increase the risk of heart disease, stroke, and breast cancer."
+  },
+  {
+   "id": "200cd6df7488e8ec",
+   "kind": "answer",
+   "question": "2014 election results in andhra pradesh district wise",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "TDP–YSRCP seats by district: Srikakulam 7–3; Vizianagaram 6–3; Visakhapatnam 11–4; East Godavari 12–5; West Godavari 14–1; Krishna 10–5; Guntur 12–5; Prakasam 5–6; Nellore 7–3; Kadapa 1–9; Kurnool 4–10; Anantapur 12–2; Chittoor 6–8."
+  },
+  {
+   "id": "c457732057505f9e",
+   "kind": "answer",
+   "question": "when calls the heart season 3 episode 12",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Season 3 has no episode 12."
+  },
+  {
+   "id": "e61893063f9f980f",
+   "kind": "answer",
+   "question": "Considering the information from a New York Times article detailing Salehe Bembury's collaboration with a major sneaker brand and a Forbes article discussing his influence on sneaker culture and recent award for his design innovation, which sneaker brand, represented by a single letter, has Bembury notably collaborated with?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "New Balance (N)"
+  },
+  {
+   "id": "e35c88393798d39d",
+   "kind": "answer",
+   "question": "where is deforestation occurring in the united states",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Throughout the United States, particularly in forests affected by logging, development, and wildfires."
+  },
+  {
+   "id": "b1e1a27c757bd390",
+   "kind": "answer",
+   "question": "what is the moral of cat in the hat",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Mischief can be fun, but you should clean up the mess afterward."
+  },
+  {
+   "id": "bcfbd747fbc65e26",
+   "kind": "answer",
+   "question": "how many gears does an electric car have",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "One gear"
+  },
+  {
+   "id": "a0f260ad975b4681",
+   "kind": "answer",
+   "question": "which regions on earth have seasons tied to the amount of rainfall",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Tropical regions, especially monsoon and savanna climates\n"
+  },
+  {
+   "id": "5be30a2c6dca8652",
+   "kind": "answer",
+   "question": "what is the only fruit that does not have seeds",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Several fruits can be seedless."
+  },
+  {
+   "id": "0b2e30e116ce9878",
+   "kind": "answer",
+   "question": "Considering the information from a BBC News article and a feature on Bloomberg, which letter of the alphabet begins the name of the M-KOPA product that was highlighted for its innovative approach to providing solar energy solutions in one article and was mentioned for its significant impact on the lives of low-income households in another?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "M"
+  },
+  {
+   "id": "237a26757810c30d",
+   "kind": "answer",
+   "question": "what was going on in 1954 in the us",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Brown v. Board of Education ruled school segregation unconstitutional."
+  },
+  {
+   "id": "74d3c2a1859e82c0",
+   "kind": "answer",
+   "question": "senior raf officer equivalent rank to a rear admiral in the royal navy",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Air Vice-Marshal (AVM)"
+  },
+  {
+   "id": "2bacf6de66fe33c6",
+   "kind": "answer",
+   "question": "when is the next time easter falls on april 11th",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "April 11, 2050"
+  },
+  {
+   "id": "787e1d504d05b294",
+   "kind": "answer",
+   "question": "i-o psychologists study our behavior on the job by",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Surveys, experiments, quasi-experiments, and observational studies\n"
+  },
+  {
+   "id": "9b7c89a89cdb8157",
+   "kind": "answer",
+   "question": "what are the kinds of dance and its definition",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Theatrical dance: performed for an audience; participatory dance: performed mainly for social interaction or exercise. Dance is purposeful human movement with aesthetic or symbolic value."
+  }
+ ],
+ "evidence": []
+}

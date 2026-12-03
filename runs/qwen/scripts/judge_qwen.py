@@ -35,6 +35,9 @@ SOURCES = [
     ROOT / "runs/nograph/judge/answers",
     ROOT / "runs/fresh500/judge/answers",
     OUT / "answers",
+    OUT / "answers_fair",
+    ROOT / "runs/answer_verdicts/paper_backfill/answers",
+    ROOT / "runs/answer_verdicts/no_answer_gold/answers",
 ]
 
 
@@ -46,17 +49,22 @@ def cells() -> list[Path]:
 
 
 def load_verdicts() -> dict[str, bool]:
+    """Every Haiku answer verdict in the repo; the no-answer guide overlay wins."""
     verdicts: dict[str, bool] = {}
-    for source in SOURCES:
-        if not source.exists():
+    for path in sorted(ROOT.glob("runs/**/verdicts-answers-*.json")):
+        if "no_answer_gold" in str(path):
             continue
-        for path in sorted(source.glob("verdicts-answers-*.json")):
-            try:
-                rows = json.loads(path.read_text())
-            except json.JSONDecodeError:
-                continue
-            for row in rows:
-                verdicts[row["id"]] = bool(row["correct"])
+        try:
+            rows = json.loads(path.read_text())
+        except json.JSONDecodeError:
+            continue
+        for row in rows:
+            if type(row.get("correct")) is bool:
+                verdicts.setdefault(row["id"], row["correct"])
+    for path in sorted((ROOT / "runs/answer_verdicts/no_answer_gold/answers").glob("verdicts-answers-*.json")):
+        for row in json.loads(path.read_text()):
+            if type(row.get("correct")) is bool:
+                verdicts[row["id"]] = row["correct"]
     return verdicts
 
 
@@ -121,16 +129,14 @@ def score() -> None:
         unjudged = 0
         for raw in rows:
             row = _Result.model_validate(raw)
-            key = answer_key(row.question, row.answer)
-            if key in verdicts:
-                correct = verdicts[key]
-            elif row.exact_match == 1.0:
-                correct = True
-            elif not needs_answer_judge(row):
+            if not row.answer.strip():
                 correct = False
             else:
-                unjudged += 1
-                continue
+                key = answer_key(row.question, row.answer)
+                if key not in verdicts:
+                    unjudged += 1
+                    continue
+                correct = verdicts[key]
             per_type.setdefault(raw.get("question_type", "all"), []).append(correct)
         report[cell.name] = {
             "answered_right": {

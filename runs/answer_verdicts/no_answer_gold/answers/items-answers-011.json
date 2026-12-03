@@ -1,0 +1,546 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, or adds a claim\nthat contradicts the gold answer. If every gold answer says the question has no\nanswer (the only gold answer is \"No answer\" or \"Insufficient information\"), then\nan answer that says the question cannot be answered from the context is correct,\nand any answer that names a specific answer is wrong.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "af609abfa23f6e44",
+   "kind": "answer",
+   "question": "Based on a report by Bloomberg and an analysis by The Verge, which company's executive, known for leading a significant shift in software strategy as per Bloomberg, was also highlighted by The Verge for their involvement in a controversial decision affecting user privacy?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Eddy Cue of Apple"
+  },
+  {
+   "id": "556b57bb05c14171",
+   "kind": "answer",
+   "question": "Considering the information from a New York Times article discussing Steve Schwarzman's philanthropic efforts and a Bloomberg article detailing his business strategies, which university, known for its prestigious business program and mentioned in both articles, did Schwarzman donate a significant sum to for the establishment of a student center?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "fb05ce41bd064116",
+   "kind": "answer",
+   "question": "how do i get to warsaw missouri from here",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "6715efd97b3d30ee",
+   "kind": "answer",
+   "question": "horatio spafford story it is well with my soul",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "He wrote it while sailing past the site where his four daughters died in a shipwreck."
+  },
+  {
+   "id": "4f6998cfa9457964",
+   "kind": "answer",
+   "question": "90 day fiance 1st season where are they now",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "All four Season 1 couples—Russ and Paola, Alan and Kirlyam, Louis and Aya, and Mike and Aziza—were still together as of 2017."
+  },
+  {
+   "id": "957d65ef488d9798",
+   "kind": "answer",
+   "question": "lynyrd skynyrd last of a dying breed album",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "*Last of a Dyin’ Breed* (2012)"
+  },
+  {
+   "id": "ef1a735ea12b305e",
+   "kind": "answer",
+   "question": "spike jones and his city slickers two front teeth",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Recorded December 6, 1947; released in 1948."
+  },
+  {
+   "id": "483fb7eb656fb9ea",
+   "kind": "answer",
+   "question": "make a project report on agricultural crops grown in india",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "**Project Report: Agricultural Crops Grown in India**\n\nIndia grows a wide variety of crops, including wheat, rice, pulses, millets, cotton, sugarcane, oilseeds, fruits, and vegetables. It is one of the world’s leading producers of wheat and rice and a major producer of milk, spices, jute, and horticultural products.\n\nCrop yields vary by region because of differences in soil, climate, irrigation, infrastructure, and farming practices. Agriculture faces challenges such as inadequate irrigation, poor rural roads, limited storage, and produce spoilage. Improving infrastructure, productivity, and market access can help strengthen Indian agriculture."
+  },
+  {
+   "id": "33aea4d80a01f2d3",
+   "kind": "answer",
+   "question": "which action shortens the fibers of the serratus anterior",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Scapular protraction\n"
+  },
+  {
+   "id": "a349312acc6b2fd6",
+   "kind": "answer",
+   "question": "what awards did the harry potter movies win",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "BAFTAs, Saturn Award, BMI Film Music Award, Phoenix Film Critics Society Award, National Movie Awards, Empire Awards, Michael Balcon Award, AFI Special Award, and Britannia Award."
+  },
+  {
+   "id": "aca49b31d7059c97",
+   "kind": "answer",
+   "question": "where no man has gone before episode cast",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "William Shatner, James Doohan, George Takei, Gary Lockwood, Sally Kellerman, Lloyd Haynes, Andrea Dromm, Paul Carr, and Paul Fix."
+  },
+  {
+   "id": "b44caf939903582a",
+   "kind": "answer",
+   "question": "discuss the impact of devaluation on foreign exchange reserve",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Devaluation can ease pressure on foreign-exchange reserves by reducing the need to defend the currency."
+  },
+  {
+   "id": "c6ef788a504b91fb",
+   "kind": "answer",
+   "question": "differentiate between dot matrix printer and daisy wheel printer",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Dot matrix: prints with pins/dots, faster and supports graphics but lower text quality; daisy wheel: strikes preformed characters, producing crisp text but limited, slow graphics."
+  },
+  {
+   "id": "1643ce881626fa58",
+   "kind": "answer",
+   "question": "where have you been all my life arthur alexander",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "In Muscle Shoals, Alabama."
+  },
+  {
+   "id": "60548c334f67fa27",
+   "kind": "answer",
+   "question": "where does the nitrogen for this fertilizer come from",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "From atmospheric nitrogen, fixed using hydrogen typically derived from natural gas."
+  },
+  {
+   "id": "0fad029d7bcd5362",
+   "kind": "answer",
+   "question": "where have you been all my life arthur alexander",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "A 1962 song by Arthur Alexander."
+  },
+  {
+   "id": "7c74769f5ba610e8",
+   "kind": "answer",
+   "question": "where did the easter eggs and bunny come from",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "German traditions; the Easter Bunny originated among German Lutherans, while decorated eggs were linked to breaking the Lenten fast."
+  },
+  {
+   "id": "5ce647d45d271bae",
+   "kind": "answer",
+   "question": "Considering the information from a Bloomberg article detailing Blackstone's latest strategic real estate investments and a Wall Street Journal report on Blackstone's recent changes in senior management, which individual, now holding a key leadership position within Blackstone, has a name starting with the first letter of the city where Blackstone made its largest real estate investment according to the Bloomberg article?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "\n\nInsufficient Information"
+  },
+  {
+   "id": "81a27c5bb885a157",
+   "kind": "answer",
+   "question": "where do car factories tend to be located and why",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Near transportation, labor, energy sources, materials, and markets."
+  },
+  {
+   "id": "e3ea7c41a952472e",
+   "kind": "answer",
+   "question": "Considering the environmental initiatives discussed in a New York Times article and the tourism statistics mentioned in a report by The Guardian, which letter represents the first initial of the mayor of Cancun who is overseeing the implementation of sustainable practices to address the ecological concerns raised by the increased number of visitors?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "\n\nInsufficient Information"
+  },
+  {
+   "id": "98ded594fc8395a7",
+   "kind": "answer",
+   "question": "list of american league and national league teams",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "American League: Baltimore Orioles, Boston Red Sox, New York Yankees, Tampa Bay Rays, Toronto Blue Jays; Chicago White Sox, Cleveland Indians, Detroit Tigers, Kansas City Royals, Minnesota Twins; Houston Astros, Los Angeles Angels, Oakland Athletics, Seattle Mariners, Texas Rangers.\n\nNational League: Atlanta Braves, Miami Marlins, New York Mets, Philadelphia Phillies, Washington Nationals; Chicago Cubs, Cincinnati Reds, Milwaukee Brewers, Pittsburgh Pirates, St. Louis Cardinals; Arizona Diamondbacks, Colorado Rockies, Los Angeles Dodgers, San Diego Padres, San Francisco Giants."
+  },
+  {
+   "id": "2f9f9be618fb3381",
+   "kind": "answer",
+   "question": "which of the following is the part of the bible meaning the law",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The Pentateuch (Genesis, Exodus, Leviticus, Numbers, and Deuteronomy)"
+  },
+  {
+   "id": "278009a01992f2f2",
+   "kind": "answer",
+   "question": "Considering the performance analysis from an ESPN article and the team strategy insights from a Times of India report, which player from the Mumbai Indians squad is both expected to be the leading run-scorer in the upcoming season and has been identified as a key player in the team's revised strategy for powerplay overs?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "\n\nInsufficient Information"
+  },
+  {
+   "id": "bc008000c3ccb1c6",
+   "kind": "answer",
+   "question": "what was taking place before the industrial revolution",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Merchant capitalism and mercantilism were developing."
+  },
+  {
+   "id": "28bc1203ec97651b",
+   "kind": "answer",
+   "question": "horatio spafford story it is well with my soul",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "After his four daughters died in the 1873 sinking of the Ville du Havre, Horatio Spafford wrote “It Is Well with My Soul” while traveling over the site of the tragedy, expressing steadfast faith amid grief."
+  },
+  {
+   "id": "43889e0be745b3aa",
+   "kind": "answer",
+   "question": "subcommittee on antitrust competition policy and consumer rights",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "A subcommittee of the United States Senate Judiciary Committee."
+  },
+  {
+   "id": "1b7a200fcb449508",
+   "kind": "answer",
+   "question": "who lives who dies who tells your atory lyrics",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Sorry, I can’t provide the lyrics."
+  },
+  {
+   "id": "4ebb04a247f9fa20",
+   "kind": "answer",
+   "question": "where do car factories tend to be located and why",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Near transportation routes, cheap energy, materials, and markets."
+  },
+  {
+   "id": "239e5da1d8da2b11",
+   "kind": "answer",
+   "question": "Given that Junction Analytics has been featured in a recent Forbes article highlighting their innovative use of AI in market analysis, and a Bloomberg piece discussing their strategic partnership with a major tech firm, which CEO, as per these articles, has led the company through both advancements and is known for their unique approach to data science?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "7e95919a2546cac9",
+   "kind": "answer",
+   "question": "which regions on earth have seasons tied to the amount of rainfall",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Tropical monsoon and savanna regions, Mediterranean climates, and parts of Australia\n"
+  },
+  {
+   "id": "8bd83f2a3bd294e8",
+   "kind": "answer",
+   "question": "Considering the information from an ESPN article detailing Ellyse Perry's performance in a recent international match and a BBC Sport article discussing her contributions to her domestic team's championship win, which jersey number, associated with Perry's achievements mentioned in both articles, does she wear while playing for her national team?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "0ab9121d73256058",
+   "kind": "answer",
+   "question": "fitting of rim on a locomotive wheel is done by",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Heating it to expand it, then fitting it over the wheel centre."
+  },
+  {
+   "id": "de53df49287e4fd4",
+   "kind": "answer",
+   "question": "Considering the information from an article in The Times of India and another from The Hindu, which city, known for hosting a significant cultural festival according to the first source, also faced infrastructure challenges during a recent international sports event as reported by the second source?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "\n\nInsufficient Information"
+  },
+  {
+   "id": "42554e8ac4c46f3b",
+   "kind": "answer",
+   "question": "results of the large-scale women's health initiative released in 2002 revealed hormone therapy may",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Increase the risk of heart disease and breast cancer."
+  },
+  {
+   "id": "dc72e057494085ee",
+   "kind": "answer",
+   "question": "explain what will happen if a normal gamete like y fertilises gamete x",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "An XY zygote may develop into a male."
+  },
+  {
+   "id": "c3f3c7a6288f7736",
+   "kind": "answer",
+   "question": "2014 election results in andhra pradesh district wise",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Assembly or Lok Sabha results?"
+  },
+  {
+   "id": "9b8835714b57d73e",
+   "kind": "answer",
+   "question": "in us national flood insurance is available for which of the following",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Property owners in communities participating in the NFIP"
+  },
+  {
+   "id": "9bdce2aa4f82a5de",
+   "kind": "answer",
+   "question": "where did the easter eggs and bunny come from",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The Easter Bunny tradition originated among German Lutherans, first recorded in 1682; eggs were ancient symbols of fertility."
+  },
+  {
+   "id": "bd275badf9c4a552",
+   "kind": "answer",
+   "question": "2. describing write about two instances where the colonists did not submit to the british",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Patriots laid siege to Boston and invaded Quebec to encourage rebellion."
+  },
+  {
+   "id": "d13508ebf85eb671",
+   "kind": "answer",
+   "question": "who was the league of nations made up of",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Member nations that joined the League of Nations."
+  },
+  {
+   "id": "afdb627a547655b5",
+   "kind": "answer",
+   "question": "how do i loathe thee let me count the ways shakespeare",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Elizabeth Barrett Browning, not Shakespeare."
+  },
+  {
+   "id": "b196ed01fbbf046d",
+   "kind": "answer",
+   "question": "where is australia’s closest french speaking country",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Vanuatu\n"
+  },
+  {
+   "id": "bc2815246bdc3e4c",
+   "kind": "answer",
+   "question": "where did the easter eggs and bunny come from",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "German Lutheran tradition; eggs were ancient fertility symbols."
+  },
+  {
+   "id": "059b24b0e54e4e38",
+   "kind": "answer",
+   "question": "Considering the information from a Bloomberg article detailing Microsoft's latest cloud computing advancements and a Wall Street Journal report on Microsoft's strategic acquisitions, which division within Microsoft, represented by a single letter, is responsible for integrating the new cloud technologies and also played a key role in the recent acquisition of a major gaming company?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "X (Xbox)"
+  },
+  {
+   "id": "4072e19b831c0094",
+   "kind": "answer",
+   "question": "how big is the celebrity big brother house",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "About 10,000 square feet."
+  },
+  {
+   "id": "67ce93907b1235ed",
+   "kind": "answer",
+   "question": "i hope that you don't fall in love with me",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "I won’t."
+  },
+  {
+   "id": "889b8e0d49a1d030",
+   "kind": "answer",
+   "question": "steps party on the dance floor tour review",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Strongly praised: four stars in Belfast and five in Dublin."
+  },
+  {
+   "id": "979ec941874ea7f9",
+   "kind": "answer",
+   "question": "who lives who dies who tells your atory lyrics",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The song reflects on legacy and Eliza preserving Hamilton’s story."
+  },
+  {
+   "id": "82f4b3a09432f819",
+   "kind": "answer",
+   "question": "Considering the information from a BBC article detailing Demis Hassabis's achievements in artificial intelligence and a Forbes piece discussing his company's strategic partnerships, which single letter represents the first initial of the university that Hassabis attended, as mentioned in the BBC article, and is also the first letter of the tech giant his company partnered with, as reported by Forbes?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "G"
+  },
+  {
+   "id": "4180620b1f7f1283",
+   "kind": "answer",
+   "question": "when would a post card not be needed",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "When you’re not sending a brief message by mail."
+  },
+  {
+   "id": "6b3703fd3db64a0d",
+   "kind": "answer",
+   "question": "where are the orcs made in lord of the rings",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Isengard"
+  },
+  {
+   "id": "c206dcdc1ae5b1ec",
+   "kind": "answer",
+   "question": "make a project report on agricultural crops grown in india",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Agricultural Crops in India: Rice, wheat, pulses, cotton, sugarcane, oilseeds, fruits, and vegetables."
+  },
+  {
+   "id": "72f0bd496f704e9d",
+   "kind": "answer",
+   "question": "fitting of rim on a locomotive wheel is done by",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Heating the steel tire to expand it, then fitting it over the wheel centre"
+  },
+  {
+   "id": "4d3e51312dfa4924",
+   "kind": "answer",
+   "question": "Considering the information from an ESPN article detailing Richa Ghosh's performance in her last international match and a Cricbuzz report on her selection for an upcoming major tournament, which jersey number is she expected to wear for the national team in her next appearance?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "\n\nInsufficient Information"
+  },
+  {
+   "id": "5bbee5c1507548b6",
+   "kind": "answer",
+   "question": "discuss the impact of devaluation on foreign exchange reserve",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Devaluation can reduce the purchasing power of foreign-exchange reserves, causing valuation losses."
+  },
+  {
+   "id": "2969521b1fb4b034",
+   "kind": "answer",
+   "question": "superhero names that start with the letter b",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Beast, Battlestar, Bishop, Black Knight, Blazing Skull, and Butterfly"
+  },
+  {
+   "id": "cfbd26d6e6ebf39f",
+   "kind": "answer",
+   "question": "spike jones and his city slickers two front teeth",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Recorded by Spike Jones & His City Slickers."
+  },
+  {
+   "id": "3c452ef434941edc",
+   "kind": "answer",
+   "question": "make a project report on agricultural crops grown in india",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Major crops: rice, wheat, pulses, sugarcane, cotton, oilseeds, fruits, and vegetables."
+  },
+  {
+   "id": "3ce0facc4e4053da",
+   "kind": "answer",
+   "question": "which of the following was a result of the connecticut compromise",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Equal state representation in the Senate and proportional representation in the House of Representatives."
+  },
+  {
+   "id": "9ed005c03d72034a",
+   "kind": "answer",
+   "question": "2. describing write about two instances where the colonists did not submit to the british",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The Patriots besieged Boston and forced the British to leave; they also defeated Burgoyne’s army at Saratoga."
+  }
+ ],
+ "evidence": []
+}

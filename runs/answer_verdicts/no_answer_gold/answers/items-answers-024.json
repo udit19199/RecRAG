@@ -1,0 +1,546 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, or adds a claim\nthat contradicts the gold answer. If every gold answer says the question has no\nanswer (the only gold answer is \"No answer\" or \"Insufficient information\"), then\nan answer that says the question cannot be answered from the context is correct,\nand any answer that names a specific answer is wrong.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "a492ce25f6c081b9",
+   "kind": "answer",
+   "question": "who was the league of nations made up of",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Member states from around the world."
+  },
+  {
+   "id": "7c61b93161f51496",
+   "kind": "answer",
+   "question": "Considering the information from a New York Times article and a Forbes report on Chip Bergh, what is the first letter of the company that Bergh is associated with, which has seen a significant shift in sustainability practices under his leadership according to the New York Times, and has also been reported by Forbes to have experienced a notable increase in market share during his tenure?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "L"
+  },
+  {
+   "id": "9993a0a8a79b4751",
+   "kind": "answer",
+   "question": "make a project report on agricultural crops grown in india",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "India’s major agricultural crops include rice, wheat, pulses, sugarcane, cotton, oilseeds, fruits, vegetables, spices, tea, and jute."
+  },
+  {
+   "id": "bb757fd88183d170",
+   "kind": "answer",
+   "question": "is president's day a bank holiday in the us",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Yes, it’s generally a bank holiday in the U.S."
+  },
+  {
+   "id": "88ed64a5d5a120dd",
+   "kind": "answer",
+   "question": "who occupied the holy land after the 8th crusade",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The Mamluks (under Baibars)"
+  },
+  {
+   "id": "4bcaca5757507633",
+   "kind": "answer",
+   "question": "who lives who dies who tells your atory lyrics",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "fe1eabbb29f6c7bb",
+   "kind": "answer",
+   "question": "Considering the information from an article in The Times of India and another in The Economic Times about Shweta Bachchan Nanda, which fashion brand, associated with her as per The Times of India, launched a new collection that, according to The Economic Times, was inspired by the personal style of a family member whose name begins with the first letter of the English alphabet?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "\n\nInsufficient Information"
+  },
+  {
+   "id": "f6b6f79d177866da",
+   "kind": "answer",
+   "question": "where have the good guys gone to hideaway",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The commune"
+  },
+  {
+   "id": "63bf8e2192895a04",
+   "kind": "answer",
+   "question": "when does season 2 of wolf hall start",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "No premiere date has been announced."
+  },
+  {
+   "id": "45a0c81adb7ba419",
+   "kind": "answer",
+   "question": "who plays sofia in when calls the heart",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Ava Grace Cooper"
+  },
+  {
+   "id": "6c929bc0dec6c8b5",
+   "kind": "answer",
+   "question": "Considering the information from an ESPN article detailing the performance of a cricket team at the DY Patil Sports Academy and a Cricbuzz report on the same team's historical achievements, which team, known for its blue jersey, won a significant match at the DY Patil Sports Academy and also secured a championship title in an ICC event held in 2011?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Indiairmingham"
+  },
+  {
+   "id": "f6508485bca142b4",
+   "kind": "answer",
+   "question": "what is the moral of cat in the hat",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Have fun, but take responsibility for your mess."
+  },
+  {
+   "id": "c3562d2f4ab6d8f6",
+   "kind": "answer",
+   "question": "british forces retreated when they saw how strong american defenses were",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "No."
+  },
+  {
+   "id": "d8cbcb9bd5dd4312",
+   "kind": "answer",
+   "question": "in us national flood insurance is available for which of the following",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Property owners and renters in participating communities."
+  },
+  {
+   "id": "ceb8cec6b8e2a454",
+   "kind": "answer",
+   "question": "when would a post card not be needed",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "When the motherboard has built-in diagnostics or reports POST errors with audible beeps."
+  },
+  {
+   "id": "6c6dc86e8caaf7ec",
+   "kind": "answer",
+   "question": "Considering the information from a New York Times article detailing Salehe Bembury's collaboration with a major sneaker brand and a Forbes article discussing his influence on sneaker culture and recent award for his design innovation, which sneaker brand, represented by a single letter, has Bembury notably collaborated with?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "New Balance"
+  },
+  {
+   "id": "c2b0ca98121b989e",
+   "kind": "answer",
+   "question": "where did the easter eggs and bunny come from",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The bunny tradition came from German Lutherans; eggs were ancient fertility symbols."
+  },
+  {
+   "id": "91b3c1216c0f471e",
+   "kind": "answer",
+   "question": "what platform is sandringham line at flinders st",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Platform 8."
+  },
+  {
+   "id": "e02ce614ee9e62b9",
+   "kind": "answer",
+   "question": "Considering the economic development plans discussed in the New York Times article and the impact of local businesses on community growth highlighted by the Washington Post, which single letter represents the first initial of the mayor of Main Street who has been instrumental in both initiating the new policies and supporting small businesses?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "e4764d3a06a002d4",
+   "kind": "answer",
+   "question": "Considering the information from an ESPN article detailing the Gujarat Giants' performance in the recent tournament and a Times of India report on the team's strategic changes, which player, identified by their jersey number, was highlighted for their exceptional performance in the former and is also noted for adapting well to the new strategies mentioned in the latter?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Parteek Dahiya (#7)"
+  },
+  {
+   "id": "6d9f6cfc075c4876",
+   "kind": "answer",
+   "question": "what was the relationship between japan’s emperors and military leaders",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Military leaders reported directly to the emperor and pledged loyalty to him."
+  },
+  {
+   "id": "ea8003c08acbb8a8",
+   "kind": "answer",
+   "question": "disney characters for every letter of the alphabet",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Ariel, Belle, Cinderella, Donald Duck, Elsa, Figaro, Goofy, Hercules, Iago, Jasmine, King Louie, Lilo, Mickey Mouse, Nemo, Olaf, Pinocchio, Queen of Hearts, Rapunzel, Simba, Tinker Bell, Ursula, Vanellope, Winnie the Pooh, Xehanort, Yzma, Zazu."
+  },
+  {
+   "id": "7889c2297d6da32c",
+   "kind": "answer",
+   "question": "Considering the information from an ESPN article detailing the performance of a cricket team at the DY Patil Sports Academy and a Cricbuzz report on the same team's historical achievements, which team, known for its blue jersey, won a significant match at the DY Patil Sports Academy and also secured a championship title in an ICC event held in 2011?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "India.undo"
+  },
+  {
+   "id": "45994adee75a1a16",
+   "kind": "answer",
+   "question": "disney characters for every letter of the alphabet",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "A Abby; B Baloo; C Cinderella; D Donald Duck; E Elsa; F Flounder; G Goofy; H Hercules; I Iago; J Jafar; K Kaa; L Lilo; M Mickey Mouse; N Nala; O Olaf; P Pluto; Q Quasimodo; R Rapunzel; S Simba; T Tinker Bell; U Ursula; V Vanellope; W Winnie the Pooh; X Xerxes; Y Yzma; Z Zazu"
+  },
+  {
+   "id": "33bdf67fd6f4b444",
+   "kind": "answer",
+   "question": "Considering the financial performance insights from a Bloomberg article and the product release information from a Reuters report, which letter represents both the start of the name of Apple Inc.'s CEO who commented on the company's earnings resilience and the first letter of the latest iPhone model announced?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "\n\nT"
+  },
+  {
+   "id": "25a16e32de564258",
+   "kind": "answer",
+   "question": "positive and negative impacts of internal migration in china",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Positive: jobs, higher incomes, mobility, and rural development; negative: hukou-based exclusion, low wages, and reduced overall labor productivity."
+  },
+  {
+   "id": "7311549c9b2b55ea",
+   "kind": "answer",
+   "question": "what is the moral of cat in the hat",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Take responsibility for your actions."
+  },
+  {
+   "id": "99c607bdf93624fe",
+   "kind": "answer",
+   "question": "how do you think south africa compared with singapore",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "South Africa is much larger, but the two countries maintain friendly relations and strong trade ties."
+  },
+  {
+   "id": "39b02e3885246ef7",
+   "kind": "answer",
+   "question": "Considering the information from a BBC article detailing Amitabh Bachchan's philanthropic efforts and a Times of India report on his recent filmography, which character, portrayed by Amitabh Bachchan, links his role in a movie addressing social issues to his real-life advocacy work as described in these articles?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "\n\nInsufficient Information"
+  },
+  {
+   "id": "98335605509b0d4e",
+   "kind": "answer",
+   "question": "what are the kinds of dance and its definition",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Dance is purposeful, rhythmic human movement with aesthetic or symbolic value; its main kinds are performance/theatrical and participatory/social dance."
+  },
+  {
+   "id": "fdc9dba61377ea4f",
+   "kind": "answer",
+   "question": "dean koontz dark rivers of the heart summary",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Spencer Grant and Valerie Keene flee a secret government agency while uncovering a dark past and fighting to start a new life together."
+  },
+  {
+   "id": "42f4017e2637a8f8",
+   "kind": "answer",
+   "question": "where is deforestation occurring in the united states",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Throughout U.S. forests, including the eastern forests."
+  },
+  {
+   "id": "5ce3826688cab863",
+   "kind": "answer",
+   "question": "who is the only bowler to take hattrick in test cricket",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Several bowlers have taken Test hat-tricks; Fred Spofforth was the first."
+  },
+  {
+   "id": "5d14617b81f70d99",
+   "kind": "answer",
+   "question": "youtube phil collins don't lose my number",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Phil Collins – “Don’t Lose My Number” (Official Music Video) on YouTube"
+  },
+  {
+   "id": "adc08522a0f77526",
+   "kind": "answer",
+   "question": "when is the solar eclipse passing through kentucky",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "August 21, 2017"
+  },
+  {
+   "id": "0423159027187eb7",
+   "kind": "answer",
+   "question": "Considering an article from The New York Times detailing Patrick Queen's early career achievements and a report from ESPN highlighting his recent selection to the Pro Bowl, which NFL team, represented by the single character abbreviation, does Patrick Queen play for that has seen him rise from a promising rookie to a Pro Bowl linebacker?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Baltimore Ravens (R)"
+  },
+  {
+   "id": "2a8a25b3c2cb01f0",
+   "kind": "answer",
+   "question": "what awards did the harry potter movies win",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "BAFTAs, Saturn Awards, Empire Awards, MTV Movie Awards, and People’s Choice Awards."
+  },
+  {
+   "id": "6cac1bfa1a5de059",
+   "kind": "answer",
+   "question": "where have you been all my life arthur alexander",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "A 1962 Arthur Alexander song."
+  },
+  {
+   "id": "00bf06ee961b6ee4",
+   "kind": "answer",
+   "question": "when does the i come before the e",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Usually, when it represents the “ee” sound and isn’t preceded by c."
+  },
+  {
+   "id": "9aedda0394911443",
+   "kind": "answer",
+   "question": "Based on a report from The Verge detailing Microsoft Azure's new AI capabilities and a separate article from Forbes discussing Azure's expanded global infrastructure, which single letter represents both the start of the name of the AI feature highlighted for its advanced analytics and the first letter of the new geographical region announced for Azure's data center expansion?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "e52d0d2a29dfbec2",
+   "kind": "answer",
+   "question": "which regions on earth have seasons tied to the amount of rainfall",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Tropical regions, especially savannas and monsoon areas"
+  },
+  {
+   "id": "e76943e2ba9b1ca5",
+   "kind": "answer",
+   "question": "which of the following was a result of the connecticut compromise",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "A bicameral Congress with proportional House representation and equal state representation in the Senate."
+  },
+  {
+   "id": "efd4e07dbfcaa9dc",
+   "kind": "answer",
+   "question": "Considering the recent developments reported by The Guardian regarding the new transportation policy in Berlin and the economic forecast for the city's tech industry from Bloomberg, which single letter represents both the initial of the minister responsible for introducing the transportation policy and the CEO of the tech startup predicted to be the most successful in Berlin's growing tech sector this year?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "V"
+  },
+  {
+   "id": "7aac04e9c55560af",
+   "kind": "answer",
+   "question": "which of the following areas has nothing to do with the reinforcing effects of drugs",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "db4c879bb74c8b07",
+   "kind": "answer",
+   "question": "Considering the information from a Bloomberg article detailing Microsoft's latest cloud computing advancements and a Wall Street Journal report on Microsoft's strategic acquisitions, which division within Microsoft, represented by a single letter, is responsible for integrating the new cloud technologies and also played a key role in the recent acquisition of a major gaming company?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "X"
+  },
+  {
+   "id": "6fbdb33121f085c4",
+   "kind": "answer",
+   "question": "Considering the economic analysis from Bloomberg and the recent health initiatives reported by The Guardian, which minister, responsible for both finance and health portfolios in Harare, has been recognized for their dual efforts in budget reform and combating the spread of malaria?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "f5cf045e5769dfe5",
+   "kind": "answer",
+   "question": "Considering the information from a New York Times article discussing Barack Obama's environmental policies and a Washington Post article detailing his education initiatives, which single letter grade did a prominent environmental group assign to the Obama administration's efforts on climate change, and what was the average grade level improvement in reading scores among students in a program that Obama's education reforms helped to fund?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "B; 1.5 grade levels."
+  },
+  {
+   "id": "b7a36e589a6fba81",
+   "kind": "answer",
+   "question": "Considering the information from a BBC article detailing Sridevi's achievements in the Indian film industry and a Times of India report on her posthumous honors, which single character from a film portrayed by Sridevi has been recognized for its cultural impact and has also been commemorated with a special award after her passing?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Devki Sabarwal in *Mom*."
+  },
+  {
+   "id": "e0f504b5d512e8e8",
+   "kind": "answer",
+   "question": "disney characters for every letter of the alphabet",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "ffe74fad9976f961",
+   "kind": "answer",
+   "question": "who lives who dies who tells your atory lyrics",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Eliza reflects on Hamilton’s legacy and her efforts to preserve his story."
+  },
+  {
+   "id": "a000a1cab4967585",
+   "kind": "answer",
+   "question": "ye mera dil pyar ka deewana old song free download",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Official YouTube par sunen."
+  },
+  {
+   "id": "3b342eaa93d04d63",
+   "kind": "answer",
+   "question": "best song in dark side of the moon",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "“Time”"
+  },
+  {
+   "id": "b72f40a2e07a9b07",
+   "kind": "answer",
+   "question": "spike jones and his city slickers two front teeth",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Recorded December 6, 1947."
+  },
+  {
+   "id": "b2ed1dd9be130512",
+   "kind": "answer",
+   "question": "best song in dark side of the moon",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "f298258e34c816ca",
+   "kind": "answer",
+   "question": "when did hawaii become a state and why",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "August 21, 1959, after residents voted overwhelmingly for statehood."
+  },
+  {
+   "id": "50c83b7c1049b5a7",
+   "kind": "answer",
+   "question": "Considering the information from an article by The Verge about the iPad Air's new processor and another article by CNET discussing the device's compatibility with a specific accessory, which generation of iPad Air, represented by a single numeral, is the first to incorporate the mentioned processor and also supports the accessory discussed in the CNET article?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "5th generation"
+  },
+  {
+   "id": "669d6cc7ae2aa25b",
+   "kind": "answer",
+   "question": "when was the first building built in dubai",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "1787 (Al Fahidi Fort)"
+  },
+  {
+   "id": "a526287f53e53f2d",
+   "kind": "answer",
+   "question": "2. describing write about two instances where the colonists did not submit to the british",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Patriots laid siege to Boston and expelled royal officials from the colonies."
+  },
+  {
+   "id": "94b0bd0c1c6705bc",
+   "kind": "answer",
+   "question": "where is deforestation occurring in the united states",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Throughout the United States, particularly in forests affected by urban development, logging, and wildfires."
+  },
+  {
+   "id": "9140479a33f0dde9",
+   "kind": "answer",
+   "question": "where is deforestation occurring in the united states",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Throughout the United States, particularly in industrial logging areas and forests affected by wildfires."
+  }
+ ],
+ "evidence": []
+}

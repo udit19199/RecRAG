@@ -1,0 +1,546 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, or adds a claim\nthat contradicts the gold answer. If every gold answer says the question has no\nanswer (the only gold answer is \"No answer\" or \"Insufficient information\"), then\nan answer that says the question cannot be answered from the context is correct,\nand any answer that names a specific answer is wrong.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "663e3bdab7d6bb60",
+   "kind": "answer",
+   "question": "discuss the impact of devaluation on foreign exchange reserve",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Devaluation can reduce the value and purchasing power of foreign-exchange reserves."
+  },
+  {
+   "id": "f654858817948b4b",
+   "kind": "answer",
+   "question": "where did the easter eggs and bunny come from",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The Easter Bunny tradition originated among German Lutherans, while Easter eggs stem from spring fertility symbols and the custom of saving eggs during Lent."
+  },
+  {
+   "id": "a65550de0529123b",
+   "kind": "answer",
+   "question": "Considering an ESPN article detailing the Cleveland Browns' recent draft picks and a Sports Illustrated report on the team's free agency signings, which player, represented by the initial \"M,\" was both drafted by the Browns and later mentioned as a key free agent acquisition?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "\n\nInsufficient Information"
+  },
+  {
+   "id": "fde30a75ff34fae0",
+   "kind": "answer",
+   "question": "2. describing write about two instances where the colonists did not submit to the british",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Patriots laid siege to Boston and seized colonial governments and weapons; Continental forces invaded Quebec."
+  },
+  {
+   "id": "f340b1aaca2af89a",
+   "kind": "answer",
+   "question": "how many credits for a bachelor's degree in science",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "e62b10052d3862fc",
+   "kind": "answer",
+   "question": "how common is the word in the english language",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "“The” is the most common word in English."
+  },
+  {
+   "id": "5aa1493b7031e488",
+   "kind": "answer",
+   "question": "bond villain has a good head for numbers",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Le Chiffre"
+  },
+  {
+   "id": "a7a74a36648e6d9d",
+   "kind": "answer",
+   "question": "90 day fiance 1st season where are they now",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "“Where Are They Now? Season 1 Couples” aired October 19, 2014."
+  },
+  {
+   "id": "32d215d54c6b6caf",
+   "kind": "answer",
+   "question": "where did they film high school musical two",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "St. George, Utah (Entrada at Snow Canyon)"
+  },
+  {
+   "id": "f60cbc53dc98b66a",
+   "kind": "answer",
+   "question": "Considering the economic strategies discussed in the first article from The Australian Financial Review and the technological advancements highlighted in the second article from the same source, which company, represented by a single letter on the stock exchange, is positioned to benefit from both the economic and technological trends mentioned?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Ford (NYSE: F)"
+  },
+  {
+   "id": "f79f48722e9a78a2",
+   "kind": "answer",
+   "question": "Considering the information from an article in The Economic Times about the recent infrastructure developments in Koramangala and another from The Hindu reporting on the new traffic management system implemented in the same area, which letter of the alphabet is the starting character of the name of the company that has been awarded the contract for both projects?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "S"
+  },
+  {
+   "id": "34f9e6772836047d",
+   "kind": "answer",
+   "question": "Considering the financial performance insights from a Bloomberg article and the product release information from a Reuters report, which letter represents both the start of the name of Apple Inc.'s CEO who commented on the company's earnings resilience and the first letter of the latest iPhone model announced?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "\n\nInsufficient Information"
+  },
+  {
+   "id": "0ef7e78702fbcefc",
+   "kind": "answer",
+   "question": "cast of hawaii five o season 8 episode 9",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Alex O’Loughlin, Scott Caan, Meaghan Rath, Beulah Koale, Chi McBride, Jorge Garcia, and Ian Anthony Dale."
+  },
+  {
+   "id": "31b4e8d15e0351fe",
+   "kind": "answer",
+   "question": "where is episode 13 of attack on titan",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Season 1, Episode 13: “Primal Desire”"
+  },
+  {
+   "id": "c8e6b2e6f0a48eb9",
+   "kind": "answer",
+   "question": "Considering the recent developments reported by The Guardian regarding the new transportation policy in Berlin and the economic forecast for the city's tech industry from Bloomberg, which single letter represents both the initial of the minister responsible for introducing the transportation policy and the CEO of the tech startup predicted to be the most successful in Berlin's growing tech sector this year?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "a8db688ac6c03817",
+   "kind": "answer",
+   "question": "where is the stanley cup being held this year",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Pittsburgh, Pennsylvania"
+  },
+  {
+   "id": "30d0dd7f1181ca0a",
+   "kind": "answer",
+   "question": "Considering an article from The New York Times detailing Patrick Queen's early career achievements and a report from ESPN highlighting his recent selection to the Pro Bowl, which NFL team, represented by the single character abbreviation, does Patrick Queen play for that has seen him rise from a promising rookie to a Pro Bowl linebacker?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Pittsburgh Steelers (P)"
+  },
+  {
+   "id": "1ed31aa3e0ed7545",
+   "kind": "answer",
+   "question": "what was going on in 1954 in the us",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Major events included Brown v. Board ending school segregation, the Army–McCarthy hearings, the first mass polio vaccinations, and the launch of the USS Nautilus."
+  },
+  {
+   "id": "087d625fec877b6e",
+   "kind": "answer",
+   "question": "akhada the authorized biography of mahavir singh phogat",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "A 2016 autobiography of wrestler and coach Mahavir Singh Phogat, written by Saurabh Duggal."
+  },
+  {
+   "id": "c2589029cd98b4f1",
+   "kind": "answer",
+   "question": "how do you think south africa compared with singapore",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Friendly partners, with Singapore exporting and investing more in South Africa."
+  },
+  {
+   "id": "3c697b4739fdf8c6",
+   "kind": "answer",
+   "question": "make a project report on agricultural crops grown in india",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Indian Agricultural Crops: Rice, wheat, pulses, sugarcane, oilseeds, cotton, tea, and horticultural crops, grown across diverse regions with productivity shaped by monsoons, irrigation, and modern farming."
+  },
+  {
+   "id": "e288d36f6b8e538c",
+   "kind": "answer",
+   "question": "2. describing write about two instances where the colonists did not submit to the british",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The Patriots seized control of colonial governments and besieged Boston; the Continental Army invaded Quebec."
+  },
+  {
+   "id": "cab733200b7a945c",
+   "kind": "answer",
+   "question": "Considering the information from an article in The Guardian about Heather Knight's performance in the recent series and an ESPN article discussing her career milestones, which team did Heather Knight score a century against in the series that also happens to be the same team she made her international debut against?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "India"
+  },
+  {
+   "id": "c47f245264e2ee32",
+   "kind": "answer",
+   "question": "Considering the information from an article in The Astrophysical Journal and a report by Space.com on Solar Analogs, which star, identified as a close match to our Sun in terms of spectral type and age according to The Astrophysical Journal, was also observed by the Kepler Space Telescope as mentioned by Space.com, and has a name that starts with the same letter as the galaxy we live in?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "M67-1194"
+  },
+  {
+   "id": "89802f699f878239",
+   "kind": "answer",
+   "question": "what was taking place before the industrial revolution",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Commercial agriculture was expanding and encouraging agricultural mechanization."
+  },
+  {
+   "id": "158adeeecd27ebb6",
+   "kind": "answer",
+   "question": "where does the nitrogen for this fertilizer come from",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Nitrogen in the atmosphere\n"
+  },
+  {
+   "id": "49b575ce8269871c",
+   "kind": "answer",
+   "question": "which action shortens the fibers of the serratus anterior",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Scapular protraction (pulling the scapula forward around the thorax)"
+  },
+  {
+   "id": "885e5786310f0e76",
+   "kind": "answer",
+   "question": "what awards did the harry potter movies win",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "BAFTA, Saturn, Empire, National Movie Awards, Phoenix Film Critics Society, and BMI awards, plus an AFI Special Award."
+  },
+  {
+   "id": "0d5b56863594fe85",
+   "kind": "answer",
+   "question": "who has the rights to alice in wonderland",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The original story is in the public domain."
+  },
+  {
+   "id": "3c8f16049f6ea54d",
+   "kind": "answer",
+   "question": "Considering the information from an article in The Times of India and another from The Hindu about Asha Shobana, which city is she planning to organize her next major dance recital in, if she has recently been awarded for her contributions to classical dance in Chennai and is also known for conducting workshops in Bangalore?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "e09f26fe6e3c3540",
+   "kind": "answer",
+   "question": "describe the impact of the crisis at little rock on the american government",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "It compelled the federal government to enforce school desegregation."
+  },
+  {
+   "id": "5c9701fd783ea346",
+   "kind": "answer",
+   "question": "steps party on the dance floor tour review",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "A high-energy, nostalgia-filled pop spectacular."
+  },
+  {
+   "id": "f7752f981ffb1336",
+   "kind": "answer",
+   "question": "Considering the information from an article by The Verge on the battery life of the Garmin Venu and another article by CNET discussing the watch's water resistance rating, what is the single digit that represents the ATM rating of the Garmin Venu as mentioned in both sources?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "5"
+  },
+  {
+   "id": "2725cbabfbc49941",
+   "kind": "answer",
+   "question": "Based on the information from an article in Forbes about Pascal Clarysse's innovative marketing strategies and a separate article in Business Insider discussing his role in a successful startup's expansion into Asian markets, what is the first letter of the city where Pascal Clarysse's startup opened its new office?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "S"
+  },
+  {
+   "id": "3905989fde419a7a",
+   "kind": "answer",
+   "question": "90 day fiance 1st season where are they now",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "All four couples—Russ and Paola, Kirlyam and Alan, Aya and Louis, and Aziza and Mike—were still together as of 2017."
+  },
+  {
+   "id": "dd4127aad957c07d",
+   "kind": "answer",
+   "question": "what awards did the harry potter movies win",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "BAFTAs, Saturn Awards, Empire Awards, National Movie Awards, Phoenix Film Critics Society Awards, BMI Film Music Award, and the Michael Balcon Award."
+  },
+  {
+   "id": "f780494c1c2ae607",
+   "kind": "answer",
+   "question": "Considering the information from an article by Variety and another by The Hollywood Reporter on Teenage Mutant Ninja Turtles: Mutant Mayhem, which character is voiced by an actor who has previously starred in a superhero film as mentioned by Variety and is also noted by The Hollywood Reporter to have a significant new character arc in this latest installment?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Splinter"
+  },
+  {
+   "id": "6379db6cb5a2a8be",
+   "kind": "answer",
+   "question": "who were the church fathers and what did they do in the catholic church",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Ancient Christian theologians and teachers whose writings helped shape Catholic doctrine and tradition."
+  },
+  {
+   "id": "5f3136e91fc3315d",
+   "kind": "answer",
+   "question": "Considering the information from an article in The New York Times and another in The Wall Street Journal about Stephen G. Wozniak, what single letter represents the first initial of the university that Wozniak attended, which was also mentioned as the place where he delivered a keynote speech on innovation and technology in the second article?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "U"
+  },
+  {
+   "id": "1450760c9e9836d3",
+   "kind": "answer",
+   "question": "Considering the information from an article by The Guardian and another by Forbes about Denis Coleman, which single letter represents both the first initial of the European city where he was reported to have attended a major financial conference last year and the first initial of the last name of the individual he was seen having a significant meeting with during the same event?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "03588cb8f4847094",
+   "kind": "answer",
+   "question": "british forces retreated when they saw how strong american defenses were",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Not exactly; they retreated after failed attacks and mounting losses."
+  },
+  {
+   "id": "0037312179ca0cd3",
+   "kind": "answer",
+   "question": "what is the moral of cat in the hat",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "There is fun in mischief, but responsibility means cleaning up the mess."
+  },
+  {
+   "id": "88a5f504305ca250",
+   "kind": "answer",
+   "question": "is president's day a bank holiday in the us",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Yes, it’s generally a bank holiday."
+  },
+  {
+   "id": "f441c3cf95917295",
+   "kind": "answer",
+   "question": "where do car factories tend to be located and why",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "In urban areas, near concentrated labor, transportation, cheap energy, materials, and markets."
+  },
+  {
+   "id": "25a50380add6105e",
+   "kind": "answer",
+   "question": "describe the impact of the crisis at little rock on the american government",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "It established federal authority to enforce school desegregation, as Eisenhower sent troops to protect the students."
+  },
+  {
+   "id": "cdfa1e4e9daa0815",
+   "kind": "answer",
+   "question": "who were the church fathers and what did they do in the catholic church",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Ancient Christian theologians and teachers whose writings shaped Catholic doctrine and tradition."
+  },
+  {
+   "id": "c571720d5c5f291c",
+   "kind": "answer",
+   "question": "percy jackson and the olympians sea of monsters summary",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Percy and his friends journey to retrieve the Golden Fleece and save Camp Half-Blood from destruction."
+  },
+  {
+   "id": "dd8c881949d16a26",
+   "kind": "answer",
+   "question": "where have you been all my life arthur alexander",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "A 1962 Barry Mann and Cynthia Weil song released as a B-side by Arthur Alexander."
+  },
+  {
+   "id": "0f93bca9ba646727",
+   "kind": "answer",
+   "question": "steps party on the dance floor tour review",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Strongly praised: four stars from Belfast Live and five from The Irish Times."
+  },
+  {
+   "id": "9ed459c821b1739c",
+   "kind": "answer",
+   "question": "my girl don't lie to me american gods",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "f3b6092754d92f3c",
+   "kind": "answer",
+   "question": "horatio spafford story it is well with my soul",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "After his four daughters died in the 1873 sinking of the Ville du Havre, Horatio Spafford wrote “It Is Well with My Soul” while sailing to England over the place where they died."
+  },
+  {
+   "id": "d33d054c4e409e04",
+   "kind": "answer",
+   "question": "Considering the information from a Wall Street Journal article and a New York Times piece on Andrew Beaton, which NFL team, known for its distinct helmet design, was the subject of Beaton's analysis regarding their strategic decisions in the off-season as reported by the Wall Street Journal, and also mentioned in the New York Times for their unexpected player trade move?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Green Bay Packers"
+  },
+  {
+   "id": "03781201bf5ca715",
+   "kind": "answer",
+   "question": "who has the rights to alice in wonderland",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The original story is public domain; Disney owns its adaptations."
+  },
+  {
+   "id": "ebc3eb8bdd1b729d",
+   "kind": "answer",
+   "question": "texas flip and move how does it work",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Renovators buy houses at auction, move them to a renovation site, fix them up, then sell them at auction."
+  },
+  {
+   "id": "d7181429e339e197",
+   "kind": "answer",
+   "question": "which of the following was a result of the connecticut compromise",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "A bicameral Congress with proportional representation in the House and equal state representation in the Senate."
+  },
+  {
+   "id": "073678e6742dbc17",
+   "kind": "answer",
+   "question": "where is a pulse generator most commonly found in a car",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "8a30eaf345957f14",
+   "kind": "answer",
+   "question": "what platform is sandringham line at flinders st",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Platforms 2 and 3."
+  },
+  {
+   "id": "6c892908b74c38aa",
+   "kind": "answer",
+   "question": "where do car factories tend to be located and why",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Near urban areas, transport links, materials, energy, and markets."
+  },
+  {
+   "id": "7c7ec4f01ed21f98",
+   "kind": "answer",
+   "question": "Considering the information from an article in The Times of India and another from The Hindu about Asha Shobana, which city is she planning to organize her next major dance recital in, if she has recently been awarded for her contributions to classical dance in Chennai and is also known for conducting workshops in Bangalore?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Hyderabad"
+  },
+  {
+   "id": "86a9a0bf0107ca35",
+   "kind": "answer",
+   "question": "90 day fiance 1st season where are they now",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "“Where Are They Now? Season 1 Couples” (October 19, 2014)"
+  }
+ ],
+ "evidence": []
+}

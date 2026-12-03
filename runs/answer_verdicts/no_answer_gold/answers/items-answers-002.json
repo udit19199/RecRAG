@@ -1,0 +1,546 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, or adds a claim\nthat contradicts the gold answer. If every gold answer says the question has no\nanswer (the only gold answer is \"No answer\" or \"Insufficient information\"), then\nan answer that says the question cannot be answered from the context is correct,\nand any answer that names a specific answer is wrong.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "cdc9c07108385e99",
+   "kind": "answer",
+   "question": "Considering the character development described in The New York Times and the casting choices discussed in The Guardian for the film adaptation of The Archies, which actor, according to both sources, is set to portray the role of the lead guitarist in the band?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Vedang Raina"
+  },
+  {
+   "id": "5b595fbfb6625914",
+   "kind": "answer",
+   "question": "what was taking place before the industrial revolution",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Commercial agriculture was expanding, encouraging agricultural mechanization."
+  },
+  {
+   "id": "f89b355737db6a4b",
+   "kind": "answer",
+   "question": "where did the easter eggs and bunny come from",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "German Lutheran folklore, first documented in 1682."
+  },
+  {
+   "id": "2d74a420fec8f689",
+   "kind": "answer",
+   "question": "Considering the information from a New York Times article discussing McCormick's financial performance in the last quarter and a Wall Street Journal article analyzing the impact of new legislation on spice companies, which letter grade represents the consensus analyst rating for McCormick's stock?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "c3448069fb3fa8f3",
+   "kind": "answer",
+   "question": "Considering the information from a Washington Post article detailing recent legislative changes and a CNN report on upcoming municipal projects in Washington DC, which district, identified by its single-letter abbreviation, is both impacted by the new tax legislation and is the planned location for a new public transportation initiative?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "\n\nInsufficient Information"
+  },
+  {
+   "id": "29a7aa56d813f00f",
+   "kind": "answer",
+   "question": "how does the romanesque bust reliquary reflect another culture's influence",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "It draws on ancient Roman portraiture."
+  },
+  {
+   "id": "0d908448bdb945f6",
+   "kind": "answer",
+   "question": "Considering the information from two separate articles on Retail Fuse, which company, known for its significant discounts during Black Friday events, also announced a strategic partnership with a tech firm to enhance its e-commerce platform?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Walmart"
+  },
+  {
+   "id": "754af741d4ed3826",
+   "kind": "answer",
+   "question": "Considering the information from an article by The Times of India and another by The Hindu on Renuka Singh, which jersey number is associated with the player who was mentioned as a key performer in India's recent cricket match by The Times of India and was also highlighted for her exceptional bowling skills by The Hindu?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "\n\nInsufficient Information"
+  },
+  {
+   "id": "fdf137498147cc13",
+   "kind": "answer",
+   "question": "dean koontz dark rivers of the heart summary",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Spencer Grant and Valerie Keene flee a secret government agency and join a resistance group after confronting the agency’s leader and Spencer’s father."
+  },
+  {
+   "id": "6f7629cb863918b4",
+   "kind": "answer",
+   "question": "british forces retreated when they saw how strong american defenses were",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Battle of Sullivan’s Island."
+  },
+  {
+   "id": "ccd8fc9d5c99fb13",
+   "kind": "answer",
+   "question": "Considering an article from The Orange County Register discussing the economic impact of a new theme park in Anaheim and a piece from The Los Angeles Times reporting on the latest developments in the city's public transportation system, which letter, representing a transportation project mentioned in both articles, is also the initial of a key attraction in the new theme park?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "A"
+  },
+  {
+   "id": "d355ef867dcb073c",
+   "kind": "answer",
+   "question": "Considering the information from a Wall Street Journal article and a New York Times piece on Andrew Beaton, which NFL team, known for its distinct helmet design, was the subject of Beaton's analysis regarding their strategic decisions in the off-season as reported by the Wall Street Journal, and also mentioned in the New York Times for their unexpected player trade move?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "San Francisco 49ers"
+  },
+  {
+   "id": "2df913fd206fd4bc",
+   "kind": "answer",
+   "question": "i-o psychologists study our behavior on the job by",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Using surveys, experiments, quasi-experiments, and observational studies."
+  },
+  {
+   "id": "6b800c67dbf77920",
+   "kind": "answer",
+   "question": "Considering the character development described in the New York Times article and the plot twist revealed in the Variety review, which character in the show \"Poker Face\" is portrayed as having a surprising connection to the protagonist's past?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Cliff LeGrand"
+  },
+  {
+   "id": "093bfb92aaed3173",
+   "kind": "answer",
+   "question": "Considering an article from The Orange County Register discussing the economic impact of a new theme park in Anaheim and a piece from The Los Angeles Times reporting on the latest developments in the city's public transportation system, which letter, representing a transportation project mentioned in both articles, is also the initial of a key attraction in the new theme park?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "d2fe02b64ddc605a",
+   "kind": "answer",
+   "question": "the beatles sgt pepper's lonely hearts club band",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "37a4b693ccd87fc0",
+   "kind": "answer",
+   "question": "texas flip and move how does it work",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Renovators buy older houses without the land, move and renovate them, then auction them to buyers."
+  },
+  {
+   "id": "da321fe96493d7a9",
+   "kind": "answer",
+   "question": "akhada the authorized biography of mahavir singh phogat",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Saurabh Duggal’s authorized biography of Mahavir Singh Phogat."
+  },
+  {
+   "id": "148ca9cd8dc0bd5e",
+   "kind": "answer",
+   "question": "florence and the machine i am not a robot",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Marina and the Diamonds"
+  },
+  {
+   "id": "08b712c6843df4e2",
+   "kind": "answer",
+   "question": "where is australia’s closest french speaking country",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "New Caledonia, in the South Pacific."
+  },
+  {
+   "id": "6098f61816792bea",
+   "kind": "answer",
+   "question": "i hope that you don't fall in love with me",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "I Hope That I Don't Fall in Love with You"
+  },
+  {
+   "id": "6eeb092e1a61f2c6",
+   "kind": "answer",
+   "question": "i-o psychologists study our behavior on the job by",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Applying psychological theories and principles to workplace behavior\n"
+  },
+  {
+   "id": "995c39b5691eebcd",
+   "kind": "answer",
+   "question": "with which regions does australia have historical ties",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "New Zealand, the United States, and the Asia-Pacific region"
+  },
+  {
+   "id": "fecf954ab3d844f7",
+   "kind": "answer",
+   "question": "positive and negative impacts of internal migration in china",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Positive: Higher incomes, new opportunities, skills, and greater mobility. Negative: Hukou barriers, limited services, low wages, insecure work, and family separation."
+  },
+  {
+   "id": "09aea7e0b108de08",
+   "kind": "answer",
+   "question": "what awards did the harry potter movies win",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "BAFTA, Saturn, Empire, BMI, ITV National Movie, Phoenix Film Critics Society, Broadcast Film Critics, AFI, and Britannia awards."
+  },
+  {
+   "id": "80f5e679eec49808",
+   "kind": "answer",
+   "question": "where is the stanley cup being held this year",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Bridgestone Arena, Nashville, Tennessee"
+  },
+  {
+   "id": "d21b1edbe5032ecf",
+   "kind": "answer",
+   "question": "superhero names that start with the letter b",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Battleaxe, Battlestar, Beast, Bishop, Bucky, Battering Ram, Butterball, and Bantam"
+  },
+  {
+   "id": "29d020742a9dd05b",
+   "kind": "answer",
+   "question": "what awards did the harry potter movies win",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "BAFTA awards, a Saturn costume award, Phoenix Film Critics and ITV National Movie Awards, an Empire Award, and a BMI Film Music Award. The series also received BAFTA, AFI, and Britannia honors."
+  },
+  {
+   "id": "f7375627a84bbec4",
+   "kind": "answer",
+   "question": "what are the kinds of dance and its definition",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Theatrical dance (performed for an audience); participatory or social dance (performed mainly for interaction or exercise)."
+  },
+  {
+   "id": "cd4f895b3c2148f6",
+   "kind": "answer",
+   "question": "what was going on in 1954 in the us",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The Cold War, McCarthy hearings, school desegregation ruling, and major technological advances."
+  },
+  {
+   "id": "1e6cd0d74640f7ce",
+   "kind": "answer",
+   "question": "describe the impact of the crisis at little rock on the american government",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "It prompted Eisenhower’s intervention and reinforced federal authority to enforce desegregation."
+  },
+  {
+   "id": "8d15179c5e71f11f",
+   "kind": "answer",
+   "question": "which of the following is the part of the bible meaning the law",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The Torah (the first five books of the Bible)"
+  },
+  {
+   "id": "a8592c90c8eda638",
+   "kind": "answer",
+   "question": "what was taking place before the industrial revolution",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Commercial agriculture and mercantile capitalism were expanding."
+  },
+  {
+   "id": "50223420d9d52baa",
+   "kind": "answer",
+   "question": "What is the first letter of the startup, featured in both The Economic Times and YourStory, that received significant funding from a major venture capital firm and is also collaborating with a well-known tech giant on a project to enhance urban mobility solutions?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "H"
+  },
+  {
+   "id": "7b767a87c8e3e495",
+   "kind": "answer",
+   "question": "positive and negative impacts of internal migration in china",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "More jobs, income, skills and mobility; but low wages, discrimination, hukou-based exclusion from services, and schooling and health challenges."
+  },
+  {
+   "id": "51b37950655365af",
+   "kind": "answer",
+   "question": "who wrote the poem the woods are lovely dark and deep",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Robert Frost"
+  },
+  {
+   "id": "e12f3d7b074bd230",
+   "kind": "answer",
+   "question": "Considering the information from an article by The Verge and another by Search Engine Land on Danny Sullivan, which letter represents both the first initial of the search engine company he joined after retiring from his publication and the first letter of the feature he helped to introduce that allows public figures to post directly on the search results page?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "bc8395492b50c93e",
+   "kind": "answer",
+   "question": "positive and negative impacts of internal migration in china",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Benefits: higher incomes, remittances, skills, and opportunities; costs: hukou-based exclusion, labor exploitation, high expenses, and family separation."
+  },
+  {
+   "id": "85a63778d22fbf88",
+   "kind": "answer",
+   "question": "results of the large-scale women's health initiative released in 2002 revealed hormone therapy may",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Increase the risk of stroke and breast cancer."
+  },
+  {
+   "id": "2bccdbf69916b245",
+   "kind": "answer",
+   "question": "list of american league and national league teams",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "**American League:** Orioles, Red Sox, Yankees, Rays, Blue Jays; White Sox, Guardians, Tigers, Royals, Twins; Astros, Athletics, Angels, Mariners, Rangers.\n\n**National League:** Braves, Marlins, Mets, Phillies, Nationals; Cubs, Reds, Brewers, Pirates, Cardinals; Diamondbacks, Rockies, Dodgers, Padres, Giants."
+  },
+  {
+   "id": "20aa3d166fd55f96",
+   "kind": "answer",
+   "question": "what was the relationship between japan’s emperors and military leaders",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Military leaders pledged unquestioning loyalty to the emperor and reported directly to him."
+  },
+  {
+   "id": "b145c736b93de25d",
+   "kind": "answer",
+   "question": "Considering the information from a New York Times article discussing the new benefits of the American Express Platinum card and a Wall Street Journal report on the changes in the annual fee for the same card, which single letter represents both the starting character of the exclusive airport lounge that cardholders get access to and the first letter of the city where American Express's headquarters is located?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "No single letter: Centurion starts with C; New York starts with N."
+  },
+  {
+   "id": "58206a0760116627",
+   "kind": "answer",
+   "question": "positive and negative impacts of internal migration in china",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Positive: remittances, skills, jobs, and opportunities; negative: hukou-based exclusion, high migration costs, lower wages, and reduced labor productivity."
+  },
+  {
+   "id": "52552190431ba40d",
+   "kind": "answer",
+   "question": "best song in dark side of the moon",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Subjective choice: “Time”"
+  },
+  {
+   "id": "8b7e6cde14fe6a20",
+   "kind": "answer",
+   "question": "when does the i come before the e",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Except after C."
+  },
+  {
+   "id": "c9c576d325f9c7b5",
+   "kind": "answer",
+   "question": "percy jackson and the olympians sea of monsters summary",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Percy and his friends rescue Grover and retrieve the Golden Fleece to save Camp Half-Blood."
+  },
+  {
+   "id": "4e3075e5ee86ea24",
+   "kind": "answer",
+   "question": "steps party on the dance floor tour review",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Highly praised: four stars in Belfast and five stars in Dublin."
+  },
+  {
+   "id": "6ca03c03a68646de",
+   "kind": "answer",
+   "question": "i-o psychologists study our behavior on the job by",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Conducting organizational research using diverse methods and data sources"
+  },
+  {
+   "id": "12f80bf8df869657",
+   "kind": "answer",
+   "question": "when does the i come before the e",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Usually, unless it follows **c**."
+  },
+  {
+   "id": "88984df9ac3ff8d0",
+   "kind": "answer",
+   "question": "Considering the information from an article by The Verge and another by Wired on Mike Schoofs, which company's product, known for its innovative technology in one article, did Schoofs join as the managing editor according to the other article, and is represented by the first letter of its name?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "d464bda9649d5f97",
+   "kind": "answer",
+   "question": "Considering the information from a CNBC article detailing Visa Inc's latest strategic partnership and a Bloomberg report on Visa Inc's financial performance in the last quarter, which single letter grade represents the combined assessment of Visa's market strategy effectiveness and its financial health as inferred from both sources?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "A"
+  },
+  {
+   "id": "4686ce6b365abb6e",
+   "kind": "answer",
+   "question": "Based on a Bloomberg article discussing Apple's future product plans and a separate report by 9to5Mac on internal company changes, which executive, known for leading the development of a key Apple device and recently promoted to oversee a broader range of projects, shares an initial with the fruit that symbolizes the company he works for?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "81acedfb6776ac3f",
+   "kind": "answer",
+   "question": "how does the romanesque bust reliquary reflect another culture's influence",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Its frontal, stylized features reflect Byzantine influence."
+  },
+  {
+   "id": "302fa598ff238e7d",
+   "kind": "answer",
+   "question": "Considering the information from a New York Times article detailing the launch date of Gemini Ultra and a Forbes report on the projected market share increase for Gemini Ultra's manufacturer after its release, which month is both the expected launch time for Gemini Ultra and the period predicted for the manufacturer's market share growth?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "\n\nInsufficient Information"
+  },
+  {
+   "id": "337cdd82196ba0e0",
+   "kind": "answer",
+   "question": "when does the i come before the e",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Usually when it sounds like “ee,” except after “c.”"
+  },
+  {
+   "id": "81c9d869269261d7",
+   "kind": "answer",
+   "question": "which of the following is the federal governments biggest source of tax revenue",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "03c27d680ca7a60e",
+   "kind": "answer",
+   "question": "texas flip and move how does it work",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Renovators buy houses without the land, move them to a renovation site, fix them up, and auction them for resale."
+  },
+  {
+   "id": "a3a29dd84a010a38",
+   "kind": "answer",
+   "question": "explain how an operating system talks to hardware",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Through device drivers, which let the operating system’s kernel communicate with hardware."
+  },
+  {
+   "id": "4a1428a27cbde763",
+   "kind": "answer",
+   "question": "who has the rights to alice in wonderland",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Walt Disney Productions"
+  },
+  {
+   "id": "253f3e43c1b5ef0d",
+   "kind": "answer",
+   "question": "results of the large-scale women's health initiative released in 2002 revealed hormone therapy may",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Increase the risk of breast cancer and cardiovascular events"
+  }
+ ],
+ "evidence": []
+}

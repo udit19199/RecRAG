@@ -1,0 +1,546 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, or adds a claim\nthat contradicts the gold answer. If every gold answer says the question has no\nanswer (the only gold answer is \"No answer\" or \"Insufficient information\"), then\nan answer that says the question cannot be answered from the context is correct,\nand any answer that names a specific answer is wrong.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "cab43f0c0cb78558",
+   "kind": "answer",
+   "question": "last man on earth what caused the virus",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Its origin is never explained."
+  },
+  {
+   "id": "9d5030e766bdce0b",
+   "kind": "answer",
+   "question": "what was the relationship between japan’s emperors and military leaders",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The military pledged loyalty to the emperor and reported directly to him, while operating largely beyond civilian control."
+  },
+  {
+   "id": "89430361b47d1fb9",
+   "kind": "answer",
+   "question": "lynyrd skynyrd last of a dying breed album",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Lynyrd Skynyrd’s fourteenth studio album, released August 21, 2012."
+  },
+  {
+   "id": "3c2bcaae172c59fd",
+   "kind": "answer",
+   "question": "Considering the character development discussed in the Variety article and the plot twists mentioned in the Hollywood Reporter's coverage, which character from the series \"Ahsoka\" is central to both narratives and is expected to have a significant impact on the Star Wars universe?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "8bb46b6d801c2e95",
+   "kind": "answer",
+   "question": "make a project report on agricultural crops grown in india",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Agricultural Crops in India: Rice, wheat, millets, pulses, sugarcane, oilseeds, cotton, jute, fruits, vegetables, and spices."
+  },
+  {
+   "id": "ca6a5bae5802d27c",
+   "kind": "answer",
+   "question": "what awards did the harry potter movies win",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Best Costume Design, Best Live Action Family Film, BAFTA Best Feature Film and Best Production Design, Empire Best Director and Best Fantasy Film, and BAFTA Best Special Visual Effects; the series also received the Michael Balcon Award and an AFI Special Award."
+  },
+  {
+   "id": "55062359aa37d990",
+   "kind": "answer",
+   "question": "Considering the information from a BBC News article and a Reuters report on the GSM Association, which letter represents both the first character of the city that hosted the annual conference mentioned by BBC News and the first character of the country where the headquarters of the GSM Association is located, as reported by Reuters?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "B"
+  },
+  {
+   "id": "5be2b3d291e3bd66",
+   "kind": "answer",
+   "question": "make a project report on agricultural crops grown in india",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "India grows rice, wheat, millets, pulses, cotton, jute, sugarcane, tea, fruits, and vegetables."
+  },
+  {
+   "id": "59fd30f6d5a12171",
+   "kind": "answer",
+   "question": "90 day fiance 1st season where are they now",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "All four couples were still together as of 2017."
+  },
+  {
+   "id": "ad2014d38e1c6de0",
+   "kind": "answer",
+   "question": "describe the impact of the crisis at little rock on the american government",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "It prompted President Eisenhower to send federal troops and take control of the Arkansas National Guard to enforce school integration."
+  },
+  {
+   "id": "e81f29061f76d908",
+   "kind": "answer",
+   "question": "where no man has gone before episode cast",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "William Shatner, Gary Lockwood, Sally Kellerman, James Doohan, George Takei, Lloyd Haynes, Andrea Dromm, Paul Carr, and Paul Fix."
+  },
+  {
+   "id": "fcb50a2042d94241",
+   "kind": "answer",
+   "question": "90 day fiance 1st season where are they now",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "As of 2017, all four Season 1 couples—Russ and Pao, Alan and Kirlyam, Louis and Aya, and Mike and Aziza—were still together."
+  },
+  {
+   "id": "5c6249dc1eaf34f0",
+   "kind": "answer",
+   "question": "Considering the information from a New York Times article discussing Goodyear's latest tire technology advancements and a Wall Street Journal report on Goodyear's strategic partnerships in the automotive industry, which letter represents both the first character of the European city where Goodyear's new research facility is inaugurated and the last character of the name of the company that Goodyear has recently partnered with to enhance tire performance data analytics?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "C"
+  },
+  {
+   "id": "5fd1251d42f90dea",
+   "kind": "answer",
+   "question": "Considering the features highlighted in an article from The Verge about the iPhone 14's camera capabilities and the pricing strategy discussed in a Bloomberg report, which letter represents the starting character of the feature that is both highly praised for its innovation in the first article and is a significant factor in the pricing strategy mentioned in the second article?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "P"
+  },
+  {
+   "id": "1a9ed5cd1740f194",
+   "kind": "answer",
+   "question": "with which regions does australia have historical ties",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Britain and New Zealand"
+  },
+  {
+   "id": "b225fd76886caba5",
+   "kind": "answer",
+   "question": "lynyrd skynyrd last of a dying breed album",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Lynyrd Skynyrd’s 14th studio album, released in 2012."
+  },
+  {
+   "id": "49e4848938595a00",
+   "kind": "answer",
+   "question": "where do car factories tend to be located and why",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Near urban areas and transport links, to access workers, materials, energy, and markets."
+  },
+  {
+   "id": "b9c19a94250855eb",
+   "kind": "answer",
+   "question": "how common is the word in the english language",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The 7th most common word in written English."
+  },
+  {
+   "id": "6f6563b2a0d4031d",
+   "kind": "answer",
+   "question": "Considering the information from an article in The Los Angeles Times and another from The New York Times about Bobby Shriver, which single character from the alphabet is missing from the full name of the organization that Shriver co-founded, which is also involved in a major partnership discussed in both articles?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Q"
+  },
+  {
+   "id": "dc1e89651f4853f7",
+   "kind": "answer",
+   "question": "which regions on earth have seasons tied to the amount of rainfall",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Savannah climates and tropical regions affected by monsoon troughs"
+  },
+  {
+   "id": "947860b1d1314d55",
+   "kind": "answer",
+   "question": "in us national flood insurance is available for which of the following",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Property owners in participating communities"
+  },
+  {
+   "id": "0fa66ddbd95d2371",
+   "kind": "answer",
+   "question": "how many credits for a bachelor's degree in science",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "360 credits (honours degree)"
+  },
+  {
+   "id": "7ca295872f351cd2",
+   "kind": "answer",
+   "question": "Considering the updates on Microsoft Planner discussed in an article from The Verge and the new feature integration mentioned by a report on ZDNet, which letter represents the first initial of the Microsoft executive who was responsible for overseeing the development of the feature that both articles claim has significantly improved user task management experience?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "\n\nInsufficient Information"
+  },
+  {
+   "id": "6b558a8afc8343e8",
+   "kind": "answer",
+   "question": "when does the soul train music awards come on tv",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Usually in November."
+  },
+  {
+   "id": "8eb0b393b4c9448f",
+   "kind": "answer",
+   "question": "how do you think south africa compared with singapore",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "655e2dffbe477e06",
+   "kind": "answer",
+   "question": "What is the first letter of the brand that, according to a Deal Stripe article on Black Friday deals, offered significant discounts on electronics, and was also mentioned in another Deal Stripe article for having one of its flagship smartphones recommended as a top pick for consumers?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "G (Google)"
+  },
+  {
+   "id": "813cf7ae279b837c",
+   "kind": "answer",
+   "question": "what was taking place before the industrial revolution",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Mercantilism and the rise of commercial agriculture."
+  },
+  {
+   "id": "9073de21e4607fad",
+   "kind": "answer",
+   "question": "the chinese restaurant. season 2 episode 11",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Yes."
+  },
+  {
+   "id": "c48b7af87428997d",
+   "kind": "answer",
+   "question": "steps party on the dance floor tour review",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "An energetic, feel-good nostalgia trip packed with Steps’ greatest hits."
+  },
+  {
+   "id": "12b9baaddf87569f",
+   "kind": "answer",
+   "question": "Considering the recent fluctuations in the Dow Jones Industrial Average as reported by The Wall Street Journal and the impact of tech stocks on the index as detailed by Bloomberg, which company, represented by a single letter on the stock exchange, was highlighted for its significant influence on the Dow's performance in both articles?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "\n\nF"
+  },
+  {
+   "id": "60dbb619d24df8fa",
+   "kind": "answer",
+   "question": "describe the impact of the crisis at little rock on the american government",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "It led President Eisenhower to send federal troops to enforce school desegregation."
+  },
+  {
+   "id": "b4dd24c7e92a8ef9",
+   "kind": "answer",
+   "question": "Considering the information from a BBC article detailing Sridevi's achievements in the Indian film industry and a Times of India report on her posthumous honors, which single character from a film portrayed by Sridevi has been recognized for its cultural impact and has also been commemorated with a special award after her passing?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "f92d7880077cf420",
+   "kind": "answer",
+   "question": "when is the rock n roll hall of fame",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "November 8, 2025."
+  },
+  {
+   "id": "63a91e435d1bf63c",
+   "kind": "answer",
+   "question": "what awards did the harry potter movies win",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "BAFTA, Saturn, Empire, National Movie, Phoenix Film Critics Society, and BMI Film Music Awards, plus the AFI Special Award and BAFTA’s Michael Balcon Award."
+  },
+  {
+   "id": "6148ddd832425d60",
+   "kind": "answer",
+   "question": "where was the bill of rights written at",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Federal Hall, New York City"
+  },
+  {
+   "id": "04dc868eb25c6b16",
+   "kind": "answer",
+   "question": "Considering the information from an article in The New York Times about Anthony Melone's strategic business decisions and a report by The Wall Street Journal on his philanthropic efforts, which university's board of trustees, known for its business school where Melone made a significant donation, did he also join according to both sources?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "The University of Scranton"
+  },
+  {
+   "id": "89cfa8909129355c",
+   "kind": "answer",
+   "question": "results of the large-scale women's health initiative released in 2002 revealed hormone therapy may",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Increase the risk of breast cancer, heart disease, stroke, and blood clots."
+  },
+  {
+   "id": "9fd3ec2896f7536f",
+   "kind": "answer",
+   "question": "discuss the impact of devaluation on foreign exchange reserve",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Devaluation reduces the purchasing power of foreign-exchange reserves and can cause losses."
+  },
+  {
+   "id": "fce4405d265d00a7",
+   "kind": "answer",
+   "question": "where have you been all my life arthur alexander",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "A 1962 soul single by Arthur Alexander, written by Barry Mann and Cynthia Weil."
+  },
+  {
+   "id": "79eb0c5cb85ba103",
+   "kind": "answer",
+   "question": "who is the only bowler to take hattrick in test cricket",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Merv Hughes"
+  },
+  {
+   "id": "f8535c4e91d72292",
+   "kind": "answer",
+   "question": "superhero names that start with the letter b",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Beast, Blue Marvel, Black Panther, Battlestar, Butterball, and Battleaxe"
+  },
+  {
+   "id": "3143a9f78494a4f9",
+   "kind": "answer",
+   "question": "positive and negative impacts of internal migration in china",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Positive: remittances, skills, jobs, and upward mobility; negative: high migration costs, hukou-based restrictions, unequal benefits, and lower wages."
+  },
+  {
+   "id": "2106ae9eb5532c6c",
+   "kind": "answer",
+   "question": "subcommittee on antitrust competition policy and consumer rights",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Mike Lee, Chairman"
+  },
+  {
+   "id": "086bfae7c4e360f6",
+   "kind": "answer",
+   "question": "how many gears does an electric car have",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Usually one fixed gear ratio"
+  },
+  {
+   "id": "17825e1569efc3a5",
+   "kind": "answer",
+   "question": "dean koontz dark rivers of the heart summary",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Spencer Grant and Valerie Keene flee a secret government agency and uncover a conspiracy while trying to start a new life together."
+  },
+  {
+   "id": "4762f8f6d72b3456",
+   "kind": "answer",
+   "question": "who occupied the holy land after the 8th crusade",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "cfeecf149d25361a",
+   "kind": "answer",
+   "question": "percy jackson and the olympians sea of monsters summary",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Percy, Annabeth, and Tyson rescue Grover and retrieve the Golden Fleece to heal Thalia’s tree and restore Camp Half-Blood’s magical defenses."
+  },
+  {
+   "id": "67edb40ece7e965b",
+   "kind": "answer",
+   "question": "Considering the BBC Sound articles on the recent updates in the music industry and the latest achievements in music technology, which artist, featured in both articles for their innovative use of new sound mixing techniques and for winning a prestigious music award, has a name that starts with the letter 'S'?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Sam Smith"
+  },
+  {
+   "id": "2d199e9c85a87f50",
+   "kind": "answer",
+   "question": "when did hawaii become a state and why",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "August 21, 1959, after residents voted for statehood."
+  },
+  {
+   "id": "9a530a920c8e9ea5",
+   "kind": "answer",
+   "question": "how do i get to warsaw missouri from here",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "What’s your starting location?"
+  },
+  {
+   "id": "d88bf91b9fc3da52",
+   "kind": "answer",
+   "question": "90 day fiance 1st season where are they now",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "As of 2017, the Season 1 couples were still together."
+  },
+  {
+   "id": "1726d3bfc3e16cb3",
+   "kind": "answer",
+   "question": "describe the impact of the crisis at little rock on the american government",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "It strengthened federal authority to enforce school desegregation."
+  },
+  {
+   "id": "3550b630f3b7cceb",
+   "kind": "answer",
+   "question": "spike jones and his city slickers two front teeth",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Recorded in 1947 by Spike Jones & His City Slickers."
+  },
+  {
+   "id": "687b66c4f0dc8022",
+   "kind": "answer",
+   "question": "percy jackson and the olympians sea of monsters summary",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Percy, Annabeth, and Tyson journey to rescue Grover and retrieve the Golden Fleece, defeating the Cyclops Polyphemus along the way. The Fleece heals Camp Half-Blood’s protective tree and unexpectedly revives Thalia."
+  },
+  {
+   "id": "d9f8cbaadabbf081",
+   "kind": "answer",
+   "question": "What is the name of the company that Jay Brown, as reported by The Wall Street Journal, recently joined as a board member and, according to Forbes, is also planning to invest in?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "6c34963200489a75",
+   "kind": "answer",
+   "question": "2. describing write about two instances where the colonists did not submit to the british",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "They expelled royal officials and seized colonial governments; they defeated Burgoyne’s army at Saratoga."
+  },
+  {
+   "id": "f4021f75ce7f09c7",
+   "kind": "answer",
+   "question": "where did the easter eggs and bunny come from",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The Easter Bunny comes from German Lutheran folklore; Easter eggs stem from ancient fertility symbols and customs surrounding Lent."
+  },
+  {
+   "id": "9ebe373de718d63a",
+   "kind": "answer",
+   "question": "discuss the impact of devaluation on foreign exchange reserve",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Devaluation reduces the value of foreign-exchange reserves, potentially causing substantial losses."
+  },
+  {
+   "id": "6d6da5e547f8487a",
+   "kind": "answer",
+   "question": "explain how an operating system talks to hardware",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Through device drivers that translate OS requests into hardware-specific commands."
+  },
+  {
+   "id": "5f9b7f9d447c9003",
+   "kind": "answer",
+   "question": "british forces retreated when they saw how strong american defenses were",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Yes, they withdrew under cover of darkness."
+  }
+ ],
+ "evidence": []
+}

@@ -22,11 +22,27 @@ from evals.subagent_judge import ABSTENTION, answer_key
 
 OUT = Path("runs/selection/paired/review_checks.json")
 NO_ANSWER = normalize_answer("No answer")
-verdicts = {}
-for p in glob.glob("runs/final500/judge/answers/verdicts-answers-*.json") + glob.glob(
-        "runs/judge_paper/answers/verdicts-answers-*.json"):
-    for v in json.load(open(p)):
-        verdicts[v["id"]] = v["correct"]
+verdicts: dict[str, bool] = {}
+for pattern in (
+    "runs/final500/judge/answers/verdicts-answers-*.json",
+    "runs/budget_ladder/judge/answers/verdicts-answers-*.json",
+    "runs/nograph/judge/answers/verdicts-answers-*.json",
+    "runs/fresh500/judge/answers/verdicts-answers-*.json",
+    "runs/judge_paper/answers/verdicts-answers-*.json",
+    "runs/answer_verdicts/multihop/answers/verdicts-answers-*.json",
+    "runs/answer_verdicts/other/answers/verdicts-answers-*.json",
+    "runs/answer_verdicts/paper_backfill/answers/verdicts-answers-*.json",
+    "runs/qwen/judge/answers/verdicts-answers-*.json",
+    "runs/qwen/judge_fair/answers/verdicts-answers-*.json",
+):
+    for path in glob.glob(pattern):
+        for v in json.load(open(path)):
+            if type(v.get("correct")) is bool:
+                verdicts.setdefault(v["id"], v["correct"])
+for path in glob.glob("runs/answer_verdicts/no_answer_gold/answers/verdicts-answers-*.json"):
+    for v in json.load(open(path)):
+        if type(v.get("correct")) is bool:
+            verdicts[v["id"]] = v["correct"]
 
 
 def gold(row):
@@ -48,15 +64,10 @@ def rows(dirs):
 
 
 def right(row):
-    if float(row["exact_match"]) == 1:
-        return True
-    g = [normalize_answer(a) for a in gold(row)]
-    a = normalize_answer(row["answer"])
-    if a == ABSTENTION:
-        return NO_ANSWER in g
-    if not a or not g:
+    """Every answer is decided by the Haiku verdict; an empty reply counts as wrong."""
+    if not row["answer"].strip():
         return False
-    return verdicts[answer_key(row["question"], row["answer"])]  # KeyError = unjudged answer
+    return verdicts[answer_key(row["question"], row["answer"])]
 
 
 def pct(rs):

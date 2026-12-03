@@ -1,0 +1,546 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, or adds a claim\nthat contradicts the gold answer. If every gold answer says the question has no\nanswer (the only gold answer is \"No answer\" or \"Insufficient information\"), then\nan answer that says the question cannot be answered from the context is correct,\nand any answer that names a specific answer is wrong.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "39b94c067e358cd3",
+   "kind": "answer",
+   "question": "who were the church fathers and what did they do in the catholic church",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Ancient Christian theologians and teachers who shaped the Church’s doctrines and foundations."
+  },
+  {
+   "id": "987f969ca6bac692",
+   "kind": "answer",
+   "question": "british forces retreated when they saw how strong american defenses were",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Yes, after facing superior American forces."
+  },
+  {
+   "id": "6ee4b8196066e1f6",
+   "kind": "answer",
+   "question": "make a project report on agricultural crops grown in india",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Agricultural Crops Grown in India\n\nIndia grows rice, wheat, pulses, sugarcane, cotton, oilseeds, tea, coffee, fruits, vegetables, and spices. It is among the world’s largest producers of many of these crops. Crop yields vary across states because of differences in soil, climate, irrigation, and farming practices. Agriculture is a major source of employment and contributes significantly to India’s economy."
+  },
+  {
+   "id": "9debb10e8c088bf5",
+   "kind": "answer",
+   "question": "florence and the machine i am not a robot",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "77520786bd340e1a",
+   "kind": "answer",
+   "question": "who were the church fathers and what did they do in the catholic church",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Ancient Christian theologians and teachers who shaped Catholic doctrine, interpreted Scripture, and defended the Church."
+  },
+  {
+   "id": "d869037327476323",
+   "kind": "answer",
+   "question": "Considering the information from an article in The New York Times detailing Houdini's most famous escape acts and a piece from The Guardian discussing Houdini's rivalry with spiritualists, which city, beginning with the letter 'B', is both the location of one of Houdini's most daring performances and the place where he had a notable public dispute with a prominent spiritualist?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Boston"
+  },
+  {
+   "id": "a32afa534836fb56",
+   "kind": "answer",
+   "question": "Considering the information from a Bloomberg article detailing Microsoft's latest cloud computing advancements and a Wall Street Journal report on Microsoft's strategic acquisitions, which division within Microsoft, represented by a single letter, is responsible for integrating the new cloud technologies and also played a key role in the recent acquisition of a major gaming company?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "3b95d48e5f6227f3",
+   "kind": "answer",
+   "question": "Considering the specifications of the latest smartphone model announced by Samsung as reported by GSMArena, and the battery performance improvements mentioned in a separate GSMArena article discussing advancements in mobile technology, which single letter of the alphabet is shared by the model name of the smartphone and the name of the new battery technology?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "\n\nInsufficient Information"
+  },
+  {
+   "id": "c58f1624312ee6bf",
+   "kind": "answer",
+   "question": "what was going on in 1954 in the us",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Civil rights advances, McCarthy hearings, and Cold War tensions."
+  },
+  {
+   "id": "a06de6fdd67161a2",
+   "kind": "answer",
+   "question": "florence and the machine i am not a robot",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "“I’m Not a Robot” is by Marina and the Diamonds."
+  },
+  {
+   "id": "d5024ff33cae6c48",
+   "kind": "answer",
+   "question": "Considering the information from an article in The New York Times about Ron Wyden's stance on privacy issues and a piece from The Washington Post detailing his involvement in tax reform, what single letter represents the state that Ron Wyden represents in the U.S. Senate?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "\n\nO"
+  },
+  {
+   "id": "b2fa38882f014d96",
+   "kind": "answer",
+   "question": "what is the moral of cat in the hat",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Mischief can be fun, but it’s best to set things right afterward."
+  },
+  {
+   "id": "01a905878e3882d7",
+   "kind": "answer",
+   "question": "when calls the heart season 3 episode 12",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Season 3 has only 8 episodes."
+  },
+  {
+   "id": "6e093be04e6d3387",
+   "kind": "answer",
+   "question": "how big is the celebrity big brother house",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "About 3,000 square feet."
+  },
+  {
+   "id": "08867317080eea83",
+   "kind": "answer",
+   "question": "results of the large-scale women's health initiative released in 2002 revealed hormone therapy may",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Increase stroke and breast cancer risk without preventing coronary disease."
+  },
+  {
+   "id": "26879bf81137881b",
+   "kind": "answer",
+   "question": "best song in dark side of the moon",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Money"
+  },
+  {
+   "id": "4a44c16d09f14b4c",
+   "kind": "answer",
+   "question": "where do honey bees live in the world",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Worldwide, except the New World before European introduction of Western honey bees."
+  },
+  {
+   "id": "0f3d199eb2dd1507",
+   "kind": "answer",
+   "question": "who wrote the story of my life by neil diamond",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Neil Diamond"
+  },
+  {
+   "id": "bd588db6d9e6d90c",
+   "kind": "answer",
+   "question": "90 day fiance 1st season where are they now",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Season 2, episode 1: “Where Are They Now? Season 1 Couples”"
+  },
+  {
+   "id": "90e267aec5b52e51",
+   "kind": "answer",
+   "question": "when is the next tangled the series episode coming out",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "1f4fbc610aa2ae8b",
+   "kind": "answer",
+   "question": "who is jessie's girl on breaking bad",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Jane Margolis"
+  },
+  {
+   "id": "398f388a31773910",
+   "kind": "answer",
+   "question": "what is the moral of cat in the hat",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Chaos can be fun, but it’s best to take responsibility and clean up afterward."
+  },
+  {
+   "id": "a4199e33a7f8321b",
+   "kind": "answer",
+   "question": "Considering the recent fluctuations in the Dow Jones Industrial Average as reported by The Wall Street Journal and the impact of tech stocks on the index as detailed by Bloomberg, which company, represented by a single letter on the stock exchange, was highlighted for its significant influence on the Dow's performance in both articles?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Visa (V)"
+  },
+  {
+   "id": "f209fd42401327c8",
+   "kind": "answer",
+   "question": "steps party on the dance floor tour review",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Critics praised the tour, awarding its Belfast show four stars and Dublin show five."
+  },
+  {
+   "id": "2f8265af0b5a4ab8",
+   "kind": "answer",
+   "question": "i-o psychologists study our behavior on the job by",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Using scientific research methods"
+  },
+  {
+   "id": "cacf3c0a97da8f5e",
+   "kind": "answer",
+   "question": "how do i loathe thee let me count the ways shakespeare",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "“How do I love thee? Let me count the ways.”"
+  },
+  {
+   "id": "4888be5fffa6dea7",
+   "kind": "answer",
+   "question": "horatio spafford story it is well with my soul",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "After his four daughters died in a shipwreck, Horatio Spafford wrote “It Is Well with My Soul.”"
+  },
+  {
+   "id": "4d1c028329d91445",
+   "kind": "answer",
+   "question": "Considering the information from a CNET article discussing the latest Chromebook security features and a separate Engadget article reviewing the performance of the newest Chromebook model, which letter represents the shared key feature highlighted for its importance in both security and performance?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "P"
+  },
+  {
+   "id": "085f596f94bb06a0",
+   "kind": "answer",
+   "question": "Based on the information from a New York Times article detailing the latest advancements in artificial intelligence and a BBC report on the ethical implications of AI in the workplace, which company, recognized for its pioneering AI research, has also faced scrutiny for potentially automating jobs that could lead to a significant number of layoffs?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "IBM"
+  },
+  {
+   "id": "b5b18c9d3dbc691e",
+   "kind": "answer",
+   "question": "superhero names that start with the letter b",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Bantam, Beast, Bishop, Battlestar, Baymax, Black Knight"
+  },
+  {
+   "id": "d06bbdf72b66be61",
+   "kind": "answer",
+   "question": "when would a post card not be needed",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "When the motherboard has a built-in diagnostic display or reports POST errors with beeps."
+  },
+  {
+   "id": "7c230d4f33177f73",
+   "kind": "answer",
+   "question": "you gotta fight for your right to party cover",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Coldplayielsen"
+  },
+  {
+   "id": "93e549b601482b3c",
+   "kind": "answer",
+   "question": "when does the i come before the e",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Unless it follows C."
+  },
+  {
+   "id": "56650ebe2be70cd8",
+   "kind": "answer",
+   "question": "which regions on earth have seasons tied to the amount of rainfall",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Tropical regions, especially near the equator."
+  },
+  {
+   "id": "3309c5f27897aa9a",
+   "kind": "answer",
+   "question": "what awards did the harry potter movies win",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "BAFTAs, Saturn Awards, Empire Awards, National Movie Awards, Phoenix Film Critics Society Awards, BMI Film Music Awards, and the Michael Balcon Award."
+  },
+  {
+   "id": "1b09192a79152bc4",
+   "kind": "answer",
+   "question": "when was the first building built in dubai",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "1787"
+  },
+  {
+   "id": "120661a617c9059b",
+   "kind": "answer",
+   "question": "discuss the impact of devaluation on foreign exchange reserve",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Devaluation may occur when reserves are insufficient to defend a weak currency."
+  },
+  {
+   "id": "2d4ac2fa815e653f",
+   "kind": "answer",
+   "question": "how do you think south africa compared with singapore",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Singapore is wealthier and more developed; South Africa is larger and more resource-rich."
+  },
+  {
+   "id": "5d600ef676fa2595",
+   "kind": "answer",
+   "question": "i-o psychologists study our behavior on the job by",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Conducting organizational research using surveys, experiments, and observational studies\n"
+  },
+  {
+   "id": "0b2932ad95f6cf46",
+   "kind": "answer",
+   "question": "make a project report on agricultural crops grown in india",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "India’s major agricultural crops include rice, wheat, millets, pulses, sugarcane, cotton, oilseeds, tea, coffee, fruits, and vegetables. Rice and wheat are key food grains, while cotton, sugarcane, tea, and coffee are important commercial crops. Crop production varies by region and depends on soil, climate, irrigation, and monsoon rainfall."
+  },
+  {
+   "id": "9bbd19079361bea2",
+   "kind": "answer",
+   "question": "2. describing write about two instances where the colonists did not submit to the british",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The siege of Boston and the capture of Montreal."
+  },
+  {
+   "id": "52cd94fa5c1cfbcb",
+   "kind": "answer",
+   "question": "Based on a report by Bloomberg and an analysis by The Verge, which company's executive, known for leading a significant shift in software strategy as per Bloomberg, was also highlighted by The Verge for their involvement in a controversial decision affecting user privacy?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Apple’s executive Eddy Cue"
+  },
+  {
+   "id": "3af44b88dd788df9",
+   "kind": "answer",
+   "question": "where is deforestation occurring in the united states",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Across forests throughout the United States, especially areas affected by logging, wildfires, and urban development."
+  },
+  {
+   "id": "c006d53134525cbc",
+   "kind": "answer",
+   "question": "when does season 2 of wolf hall start",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "November 10, 2024 (BBC One)"
+  },
+  {
+   "id": "3b7cc72c14c8a208",
+   "kind": "answer",
+   "question": "what awards did the harry potter movies win",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "BAFTAs, Saturn Award for costume design, BMI Film Music Award, Phoenix Film Critics Society Award, National Movie Awards, Empire Awards, and the series’ Michael Balcon and AFI Special Awards."
+  },
+  {
+   "id": "908fa8ae62888667",
+   "kind": "answer",
+   "question": "what awards did the harry potter movies win",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "BAFTAs, Saturn Awards, Empire Awards, National Movie Awards, Phoenix Film Critics Society Awards, and the BMI Film Music Award."
+  },
+  {
+   "id": "de7de62f51086705",
+   "kind": "answer",
+   "question": "dean koontz dark rivers of the heart summary",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Spencer Grant and Valerie Keene flee a secret government agency, confront Spencer’s troubled past, and ultimately start a new life while helping a resistance group."
+  },
+  {
+   "id": "dc6ca55fd172c194",
+   "kind": "answer",
+   "question": "What is the name of the company that Jay Brown, as reported by The Wall Street Journal, recently joined as a board member and, according to Forbes, is also planning to invest in?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Aspiration"
+  },
+  {
+   "id": "03e0ba72a44f2b7d",
+   "kind": "answer",
+   "question": "what was going on in 1954 in the us",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Civil rights rulings, Cold War tensions, and major political and technological events."
+  },
+  {
+   "id": "3bf6172e778eac97",
+   "kind": "answer",
+   "question": "which of the following statistical quantities are measures of central tendency",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Arithmetic mean, harmonic mean, median, and mode"
+  },
+  {
+   "id": "db7988b06ee2fae8",
+   "kind": "answer",
+   "question": "is president's day a bank holiday in the us",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Yes, generally."
+  },
+  {
+   "id": "bfd2c83132912d11",
+   "kind": "answer",
+   "question": "dean koontz dark rivers of the heart summary",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Spencer Grant and Valerie Keene flee a secret government agency, confront Spencer’s abusive father, and start a new life helping a resistance group."
+  },
+  {
+   "id": "0834f1c9739915bc",
+   "kind": "answer",
+   "question": "differentiate between dot matrix printer and daisy wheel printer",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Dot-matrix printers form characters from dots and handle graphics; daisy-wheel printers strike preformed characters for sharper text but limited graphics."
+  },
+  {
+   "id": "723fd430e365a6b2",
+   "kind": "answer",
+   "question": "when does the i come before the e",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Usually, except after C."
+  },
+  {
+   "id": "2fcc755b3a13650d",
+   "kind": "answer",
+   "question": "where do car factories tend to be located and why",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Near urban labor pools, transport links, cheap energy, materials, and markets."
+  },
+  {
+   "id": "cf5bae4329d28a61",
+   "kind": "answer",
+   "question": "with which regions does australia have historical ties",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Europe and the Asia-Pacific region"
+  },
+  {
+   "id": "d9f97c0d51ed92a9",
+   "kind": "answer",
+   "question": "horatio spafford story it is well with my soul",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Spafford wrote “It Is Well with My Soul” while sailing over the place where his four daughters died in the Ville du Havre shipwreck."
+  },
+  {
+   "id": "d55161c237632799",
+   "kind": "answer",
+   "question": "i-o psychologists study our behavior on the job by",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Using research methods to study workplace behavior\n"
+  },
+  {
+   "id": "2d1763eadf20360f",
+   "kind": "answer",
+   "question": "what did the american flag look like in 1896",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "A flag with 45 stars and 13 stripes."
+  },
+  {
+   "id": "5aa54983f902aa33",
+   "kind": "answer",
+   "question": "where are the orcs made in lord of the rings",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "In muddy pits in Isengard."
+  }
+ ],
+ "evidence": []
+}

@@ -98,6 +98,17 @@ Split every result by question type. The older-500 and new-500 split is retired
   shown; each number on it traces back to a cell above.
 - A number from these cells appears nowhere else until it is judged.
 
+## How answered right is scored
+
+Every answer is marked by the Claude Haiku judge; no answer is scored by string
+match and no row skips the judge. Two stores hold verdicts: the per-run stores
+under `runs/*/judge/answers`, and the backfills in `runs/answer_verdicts/`
+(`paper_backfill` for rows the old exact-match shortcut skipped). For questions
+whose only gold answer is that there is no answer, the verdicts in
+`runs/answer_verdicts/no_answer_gold/` come from the same judge with one added
+guide line: saying the question cannot be answered is correct, naming an answer
+is wrong. A row with no model output counts as wrong.
+
 ## Status, 3 Dec 2026
 
 | Dataset | Answers | Answer judging | Gold facts |

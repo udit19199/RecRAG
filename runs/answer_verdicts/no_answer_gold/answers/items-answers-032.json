@@ -1,0 +1,546 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, or adds a claim\nthat contradicts the gold answer. If every gold answer says the question has no\nanswer (the only gold answer is \"No answer\" or \"Insufficient information\"), then\nan answer that says the question cannot be answered from the context is correct,\nand any answer that names a specific answer is wrong.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "89bd553c3b490ea5",
+   "kind": "answer",
+   "question": "why did alex and ellen break up on family ties",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Alex had an affair with Martie Brodie while Lauren was out of town."
+  },
+  {
+   "id": "817ead3dd1ecf8fb",
+   "kind": "answer",
+   "question": "What is the first letter of the brand that, according to an article from The Fashion Times, collaborated with artist Manu Cossu for a limited-edition clothing line, and was also mentioned in a Business Insider report as having seen a significant increase in its market share within the last fiscal quarter?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "V"
+  },
+  {
+   "id": "3b2a951c8f2c922e",
+   "kind": "answer",
+   "question": "what is the moral of cat in the hat",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Chaos can be fun, but you should clean up after yourself."
+  },
+  {
+   "id": "a8b3f65fd7543758",
+   "kind": "answer",
+   "question": "what is the lowest recorded temperature on mount vinson",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "−40°C (−40°F)"
+  },
+  {
+   "id": "94bb745d7b15ac0a",
+   "kind": "answer",
+   "question": "Considering the information from a BBC News article and a Reuters report on the Cabora Bassa Basin, which company, identified as a key player in the region's energy sector by BBC News, also announced a significant investment plan for infrastructure development in the basin as per Reuters, and has its name starting with the letter 'T'?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "\n\nInsufficient Information"
+  },
+  {
+   "id": "77b32202a15f535c",
+   "kind": "answer",
+   "question": "Considering the information from a Bloomberg article discussing BHP Group's financial performance in the last quarter and a Reuters report on BHP Group's recent sustainability initiatives, which single letter symbol represents the stock ticker for BHP Group on the New York Stock Exchange?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "3b12a50dfb25b9ba",
+   "kind": "answer",
+   "question": "Considering the environmental initiatives discussed in a Bloomberg article and the new seasonal drink flavors introduced according to a CNN report, which letter represents both the first character of the initiative aimed at reducing waste at Starbucks and the initial of the primary spice used in Starbucks' latest autumn-themed beverage?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "\n\nInsufficient Information"
+  },
+  {
+   "id": "94209cd1e78a5181",
+   "kind": "answer",
+   "question": "lynyrd skynyrd last of a dying breed album",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Last of a Dyin’ Breed, Lynyrd Skynyrd’s 14th studio album, released August 21, 2012."
+  },
+  {
+   "id": "9e4882fad5b1fdab",
+   "kind": "answer",
+   "question": "what was the relationship between japan’s emperors and military leaders",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Military leaders pledged loyalty to the Emperor, while the army and navy reported directly to him and operated independently of civilian control."
+  },
+  {
+   "id": "6fccc585fc47f6f4",
+   "kind": "answer",
+   "question": "who is the only bowler to take hattrick in test cricket",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Fred Spofforth"
+  },
+  {
+   "id": "2043aaf8378d7ff1",
+   "kind": "answer",
+   "question": "Based on the information from a Yahoo Finance article discussing a company's recent strategic acquisition and another article detailing the latest quarterly earnings report of a major tech firm, which CEO, whose company has just expanded its portfolio, also reported an increase in cloud services revenue this quarter?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "84b86d9e8cc85a69",
+   "kind": "answer",
+   "question": "Considering the information from an article in The Times of India about Khushi Kapoor's upcoming film debut and a piece from Hindustan Times discussing her recent fashion choices at a major film festival, which designer's outfit did she wear at the event that also aligns with the aesthetic of her character in the debut film?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "66c71612112ec6b7",
+   "kind": "answer",
+   "question": "how common is the word in the english language",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "“The” is the most common word in written English."
+  },
+  {
+   "id": "a01835e6f19c70d7",
+   "kind": "answer",
+   "question": "steps party on the dance floor tour review",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Praised by critics: four stars in Belfast and five in Dublin."
+  },
+  {
+   "id": "d943f60151047652",
+   "kind": "answer",
+   "question": "Considering the information from an article by The Times of India and another by The Hindu on Shreyanka Patil, which team did she play for in her most recent professional match, and what was the outcome of that match as reported by both sources?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Royal Challengers Bangalore; they beat Delhi Capitals by eight wickets to win the WPL final."
+  },
+  {
+   "id": "4a378361f206ff7e",
+   "kind": "answer",
+   "question": "Considering the information from an article by The Times of India about Agastya's recent scientific discovery and another article by The Hindu discussing Agastya's involvement in a major environmental project, which element on the periodic table, symbolized by a single character, is both central to Agastya's discovery and a critical component of the environmental initiative?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Carbon (C)"
+  },
+  {
+   "id": "cda6bbf700810e44",
+   "kind": "answer",
+   "question": "when calls the heart season 3 episode 12",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "047a760442e225a5",
+   "kind": "answer",
+   "question": "what is the moral of cat in the hat",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Mischief is okay if you clean up afterward."
+  },
+  {
+   "id": "9cb13454a9a6e16f",
+   "kind": "answer",
+   "question": "who has the rights to alice in wonderland",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Disney purchased the rights to Sir John Tenniel’s illustrations."
+  },
+  {
+   "id": "d664c7626cf748f7",
+   "kind": "answer",
+   "question": "2. describing write about two instances where the colonists did not submit to the british",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Forced the British out of Boston; expelled royal officials from the colonies."
+  },
+  {
+   "id": "91f53c6b73166ec8",
+   "kind": "answer",
+   "question": "where did the easter eggs and bunny come from",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The bunny came from German Lutheran tradition; decorated eggs came from Orthodox and German Protestant customs."
+  },
+  {
+   "id": "8225d4994a0d20d3",
+   "kind": "answer",
+   "question": "Considering the financial performance outlined in the Bloomberg article and the strategic partnerships mentioned in the Wall Street Journal regarding Independence Pet Holdings, which single letter grade represents the company's current credit rating as evaluated by a major credit rating agency?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "\n\nInsufficient Information"
+  },
+  {
+   "id": "b1862cb527438a54",
+   "kind": "answer",
+   "question": "which regions on earth have seasons tied to the amount of rainfall",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Tropical savanna and monsoon regions, especially in Africa, Asia, and northern Australia."
+  },
+  {
+   "id": "4cf0c74b84d4b415",
+   "kind": "answer",
+   "question": "dean koontz dark rivers of the heart summary",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "A former cop and a mysterious woman flee a ruthless secret government agency."
+  },
+  {
+   "id": "4c6c309ea7bea635",
+   "kind": "answer",
+   "question": "subcommittee on antitrust competition policy and consumer rights",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "One of six subcommittees of the Senate Judiciary Committee."
+  },
+  {
+   "id": "168e0c85866988b7",
+   "kind": "answer",
+   "question": "what was the relationship between japan’s emperors and military leaders",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Military leaders reported directly to the emperor and pledged unquestioning loyalty to him."
+  },
+  {
+   "id": "dd6daaeb5b384c94",
+   "kind": "answer",
+   "question": "describe the impact of the crisis at little rock on the american government",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Federal enforcement of school desegregation, including Eisenhower’s deployment of troops."
+  },
+  {
+   "id": "ed42623bb34564d5",
+   "kind": "answer",
+   "question": "Considering the information from an article by Bloomberg on the latest strategic partnership of Bridgestone Mobility Solutions and a report by Reuters on their recent investment in autonomous driving technology, which city, hosting the headquarters of Bridgestone Mobility Solutions, is also the location where the first public trial of their autonomous vehicles will take place?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "3dcd495ad9b91fca",
+   "kind": "answer",
+   "question": "Considering the features highlighted in a recent Engadget review and the pricing updates mentioned in a Forbes article, which model of the Garmin Forerunner series is both praised for its advanced training metrics and also noted for having a price increase that may affect its market competitiveness?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Garmin Forerunner 965"
+  },
+  {
+   "id": "d7ddcc5f61432618",
+   "kind": "answer",
+   "question": "steps party on the dance floor tour review",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "A slick, high-energy pop triumph, earning five stars from The Irish Times and four from Belfast Live."
+  },
+  {
+   "id": "61d44197ddb2c7fc",
+   "kind": "answer",
+   "question": "disney characters for every letter of the alphabet",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Alice, Baloo, Cinderella, Donald Duck, Eeyore, Figaro, Goofy, Hercules, Iago, Jasmine, Kaa, Lilo, Mickey Mouse, Nala, Oliver, Pluto, Quasimodo, Rapunzel, Simba, Tinker Bell, Ursula, Vanellope, Winnie the Pooh, Xerxes, Yzma, Zazu"
+  },
+  {
+   "id": "b563405a9193a81e",
+   "kind": "answer",
+   "question": "radio romance ep 4 eng sub my asian tv",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Check Viki for legal English subtitles."
+  },
+  {
+   "id": "8cfbefc1e774b9a9",
+   "kind": "answer",
+   "question": "disease of the light sensitive innermost layer of the eyeball",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Retinal disease"
+  },
+  {
+   "id": "25e93940e14c076c",
+   "kind": "answer",
+   "question": "horatio spafford story it is well with my soul",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Written after his four daughters drowned in the Ville du Havre disaster."
+  },
+  {
+   "id": "bb1e545b0605d0f6",
+   "kind": "answer",
+   "question": "when is the solar eclipse passing through kentucky",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "April 8, 2024."
+  },
+  {
+   "id": "13f5a92609718c7c",
+   "kind": "answer",
+   "question": "the settlers were attracted to oregon for all of the following reasons except",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The California Gold Rush"
+  },
+  {
+   "id": "e56acb459b974f6e",
+   "kind": "answer",
+   "question": "where do car factories tend to be located and why",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Near transport links, labor, materials, energy sources, and markets."
+  },
+  {
+   "id": "20e7fa3eee96cafa",
+   "kind": "answer",
+   "question": "Considering the information from an article in The New York Times about Anthony Melone's strategic business decisions and a report by The Wall Street Journal on his philanthropic efforts, which university's board of trustees, known for its business school where Melone made a significant donation, did he also join according to both sources?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Stevens Institute of Technology"
+  },
+  {
+   "id": "8d06cdb6bc9a8263",
+   "kind": "answer",
+   "question": "Considering the updates from an article in The Verge about Apple Maps' new features and the improvements mentioned in a Bloomberg report, which single letter represents the first initial of the Apple executive who is overseeing the integration of these enhancements into the Apple Maps platform?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "\n\nInsufficient Information"
+  },
+  {
+   "id": "835882f8f276dc81",
+   "kind": "answer",
+   "question": "superhero names that start with the letter b",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Butterball, Black Tiger, Black Panther, Beast, Black Widow, Battlestar, Beta Ray Bill, Blue Marvel, Blue Shield, Baymax."
+  },
+  {
+   "id": "59e0d18b39b78df1",
+   "kind": "answer",
+   "question": "dean koontz dark rivers of the heart summary",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Spencer Grant and Valerie Keene flee a secret government agency hunting them, uncovering dark family secrets as they struggle to build a new life together."
+  },
+  {
+   "id": "dfc00c72cb4640d7",
+   "kind": "answer",
+   "question": "Considering the information from a BBC News article and a feature on Bloomberg, which letter of the alphabet begins the name of the M-KOPA product that was highlighted for its innovative approach to providing solar energy solutions in one article and was mentioned for its significant impact on the lives of low-income households in another?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "c9dfd8ae9bf44710",
+   "kind": "answer",
+   "question": "which regions on earth have seasons tied to the amount of rainfall",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Tropical monsoon and savanna regions, especially Sub-Saharan Africa, South and Southeast Asia, and northern Australia."
+  },
+  {
+   "id": "bac4dac854cb6dcc",
+   "kind": "answer",
+   "question": "how do you think south africa compared with singapore",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "They are friendly Commonwealth partners with strong trade and development ties."
+  },
+  {
+   "id": "278473edcc0a53ab",
+   "kind": "answer",
+   "question": "where do honey bees live in the world",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Worldwide, originally from South and Southeast Asia."
+  },
+  {
+   "id": "1136e58b9a9703d9",
+   "kind": "answer",
+   "question": "dean koontz dark rivers of the heart summary",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Spencer Grant and Valerie Keene flee a secret government agency and join a resistance movement."
+  },
+  {
+   "id": "a603c737bce10396",
+   "kind": "answer",
+   "question": "Considering the information from an article in The New York Times detailing PlayLab, Inc.'s latest funding round and a piece from The Wall Street Journal discussing the company's expansion into new markets, which letter represents the first initial of PlayLab, Inc.'s CEO who has been instrumental in securing the investments and leading the company's growth strategy?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "\n\nInsufficient Information"
+  },
+  {
+   "id": "91619c96eaa1dd3b",
+   "kind": "answer",
+   "question": "where is the stanley cup being held this year",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Edmonton and Sunrise, Florida."
+  },
+  {
+   "id": "6d9bf8ee1a16bc2b",
+   "kind": "answer",
+   "question": "what is the only fruit that does not have seeds",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "No single fruit; several fruits can be seedless."
+  },
+  {
+   "id": "6540cb4f30c39b86",
+   "kind": "answer",
+   "question": "my girl don't lie to me american gods",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "“In the Pines” (“Where Did You Sleep Last Night”) appears in the *American Gods* trailer and first episode."
+  },
+  {
+   "id": "edfbf05c5d816b45",
+   "kind": "answer",
+   "question": "what are the kinds of dance and its definition",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Dance is purposeful human movement with aesthetic or symbolic value; its main kinds are theatrical (performance) and participatory (social or exercise)."
+  },
+  {
+   "id": "063e2355aa99ea36",
+   "kind": "answer",
+   "question": "my first love was a castle in the sky",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Laputa: Castle in the Sky"
+  },
+  {
+   "id": "0602a888c0476765",
+   "kind": "answer",
+   "question": "Considering the information from an article in The New York Times about Zhemu Soda's recent environmental initiatives and a report by The Guardian on his political career, which political party, known for its green policies, did Zhemu Soda join according to The New York Times, and which committee did he chair that was mentioned in The Guardian, where the first letter of the party and the last letter of the committee are the same?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "\n\nInsufficient Information"
+  },
+  {
+   "id": "bbfa04eb71f34b4c",
+   "kind": "answer",
+   "question": "steps party on the dance floor tour review",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Highly praised: four out of five stars in Belfast and five out of five in Dublin."
+  },
+  {
+   "id": "dc880b200c4f0deb",
+   "kind": "answer",
+   "question": "who was the league of nations made up of",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Member states, with a peak of 58 countries."
+  },
+  {
+   "id": "7f888ced80c3ba78",
+   "kind": "answer",
+   "question": "90 day fiance 1st season where are they now",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Russ & Paola, Kirlyam & Alan, Aya & Louis, and Aziza & Mike were all still together as of 2017."
+  },
+  {
+   "id": "6dfa3c01354fc12c",
+   "kind": "answer",
+   "question": "lynyrd skynyrd last of a dying breed album",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "Last of a Dyin' Breed is Lynyrd Skynyrd’s fourteenth studio album, released in 2012."
+  },
+  {
+   "id": "57e1045a44252db0",
+   "kind": "answer",
+   "question": "where does the nitrogen for this fertilizer come from",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "The atmosphere"
+  },
+  {
+   "id": "ce78fbdf7720e187",
+   "kind": "answer",
+   "question": "describe the impact of the crisis at little rock on the american government",
+   "gold_answers": [
+    "No answer"
+   ],
+   "model_answer": "It strengthened federal authority by enforcing school desegregation despite state resistance."
+  },
+  {
+   "id": "f1e511f804fdb93f",
+   "kind": "answer",
+   "question": "Considering the information from an article by The Verge about the iPad Air's new processor and another article by CNET discussing the device's compatibility with a specific accessory, which generation of iPad Air, represented by a single numeral, is the first to incorporate the mentioned processor and also supports the accessory discussed in the CNET article?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "6"
+  }
+ ],
+ "evidence": []
+}

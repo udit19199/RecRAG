@@ -41,6 +41,8 @@ VERDICT_SOURCES = [
     "runs/qwen/judge_fair/answers",
     "runs/answer_verdicts/multihop/answers",
     "runs/answer_verdicts/other/answers",
+    "runs/answer_verdicts/paper_backfill/answers",
+    "runs/answer_verdicts/no_answer_gold/answers",
 ]
 
 
