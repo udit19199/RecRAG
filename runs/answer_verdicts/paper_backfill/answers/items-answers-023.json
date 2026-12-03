@@ -1,0 +1,512 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "470f735ffc65207b",
+   "kind": "answer",
+   "question": "When did the city where Souvenir's performer was born become the capitol of the state Knowles was from?",
+   "gold_answers": [
+    "1839"
+   ],
+   "model_answer": "1910"
+  },
+  {
+   "id": "4bb651a5a549a6d2",
+   "kind": "answer",
+   "question": "How many ethnic minorities were looked at differently in the city where the headquarters of the only group larger than Vilaiyaadu Mankatha's record label is located?",
+   "gold_answers": [
+    "two"
+   ],
+   "model_answer": "4 tribes"
+  },
+  {
+   "id": "7db0ea43684f2750",
+   "kind": "answer",
+   "question": "When did the party that gained control of Congress in the midterm elections in 1946 take control of the government branch that determines the rules of the US House?",
+   "gold_answers": [
+    "January 2015"
+   ],
+   "model_answer": "1947"
+  },
+  {
+   "id": "955f06a510e01311",
+   "kind": "answer",
+   "question": "Which professional sports team would you not see play a home game where Jim Foster came up with the idea for arena football?",
+   "gold_answers": [
+    "Brooklyn Nets NBA",
+    "Brooklyn"
+   ],
+   "model_answer": "Brooklyn Nets"
+  },
+  {
+   "id": "48666434bf44b3cd",
+   "kind": "answer",
+   "question": "How were the people from whom the new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the country between Thailand and Tham Non's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "Yaruba forces expelled the Portuguese from Muscat’s coastal strongholds."
+  },
+  {
+   "id": "3a666632b3b3d483",
+   "kind": "answer",
+   "question": "How many games are in a season for the league that had the most Champions League wins between 1992 and 2013?",
+   "gold_answers": [
+    "38"
+   ],
+   "model_answer": "38 games per club"
+  },
+  {
+   "id": "9753115e38bc24b7",
+   "kind": "answer",
+   "question": "When did the explorer reach the city where the only group larger than the record label of The Lost Trident Sessions is headquartered?",
+   "gold_answers": [
+    "August 3, 1769"
+   ],
+   "model_answer": "August 3, 1769"
+  },
+  {
+   "id": "42b6ac653749679f",
+   "kind": "answer",
+   "question": "How were the Portuguese expelled from the country that is a natural boundary between the country that hosted the tournament and the country That Dam is located?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "Through the Christian Reconquista."
+  },
+  {
+   "id": "ce4828b681b77a55",
+   "kind": "answer",
+   "question": "New coins by the Somali Muslim Ajuran Empire were a proclamation of independence from a nation. How were the people of that nation expelled from country that borders Thailand and Ban Nampo village's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "By the Yaruba dynasty’s military forces."
+  },
+  {
+   "id": "6dc77883a1ce182e",
+   "kind": "answer",
+   "question": "What is the largest medical school in the nation where, along with the country of citizenship of the mother of Marie Antoinette, many expelled French Jews relocated?",
+   "gold_answers": [
+    "Medical University of Warsaw"
+   ],
+   "model_answer": "UC Davis School of Veterinary Medicine"
+  },
+  {
+   "id": "a83ec08b531b54fb",
+   "kind": "answer",
+   "question": "How many ethnic minorities were looked at differently in the city where the headquarters of the only group larger than Långa nätter's record label is located?",
+   "gold_answers": [
+    "two"
+   ],
+   "model_answer": "4 ethnic groups"
+  },
+  {
+   "id": "094cad9cb6cdb5fc",
+   "kind": "answer",
+   "question": "Who is the president of the newly declared independent country, that established the Timor Leste Commission of Truth and Friendship, with the country containing the airport that includes Lion Air?",
+   "gold_answers": [
+    "Francisco Guterres"
+   ],
+   "model_answer": "Susilo Bambang Yudhoyono"
+  },
+  {
+   "id": "6e51e2c6fea96663",
+   "kind": "answer",
+   "question": "Who burned down the city where Dunn Dunn's artist died in the war after which black people declined living in NYC?",
+   "gold_answers": [
+    "Confederate Gen. John Bell Hood"
+   ],
+   "model_answer": "Arsonists"
+  },
+  {
+   "id": "fa5888c2572fd2ac",
+   "kind": "answer",
+   "question": "When did the state, that contains the county where Raven Creek is located, reinstate the death penalty?",
+   "gold_answers": [
+    "1984"
+   ],
+   "model_answer": "1984"
+  },
+  {
+   "id": "e895049a6522ca7e",
+   "kind": "answer",
+   "question": "What shares a border with the city where the person who went to the state where most billionaires in America live during the gold rush works?",
+   "gold_answers": [
+    "Rio Linda"
+   ],
+   "model_answer": "San Francisco Bay and the Pacific Ocean"
+  },
+  {
+   "id": "95c6ed89853debad",
+   "kind": "answer",
+   "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and A Magne's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "By Yaruba dynasty forces, which expelled the Portuguese from coastal strongholds."
+  },
+  {
+   "id": "b3c7882861421ea5",
+   "kind": "answer",
+   "question": "What is the longest win streak, in the history of the league, that includes the team with the most titles, from the event preceding the awarding of the MLB MVP?",
+   "gold_answers": [
+    "26"
+   ],
+   "model_answer": "33 games"
+  },
+  {
+   "id": "40799caee46eb52e",
+   "kind": "answer",
+   "question": "Which king sold part of the Crown Freehold and commissioned a bible translation?",
+   "gold_answers": [
+    "King James I of England",
+    "England"
+   ],
+   "model_answer": "King James I of England"
+  },
+  {
+   "id": "392d5e2e31e81df8",
+   "kind": "answer",
+   "question": "When did the political party of Stewart and Harlan take control of the body that has Standing Rules derived from Article One that do not apply to the House?",
+   "gold_answers": [
+    "January 2015"
+   ],
+   "model_answer": "2015, at the start of the 114th Congress"
+  },
+  {
+   "id": "2e52fbc967c1cccd",
+   "kind": "answer",
+   "question": "When did the party that controls the House of Representatives take control of the branch that approves the appointees to the american cabinet?",
+   "gold_answers": [
+    "January 2015"
+   ],
+   "model_answer": "January 3, 2015 (the start of the 114th Congress)"
+  },
+  {
+   "id": "8d9f8b592d0676f4",
+   "kind": "answer",
+   "question": "When did the city that contains the basilica named after the saint who is holding a knife in the last supper become a country?",
+   "gold_answers": [
+    "11 February 1929"
+   ],
+   "model_answer": "1929"
+  },
+  {
+   "id": "b4e8f67d4b674830",
+   "kind": "answer",
+   "question": "What were the Genesis's advantages over the game system with a 3 letter abbreviation, featuring a game named after the football league that the Los Angeles Rams are representative of?",
+   "gold_answers": [
+    "built on 16-bit architectures and offered improved graphics and sound",
+    "16-bit",
+    "16-bit architecture"
+   ],
+   "model_answer": "Earlier release, a larger game library, and a lower price than the SNES."
+  },
+  {
+   "id": "e9aca2937b9f5fec",
+   "kind": "answer",
+   "question": "By approximately what percentage did the Black Death reduce the population of the region that the Soviet Union feared invasion from?",
+   "gold_answers": [
+    "30% to 65%"
+   ],
+   "model_answer": "30–60% of Europe’s population"
+  },
+  {
+   "id": "7caf1bd4ae25cf58",
+   "kind": "answer",
+   "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and Phommathat's country of citizenship?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "Yaruba forces expelled the Portuguese from coastal strongholds in Muscat."
+  },
+  {
+   "id": "6df920466c5a855e",
+   "kind": "answer",
+   "question": "Which two features were played up the person who had the biggest net worth in 2017?",
+   "gold_answers": [
+    "ease of use and enhanced support for Plug and Play"
+   ],
+   "model_answer": "Microsoft founder and 18-time list leader over 23 years\n"
+  },
+  {
+   "id": "f70ffb43c09558eb",
+   "kind": "answer",
+   "question": "What does the US believe caused the country where Ercole Manfredi died to help Japan?",
+   "gold_answers": [
+    "blackmail",
+    "Blackmail"
+   ],
+   "model_answer": "Japanese blackmail (and military pressure)"
+  },
+  {
+   "id": "63e077870ffbe079",
+   "kind": "answer",
+   "question": "Where is the district that the person who wanted to reform and address the religion that practices candidacy preach a sermon on Marian devotion before his death located?",
+   "gold_answers": [
+    "Saxony-Anhalt"
+   ],
+   "model_answer": "Wittenberg District, Saxony-Anhalt, Germany"
+  },
+  {
+   "id": "5c694e5d3203e133",
+   "kind": "answer",
+   "question": "How were people from whom the new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the country between Thailand and Si Phan Don's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "The Yaruba dynasty expelled the Portuguese from coastal strongholds in Muscat."
+  },
+  {
+   "id": "3993cab337ff16aa",
+   "kind": "answer",
+   "question": "What was the first OS to support the Hyper-V protocol, developed by the company that the letters MS stand for, in the network where The Rachel Maddow Show is found?",
+   "gold_answers": [
+    "Windows 8"
+   ],
+   "model_answer": "Windows Server 2008"
+  },
+  {
+   "id": "236f0c1b5a8cde8f",
+   "kind": "answer",
+   "question": "Who discovered the country near the country of citizenship of the author of The Book Thief for the Dutch?",
+   "gold_answers": [
+    "Abel Tasman"
+   ],
+   "model_answer": "Frederick de Houtman"
+  },
+  {
+   "id": "4e1022df3e25fed8",
+   "kind": "answer",
+   "question": "Among the top five largest urban areas in the state Infest's performers were formed, what is the ranking of the city Pathology was formed in?",
+   "gold_answers": [
+    "third-largest"
+   ],
+   "model_answer": "2nd\n"
+  },
+  {
+   "id": "30094e98fde8420e",
+   "kind": "answer",
+   "question": "Where does the city where Veoh's headquarters is located rank in the top five largest urban areas of the state where Scars' performers were formed?",
+   "gold_answers": [
+    "third-largest"
+   ],
+   "model_answer": "Second-largest city in California"
+  },
+  {
+   "id": "be10011b46d1a3a1",
+   "kind": "answer",
+   "question": "In what region of Florida is WMOP located?",
+   "gold_answers": [
+    "in Northern Florida",
+    "Northern Florida"
+   ],
+   "model_answer": "Ocala, Florida"
+  },
+  {
+   "id": "67ef09c2702b4e75",
+   "kind": "answer",
+   "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and Vat Yotkeo's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "By Yaruba forces."
+  },
+  {
+   "id": "f861bd2b7015ec38",
+   "kind": "answer",
+   "question": "When did the place of death of the author of Quadragesimo Anno become its own country?",
+   "gold_answers": [
+    "11 February 1929"
+   ],
+   "model_answer": "1929 (under the Lateran Treaty)"
+  },
+  {
+   "id": "6f0a4c02469b4b32",
+   "kind": "answer",
+   "question": "What territorial entity does the town where John the Hairy lived belong to?",
+   "gold_answers": [
+    "Yaroslavl Oblast"
+   ],
+   "model_answer": "Russia"
+  },
+  {
+   "id": "84b83a613f7e0e08",
+   "kind": "answer",
+   "question": "What's the PBS station located in the city contained within the county where Summit is also located?",
+   "gold_answers": [
+    "KUAT-TV 6",
+    "KUAT-TV"
+   ],
+   "model_answer": "KUAT-TV"
+  },
+  {
+   "id": "2044dfb8ed6cd75c",
+   "kind": "answer",
+   "question": "University of the state having Fort Hill or university of the state whose primary was won by Edwards besides the state having James B. Simmons House has more national championships?",
+   "gold_answers": [
+    "University of South Carolina",
+    "SCar",
+    "USC",
+    "SC"
+   ],
+   "model_answer": "University of South Carolina (10 national championships)"
+  },
+  {
+   "id": "a48b672455053c46",
+   "kind": "answer",
+   "question": "When was the last time the sports team employing Winston Foster beat the 1894-95 FA Cup winner?",
+   "gold_answers": [
+    "1 December 2010"
+   ],
+   "model_answer": "23 May 1963"
+  },
+  {
+   "id": "83b6bdd7a15fa100",
+   "kind": "answer",
+   "question": "Who won the Indy Car Race in the largest city and state of the state where the performer of East Coasting is from?",
+   "gold_answers": [
+    "Mario Andretti"
+   ],
+   "model_answer": "Scott Dixon"
+  },
+  {
+   "id": "09f3b6448c4f4c08",
+   "kind": "answer",
+   "question": "What is the life expectancy of the type of retriever named after the body of water the Patuxent River turns into?",
+   "gold_answers": [
+    "average lifespan at 9.4 years"
+   ],
+   "model_answer": "10.75 years (median)"
+  },
+  {
+   "id": "db1129d5671591bd",
+   "kind": "answer",
+   "question": "A country gained control of Florida after the war in which Charles Edmund Nugent saw action. Besides their locations in that country, what other differences are there between Real Madrid and the football team from the city where Aleran died?",
+   "gold_answers": [
+    "two cities"
+   ],
+   "model_answer": "Real Madrid wear white and play at the Santiago Bernabéu; Barcelona wear blue and red, play at Camp Nou, and have never been relegated."
+  },
+  {
+   "id": "473906453755bca6",
+   "kind": "answer",
+   "question": "The volcano, named after the legendary King featured in Historia Regum Britanniae, last erupted when?",
+   "gold_answers": [
+    "lava samples have been dated at 341 to 335 million years old"
+   ],
+   "model_answer": "About 335 million years ago"
+  },
+  {
+   "id": "929c7c2cbe062a52",
+   "kind": "answer",
+   "question": "What is the average yearly income for someone with the same nationality as the producer of The Wild Women of Chastity Gulch?",
+   "gold_answers": [
+    "$72,641"
+   ],
+   "model_answer": "$72,641 a year"
+  },
+  {
+   "id": "d09a471682fc4877",
+   "kind": "answer",
+   "question": "Where do Greyhound buses leave from in the city where the creator of Scene in the Northwest: Portrait of John Henry Lefroy lived when he died?",
+   "gold_answers": [
+    "Toronto Coach Terminal"
+   ],
+   "model_answer": "Toronto Coach Terminal"
+  },
+  {
+   "id": "345d8d8113fe763e",
+   "kind": "answer",
+   "question": "How were the people from whom the new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the country between Thailand and Ban Hinlat's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "By Yaruba dynasty forces, who expelled them from Muscat’s coastal strongholds."
+  },
+  {
+   "id": "666b0d037e9ed9b1",
+   "kind": "answer",
+   "question": "Who is the Chief Judge of the place where Orezi was born?",
+   "gold_answers": [
+    "Honorable Justice Abiodun Smith"
+   ],
+   "model_answer": "Abiodun Smith"
+  },
+  {
+   "id": "564da8565ab8accf",
+   "kind": "answer",
+   "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and Ban Kenpha's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "By the Yaruba dynasty’s forces."
+  },
+  {
+   "id": "36968e98178717c6",
+   "kind": "answer",
+   "question": "As a result of the Black Death, how much was the population reduced in the place that the US helped with the Marshall Plan?",
+   "gold_answers": [
+    "30% to 65%"
+   ],
+   "model_answer": "30–65% of Europe’s population\n"
+  },
+  {
+   "id": "1437195e7c151e5e",
+   "kind": "answer",
+   "question": "Among the top five largest urban areas in the state where Getting Away with Murder's performer was formed, where does city in which Alexander Golitzen died rank?",
+   "gold_answers": [
+    "third-largest"
+   ],
+   "model_answer": "3rd\n"
+  },
+  {
+   "id": "710ca431ba864bf6",
+   "kind": "answer",
+   "question": "Despite being located in East Belgium, the Carnival of the birth place of Guido Maus harks purely to an area. What was the language having the same name as this area of the era with Fastrada's spouse's name later known as?",
+   "gold_answers": [
+    "Medieval Latin"
+   ],
+   "model_answer": "Romance languages"
+  },
+  {
+   "id": "eff724bd81734a6e",
+   "kind": "answer",
+   "question": "Where do greyhound buses leave from in the birthplace of Spirit If...'s performer?",
+   "gold_answers": [
+    "Toronto Coach Terminal"
+   ],
+   "model_answer": "Toronto Coach Terminal, 610 Bay Street"
+  },
+  {
+   "id": "23b413ccad174510",
+   "kind": "answer",
+   "question": "What company is the school where Ernest G. McClain is employed a part of?",
+   "gold_answers": [
+    "City University of New York",
+    "The City University of New York"
+   ],
+   "model_answer": "City University of New York (CUNY)"
+  },
+  {
+   "id": "7342063222067afa",
+   "kind": "answer",
+   "question": "The city where Dmitry Borisovich was born is located where in Russia?",
+   "gold_answers": [
+    "Yaroslavl Oblast"
+   ],
+   "model_answer": "Yaroslavl Oblast, Russia\n"
+  },
+  {
+   "id": "b7a44d14437e8929",
+   "kind": "answer",
+   "question": "When did the luxury division of the manufacturer of Scion Fuse change the body style of the RX 350?",
+   "gold_answers": [
+    "Sales began worldwide in April 2012"
+   ],
+   "model_answer": "March 2012, at the Geneva Motor Show"
+  }
+ ],
+ "evidence": []
+}

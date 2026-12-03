@@ -1,0 +1,582 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "e625bc376ef0be0d",
+   "kind": "answer",
+   "question": "How many ethnic minorities were looked at differently in the city where the headquarters of the company that Study in Brown's record label is a part of?",
+   "gold_answers": [
+    "two"
+   ],
+   "model_answer": "Four\n"
+  },
+  {
+   "id": "3bc6555d0e6fc5f4",
+   "kind": "answer",
+   "question": "What is the name of the city where Tess Gallagher's spouse was born in?",
+   "gold_answers": [
+    "Clatskanie",
+    "Clatskanie, Oregon"
+   ],
+   "model_answer": "Clatskanie"
+  },
+  {
+   "id": "1a6b6798d1e377ee",
+   "kind": "answer",
+   "question": "Where does the body of water by the city home to the Juicy Lucy and the Ohio River meet?",
+   "gold_answers": [
+    "at the city of Cairo, Illinois"
+   ],
+   "model_answer": "At Cairo, Illinois."
+  },
+  {
+   "id": "d972657043ac9ebc",
+   "kind": "answer",
+   "question": "What is the median household income for people today of the same country as the witness to the Blitz?",
+   "gold_answers": [
+    "$59,039"
+   ],
+   "model_answer": "$59,039 (2016)"
+  },
+  {
+   "id": "cac08e4206fd8401",
+   "kind": "answer",
+   "question": "What is the meaning of the word that is also the majority religion in India when the country where Dubbi is located was created in the Arabic dictionary?",
+   "gold_answers": [
+    "the country of India",
+    "IND",
+    "IN",
+    "India",
+    "in",
+    "Republic of India"
+   ],
+   "model_answer": "A large body of water\n"
+  },
+  {
+   "id": "eb7eebcca9cb1ec1",
+   "kind": "answer",
+   "question": "What else happened in the northern part of Erich Zakowski's birthplace in the now Russian area?",
+   "gold_answers": [
+    "names were replaced by new Russian names"
+   ],
+   "model_answer": "Ethnic Russians, Belarusians, and Ukrainians were settled there."
+  },
+  {
+   "id": "2aca3cf9fa3e4b6f",
+   "kind": "answer",
+   "question": "How were the people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the country between Thailand and A Lim's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "By Yaruba forces, which expelled the Portuguese from Muscat and coastal strongholds."
+  },
+  {
+   "id": "5a60794042f68f44",
+   "kind": "answer",
+   "question": "When was the region immediately north of the region of the country in Strangers No More and the Persian Gulf established?",
+   "gold_answers": [
+    "1932"
+   ],
+   "model_answer": "1916"
+  },
+  {
+   "id": "a82ed1771713c0ad",
+   "kind": "answer",
+   "question": "Where was the author of Marcinkus born?",
+   "gold_answers": [
+    "Scranton",
+    "Scranton, Pennsylvania"
+   ],
+   "model_answer": "Scranton, Pennsylvania"
+  },
+  {
+   "id": "a1b54f6e709dac1d",
+   "kind": "answer",
+   "question": "Who is the actress who plays the Queen of England in 1890 on the station that aired High Feather?",
+   "gold_answers": [
+    "Jenna - Louise Coleman",
+    "Jenna Coleman"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "d68707d5b862e1cd",
+   "kind": "answer",
+   "question": "Where did who argued the country of citizenship of Maya Kopitseva had itself become an imperialist power declare that he would intervene in the Korean conflict?",
+   "gold_answers": [
+    "the Politburo",
+    "Politburo"
+   ],
+   "model_answer": "The Politburo\n"
+  },
+  {
+   "id": "0209dd1179e6a0e7",
+   "kind": "answer",
+   "question": "What was the lifespan of the person who proposed explanations for the origins of earthquakes and the formation of mountains?",
+   "gold_answers": [
+    "980–1037"
+   ],
+   "model_answer": "981–1037 CE (about 56 years)"
+  },
+  {
+   "id": "b6ce749ac124cbea",
+   "kind": "answer",
+   "question": "What was Germany's main goal in the battle of the ocean adjacent to the US city having WEDR?",
+   "gold_answers": [
+    "to stem the flow of merchant shipping that enabled Britain to keep fighting",
+    "United Kingdom",
+    "UK"
+   ],
+   "model_answer": "To stem the flow of Allied merchant shipping supplying Britain."
+  },
+  {
+   "id": "2675736ca55197ce",
+   "kind": "answer",
+   "question": "A country gained control of Florida after the war in which Charles Edward Nugent saw action. Besides being in different parts of that country, what other differences are there between Real Madrid and Hostafrancs's city's team?",
+   "gold_answers": [
+    "two cities"
+   ],
+   "model_answer": "Real Madrid wears white and plays at Santiago Bernabéu; Barcelona wears blue and red and plays at Camp Nou."
+  },
+  {
+   "id": "f33e9f10416396d8",
+   "kind": "answer",
+   "question": "What dissolved privileges in Poland held by the empire that used Pan-Slavism as a tool, the leader of the North German Confederation during the Franco-Prussian War, and the Habsburg Monarchy?",
+   "gold_answers": [
+    "March Constitution of Poland",
+    "PL",
+    "POL",
+    "Poland"
+   ],
+   "model_answer": "The March Constitution of 1921 abolished the szlachta’s legal privileges."
+  },
+  {
+   "id": "b0d8f92b97ee93f4",
+   "kind": "answer",
+   "question": "Who holds veto power in the organization that the victors of the conflict active when Hayek began \"Abuse of power\" were given permanent seats in.",
+   "gold_answers": [
+    "permanent members of the United Nations Security Council",
+    "United Nations Security Council",
+    "UN Security Council"
+   ],
+   "model_answer": "China, France, Russia, the United Kingdom, and the United States"
+  },
+  {
+   "id": "e1825d0173ef4b23",
+   "kind": "answer",
+   "question": "How long was the place where the Yongle Emperor greeted the person to whom the edict was addressed the capitol of the area where Guangling District was located?",
+   "gold_answers": [
+    "about 400 years"
+   ],
+   "model_answer": "53 years"
+  },
+  {
+   "id": "811c4e88fdc39ef6",
+   "kind": "answer",
+   "question": "What shares a border with the city where the person who went to the state where Baskin-Robbins was founded during the gold rush works?",
+   "gold_answers": [
+    "Rio Linda"
+   ],
+   "model_answer": "The Pacific Ocean and San Francisco Bay"
+  },
+  {
+   "id": "69535d74e1d80589",
+   "kind": "answer",
+   "question": "When did the country, whose co-official language was used by the director of Group Portrait with a Lady, first attend the Olympics as an independent team?",
+   "gold_answers": [
+    "2016"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "4adfef0e939a6d17",
+   "kind": "answer",
+   "question": "When did the birthplace of the Live and Beyond performer become the capitol of the state Knowles was from?",
+   "gold_answers": [
+    "1839"
+   ],
+   "model_answer": "1837"
+  },
+  {
+   "id": "c5255c3c170101d6",
+   "kind": "answer",
+   "question": "How were the same people who the Somali Muslim Ajuran Empire declared independence from expelled from the natural boundary between Thailand and the country where Nam Khan is found?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "They were defeated by the Toungoo dynasty in 1613."
+  },
+  {
+   "id": "77e404bb141135c0",
+   "kind": "answer",
+   "question": "Why did Roncalli leave the place of death of The Punishment of Tythus' creator?",
+   "gold_answers": [
+    "for the conclave in Rome",
+    "Rome",
+    "Roma"
+   ],
+   "model_answer": "To attend the conclave in Rome."
+  },
+  {
+   "id": "31f158ccf71b1de5",
+   "kind": "answer",
+   "question": "What was the form of the language that the last name Sylvester comes from, used in the era of Fastrada's spouse, later known as?",
+   "gold_answers": [
+    "Medieval Latin"
+   ],
+   "model_answer": "Latin"
+  },
+  {
+   "id": "b7eac70037f53812",
+   "kind": "answer",
+   "question": "What city is the star of 'Three Strangers in Rome' from?",
+   "gold_answers": [
+    "La Goulette",
+    "Tunis",
+    "Rome",
+    "Roma"
+   ],
+   "model_answer": "Tunis"
+  },
+  {
+   "id": "931d6aff6da691ff",
+   "kind": "answer",
+   "question": "Who won the Indy Car Race in the largest populated city of the state where the performer of The Black Saint and the Sinner Lady is from?",
+   "gold_answers": [
+    "Mario Andretti"
+   ],
+   "model_answer": "Will Power"
+  },
+  {
+   "id": "f83b601cf3656936",
+   "kind": "answer",
+   "question": "When did the majority party in the body which determines rules of the US House and US Senate gain control of the House?",
+   "gold_answers": [
+    "the 2010 election"
+   ],
+   "model_answer": "January 2011"
+  },
+  {
+   "id": "1d3e3b98eb347351",
+   "kind": "answer",
+   "question": "The carnival in the town where Jean Mathonet died is rooted in a European culture. In Rotrude's father's era, the language of that culture was later known by what name?",
+   "gold_answers": [
+    "Medieval Latin"
+   ],
+   "model_answer": "Old French"
+  },
+  {
+   "id": "122a3ab96b05b5be",
+   "kind": "answer",
+   "question": "When did the party that had majorities in Congress prior to the 1954 elections, take control of the organization that determines the rules of the US house and US senate?",
+   "gold_answers": [
+    "January 2015"
+   ],
+   "model_answer": "January 1947"
+  },
+  {
+   "id": "897ef458f427d590",
+   "kind": "answer",
+   "question": "When did the headquarters city of the Blanton's manufacturer elect its first black mayor?",
+   "gold_answers": [
+    "1970s"
+   ],
+   "model_answer": "1977"
+  },
+  {
+   "id": "b9b56d94801c84ba",
+   "kind": "answer",
+   "question": "When did the party that is the current majority in the political assembly that passed a bill giving regulators discretion to prohibit proprietary trades, gain control of the House?",
+   "gold_answers": [
+    "the 2010 election"
+   ],
+   "model_answer": "2010 United States House elections"
+  },
+  {
+   "id": "bf0adc59dcfbef22",
+   "kind": "answer",
+   "question": "Who won the Indy Car Race in the largest populated city of the state where the performer of Mingus Three is from?",
+   "gold_answers": [
+    "Mario Andretti"
+   ],
+   "model_answer": "Scott Dixon"
+  },
+  {
+   "id": "975cc22dbe764104",
+   "kind": "answer",
+   "question": "What treaty ceded territory to the US extending west to the body of water by the city Astronautalis is from?",
+   "gold_answers": [
+    "Treaty of Paris"
+   ],
+   "model_answer": "Treaty of Guadalupe Hidalgo"
+  },
+  {
+   "id": "13e6c0fe4367334c",
+   "kind": "answer",
+   "question": "Who is the child of the horse who also fathered Tompion?",
+   "gold_answers": [
+    "Buckpasser"
+   ],
+   "model_answer": "Alluvial"
+  },
+  {
+   "id": "a2ae7cbc5a3c829a",
+   "kind": "answer",
+   "question": "Who was the artist who is associated with Beyonce's premiere solo recording talking about in the song \"Cry\"?",
+   "gold_answers": [
+    "three different relationships he had in the past"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "ab34b9841fabcb45",
+   "kind": "answer",
+   "question": "In what state is the district where the one who wanted to reform and address the institution behind the religion of Egidio Vagnozzi preached a sermon?",
+   "gold_answers": [
+    "Saxony-Anhalt"
+   ],
+   "model_answer": "Belgium"
+  },
+  {
+   "id": "e6ea4843df27d7ea",
+   "kind": "answer",
+   "question": "Among the top five largest urban areas in the state Jacoby Shaddix' band formed in, where does the city Veoh's headquarters are located rank?",
+   "gold_answers": [
+    "third-largest"
+   ],
+   "model_answer": "Third-largest (3rd)"
+  },
+  {
+   "id": "c4f447b40b5d4e31",
+   "kind": "answer",
+   "question": "Why did the leader who broke the Molotov–Ribbentrop Pact by invading Bukovina first sign it?",
+   "gold_answers": [
+    "reinforce a public affection for Germany",
+    "Germany",
+    "de",
+    "GER"
+   ],
+   "model_answer": "To secure neutrality with Germany and establish spheres of influence in Eastern Europe."
+  },
+  {
+   "id": "702dd332397c1cd0",
+   "kind": "answer",
+   "question": "On what date did Governor of the location of the Basilica named after the same saint as Đakovo Cathedral and the head of the catholic religion end?",
+   "gold_answers": [
+    "1952"
+   ],
+   "model_answer": "22 February 2001"
+  },
+  {
+   "id": "eef20b5262d4794c",
+   "kind": "answer",
+   "question": "What county is the city where KQBA is located?",
+   "gold_answers": [
+    "Santa Barbara County",
+    "Santa Barbara County, California"
+   ],
+   "model_answer": "Los Alamos County"
+  },
+  {
+   "id": "3557692414326665",
+   "kind": "answer",
+   "question": "Besides areas of the country gaining control of Florida after the conflict Charles Edmund Nugent participated in, what other differences exist between where Simon Sabiani died and Real Madrid?",
+   "gold_answers": [
+    "two cities"
+   ],
+   "model_answer": "Barcelona is a city and FC Barcelona’s home; Real Madrid is a club, and Barcelona leads 94–91 in official trophies."
+  },
+  {
+   "id": "754d83ea4b4a0af5",
+   "kind": "answer",
+   "question": "What is the direction of flow of the body of water by the city where The Minikahda Club is located?",
+   "gold_answers": [
+    "rises in northern Minnesota and meanders slowly southwards",
+    "Minnesota"
+   ],
+   "model_answer": "Southward toward the Gulf of Mexico"
+  },
+  {
+   "id": "b85dfec979aca794",
+   "kind": "answer",
+   "question": "Who is the Chief Judge of the place where Orezi was born?",
+   "gold_answers": [
+    "Honorable Justice Abiodun Smith"
+   ],
+   "model_answer": "Rosaline Bozimo"
+  },
+  {
+   "id": "f6627cfb21181200",
+   "kind": "answer",
+   "question": "When did the majority party in the body which approves members of the American Cabinet gain control of the House?",
+   "gold_answers": [
+    "the 2010 election"
+   ],
+   "model_answer": "2006"
+  },
+  {
+   "id": "b72937877a3e8da8",
+   "kind": "answer",
+   "question": "When did the majority party in the House of Representatives gain control of the body which determines rules of the US House and US Senate?",
+   "gold_answers": [
+    "January 2015"
+   ],
+   "model_answer": "January 2007, with the 110th Congress."
+  },
+  {
+   "id": "f29166d80dcd4217",
+   "kind": "answer",
+   "question": "In what region of the country where Lam Thao is located is the city where the Zone 5 Military Museum can be found?",
+   "gold_answers": [
+    "South Central Coast"
+   ],
+   "model_answer": "South Central Coast region"
+  },
+  {
+   "id": "4691de5bb0d1edc6",
+   "kind": "answer",
+   "question": "What were the Genesis's advantages over the platform that plays Drac's Night Out?",
+   "gold_answers": [
+    "built on 16-bit architectures and offered improved graphics and sound",
+    "16-bit",
+    "16-bit architecture"
+   ],
+   "model_answer": "Improved graphics and sound благодаря its 16-bit architecture."
+  },
+  {
+   "id": "b7af7f7f962a03d0",
+   "kind": "answer",
+   "question": "Why did Roncalli leave the place where the composer of Al gran sole carico d'amore worked?",
+   "gold_answers": [
+    "for the conclave in Rome",
+    "Rome"
+   ],
+   "model_answer": "To attend the conclave following Pope Pius XII’s death."
+  },
+  {
+   "id": "e06371d968df2ea0",
+   "kind": "answer",
+   "question": "When did the city where Superior Drill Company is located become capitol of the state where the screenwriter of The Poor Boob was born?",
+   "gold_answers": [
+    "1839"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "571a4444c5441a43",
+   "kind": "answer",
+   "question": "In what region of the country containing A Lưới is the birthplace of John Phan located?",
+   "gold_answers": [
+    "South Central Coast"
+   ],
+   "model_answer": "South Central Coast region"
+  },
+  {
+   "id": "e731408d7212896c",
+   "kind": "answer",
+   "question": "Why did Roncalli leave the city where the creator of La Schiavona died?",
+   "gold_answers": [
+    "for the conclave in Rome",
+    "Rome",
+    "Roma"
+   ],
+   "model_answer": "To attend the conclave in Rome."
+  },
+  {
+   "id": "1db469ef9314a4b8",
+   "kind": "answer",
+   "question": "What is the life expectancy of the type of retriever named after the body of water the Patuxent River turns into?",
+   "gold_answers": [
+    "average lifespan at 9.4 years"
+   ],
+   "model_answer": "About 9–11 years"
+  },
+  {
+   "id": "c50f4fbca07fe0fe",
+   "kind": "answer",
+   "question": "When did the majority party in the body which approves members of the American Cabinet gain control of the House?",
+   "gold_answers": [
+    "the 2010 election"
+   ],
+   "model_answer": "2010"
+  },
+  {
+   "id": "eac47f8aa17fd912",
+   "kind": "answer",
+   "question": "Who won more national championships between the university featuring Fort Hill and the university of the state where Edwards won the primary besides the state where the Richmond Braves moved?",
+   "gold_answers": [
+    "University of South Carolina",
+    "SC"
+   ],
+   "model_answer": "University of South Carolina (10 national championships)"
+  },
+  {
+   "id": "5587e0bdfe7951f4",
+   "kind": "answer",
+   "question": "Normalization occurred in Country A that invaded Country B because the military branch that Air Defense Artillery is part of was unprepared. when was the word \"Slavs\" used in the national anthem of Country B?",
+   "gold_answers": [
+    "1943–1992"
+   ],
+   "model_answer": "1939–1945"
+  },
+  {
+   "id": "c96591aa97b5bff4",
+   "kind": "answer",
+   "question": "Which two features were played up by the author of Business @ the Speed of Thought?",
+   "gold_answers": [
+    "ease of use and enhanced support for Plug and Play"
+   ],
+   "model_answer": "Business and technology integration; digital infrastructures and information networks as a competitive edge."
+  },
+  {
+   "id": "4fd883bdc52c908f",
+   "kind": "answer",
+   "question": "What is the abbreviated name of the exclusive platform of the video game named for the league with a halftime event just before the publishers clearing house sweepstakes drawing.",
+   "gold_answers": [
+    "NES",
+    "Family Computer",
+    "Famicom",
+    "Nintendo Entertainment System"
+   ],
+   "model_answer": "PS4"
+  },
+  {
+   "id": "4e391a5dfa7ef899",
+   "kind": "answer",
+   "question": "In what region of Florida is WMOP located?",
+   "gold_answers": [
+    "in Northern Florida",
+    "Northern Florida"
+   ],
+   "model_answer": "Gainesville–Ocala area, Florida"
+  },
+  {
+   "id": "6cf135993c54b047",
+   "kind": "answer",
+   "question": "The carnival of Guido Maus's birth place is linked to a European culture. In the era of Rotrude's father the language of that culture was later referred to by what name?",
+   "gold_answers": [
+    "Medieval Latin"
+   ],
+   "model_answer": "Romance language"
+  },
+  {
+   "id": "e78e31cf7e6f8855",
+   "kind": "answer",
+   "question": "When was the ruler that was dissolved after the Indian Rebellion of 1857 established?",
+   "gold_answers": [
+    "1599"
+   ],
+   "model_answer": "1600"
+  },
+  {
+   "id": "350c77533fc0f948",
+   "kind": "answer",
+   "question": "When did the country where the top-ranking Warsaw Pact operatives originated, despite its being headquartered in the nation known as the nobilities commonwealth, become allies with the US?",
+   "gold_answers": [
+    "June 1941"
+   ],
+   "model_answer": "December 1941"
+  }
+ ],
+ "evidence": []
+}

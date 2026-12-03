@@ -14,6 +14,11 @@ graph-off agent is the same agent without the graph.
 | Normal RAG, 100 | 61.2 | 71.2 | 40.3 | 57.6 |
 | Agent, 10 picks | 60.9 | 60.0 | 37.0 | 52.6 |
 | Agent, graph off | 64.5 | 67.0 | 38.8 | 56.8 |
+| RAPTOR, 20 | 53.6 | 63.0 | 34.2 | 50.3 |
+
+Answer routes: Normal RAG 10/50/100 and the agent answered on the direct API with
+flex pricing; Normal RAG 20 and the graph-off agent on Relay. A second graph-off pass
+on flex lives in `cells/graphrag_nograph/agent_flex` for a same-route comparison.
 
 ## What it shows
 
