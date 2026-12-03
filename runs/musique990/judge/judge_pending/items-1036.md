@@ -1,0 +1,928 @@
+Prompt version 2026-11-10.haiku.2
+
+You check whether retrieved text states the facts of gold evidence sentences.
+
+Use only the retrieved items. Do not use outside knowledge and do not reason
+your way to a fact the text does not state; plain rewording, synonyms,
+abbreviations and different formatting are fine.
+
+For every fact give one status:
+- stated: some item says it, with every specific matching (names, numbers,
+  dates, places, who did what, qualifiers).
+- contradicted: some item gives a different value for the same specific, such
+  as another year or another person.
+- missing: neither of the above.
+If one item states the fact and another contradicts it, the status is contradicted.
+
+Evidence for stated or contradicted facts: copy one continuous passage from
+one item, character for character, with no ellipses or edits, and give that
+item's number. Never join separate words into a quote that does not appear as
+written; if the words are apart, quote the longer continuous passage that
+contains them. A fact spread across items may take several quotes. The quotes
+together must contain the words that state every specific of the fact (who,
+what, numbers, dates, reasons); a quote that only sets the topic, or stops
+before the specific, is not evidence. Missing facts take no evidence. Every quote is checked against the item text by a
+program, and a quote that does not appear there counts as missing.
+
+Write the verdict file named in your task as a JSON array with one object per
+item, in any order:
+{"id": "<item id>", "facts": [{"fact": "S.F", "status": "stated", "evidence": [{"item": 3, "quote": "..."}]}, ...]}
+where "S.F" is the fact's label as given (sentence number, fact number).
+Give exactly one entry for every fact label of the item. Use only ids from
+this file and do not skip any item.
+
+This file has 1 items.
+
+=== ITEM id=80493b0e1735bfd0 ===
+Gold sentences and facts:
+Sentence 0: The Standing Rules of the Senate are the parliamentary procedures adopted by the United States Senate that govern its procedure. The Senate's power to establish rules derives from Article One, Section 5 of the United States Constitution: ``Each House may determine the rules of its proceedings... ''
+  Fact 0.0: The Standing Rules of the Senate are the parliamentary procedures adopted by the United States Senate that govern its procedure.
+  Fact 0.1: The Senate's power to establish rules derives from Article One, Section 5 of the United States Constitution.
+  Fact 0.2: The United States Constitution states: 'Each House may determine the rules of its proceedings.'
+Sentence 1: Truman was Vice President under President Franklin D. Roosevelt and was thrust into the presidency following Roosevelt's death. Truman did not garner the same support as the deceased president. Democrats had controlled Congress since 1931, for 16 years, and Roosevelt had been elected to a record four terms in office. The 1946 election resulted in Republicans picking up 55 seats to win majority control. Joseph William Martin, Jr., Republican of Massachusetts, became Speaker of the House, exchanging places with Sam Rayburn, Democrat of Texas, who became the new Minority Leader. The Democratic defeat was the largest since they were trounced in the 1928 pro-Republican wave that brought Herbert Hoover to power.
+  Fact 1.0: Truman was Vice President under President Franklin D. Roosevelt.
+  Fact 1.1: Truman was thrust into the presidency following Roosevelt's death.
+  Fact 1.2: Truman did not garner the same support as the deceased president.
+  Fact 1.3: Democrats had controlled Congress since 1931, for 16 years.
+  Fact 1.4: Roosevelt had been elected to a record four terms in office.
+  Fact 1.5: The 1946 election resulted in Republicans picking up 55 seats to win majority control.
+  Fact 1.6: Joseph William Martin, Jr., Republican of Massachusetts, became Speaker of the House.
+  Fact 1.7: Joseph William Martin, Jr. exchanged places with Sam Rayburn, Democrat of Texas.
+  Fact 1.8: Sam Rayburn became the new Minority Leader.
+  Fact 1.9: The Democratic defeat was the largest since they were trounced in the 1928 pro-Republican wave that brought Herbert Hoover to power.
+Sentence 2: The Republicans regained the majority of the Senate in the 114th Congress, which started in January 2015; the Republicans had not controlled the Senate since January 2007. They had needed a net gain of at least six seats to obtain a majority. They held all of their seats, and gained nine Democratic - held seats. Republicans defeated five Democratic incumbents:
+  Fact 2.0: The Republicans regained the majority of the Senate in the 114th Congress, which started in January 2015.
+  Fact 2.1: The Republicans had not controlled the Senate since January 2007.
+  Fact 2.2: The Republicans needed a net gain of at least six seats to obtain a majority.
+  Fact 2.3: The Republicans held all of their seats.
+  Fact 2.4: The Republicans gained nine Democratic-held seats.
+  Fact 2.5: Republicans defeated five Democratic incumbents.
+
+Retrieved items:
+<item 1>
+Article One of the United States Constitution
+Congress has several powers related to war and the armed forces. Under the War Powers Clause, only Congress may declare war, but in several cases it has,
+without declaring war, granted the President the authority to engage in military conflicts. Five wars have been declared in United States' history: the War of
+1812, the Mexican -- American War, the Spanish -- American War, World War I and World War II. Some historians argue that the legal doctrines and legislation
+passed during the operations against Pancho Villa constitute a sixth declaration of war. Congress may grant letters of marque and reprisal. Congress may
+establish and support the armed forces, but no appropriation made for the support of the army may be used for more than two years. This provision was inserted
+because the Framers feared the establishment of a standing army, beyond civilian control, during peacetime. Congress may regulate or call forth the state
+militias, but the states retain the authority to appoint officers and train personnel. Congress also has exclusive power to make rules and regulations governing
+the land and naval forces. Although the executive branch and the Pentagon have asserted an ever - increasing measure of involvement in this process, the U.S.
+</item 1>
+
+<item 2>
+North Carolina
+In 2012, the state elected a Republican Governor (Pat McCrory) and Lieutenant Governor (Dan Forest) for the first time in more than two decades, while also
+giving the Republicans veto-proof majorities in both the State House of Representatives and the State Senate. Several U.S. House of Representatives seats also
+flipped control, with the Republicans holding nine seats to the Democrats' four. In the 2014 mid-term elections, Republican David Rouzer won the state's Seventh
+Congressional District seat, increasing the congressional delegation party split to 10-3 in favor of the GOP.
+</item 2>
+
+<item 3>
+Military history of the United States during World War II
+On 11 December 1941, Adolf Hitler and Nazi Germany declared war against the United States, the same day that the United States declared war on Germany and
+Italy.
+</item 3>
+
+<item 4>
+Speaker of the United States House of Representatives
+The Speaker of the House is the presiding officer of the United States House of Representatives. The office was established in 1789 by Article I, Section 2 of
+the United States Constitution. The Speaker is the political and parliamentary leader of the House of Representatives, and is simultaneously the House's
+presiding officer, de facto leader of the body's majority party, and the institution's administrative head. Speakers also perform various other administrative
+and procedural functions. Given these several roles and responsibilities, the Speaker usually does not personally preside over debates. That duty is instead
+delegated to members of the House from the majority party. Neither does the Speaker regularly participate in floor debates nor vote.
+</item 4>
+
+<item 5>
+Military history of the United States during World War II
+Following the attack on Pearl Harbor, President Roosevelt officially pronounced 7 December 1941, as ``a date which will live in infamy ''and asked for a
+declaration of war on Japan before a joint session of Congress on 8 December 1941. The motion passed with only one vote against it, in both chambers. Just three
+days later, on 11 December 1941 Adolf Hitler declared war on the United States, and had already remarked on the evening of the date of the Japanese attack
+that`` We ca n't lose the war at all. We now have an ally which has never been conquered in 3,000 years''.
+</item 5>
+
+<item 6>
+2010 United States House of Representatives elections
+Republicans regained control of the chamber they had lost in the 2006 midterm elections, picking up a net total of 63 seats and erasing the gains Democrats made
+in 2006 and 2008. Although the sitting U.S. President's party usually loses seats in a midterm election, the 2010 election resulted in the highest loss of a
+party in a House midterm election since 1938, and the largest House swing since 1948. This also happened to be the Republicans' largest gain in House seats
+since 1938. Republicans gained the most in New York state where they picked up six seats, defeating five incumbents and winning an open Democratic district. The
+heavy Democratic Party losses were attributed to anger with President Obama, opposition to the Affordable Care Act, large budget deficits and the weak economy.
+This was also the third consecutive midterm election in a president's first term where the Republican Party has made gains in the House of Representatives, as
+well as the second consecutive midterm election where party control of the said chamber changed hands.
+</item 6>
+
+<item 7>
+United States House of Representatives
+As of December 2014, the annual salary of each Representative is $174,000. The Speaker of the House and the Majority and Minority Leaders earn more: $223,500
+for the Speaker and $193,400 for their party leaders (the same as Senate leaders). A cost - of - living - adjustment (COLA) increase takes effect annually
+unless Congress votes to not accept it. Congress sets members' salaries; however, the Twenty - seventh Amendment to the United States Constitution prohibits a
+change in salary (but not COLA) from taking effect until after the next election of the whole House. Representatives are eligible for retirement benefits after
+serving for five years. Outside pay is limited to 15% of congressional pay, and certain types of income involving a fiduciary responsibility or personal
+endorsement are prohibited.
+</item 7>
+
+<item 8>
+1968 United States presidential election
+Incumbent Democratic President Lyndon B. Johnson had been the early front - runner for his party's nomination, but he announced his withdrawal from the race
+after anti-Vietnam War candidate Eugene McCarthy finished second in the New Hampshire primary. McCarthy, former Attorney General Robert F. Kennedy, and Vice
+President Humphrey emerged as the three major candidates in the Democratic primaries until Kennedy was assassinated in June 1968. Humphrey won the presidential
+nomination at the 1968 Democratic National Convention, which saw numerous anti-war protests. Nixon entered the 1968 Republican primaries as the front - runner,
+and he defeated Nelson Rockefeller, Ronald Reagan, and other candidates at the 1968 Republican National Convention to win his party's nomination. Governor
+George Wallace of Alabama ran on the American Independent Party ticket, campaigning in favor of racial segregation.
+</item 8>
+
+<item 9>
+Modern history
+In 1912, the Republic of China was established and Sun Yat-sen was inaugurated in Nanjing as the first Provisional President. But power in Beijing already had
+passed to Yuan Shikai, who had effective control of the Beiyang Army, the most powerful military force in China at the time. To prevent civil war and possible
+foreign intervention from undermining the infant republic, leaders agreed to Army's demand that China be united under a Beijing government. On March 10, in
+Beijing, Shikai was sworn in as the second Provisional President of the Republic of China.
+</item 9>
+
+<item 10>
+Rhodesian Front
+Following the elections leading to the country's independence in 1980, as the Republic of Zimbabwe, the RF won all 20 parliamentary seats reserved for whites in
+the power-sharing agreement that it had forged. On June 6, 1981, the party changed its name to the Republican Front, and on July 21, 1984 it became the
+Conservative Alliance of Zimbabwe. Eleven of its twenty parliamentarians defected over the following four years, but the party again won 15 of the 20
+parliamentary seats reserved for whites in the 1985 election. In 1986, the CAZ opened its membership to Zimbabweans of all races. In 1987 the ruling government
+abolished all reserved seats for whites.  When these were abolished many white MPs became independents or joined the ruling ZANU party.
+</item 10>
+
+<item 11>
+Affirmative action in the United States
+On July 26, Truman mandated the end of hiring and employment discrimination in the federal government, reaffirming FDR's order of 1941.:40 He issued two
+executive orders on July 26, 1948: Executive Order 9980 and Executive Order 9981. Executive Order 9980, named Regulations Governing for Employment Practices
+within the Federal Establishment, instituted fair employment practices in the civilian agencies of the federal government. The order created the position of
+Fair Employment Officer. The order "established in the Civil Service Commission a Fair Employment Board of not less than seven persons." Executive Order 9981,
+named Establishing the President's Committee on Equality of Treatment and Opportunity in the Armed Services, called for the integration of the Armed Forces and
+the creation of the National Military Establishment to carry out the executive order.
+</item 11>
+
+<item 12>
+Party leaders of the United States Senate
+The Constitution designates the Vice President of the United States as President of the United States Senate. The Constitution also calls for a President pro
+tempore to serve as the leader of the body when the President of the Senate (the Vice President) is absent. In practice, neither the Vice President nor the
+President pro tempore -- customarily the most senior (longest - serving) Senator in the majority party -- actually presides over the Senate on a daily basis;
+that task is given to junior Senators of the majority party. Since the Vice President may be of a different party than the majority and is not a member subject
+to discipline, the rules of procedure of the Senate give the presiding officer very little power and none beyond the presiding role. For these reasons, it is
+the Majority Leader who, in practice, manages the Senate. This is in contrast to the House of Representatives where the elected Speaker of the House has a great
+deal of discretionary power and generally presides over votes on bills.
+</item 12>
+
+<item 13>
+2008 United States Senate elections
+Going into these elections, the Senate consisted of 49 Democrats, 49 Republicans, and two Independents who caucused with the Democrats, giving the Democratic
+caucus the slightest 51 - 49 majority. Of the seats up for election in 2008, 23 were held by Republicans and 12 by Democrats. The Republicans, who openly
+conceded early on that they would n't be able to regain the majority in 2008, lost eight seats. This election was the second cycle in a row in which no seats
+switched from Democratic to Republican. In addition, this was the largest Democratic Senate gain since 1986, when they also won eight seats. These elections
+marked the first time since 1964 in which a Democratic presidential candidate won the White House with Senate coattails. Finally, 2008 was the first
+presidential election year since 1948 in which Senate Class 2 saw net gains for the winning presidential candidate's party.
+</item 13>
+
+<item 14>
+Civil Rights Congress
+The Civil Rights Congress (CRC) was a United States civil rights organization, formed in 1946 at a national conference for radicals and disbanded in 1956. It
+succeeded the International Labor Defense, the National Federation for Constitutional Liberties, and the National Negro Congress, serving as a defense
+organization. Beginning about 1948, it became involved in representing African Americans sentenced to death and other highly prominent cases, in part to
+highlight racial injustice in the United States. After Rosa Lee Ingram and her two teenage sons were sentenced in Georgia, the CRC conducted a national appeals
+campaign on their behalf, their first for African Americans.
+</item 14>
+
+<item 15>
+Party leaders of the United States House of Representatives
+In 1998, with Speaker Newt Gingrich announcing his resignation, both Majority Leader Dick Armey and Majority Whip Tom DeLay did not contest the Speakership
+which eventually went to Chief Deputy Whip Dennis Hastert.
+</item 15>
+
+<item 16>
+Party leaders of the United States House of Representatives
+Starting with Republican Nicholas Longworth in 1925, and continued through the Democrats' control of the House from 1931 to 1995, save for Republican majorities
+in 1947–49 and 1953–55, all majority leaders have directly ascended to the Speakership brought upon by the retirement of the incumbent. The only exceptions
+during this period were Charles A. Halleck who became Republican House leader and Minority Leader from 1959 to 1965, Hale Boggs who died in a plane crash, and
+Dick Gephardt who became the Democrats' House leader but as Minority Leader since his party lost control in the 1994 midterm elections. Since 1995, the only
+Majority Leader to become Speaker is John Boehner, though indirectly as his party lost control in the 2006 midterms elections. He subsequently served as
+Republican House leader and Minority Leader from 2007 to 2011 and then was elected Speaker when the House reconvened in 2011.
+</item 16>
+
+<item 17>
+Dwight D. Eisenhower
+The Democrats gained a majority in both houses in the 1954 election. Eisenhower had to work with the Democratic Majority Leader Lyndon B. Johnson (later U.S.
+president) in the Senate and Speaker Sam Rayburn in the House, both from Texas. Joe Martin, the Republican Speaker from 1947 to 1949 and again from 1953 to
+1955, wrote that Eisenhower "never surrounded himself with assistants who could solve political problems with professional skill. There were exceptions, Leonard
+W. Hall, for example, who as chairman of the Republican National Committee tried to open the administration's eyes to the political facts of life, with
+occasional success. However, these exceptions were not enough to right the balance."
+</item 17>
+
+<item 18>
+1936 United States presidential election
+Roosevelt won in a landslide, carrying 46 of the 48 states and bringing in many additional Democratic members of Congress. After Lyndon B. Johnson's 61.1
+percent share of the popular vote in 1964, Roosevelt's 60.8 percent is the second - largest percentage in U.S. history since the nearly unopposed election of
+James Monroe in 1820, and his 98.5% of the electoral vote is the highest in two - party competition. Roosevelt won the largest number of electoral votes ever
+recorded at that time, so far only surpassed by Ronald Reagan in 1984, when seven more electoral votes were available to contest. Garner won the highest
+percentage of the electoral vote of any vice president. Landon became the second official major - party candidate since the current system was established to
+win fewer than ten electoral votes by tying William Howard Taft, who won eight votes in his unsuccessful re-election campaign in 1912. No major - party
+candidate has won so few electoral votes since this election. The closest anyone has come was Reagan's 1984 opponent Walter Mondale, who won only thirteen
+electoral votes.
+</item 18>
+
+<item 19>
+United States House of Representatives
+The composition of the House is established by Article One of the United States Constitution. The House is composed of Representatives who sit in congressional
+districts that are allocated to each of the 50 states on a basis of population as measured by the U.S. Census, with each district entitled to one
+representative. Since its inception in 1789, all Representatives have been directly elected. The total number of voting representatives is fixed by law at 435.
+As of the 2010 Census, the largest delegation is that of California, with fifty - three representatives. Seven states have the smallest delegation possible, a
+single representative: Alaska, Delaware, Montana, North Dakota, South Dakota, Vermont, and Wyoming.
+</item 19>
+
+<item 20>
+Dwight D. Eisenhower
+As the 1954 congressional elections approached, and it became evident that the Republicans were in danger of losing their thin majority in both houses,
+Eisenhower was among those blaming the Old Guard for the losses, and took up the charge to stop suspected efforts by the right wing to take control of the GOP.
+Eisenhower then articulated his position as a moderate, progressive Republican: "I have just one purpose ... and that is to build up a strong progressive
+Republican Party in this country. If the right wing wants a fight, they are going to get it ... before I end up, either this Republican Party will reflect
+progressivism or I won't be with them anymore."
+</item 20>
+
+<item 21>
+2010 United States House of Representatives elections
+Notable freshmen included future Senators Cory Gardner, Todd Young, James Lankford, and Tim Scott, future Governor of Delaware John Carney, future Director of
+the Office of Management and Budget Mick Mulvaney, future Secretary of State Mike Pompeo, future Lieutenant Governor of Arkansas Tim Griffin, and future
+Louisiana Attorney General Jeff Landry.
+</item 21>
+
+<item 22>
+Powers of the United States Congress
+In 1993, one writer noted ``Congress's war power has become the most flagrantly disregarded provision in the Constitution, ''and that the`` real erosion (of
+Congressional authority to declare war) began after World War II.'' President George H.W. Bush claimed he could begin Operation Desert Storm and launch a
+``deliberate, unhurried, post -- Cold War decision to start a war ''without Congressional approval. Critics charge that President George W. Bush largely
+initiated the Iraq War with little debate in Congress or consultation with Congress, despite a Congressional vote on military force authorization. Disagreement
+about the extent of congressional versus presidential power regarding war has been present periodically throughout the nation's history.
+</item 22>
+
+<item 23>
+History of Germany (1945–1990)
+The intended governing body of Germany was called the Allied Control Council. The commanders - in - chief exercised supreme authority in their respective zones
+and acted in concert on questions affecting the whole country. Berlin, which lay in the Soviet (eastern) sector, was also divided into four sectors with the
+Western sectors later becoming West Berlin and the Soviet sector becoming East Berlin, capital of East Germany.
+</item 23>
+
+<item 24>
+115th United States Congress
+The One Hundred Fifteenth United States Congress is the current meeting of the legislative branch of the United States federal government, composed of the
+Senate and the House of Representatives. It meets in Washington, D.C. from January 3, 2017, to January 3, 2019, during the final weeks of the Obama presidency
+and the first two years of Donald Trump's presidency. The November 2016 elections maintained Republican control of both the House and Senate.
+</item 24>
+
+<item 25>
+1886 United States House of Representatives elections
+Elections to the United States House of Representatives were held in 1886 for Representatives to the 50th Congress, taking place in the middle of President
+Grover Cleveland's first term.
+</item 25>
+
+<item 26>
+1979 Japanese general election
+Results of the 1979 general election in Japan for the House of Representatives. A total of 511 seats were contested:
+</item 26>
+
+<item 27>
+Political party
+More commonly, in cases where there are three or more parties, no one party is likely to gain power alone, and parties work with each other to form coalition
+governments. This has been an emerging trend in the politics of the Republic of Ireland since the 1980s and is almost always the case in Germany on national and
+state level, and in most constituencies at the communal level. Furthermore, since the forming of the Republic of Iceland there has never been a government not
+led by a coalition (usually of the Independence Party and one other (often the Social Democratic Alliance). A similar situation exists in the Republic of
+Ireland; since 1989, no one party has held power on its own. Since then, numerous coalition governments have been formed. These coalitions have been exclusively
+led by one of either Fianna Fáil or Fine Gael. Political change is often easier with a coalition government than in one-party or two-party dominant
+systems.[dubious – discuss] If factions in a two-party system are in fundamental disagreement on policy goals, or even principles, they can be slow to make
+policy changes, which appears to be the case now in the U.S. with power split between Democrats and Republicans.
+</item 27>
+
+<item 28>
+Events leading to the attack on Pearl Harbor
+Beginning in 1938, the U.S. adopted a succession of increasingly restrictive trade restrictions with Japan. This included terminating its 1911 commercial treaty
+with Japan in 1939, further tightened by the Export Control Act of 1940. These efforts failed to deter Japan from continuing its war in China, or from signing
+the Tripartite Pact in 1940 with Nazi Germany and Fascist Italy, officially forming the Axis Powers.
+</item 28>
+
+<item 29>
+111th United States Congress
+The One Hundred Eleventh United States Congress was a meeting of the legislative branch of the United States federal government from January 3, 2009, until
+January 3, 2011. It began during the last two weeks of the George W. Bush administration, with the remainder spanning the first two years of Barack Obama's
+presidency. It was composed of the Senate and the House of Representatives. The apportionment of seats in the House was based on the 2000 U.S. Census. In the
+November 4, 2008, elections, the Democratic Party increased its majorities in both chambers, giving President Obama a Democratic majority in the legislature for
+the first two years of his presidency. A new delegate seat was created for the Northern Mariana Islands. The 111th Congress had the most experienced members in
+history: at the start of the 111th Congress, the average member of the House had served 10.3 years, while the average Senator had served 13.4 years. This
+Congress has been considered one of the most productive Congresses in history in terms of legislation passed since the 89th Congress, during Lyndon B. Johnson's
+Great Society.
+</item 29>
+
+<item 30>
+Party leaders of the United States House of Representatives
+The current Minority Leader Nancy Pelosi, of the United States House of Representatives serves as floor leader of the opposition party, and is the counterpart
+to the Majority Leader. Unlike the Majority Leader, the Minority Leader is on the ballot for Speaker of the House during the convening of the Congress. If the
+Minority Leader's party takes control of the House, and the party officers are all re-elected to their seats, the Minority Leader is usually the party's top
+choice for Speaker for the next Congress, while the Minority Whip is typically in line to become Majority Leader. The Minority Leader usually meets with the
+Majority Leader and the Speaker to discuss agreements on controversial issues.
+</item 30>
+
+<item 31>
+Article One of the United States Constitution
+Supreme Court has often reaffirmed Congress's exclusive hold on this power (e.g. Burns v. Wilson, 346 U.S. 137 (1953)). Congress used this power twice soon
+after World War II with the enactment of two statutes: the Uniform Code of Military Justice to improve the quality and fairness of courts martial and military
+justice, and the Federal Tort Claims Act which among other rights had allowed military service persons to sue for damages until the U.S. Supreme Court repealed
+that section of the statute in a divisive series of cases, known collectively as the Feres Doctrine.
+</item 31>
+
+<item 32>
+Speaker of the New Zealand House of Representatives
+In New Zealand, the Speaker of the House of Representatives (Māori: Te Mana Whakawā o te Whare) is the individual who chairs the country's legislative body, the
+New Zealand House of Representatives. The individual who holds the position is elected by members of the House from among their number in the first session
+after each general election. The current Speaker is Trevor Mallard, who was initially elected on 7 November 2017.
+</item 32>
+
+<item 33>
+1946 United States House of Representatives elections
+Truman was Vice President under President Franklin D. Roosevelt and was thrust into the presidency following Roosevelt's death. Truman did not garner the same
+support as the deceased president. Democrats had controlled Congress since 1931, for 16 years, and Roosevelt had been elected to a record four terms in office.
+The 1946 election resulted in Republicans picking up 55 seats to win majority control. Joseph William Martin, Jr., Republican of Massachusetts, became Speaker
+of the House, exchanging places with Sam Rayburn, Democrat of Texas, who became the new Minority Leader. The Democratic defeat was the largest since they were
+trounced in the 1928 pro-Republican wave that brought Herbert Hoover to power.
+</item 33>
+
+<item 34>
+President's rule
+The article was used for the first time in Uttar Pradesh 1954. It was also used in the state of Patiala and East Punjab States Union (PEPSU) and during the
+Vimochana Samaram to dismiss the democratically elected Communist state government of Kerala on 31 July 1959. In the 1970s and 1980s, it was common for the
+central government to dismiss state governments led by opposition parties. The Indira Gandhi regime and post-emergency Janata Party were noted for this
+practice. Indira Gandhi's government between 1966 and 1977 is known to have imposed President's rule 39 times in different states. Similarly, the Janata Party
+which came to power after the emergency issued President's rule in 9 states which were ruled by Congress.
+</item 34>
+
+<item 35>
+114th United States Congress
+The One Hundred Fourteenth United States Congress was a meeting of the legislative branch of the United States federal government, composed of the United States
+Senate and the United States House of Representatives. It met in Washington, D.C. from January 3, 2015, to January 3, 2017, during the final two full years of
+Barack Obama's presidency. The 2014 elections gave the Republicans control of the Senate (and control of both houses of Congress) for the first time since the
+109th Congress. With 248 seats in the House of Representatives and 54 seats in the Senate, this Congress began with the largest Republican majority since the
+71st Congress of 1929 -- 1931.
+</item 35>
+
+<item 36>
+Political party
+with power split between Democrats and Republicans. Still coalition governments struggle, sometimes for years, to change policy and often fail altogether, post
+World War II France and Italy being prime examples. When one party in a two-party system controls all elective branches, however, policy changes can be both
+swift and significant. Democrats Woodrow Wilson, Franklin Roosevelt and Lyndon Johnson were beneficiaries of such fortuitous circumstances, as were Republicans
+as far removed in time as Abraham Lincoln and Ronald Reagan. Barack Obama briefly had such an advantage between 2009 and 2011.
+</item 36>
+
+<item 37>
+Indian National Congress
+From 2004 to 2014, the Congress - led United Progressive Alliance, a coalition of several regional parties, formed the Indian government, and was headed by
+Prime Minister Manmohan Singh. The leader of the party during the period, Sonia Gandhi has served the longest term as the president of the party. As of March
+2018, the party is in power in three states: Punjab, Karnataka and Mizoram and the union territory of Puducherry.
+</item 37>
+
+<item 38>
+Leroy M. Zimmerman
+Leroy M. Zimmerman (December 27, 1932 – December 6, 2002), was a Republican member of the Pennsylvania House of Representatives.
+</item 38>
+
+<item 39>
+United States declaration of war upon Germany (1941)
+December 11, 1941, the United States Congress declared war upon Germany (Pub. L. 77 -- 331, Sess. 1, ch. 564, 55 Stat. 796), hours after Germany declared war on
+the United States after the Japanese attack on Pearl Harbor. The vote was 88 -- 0 in the Senate and 393 -- 0 in the House.
+</item 39>
+
+<item 40>
+Ohio
+On February 19, 1803, U.S. President Thomas Jefferson signed an act of Congress that approved Ohio's boundaries and constitution. However, Congress had never
+passed a resolution formally admitting Ohio as the 17th state. The current custom of Congress declaring an official date of statehood did not begin until 1812,
+with Louisiana's admission as the 18th state. Although no formal resolution of admission was required, when the oversight was discovered in 1953, Ohio
+congressman George H. Bender introduced a bill in Congress to admit Ohio to the Union retroactive to March 1, 1803, the date on which the Ohio General Assembly
+first convened. At a special session at the old state capital in Chillicothe, the Ohio state legislature approved a new petition for statehood that was
+delivered to Washington, D.C. on horseback. On August 7, 1953 (the year of Ohio's 150th anniversary), President Eisenhower signed a congressional joint
+resolution that officially declared March 1, 1803, the date of Ohio's admittance into the Union.
+</item 40>
+
+<item 41>
+Parliament
+In the United Kingdom, Parliament consists of the House of Commons, the House of Lords, and the Monarch. The House of Commons is composed of 650 (soon to be
+600) members who are directly elected by British citizens to represent single - member constituencies. The leader of a Party that wins more than half the seats,
+or less than half but is able to gain the support of smaller parties to achieve a majority in the house is invited by the Monarch to form a government. The
+House of Lords is a body of long - serving, unelected members: Lords Temporal - 92 of whom inherit their titles (and of whom 90 are elected internally by
+members of the House to lifetime seats), 588 of whom have been appointed to lifetime seats, and Lords Spiritual - 26 bishops, who are part of the house while
+they remain in office.
+</item 41>
+
+<item 42>
+United States declaration of war on Japan
+On December 8, 1941, the United States Congress declared war (Public Law 77 - 328, 55 STAT 795) on the Empire of Japan in response to that country's surprise
+attack on Pearl Harbor the prior day. It was formulated an hour after the Infamy Speech of US President Franklin D. Roosevelt. Japan had sent a message to the
+United States to its embassy in Washington earlier, but because of problems at the embassy in decoding the very long message -- the high - security level
+assigned to the declaration meant that only personnel with very high clearances could decode it, which slowed down the process -- it was not delivered to the
+U.S. Secretary of State until after the Pearl Harbor attack. Following the U.S. declaration, Japan's allies, Germany and Italy, declared war on the United
+States, bringing the United States fully into World War II.
+</item 42>
+
+<item 43>
+Party leaders of the United States House of Representatives
+Party leaders and whips of the United States House of Representatives, also known as floor leaders, are elected by their respective parties in a closed - door
+caucus by secret ballot. With the Republicans holding a majority of seats and the Democrats holding a minority, the current leaders are: Majority Leader Kevin
+McCarthy, Majority Whip Steve Scalise, Minority Leader Nancy Pelosi, and Minority Whip Steny Hoyer.
+</item 43>
+
+<item 44>
+Democratic Party of Oregon
+The Democratic Party of Oregon, based in Portland, is the official Oregon affiliate of the United States Democratic Party. It is recognized by the state of
+Oregon as a major political party, along with the Oregon Republican Party. The State Central Committee, made up of two delegates elected from each of Oregon's
+36 counties and one additional delegate for every 15,000 registered Democrats, is the main authoritative body of the party. After Oregon was admitted into the
+Union in 1859, the Democratic party controlled the state. Oregon elected twice as many Democrats as Republicans between 1859 and 1879 in statewide elections for
+governor, secretary of state, state treasurer, and congressmen. The party holds 38 members in the State House that has 60 representatives total, and 18 members
+in the State Senate, out of 30 delegates total. The party also holds the Governor's office (Kate Brown), Attorney General (Ellen Rosenblum), Labor Commissioner
+(Val Hoyle), and State Treasurer (Tobias Read). The Democrats also have both U.S senate positions in their state and send four of the five U.S House
+representatives from Oregon to D.C.
+</item 44>
+
+<item 45>
+Idaho's at-large congressional district
+From its admittance as a state in 1890 to 1913 Idaho was represented in the United States House of Representatives by one at-large representative. After the
+1910 census Idaho was awarded a second seat starting with the 63rd Congress in 1913. However both seats continued to be elected at-large on a general ticket
+until the election of 1918. Since that year the state has allocated two districts for its representatives.
+</item 45>
+
+<item 46>
+Party leaders of the United States House of Representatives
+In addition, the minority leader has a number of other institutional functions. For instance, the minority leader is sometimes statutorily authorized to appoint
+individuals to certain federal entities; he or she and the majority leader each name three Members to serve as Private Calendar objectors; he or she is
+consulted with respect to reconvening the House per the usual formulation of conditional concurrent adjournment resolutions; he or she is a traditional member
+of the House Office Building Commission; he or she is a member of the United States Capitol Preservation Commission; and he or she may, after consultation with
+the Speaker, convene an early organizational party caucus or conference. Informally, the minority leader maintains ties with majority party leaders to learn
+about the schedule and other House matters and forges agreements or understandings with them insofar as feasible.
+</item 46>
+
+<item 47>
+Party leaders of the United States House of Representatives
+The style and role of any minority leader is influenced by a variety of elements, including personality and contextual factors, such as the size and cohesion of
+the minority party, whether his or her party controls the White House, the general political climate in the House, and the controversy that is sometimes
+associated with the legislative agenda. Despite the variability of these factors, there are a number of institutional obligations associated with this position.
+Many of these assignments or roles are spelled out in the House rule book. Others have devolved upon the position in other ways. To be sure, the minority leader
+is provided with extra staff resources—beyond those accorded him or her as a Representative—to assist in carrying out diverse leadership functions. Worth
+emphasis is that there are limits on the institutional role of the minority leader, because the majority party exercises disproportionate influence over the
+agenda, partisan ratios on committees, staff resources, administrative operations, and the day-to-day schedule and management of floor activities.
+</item 47>
+
+<item 48>
+2018 United States elections
+2018 elections in the United States will be held on Tuesday, November 6, 2018, except for certain special elections. All these races, regardless if it is for a
+federal, state, or local office, are being administered by the individual state and local governments instead of at the national or federal level. These midterm
+elections will take place in the middle of Republican President Donald Trump's first term. All 435 seats in the United States House of Representatives and 35 of
+the 100 seats in the United States Senate will be contested. In addition, 39 state and territorial governorships as well as numerous other state and local
+elections will also be contested.
+</item 48>
+
+<item 49>
+Tanzania
+The U.S. Senate passed a reform bill in May 2010, following the House which passed a bill in December 2009. These bills must now be reconciled. The New York
+Times provided a comparative summary of the features of the two bills, which address to varying extent the principles enumerated by the Obama administration.
+For instance, the Volcker Rule against proprietary trading is not part of the legislation, though in the Senate bill regulators have the discretion but not the
+obligation to prohibit these trades.
+</item 49>
+
+<item 50>
+Continuing resolution
+Between fiscal year 1977 and fiscal year 2015, Congress only passed all twelve regular appropriations bills on time in four years - fiscal years 1977, 1989,
+1995, and 1997.
+</item 50>
+
+<item 51>
+National Woman's Party
+The National Woman's Party, like the Congressional Union, was under the leadership of Alice Paul, who learned from militant suffragettes in Britain who used a
+variety of tactics to gain publicity for the cause of suffrage. Paul's strategy was to use publicity to hold the party in power, the Democratic Party and
+President Woodrow Wilson, responsible for the status of woman suffrage. Starting in January 1917, NWP members known as Silent Sentinels continued their quest
+for equality by protesting outside the White House.
+</item 51>
+
+<item 52>
+Montana
+However, at the state level, the pattern of split ticket voting and divided government holds. Democrats currently hold one of the state's U.S. Senate seats, as
+well as four of the five statewide offices (Governor, Superintendent of Public Instruction, Secretary of State and State Auditor). The lone congressional
+district has been Republican since 1996 and in 2014 Steve Daines won one of the state's Senate seats for the GOP. The Legislative branch had split party control
+between the house and senate most years between 2004 and 2010, when the mid-term elections returned both branches to Republican control. The state Senate is, as
+of 2015, controlled by the Republicans 29 to 21, and the State House of Representatives at 59 to 41.
+</item 52>
+
+<item 53>
+Era of Good Feelings
+The Era of Good Feelings marked a period in the political history of the United States that reflected a sense of national purpose and a desire for unity among
+Americans in the aftermath of the War of 1812. The era saw the collapse of the Federalist Party and an end to the bitter partisan disputes between it and the
+dominant Democratic - Republican Party during the First Party System. President James Monroe strove to downplay partisan affiliation in making his nominations,
+with the ultimate goal of national unity and eliminating parties altogether from national politics. The period is so closely associated with Monroe's presidency
+(1817 -- 1825) and his administrative goals that his name and the era are virtually synonymous.
+</item 53>
+
+<item 54>
+Political party
+The UK political system, while technically a multi-party system, has functioned generally as a two-party (sometimes called a "two-and-a-half party") system;
+since the 1920s the two largest political parties have been the Conservative Party and the Labour Party. Before the Labour Party rose in British politics the
+Liberal Party was the other major political party along with the Conservatives. Though coalition and minority governments have been an occasional feature of
+parliamentary politics, the first-past-the-post electoral system used for general elections tends to maintain the dominance of these two parties, though each
+has in the past century relied upon a third party to deliver a working majority in Parliament. (A plurality voting system usually leads to a two-party system, a
+relationship described by Maurice Duverger and known as Duverger's Law.) There are also numerous other parties that hold or have held a number of seats in
+Parliament.
+</item 54>
+
+<item 55>
+Conservative Party (UK)
+The Conservative Party, officially the Conservative and Unionist Party, is a centre - right political party in the United Kingdom. It is currently the governing
+party, having been so since the 2010 general election, where a coalition government with the Liberal Democrats was formed. In 2015, the Conservatives led by
+David Cameron won a surprise majority and formed the first Conservative majority government since 1992. However, the 2017 snap election on Thursday 8 June
+resulted in a hung parliament, and the Conservatives lost their parliamentary majority. They are reliant on the support of a Northern Irish political party, the
+Democratic Unionist Party (DUP), in order to command a majority in the House of Commons through a confidence - and - supply deal. The party leader, Theresa May,
+has served as both Leader of the Conservative Party and Prime Minister since 13 July 2016. It is the largest party in local government with 9,237 councillors.
+The Conservative Party is one of the two major contemporary political parties in the United Kingdom, the other being its modern rival, the Labour Party.
+</item 55>
+
+<item 56>
+Purna Swaraj
+The Congress regularly observed 26 January as the Independence Day of India -- commemorating those who campaigned for Indian independence. In 1947, the British
+agreed to transfer power and political finesse to India, and 15 August became the official Independence Day. However, the new Constitution of India, as drafted
+and approved by the Constituent Assembly, was mandated to take effect on 26 January 1950, to commemorate the 1930 declaration. On that day in 1950, India became
+a republic. 26 January is now celebrated as Republic Day of India every year.
+</item 56>
+
+<item 57>
+1936 United States presidential election
+United States presidential election, 1936 ← 1932 November 3, 1936 1940 → 531 electoral votes of the Electoral College 266 electoral votes needed to win Turnout
+61.0% 4.1 pp Nominee Franklin D. Roosevelt Alf Landon Party Democratic Republican Home state New York Kansas Running mate John Nance Garner Frank Knox Electoral
+vote 523 8 States carried 46 Popular vote 27,747,636 16,679,543 Percentage 60.8% 36.5% Presidential election results map. Blue denotes those won by Roosevelt /
+Garner, red denotes states won by Landon / Knox. Numbers indicate the number of electoral votes allotted to each state. President before election Franklin D.
+Roosevelt Democratic Elected President Franklin D. Roosevelt Democratic
+</item 57>
+
+<item 58>
+Majority leader
+In the United States House of Representatives, the majority leader is elected by U.S. Congressmen in the political party holding the largest number of seats in
+the House. While the responsibilities vary depending upon the political climate, the Majority Leader of the United States House of Representatives typically
+sets the floor agenda and oversees the committee chairmen.
+</item 58>
+
+<item 59>
+United States declaration of war on Japan
+On December 8, 1941, the United States Congress declared war (Public Law 77 - 328, 55 STAT 795) on the Empire of Japan in response to that country's surprise
+attack on Pearl Harbor the prior day. It was formulated an hour after the Infamy Speech of US President Franklin D. Roosevelt. Japan had sent a message for the
+United States to its embassy in Washington earlier, but because of problems at the embassy in decoding the very long message -- the high security level assigned
+to the declaration meant that only personnel with very high clearances could decode it, which slowed down the process -- it was not delivered to the U.S.
+Secretary of State until after the Pearl Harbor attack. Following the U.S. declaration, Japan's allies, Germany and Italy, declared war on the United States,
+bringing the United States fully into World War II.
+</item 59>
+
+<item 60>
+Separation of powers under the United States Constitution
+The president is the civilian Commander in Chief of the Army and Navy of the United States. He has the authority to command them to take appropriate military
+action in the event of a sudden crisis. However, only the Congress is explicitly granted the power to declare war per se, as well as to raise, fund and maintain
+the armed forces. Congress also has the duty and authority to prescribe the laws and regulations under which the armed forces operate, such as the Uniform Code
+of Military Justice, and requires that all Generals and Admirals appointed by the president be confirmed by a majority vote of the Senate before they can assume
+their office.
+</item 60>
+
+<item 61>
+Labour Party (UK)
+The Communist Party of Great Britain was refused affiliation to the Labour Party between 1921 and 1923. Meanwhile, the Liberal Party declined rapidly, and the
+party also suffered a catastrophic split which allowed the Labour Party to gain much of the Liberals' support. With the Liberals thus in disarray, Labour won
+142 seats in 1922, making it the second largest political group in the House of Commons and the official opposition to the Conservative government. After the
+election the now-rehabilitated Ramsay MacDonald was voted the first official leader of the Labour Party.
+</item 61>
+
+<item 62>
+House of Representatives (Nigeria)
+The current House of Representatives, formed following elections held in April 2015, has a total of 360 members who are elected in single - member
+constituencies using the simple majority (or first - past - the - post) system. Members serve four - year terms. The Speaker of the Nigerian House of
+Representatives is the presiding officer of the house.
+</item 62>
+
+<item 63>
+Two-party system
+A two - party system is a party system where two major political parties dominate the government. One of the two parties typically holds a majority in the
+legislature and is usually referred to as the majority or governing party while the other is the minority or opposition party. Around the world, the term has
+different senses. For example, in the United States, Jamaica, and Malta, the sense of two party system describes an arrangement in which all or nearly all
+elected officials belong to one of the only two major parties, and third parties rarely win any seats in the legislature. In such arrangements, two - party
+systems are thought to result from various factors like winner takes all election rules. In such systems, while chances for third party candidates winning
+election to major national office are remote, it is possible for groups within the larger parties, or in opposition to one or both of them, to exert influence
+on the two major parties.
+</item 63>
+
+<item 64>
+2002 United States House of Representatives elections
+The Elections for the United States House of Representatives on 5 November 2002 was in the middle of President George W. Bush's first term. Although it was a
+midterm election, the Republican Party gained a net eight seats, solidifying their majority. Together with gains made in the Senate, it was one of the few
+mid-term elections that the party in control of the White House increased their number of seats in the House (the other such mid-term elections were in 1934 and
+1998).
+</item 64>
+
+<item 65>
+Elections in the United States
+The United States has a presidential system of government, which means that the executive and legislature are elected separately. Article One of the United
+States Constitution requires that any election for the U.S. President must occur on a single day throughout the country; elections for Congressional offices,
+however, can be held at different times. Congressional and presidential elections take place simultaneously every four years, and the intervening Congressional
+elections, which take place every two years, are called Midterm elections.
+</item 65>
+
+<item 66>
+African Americans in the United States Congress
+As a result of these measures, blacks acquired the right to vote across the Southern states. In several states (notably Mississippi and South Carolina), blacks
+were the majority of the population. By forming coalitions with pro-Union whites, Republicans took control of the state legislatures. At the time, state
+legislatures elected the members of the US Senate. During Reconstruction, only the state legislature of Mississippi elected any black senators. On February 25,
+1870, Hiram Rhodes Revels was seated as the first black member of the Senate, while Blanche Bruce, also of Mississippi, seated in 1875, was the second. Revels
+was the first black member of the Congress overall.
+</item 66>
+
+<item 67>
+110th United States Congress
+The Democratic Party controlled a majority in both chambers for the first time since the end of the 103rd Congress in 1995. Although the Democrats held fewer
+than 50 Senate seats, they had an operational majority because the two independent senators caucused with the Democrats for organizational purposes. No
+Democratic - held seats had fallen to the Republican Party in the 2006 elections. Democrat Nancy Pelosi became the first woman Speaker of the House. The House
+also received the first Muslim (Keith Ellison) and Buddhist (Hank Johnson and Mazie Hirono) members of Congress.
+</item 67>
+
+<item 68>
+Political party
+At the same time, the political party reached its modern form, with a membership disciplined through the use of a party whip and the implementation of efficient
+structures of control. The Home Rule League Party, campaigning for Home Rule for Ireland in the British Parliament was fundamentally changed by the great Irish
+political leader Charles Stewart Parnell in the 1880s. In 1882, he changed his party's name to the Irish Parliamentary Party and created a well-organized grass
+roots structure, introducing membership to replace "ad hoc" informal groupings. He created a new selection procedure to ensure the professional selection of
+party candidates committed to taking their seats, and in 1884 he imposed a firm 'party pledge' which obliged MPs to vote as a bloc in parliament on all
+occasions. The creation of a strict party whip and a formal party structure was unique at the time. His party's efficient structure and control contrasted with
+the loose rules and flexible informality found in the main British parties; – they soon came to model themselves on the Parnellite model.
+</item 68>
+
+<item 69>
+House of Commons of Canada
+House of Commons of Canada Chambre des communes du Canada 42nd Parliament Type Type Lower House of the Parliament of Canada Leadership Speaker Geoff Regan,
+Liberal Since December 3, 2015 Prime Minister Justin Trudeau, Liberal Since November 4, 2015 Leader of the Official Opposition Andrew Scheer, Conservative Since
+May 27, 2017 Leader of the Government in the House of Commons Bardish Chagger, Liberal Since August 19, 2016 Opposition House Leader Candice Bergen,
+Conservative Since September 15, 2016 Structure Seats 338 Political groups HM Government Liberal Party (183) HM Loyal Opposition Conservative Party (97) Other
+Parties New Democratic Party (44) Bloc Québécois (10) Green Party (1) Independent (2) Vacant (1) Salary C $172,700 (sessional indemnity effective April 1, 2017)
+Elections Voting system First - past - the - post Last election October 19, 2015 Next election Scheduled for October 21, 2019 Meeting place Centre Block --
+Parliament Hill Ottawa Website www.ourcommons.ca
+</item 69>
+
+<item 70>
+Yosef Sprinzak
+Sprinzak was elected to the position of speaker of the provisional parliament on 15 July 1948, a role in which he helped lay the foundations of Israel's
+parliamentarism. He was elected to the first Knesset in 1949 as a member of Mapai, and became the Speaker of the new body. He was re-elected and remained
+speaker in both the second and third Knessets.
+</item 70>
+
+<item 71>
+History of Australia
+Politically, Robert Menzies and the Liberal Party of Australia dominated much of the immediate post war era, defeating the Labor government of Ben Chifley in
+1949, in part over a Labor proposal to nationalise banks and following a crippling coal strike led by the Australian Communist Party. Menzies became the
+country's longest-serving Prime Minister and the Liberal party, in coalition with the rural based Country Party, won every federal election until 1972.
+</item 71>
+
+<item 72>
+Pacific War
+In September 1940, Japan decided to cut China's only land line to the outside world by seizing Indochina, which was controlled at the time by Vichy France.
+Japanese forces broke their agreement with the Vichy administration and fighting broke out, ending in a Japanese victory. On 27 September Japan signed a
+military alliance with Germany and Italy, becoming one of the three Axis Powers. In practice, there was little coordination between Japan and Germany until
+1944, by which time the U.S. was deciphering their secret diplomatic correspondence.
+</item 72>
+
+<item 73>
+2004 United States presidential election
+The morning after the election, the major candidates were neck and neck. It was clear that the result in Ohio, along with two other states who had still not
+declared (New Mexico and Iowa), would decide the winner. Bush had established a lead of around 130,000 votes but the Democrats pointed to provisional ballots
+that had yet to be counted, initially reported to number as high as 200,000. Bush had preliminary leads of less than 5% of the vote in only four states, but if
+Iowa, Nevada and New Mexico had all eventually gone to Kerry, a win for Bush in Ohio would have created a 269–269 tie in the Electoral College. The result of an
+electoral tie would cause the election to be decided in the House of Representatives with each state casting one vote, regardless of population. Such a scenario
+would almost certainly have resulted in a victory for Bush, as Republicans controlled more House delegations. Therefore, the outcome of the election hinged
+solely on the result in Ohio, regardless of the final totals elsewhere.
+</item 73>
+
+<item 74>
+Great power
+When World War II started in 1939, it divided the world into two alliances—the Allies (the United Kingdom and France at first in Europe, China in Asia since
+1937, followed in 1941 by the Soviet Union, the United States); and the Axis powers consisting of Germany, Italy and Japan.[nb 1] During World War II, the
+United States, United Kingdom, and Soviet Union controlled Allied policy and emerged as the "Big Three". The Republic of China and the Big Three were referred
+as a "trusteeship of the powerful"  and were recognized as the Allied "Big Four" in Declaration by United Nations in 1942. These four countries were referred as
+the "Four Policemen" of the Allies and considered as the primary victors of World War II. The importance of France was acknowledged by their inclusion, along
+with the other four, in the group of countries allotted permanent seats in the United Nations Security Council.
+</item 74>
+
+<item 75>
+United States House of Representatives
+The presiding officer is the Speaker of the House, who is elected by the members thereof and is therefore traditionally the leader of the controlling party. He
+or she and other floor leaders are chosen by the Democratic Caucus or the Republican Conference, depending on whichever party has more voting members. The House
+meets in the south wing of the United States Capitol.
+</item 75>
+
+<item 76>
+Powers of the United States Congress
+The Constitution also gives Congress an important role in national defense, including the exclusive power to declare war, to raise and maintain the armed
+forces, and to make rules for the military. Some critics charge that the executive branch has usurped Congress's Constitutionally - defined task of declaring
+war. While historically presidents initiated the process for going to war, they asked for and received formal war declarations from Congress for the War of
+1812, the Mexican -- American War, the Spanish -- American War, World War I, and World War II, although President Theodore Roosevelt's military move into Panama
+in 1903 did not get Congressional assent. Presidents have initiated war without Congressional war declarations; Truman called the Korean War a ``police action
+''and the Vietnam War lasted over a decade without a declaration of war. In 1970, Time magazine noted:`` All told, it has been calculated, U.S. presidents have
+ordered troops into position or action without a formal congressional declaration a total of 149 times'' before 1970.
+</item 76>
+
+<item 77>
+Great power
+The victorious great powers also gained an acknowledgement of their status through permanent seats at the League of Nations Council, where they acted as a type
+of executive body directing the Assembly of the League. However, the Council began with only four permanent members—the United Kingdom, France, Italy, and
+Japan—because the United States, meant to be the fifth permanent member, left because the US Senate voted on 19 March 1920 against the ratification of the
+Treaty of Versailles, thus preventing American participation in the League.
+</item 77>
+
+<item 78>
+Hung parliament
+Since the elections of 1929, there have been three general elections that resulted in hung parliaments in the UK.  The first was the election in February 1974,
+and the ensuing parliament lasted only until October. The second was the May 2010 election, the result of which was a hung parliament with the Conservative
+party as the largest single party. The results for the 3 main parties were: Conservatives 306, Labour 258, Liberal Democrats 57. The third one resulted from the
+snap election held in June 2017 that had been called for by Theresa May in order to strengthen her majority heading into Brexit negotiations later in 2017.
+However, this election backfired on May and her Conservative Party, resulting in a hung parliament after the snap election.The formation of the coalition
+resulting from the 2010 election led to the Fixed-term Parliaments Act 2011, which instituted fixed five-year Parliaments and transferred the power to call
+early elections from the Prime Minister to Parliament itself.
+</item 78>
+
+<item 79>
+United States Army
+The United States joined World War II in December 1941 after the Japanese attack on Pearl Harbor. On the European front, U.S. Army troops formed a significant
+portion of the forces that captured North Africa and Sicily, and later fought in Italy. On D-Day, June 6, 1944, and in the subsequent liberation of Europe and
+defeat of Nazi Germany, millions of U.S. Army troops played a central role. In the Pacific War, U.S. Army soldiers participated alongside the United States
+Marine Corps in capturing the Pacific Islands from Japanese control. Following the Axis surrenders in May (Germany) and August (Japan) of 1945, army troops were
+deployed to Japan and Germany to occupy the two defeated nations. Two years after World War II, the Army Air Forces separated from the army to become the United
+States Air Force in September 1947 after decades of attempting to separate. Also, in 1948, the army was desegregated by order of President Harry S. Truman.
+</item 79>
+
+<item 80>
+Treaty of Versailles
+After the Versailles conference, Democratic President Woodrow Wilson claimed that ``at last the world knows America as the savior of the world! ''However, the
+Republican Party, led by Henry Cabot Lodge, controlled the US Senate after the election of 1918, and the senators were divided into multiple positions on the
+Versailles question. It proved possible to build a majority coalition, but impossible to build a two - thirds coalition that was needed to pass a treaty.
+</item 80>
+
+<item 81>
+44th United States Congress
+The Forty-fourth United States Congress was a meeting of the legislative branch of the United States federal government, consisting of the United States Senate
+and the United States House of Representatives. It met in Washington, D.C. from March 4, 1875, to March 4, 1877, during the seventh and eighth years of Ulysses
+S. Grant's presidency. The apportionment of seats in the House of Representatives was based on the Ninth Census of the United States in 1870. For the first time
+since the American Civil War, the House had a Democratic majority. The Senate maintained a Republican majority.
+</item 81>
+
+<item 82>
+2014 United States Senate elections
+The Republicans regained the majority of the Senate in the 114th Congress, which started in January 2015; the Republicans had not controlled the Senate since
+January 2007. They had needed a net gain of at least six seats to obtain a majority. They held all of their seats, and gained nine Democratic - held seats.
+Republicans defeated five Democratic incumbents:
+</item 82>
+
+<item 83>
+United States Congress
+The Congress meets in the United States Capitol in Washington, D.C. Both senators and representatives are chosen through direct election, though vacancies in
+the Senate may be filled by a gubernatorial appointment. Congress has 535 voting members: 435 Representatives and 100 Senators. The House of Representatives has
+six non-voting members representing Puerto Rico, American Samoa, Guam, the Northern Mariana Islands, the U.S. Virgin Islands, and Washington, D.C. in addition
+to its 435 voting members. Although they can not vote, these members can sit on congressional committees and introduce legislation.
+</item 83>
+
+<item 84>
+Gary Wilhelms
+Gary Lee Wilhelms (born January 17, 1938), was an American politician who was a member of the Oregon House of Representatives. He was House Republican Leader in
+1979.
+</item 84>
+
+<item 85>
+Party leaders of the United States Senate
+The Senate Majority and Minority Leaders are two United States Senators and members of the party leadership of the United States Senate. These leaders serve as
+the chief Senate spokespeople for the political parties respectively holding the majority and the minority in the United States Senate, and manage and schedule
+the legislative and executive business of the Senate. They are elected to their positions in the Senate by their respective party caucuses, the Senate
+Democratic Caucus and the Senate Republican Conference.
+</item 85>
+
+<item 86>
+Twenty-fifth Amendment to the United States Constitution
+On July 21, 2007, President Bush again invoked Section 3 in response to having to undergo a colonoscopy, temporarily transferring his powers to Vice President
+Cheney. President Bush invoked Section 3 at 7: 16 a.m. EDT. He reclaimed his powers at 9: 21 a.m. EDT. As happened in 2002, Bush specifically cited Section 3
+when he transferred the Presidential powers to the Vice President and when he reclaimed those powers.
+</item 86>
+
+<item 87>
+Military history of the United States during World War II
+The military history of the United States in World War II covers the war against Germany, Italy, Japan and starting with the 7 December 1941 attack on Pearl
+Harbor. During the first two years of World War II, the United States had maintained formal neutrality as made officially in the Quarantine Speech delivered by
+U.S. President Franklin D. Roosevelt in 1937, while supplying Britain, the Soviet Union, and China with war material through the Lend - Lease Act which was
+signed into law on 11 March 1941, as well as deploying the U.S. military to replace the British invasion forces in Iceland. In the Pacific Theater, there was
+unofficial early U.S. combat activity such as the Flying Tigers. The U.S. economic sanctions on Japan, as part of the effort to deter Japanese military
+aggression in Asia and the Pacific, was a major cause of the Japanese attack on Pearl Harbor.
+</item 87>
+
+<item 88>
+Political party
+The modern Conservative Party was created out of the 'Pittite' Tories of the early 19th century. In the late 1820s disputes over political reform broke up this
+grouping. A government led by the Duke of Wellington collapsed amidst dire election results. Following this disaster Robert Peel set about assembling a new
+coalition of forces. Peel issued the Tamworth Manifesto in 1834 which set out the basic principles of Conservatism; – the necessity in specific cases of reform
+in order to survive, but an opposition to unnecessary change, that could lead to "a perpetual vortex of agitation". Meanwhile, the Whigs, along with free trade
+Tory followers of Robert Peel, and independent Radicals, formed the Liberal Party under Lord Palmerston in 1859, and transformed into a party of the growing
+urban middle-class, under the long leadership of William Ewart Gladstone.
+</item 88>
+
+<item 89>
+United States Department of the Navy
+The United States Department of the Navy (DoN) was established by an Act of Congress on April 30, 1798 (initiated by the recommendation of James McHenry), to
+provide a government organizational structure to the United States Navy, the United States Marine Corps (from 1834 onward) and, when directed by the President
+(or Congress during time of war), the United States Coast Guard, as a service within the Navy, though each remain independent service branches. The Department
+of the Navy was an Executive Department and the Secretary of the Navy was a member of the President's cabinet until 1949, when amendments to the National
+Security Act of 1947 changed the name of the National Military Establishment to the Department of Defense and made it an Executive Department. The Department of
+the Navy then became, along with the Department of the Army and Department of the Air Force, a Military Department within the Department of Defense: subject to
+the authority, direction and control of the Secretary of Defense.
+</item 89>
+
+<item 90>
+New Deal
+By 1936, the term ``liberal ''typically was used for supporters of the New Deal and`` conservative'' for its opponents. From 1934 to 1938, Roosevelt was
+assisted in his endeavors by a ``pro-spender ''majority in Congress (drawn from two - party, competitive, non-machine, progressive and left party districts). In
+the 1938 midterm election, Roosevelt and his liberal supporters lost control of Congress to the bipartisan conservative coalition. Many historians distinguish
+between a`` First New Deal'' (1933 -- 1934) and a ``Second New Deal ''(1935 -- 1938), with the second one more liberal and more controversial.
+</item 90>
+
+<item 91>
+Patriot Day
+A bill to make September 11 a national day of mourning was introduced in the U.S. House on October 25, 2001, by Rep. Vito Fossella (R - NY) with 22 co-sponsors,
+among them 11 Democrats and 11 Republicans. The bill requested that the President designate September 11 of each year as Patriot Day. Joint Resolution 71 passed
+the House by a vote of 407 -- 0, with 25 members not voting. The bill passed the Senate unanimously on November 30. President Bush signed the resolution into
+law on December 18 as Pub. L. 107 -- 89. On September 4, 2002, President Bush used the authority of the resolution to proclaim September 11, 2002, as the first
+Patriot Day.
+</item 91>
+
+<item 92>
+Politics of Japan
+Several political parties exist in Japan, however, the politics of Japan have primarily been dominated by the LDP since 1955, with the DPJ playing an important
+role as opposition several times. LDP was a ruling party during decades since 1955. Despite of existence of multiple parties, other parties were completely
+ignored. Most of the prime ministers were elected from inner factions of LDP.
+</item 92>
+
+<item 93>
+2017 Speaker of the United States House of Representatives election
+An election for the Speaker of the U.S. House of Representatives took place on January 3, 2017, during the opening day of the 115th United States Congress. The
+incumbent speaker, Paul Ryan, was re-elected. The election took place following the Republican Party's victory in the United States House of Representatives
+elections, 2016.
+</item 93>
+
+<item 94>
+Party leaders of the United States Senate
+The Senate is currently composed of 51 Republicans, 47 Democrats, and 2 independents, both of whom caucus with the Democrats.
+</item 94>
+
+<item 95>
+Liberal Party of Australia
+The UAP had been formed as a new conservative alliance in 1931, with Labor defector Joseph Lyons as its leader. The stance of Lyons and other Labor rebels
+against the more radical proposals of the Labor movement to deal the Great Depression had attracted the support of prominent Australian conservatives. With
+Australia still suffering the effects of the Great Depression, the newly formed party won a landslide victory at the 1931 Election, and the Lyons Government
+went on to win three consecutive elections. It largely avoided Keynesian pump-priming and pursued a more conservative fiscal policy of debt reduction and
+balanced budgets as a means of stewarding Australia out of the Depression. Lyons' death in 1939 saw Robert Menzies assume the Prime Ministership on the eve of
+war. Menzies served as Prime Minister from 1939 to 1941 but resigned as leader of the minority World War II government amidst an unworkable parliamentary
+majority. The UAP, led by Billy Hughes, disintegrated after suffering a heavy defeat in the 1943 election.
+</item 95>
+
+<item 96>
+History of Germany (1945–1990)
+The Cold War divided Germany between the Allies in the west and Soviets in the east. Germans had little voice in government until 1949 when two states emerged:
+</item 96>
+
+<item 97>
+Debbie Wasserman Schultz
+Deborah Wasserman Schultz (; born September 27, 1966) is an American politician serving as the U.S. Representative for Florida's 23rd congressional district,
+first elected to Congress in 2004. A Democrat, she is a past Chair of the Democratic National Committee.
+</item 97>
+
+<item 98>
+North American Free Trade Agreement
+The earlier Canada -- United States Free Trade Agreement had been controversial and divisive in Canada, and the 1988 Canadian election involved discussion on
+the issue. In that election, more Canadians voted for anti-free trade parties (the Liberals and the New Democrats) but the split caused more seats in parliament
+to be won by the pro-free trade Progressive Conservatives (PCs). Mulroney and the PCs had a parliamentary majority and were easily able to pass the 1987 Canada
+- U.S. FTA and NAFTA bills. However, he was replaced as Conservative leader and prime minister by Kim Campbell. Campbell led the PC party into the 1993 election
+where they were decimated by the Liberal Party under Jean Chrétien, who had campaigned on a promise to renegotiate or abrogate NAFTA; however, Chrétien
+subsequently negotiated two supplemental agreements with the new U.S. president. In the U.S., Bush, who had worked to ``fast track ''the signing prior to the
+end of his term, ran out of time and had to pass the required ratification and signing of the implementation law to incoming president Bill Clinton.
+</item 98>
+
+<item 99>
+Green Party of the United States
+Green Party of the United States Chairperson Green National Committee Founded April 2001; 17 years ago (2001 - 04) Split from Greens / Green Party USA Preceded
+by Citizens Party Association of State Green Parties Headquarters 6411 Orchard Avenue, Suite 101, Takoma Park, Maryland 20912 Newspaper Green Pages Youth wing
+Young Greens Women's wing National Women's Caucus LGBT wing Lavender Greens Latinx wing Latinx Caucus Black wing Black Caucus Ideology Anti-capitalism
+Eco-socialism Green politics Political position Left - wing International affiliation Global Greens Continental affiliation Federation of the Green Parties of
+the Americas Colors Green Seats in the Senate 0 / 100 Seats in the House 0 / 435 Governorships 0 / 50 State Upper House Seats 0 / 1,972 State Lower House Seats
+2 / 5,411 Territorial Governorships 0 / 6 Territorial Upper Chamber Seats 0 / 97 Territorial Lower Chamber Seats 0 / 91 Other elected offices 156 (2018) Website
+gp.org Politics of United States Political parties Elections
+</item 99>
+
+<item 100>
+Clean Water Act
+Technically, the name of the law is the Federal Water Pollution Control Act. The first FWPCA was enacted in 1948, but took on its modern form when completely
+rewritten in 1972 in an act entitled the Federal Water Pollution Control Act Amendments of 1972. Major changes have subsequently been introduced via amendatory
+legislation including the Clean Water Act of 1977 and the Water Quality Act of 1987.
+</item 100>
+=== END ITEM id=80493b0e1735bfd0 ===

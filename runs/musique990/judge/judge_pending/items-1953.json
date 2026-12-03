@@ -1,0 +1,389 @@
+{
+ "prompt_version": "2026-11-10.haiku.2",
+ "guide": "You check whether retrieved text states the facts of gold evidence sentences.\n\nUse only the retrieved items. Do not use outside knowledge and do not reason\nyour way to a fact the text does not state; plain rewording, synonyms,\nabbreviations and different formatting are fine.\n\nFor every fact give one status:\n- stated: some item says it, with every specific matching (names, numbers,\n  dates, places, who did what, qualifiers).\n- contradicted: some item gives a different value for the same specific, such\n  as another year or another person.\n- missing: neither of the above.\nIf one item states the fact and another contradicts it, the status is contradicted.\n\nEvidence for stated or contradicted facts: copy one continuous passage from\none item, character for character, with no ellipses or edits, and give that\nitem's number. Never join separate words into a quote that does not appear as\nwritten; if the words are apart, quote the longer continuous passage that\ncontains them. A fact spread across items may take several quotes. The quotes\ntogether must contain the words that state every specific of the fact (who,\nwhat, numbers, dates, reasons); a quote that only sets the topic, or stops\nbefore the specific, is not evidence. Missing facts take no evidence. Every quote is checked against the item text by a\nprogram, and a quote that does not appear there counts as missing.\n\nWrite the verdict file named in your task as a JSON array with one object per\nitem, in any order:\n{\"id\": \"<item id>\", \"facts\": [{\"fact\": \"S.F\", \"status\": \"stated\", \"evidence\": [{\"item\": 3, \"quote\": \"...\"}]}, ...]}\nwhere \"S.F\" is the fact's label as given (sentence number, fact number).\nGive exactly one entry for every fact label of the item. Use only ids from\nthis file and do not skip any item.",
+ "items": [
+  {
+   "id": "d48469823e48e050",
+   "gold": [
+    {
+     "sentence": "Although there had been significant earlier attempts to reform the Catholic Church before Luther -- such as those of Jan Hus, Peter Waldo, and John Wycliffe -- Martin Luther is widely acknowledged to have started the Reformation with the Ninety - five Theses. Luther began by criticising the sale of indulgences, insisting that the Pope had no authority over purgatory and that the Catholic doctrine of the merits of the saints had no foundation in the Bible. The Protestant Reformation, however, would come to incorporate doctrinal changes such as a complete reliance on Scripture as a source of proper belief (sola scriptura) and the belief that faith in Jesus, and not good works, is the only way to obtain God's pardon for sin (sola fide). The core motivation behind these changes was theological, though many other factors played a part, including the rise of nationalism, the Western Schism that eroded loyalty to the Papacy, the perceived corruption of the Roman Curia, the impact of humanism, and the new learning of the Renaissance that questioned much traditional thought.",
+     "facts": {
+      "0.0": "There had been significant earlier attempts to reform the Catholic Church before Luther.",
+      "0.1": "Earlier reform attempts before Luther were made by Jan Hus, Peter Waldo, and John Wycliffe.",
+      "0.2": "Martin Luther is widely acknowledged to have started the Reformation with the Ninety-five Theses.",
+      "0.3": "Luther began by criticising the sale of indulgences.",
+      "0.4": "Luther insisted that the Pope had no authority over purgatory.",
+      "0.5": "Luther insisted that the Catholic doctrine of the merits of the saints had no foundation in the Bible.",
+      "0.6": "The Protestant Reformation incorporated doctrinal changes such as a complete reliance on Scripture as a source of proper belief (sola scriptura).",
+      "0.7": "The Protestant Reformation incorporated the belief that faith in Jesus, and not good works, is the only way to obtain God's pardon for sin (sola fide).",
+      "0.8": "The core motivation behind these changes was theological.",
+      "0.9": "Many other factors played a part in the Reformation, including the rise of nationalism.",
+      "0.10": "Other factors included the Western Schism, which eroded loyalty to the Papacy.",
+      "0.11": "Other factors included the perceived corruption of the Roman Curia.",
+      "0.12": "Other factors included the impact of humanism.",
+      "0.13": "Other factors included the new learning of the Renaissance, which questioned much traditional thought."
+     }
+    },
+    {
+     "sentence": "Laurean Rugambwa (July 12, 1912 – December 8, 1997) was the first modern native African Cardinal of the Roman Catholic Church. He served as Archbishop of Dar es Salaam from 1968 to 1992, and was elevated to the cardinalate in 1960.",
+     "facts": {
+      "1.0": "Laurean Rugambwa was born July 12, 1912.",
+      "1.1": "Laurean Rugambwa died December 8, 1997.",
+      "1.2": "Laurean Rugambwa was the first modern native African Cardinal of the Roman Catholic Church.",
+      "1.3": "Laurean Rugambwa served as Archbishop of Dar es Salaam from 1968 to 1992.",
+      "1.4": "Laurean Rugambwa was elevated to the cardinalate in 1960."
+     }
+    },
+    {
+     "sentence": "Wittenberg is a district () in the east of Saxony-Anhalt, Germany. Neighboring districts are (from west clockwise) Anhalt-Bitterfeld, the district-free city of Dessau-Roßlau, the districts of Potsdam-Mittelmark, Teltow-Fläming and Elbe-Elster in Brandenburg, and the district of Nordsachsen in the Free State of Saxony.",
+     "facts": {
+      "2.0": "Wittenberg is a district in the east of Saxony-Anhalt, Germany.",
+      "2.1": "Anhalt-Bitterfeld is a neighboring district of Wittenberg, to the west.",
+      "2.2": "The district-free city of Dessau-Roßlau is a neighbor of Wittenberg.",
+      "2.3": "The districts of Potsdam-Mittelmark, Teltow-Fläming and Elbe-Elster in Brandenburg are neighbors of Wittenberg.",
+      "2.4": "The district of Nordsachsen in the Free State of Saxony is a neighbor of Wittenberg."
+     }
+    },
+    {
+     "sentence": "Despite Martin Luther's harsh polemics against his Roman Catholic opponents over issues concerning Mary and the saints, theologians appear to agree that Luther adhered to the Marian decrees of the ecumenical councils and dogmas of the church. He held fast to the belief that Mary was a perpetual virgin and the Theotokos or Mother of God. Special attention is given to the assertion that Luther, some three-hundred years before the dogmatization of the Immaculate Conception by Pope Pius IX in 1854, was a firm adherent of that view. Others maintain that Luther in later years changed his position on the Immaculate Conception, which, at that time was undefined in the Church, maintaining however the sinlessness of Mary throughout her life. For Luther, early in his life, the Assumption of Mary was an understood fact, although he later stated that the Bible did not say anything about it and stopped celebrating its feast. Important to him was the belief that Mary and the saints do live on after death. \"Throughout his career as a priest-professor-reformer, Luther preached, taught, and argued about the veneration of Mary with a verbosity that ranged from childlike piety to sophisticated polemics. His views are intimately linked to his Christocentric theology and its consequences for liturgy and piety.\" Luther, while revering Mary, came to criticize the \"Papists\" for blurring the line, between high admiration of the grace of God wherever it is seen in a human being, and religious service given to another creature. He considered the Roman Catholic practice of celebrating saints' days and making intercessory requests addressed especially to Mary and other departed saints to be idolatry. His final thoughts on Marian devotion and veneration are preserved in a sermon preached at Wittenberg only a month before his death:",
+     "facts": {
+      "3.0": "Martin Luther made harsh polemics against his Roman Catholic opponents over issues concerning Mary and the saints.",
+      "3.1": "Theologians appear to agree that Luther adhered to the Marian decrees of the ecumenical councils and dogmas of the church.",
+      "3.2": "Luther held fast to the belief that Mary was a perpetual virgin.",
+      "3.3": "Luther held fast to the belief that Mary was the Theotokos or Mother of God.",
+      "3.4": "Luther was, some three hundred years before the dogmatization of the Immaculate Conception by Pope Pius IX in 1854, a firm adherent of that view.",
+      "3.5": "Others maintain that Luther in later years changed his position on the Immaculate Conception.",
+      "3.6": "At that time, the Immaculate Conception was undefined in the Church.",
+      "3.7": "Luther maintained the sinlessness of Mary throughout her life.",
+      "3.8": "For Luther, early in his life, the Assumption of Mary was an understood fact.",
+      "3.9": "Luther later stated that the Bible did not say anything about the Assumption of Mary.",
+      "3.10": "Luther later stopped celebrating the feast of the Assumption of Mary.",
+      "3.11": "Important to Luther was the belief that Mary and the saints do live on after death.",
+      "3.12": "Throughout his career as a priest-professor-reformer, Luther preached, taught, and argued about the veneration of Mary with a verbosity that ranged from childlike piety to sophisticated polemics.",
+      "3.13": "Luther's views on Mary are intimately linked to his Christocentric theology and its consequences for liturgy and piety.",
+      "3.14": "Luther revered Mary.",
+      "3.15": "Luther criticized the 'Papists' for blurring the line between high admiration of the grace of God wherever it is seen in a human being and religious service given to another creature.",
+      "3.16": "Luther considered the Roman Catholic practice of celebrating saints' days to be idolatry.",
+      "3.17": "Luther considered the Roman Catholic practice of making intercessory requests addressed especially to Mary and other departed saints to be idolatry.",
+      "3.18": "Luther's final thoughts on Marian devotion and veneration are preserved in a sermon preached at Wittenberg only a month before his death."
+     }
+    }
+   ],
+   "items": [
+    "Laurean Rugambwa\nLaurean Rugambwa (July 12, 1912 – December 8, 1997) was the first modern native African Cardinal of the Roman Catholic Church. He served as Archbishop of Dar es Salaam from 1968 to 1992, and was elevated to the cardinalate in 1960.",
+    "Katharina von Bora\nKatharina von Bora (; 29 January 1499 – 20 December 1552), after her wedding Katharina Luther, also referred to as \"die Lutherin\" (\"the Lutheress\"), was the wife of Martin Luther, German reformer and a seminal figure of the Protestant Reformation. Beyond what is found in the writings of Luther and some of his contemporaries, little is known about her. Despite this, Katharina is often considered one of the most important participants in the Reformation because of her role in helping to define Protestant family life and setting the tone for clergy marriages.",
+    "Mary, mother of Jesus\nImportant to him was the belief that Mary and the saints do live on after death. \"Throughout his career as a priest-professor-reformer, Luther preached, taught, and argued about the veneration of Mary with a verbosity that ranged from childlike piety to sophisticated polemics. His views are intimately linked to his Christocentric theology and its consequences for liturgy and piety.\" Luther, while revering Mary, came to criticize the \"Papists\" for blurring the line, between high admiration of the grace of God wherever it is seen in a human being, and religious service given to another creature. He considered the Roman Catholic practice of celebrating saints' days and making intercessory requests addressed especially to Mary and other departed saints to be idolatry. His final thoughts on Marian devotion and veneration are preserved in a sermon preached at Wittenberg only a month before his death:",
+    "Mary, mother of Jesus\nDespite Martin Luther's harsh polemics against his Roman Catholic opponents over issues concerning Mary and the saints, theologians appear to agree that Luther adhered to the Marian decrees of the ecumenical councils and dogmas of the church. He held fast to the belief that Mary was a perpetual virgin and the Theotokos or Mother of God. Special attention is given to the assertion that Luther, some three-hundred years before the dogmatization of the Immaculate Conception by Pope Pius IX in 1854, was a firm adherent of that view. Others maintain that Luther in later years changed his position on the Immaculate Conception, which, at that time was undefined in the Church, maintaining however the sinlessness of Mary throughout her life. For Luther, early in his life, the Assumption of Mary was an understood fact, although he later stated that the Bible did not say anything about it and stopped celebrating its feast. Important to him was the belief that Mary and the saints do live on after death.",
+    "Church of St. Leodegar (Lucerne)\nThe Church of St. Leodegar (German: St. Leodegar im Hof or Hofkirche St. Leodegar) is a Roman Catholic church in the city of Lucerne, Switzerland. It was built in parts from 1633 to 1639 on the foundation of the Roman basilica which had burnt in 1633. This church was one of the few built north of the Alps during the Thirty Years War and one of the largest art history rich churches of the German late renaissance period.",
+    "Bernhard Lichtenberg\nThe Blessed Bernhard Lichtenberg (3 December 1875 – 5 November 1943) was a German Roman Catholic priest and theologian, who died while in the custody of forces of the Third Reich. He has been awarded the title of Righteous among the Nations and has been beatified by the Catholic Church.",
+    "Reformation\nAlthough there had been significant earlier attempts to reform the Catholic Church before Luther -- such as those of Jan Hus, Peter Waldo, and John Wycliffe -- Martin Luther is widely acknowledged to have started the Reformation with the Ninety - five Theses. Luther began by criticising the sale of indulgences, insisting that the Pope had no authority over purgatory and that the Catholic doctrine of the merits of the saints had no foundation in the Bible. The Protestant Reformation, however, would come to incorporate doctrinal changes such as a complete reliance on Scripture as a source of proper belief (sola scriptura) and the belief that faith in Jesus, and not good works, is the only way to obtain God's pardon for sin (sola fide). The core motivation behind these changes was theological, though many other factors played a part, including the rise of nationalism, the Western Schism that eroded loyalty to the Papacy, the perceived corruption of the Roman Curia, the impact of humanism, and the new learning of the Renaissance that questioned much traditional thought.",
+    "Huguenots\nFrederick William, Elector of Brandenburg, invited Huguenots to settle in his realms, and a number of their descendants rose to positions of prominence in Prussia. Several prominent German military, cultural, and political figures were ethnic Huguenot, including poet Theodor Fontane, General Hermann von François, the hero of the First World War Battle of Tannenberg, Luftwaffe General and fighter ace Adolf Galland, Luftwaffe flying ace Hans-Joachim Marseille, and famed U-boat captain Lothar von Arnauld de la Perière. The last Prime Minister of the (East) German Democratic Republic, Lothar de Maizière, is also a descendant of a Huguenot family, as is the German Federal Minister of the Interior, Thomas de Maizière.",
+    "States of Germany\nThe debate on a new delimitation of the German territory started in 1919 as part of discussions about the new constitution. Hugo Preuss, the father of the Weimar Constitution, drafted a plan to divide the German Reich into 14 roughly equal-sized states. His proposal was turned down due to opposition of the states and concerns of the government. Article 18 of the constitution enabled a new delimitation of the German territory but set high hurdles: Three fifth of the votes handed in, and at least the majority of the population are necessary to decide on the alteration of territory. In fact, until 1933 there were only four changes in the configuration of the German states: The 7 Thuringian states were merged in 1920, whereby Coburg opted for Bavaria, Pyrmont joined Prussia in 1922, and Waldeck did so in 1929. Any later plans to break up the dominating Prussia into smaller states failed because political circumstances were not favorable to state reforms.",
+    "Radulphe\nRadulphe (also spelled Radulph, Rodolphe, etc.) was a French monk who, without permission from his superiors, left his monastery in France and travelled to the Rhine Valley during the Second Crusade (1147–49) where he preached \"that the Jews should be slain as the enemies of the Christian religion.\""
+   ]
+  },
+  {
+   "id": "ee22323e2ff11899",
+   "gold": [
+    {
+     "sentence": "Zena Tsarfin graduated with dual degrees in journalism and political science from Brooklyn College. While attending college, she entered the publishing industry at 19 as an intern for the magazine \"High Times\". She later returned to \"High Times\", serving as the magazine's managing editor until 2001 and then again from March 2006 to January 2007. From 2014–2016, Tsarfin was\"High Times\"' director of digital media.",
+     "facts": {
+      "0.0": "Zena Tsarfin graduated with dual degrees in journalism and political science from Brooklyn College.",
+      "0.1": "While attending college, Zena Tsarfin entered the publishing industry at 19 as an intern for the magazine 'High Times'.",
+      "0.2": "Zena Tsarfin later returned to 'High Times'.",
+      "0.3": "Zena Tsarfin served as the managing editor of 'High Times' until 2001.",
+      "0.4": "Zena Tsarfin served as the managing editor of 'High Times' again from March 2006 to January 2007.",
+      "0.5": "From 2014 to 2016, Zena Tsarfin was director of digital media at 'High Times'."
+     }
+    },
+    {
+     "sentence": "Brooklyn College is a public college in Brooklyn, New York City. It is part of the City University of New York.",
+     "facts": {
+      "1.0": "Brooklyn College is a public college in Brooklyn, New York City.",
+      "1.1": "Brooklyn College is part of the City University of New York."
+     }
+    }
+   ],
+   "items": [
+    "Roza Eskenazi\nEskenazi was born Sarah Skinazi to an impoverished Sephardic Jewish family in Istanbul, in the Constantinople Vilayet of the Ottoman Empire. Throughout her career she hid her real date of birth, and claimed to have been born in 1910. In fact, she was at least a decade older, and was likely born sometime between 1895 and 1897. Her father, Avram Skinazi, was a rag dealer. In addition to Roza, he and his wife Flora had two sons, Nisim, the eldest, and Sami.",
+    "Kamshad Kooshan\nSince graduating from San Francisco State University and studying at American Conservatory of Theater, Kamshad Kooshan has written and directed three short films, with the last one, The Last Illusion touring such venues as American Film Institute and UCLA Film & Television Archive. He has taught at the Graduate Motion Picture & Video department of Academy of Art University in San Francisco for four years.",
+    "Hephzibah High School\nHephzibah High School is a high school located in south Richmond County in the town of Hephzibah, Georgia, United States. It is the largest high school, by attendance, in the Richmond County School System. It is located in a rural area and its students generally live in a rural or suburban setting.",
+    "Stonesoup School\nStoneSoup School was an alternative private school located in Crescent City, Florida in the United States. It was a member of the National Coalition of Alternative Community Schools.",
+    "Roshni Nadar\nRoshni Nadar grew up in Delhi, studied in Vasant Valley School and graduated from Northwestern University majoring in Communication with a focus on Radio/TV/Film. She also graduated with a Masters in Business Administration having a focus on Social Enterprise Management and Strategy from the Kellogg School of Management. She worked in various companies as a producer before joining HCL. Within a year of her joining HCL, she was elevated as executive director and CEO of HCL Corporation.",
+    "Maria Goranova\nMaria Goranova (Bulgarian: Мария Горанова) is an associate professor of management at the University of Wisconsin Milwaukee. She conducts research on shareholder empowerment and activism, corporate governance, and corporate strategy. She serves on the editorial board of Journal of Management, and is a member of the Academy of Management, International Association for Business and Society, and Strategic Management Society. Her research has been published in a number of leading journals including Strategic Management Journal, Organization Science, Academy of Management Perspectives, Journal of Business Research, and Academy of Management Proceedings. She is also recipient of Distinguished Paper and Best Reviewer Awards from the Academy of Management.",
+    "Safari School\nSafari School is a BBC Two reality television series presented by Dr Charlotte Uhlenbroek in which eight celebrities take part in a four-week ranger training course in the Shamwari Game Reserve in South Africa.",
+    "Azam Taleghani\nBorn in Iran, Taleghani is the daughter of Ayatollah Mahmoud Taleghani. She served time in prison during the Pahlavi regime. After the Iranian Revolution she was a member of the Iranian parliament, founded \"Jame'e Zanan Mosalman\" (Society of Muslim women), and published \"Payam e Hajar\" Weekly, an Islamic journal about women and women's rights. In 2003 she protested against the death of Zahra Kazemi. Both in 2001 and 2009, Taleghani submitted her candidacy for Iran's presidential elections, but, like all women's candidacies, her candidacy was rejected by Iran's Guardian Council .",
+    "Martha Graham Center of Contemporary Dance\nMartha Graham Center of Contemporary Dance is located in New York City and is the headquarters to the Martha Graham School of Contemporary Dance and the Martha Graham Dance Company, which is the oldest continually performing dance company in the world. The School is focused on teaching Graham's technique; some of its faculty were trained by Graham herself.",
+    "Zena Tsarfin\nZena Tsarfin graduated with dual degrees in journalism and political science from Brooklyn College. While attending college, she entered the publishing industry at 19 as an intern for the magazine \"High Times\". She later returned to \"High Times\", serving as the magazine's managing editor until 2001 and then again from March 2006 to January 2007. From 2014–2016, Tsarfin was\"High Times\"' director of digital media."
+   ]
+  },
+  {
+   "id": "c3c56cfbd0a3d7da",
+   "gold": [
+    {
+     "sentence": "While not in Oklahoma City proper, other large employers within the MSA region include: Tinker Air Force Base (27,000); University of Oklahoma (11,900); University of Central Oklahoma (2,900); and Norman Regional Hospital (2,800).",
+     "facts": {
+      "0.0": "Tinker Air Force Base is a large employer within the Oklahoma City MSA region, though not in Oklahoma City proper, with a figure of 27,000.",
+      "0.1": "The University of Oklahoma is a large employer within the Oklahoma City MSA region, though not in Oklahoma City proper, with a figure of 11,900.",
+      "0.2": "The University of Central Oklahoma is a large employer within the Oklahoma City MSA region, though not in Oklahoma City proper, with a figure of 2,900.",
+      "0.3": "Norman Regional Hospital is a large employer within the Oklahoma City MSA region, though not in Oklahoma City proper, with a figure of 2,800."
+     }
+    },
+    {
+     "sentence": "The Julian P. Kanter Political Commercial Archive at the University of Oklahoma is a depository for political television and radio commercials. The purpose of the archive is to preserve these materials while making them available for research. The Julian P. Kanter Political Commercial Archive has been designated an official project by Save America's Treasures.",
+     "facts": {
+      "1.0": "The Julian P. Kanter Political Commercial Archive is at the University of Oklahoma.",
+      "1.1": "The Julian P. Kanter Political Commercial Archive is a depository for political television and radio commercials.",
+      "1.2": "The purpose of the Julian P. Kanter Political Commercial Archive is to preserve these materials while making them available for research.",
+      "1.3": "The Julian P. Kanter Political Commercial Archive has been designated an official project by Save America's Treasures."
+     }
+    }
+   ],
+   "items": [
+    "James T. Schleifer\nJames Thomas Schleifer is an American historian, and emeritus Dean of the Mother Irene Gill Memorial Library, and professor at the College of New Rochelle.",
+    "Sousa Archives and Center for American Music\nThe Sousa Archives and Center for American Music (SACAM) documents American music through historical artifacts and archival records in multiple formats. The center is part of the University of Illinois at Urbana–Champaign's library system and the University of Illinois School of Music.",
+    "Harvard University\nThe Harvard University Library System is centered in Widener Library in Harvard Yard and comprises nearly 80 individual libraries holding over 18 million volumes. According to the American Library Association, this makes it the largest academic library in the United States, and one of the largest in the world. Cabot Science Library, Lamont Library, and Widener Library are three of the most popular libraries for undergraduates to use, with easy access and central locations. There are rare books, manuscripts and other special collections throughout Harvard's libraries; Houghton Library, the Arthur and Elizabeth Schlesinger Library on the History of Women in America, and the Harvard University Archives consist principally of rare and unique materials. America's oldest collection of maps, gazetteers, and atlases both old and new is stored in Pusey Library and open to the public. The largest collection of East-Asian language material outside of East Asia is held in the Harvard-Yenching Library.",
+    "Julian P. Kanter Political Commercial Archive\nThe Julian P. Kanter Political Commercial Archive at the University of Oklahoma is a depository for political television and radio commercials. The purpose of the archive is to preserve these materials while making them available for research. The Julian P. Kanter Political Commercial Archive has been designated an official project by Save America's Treasures.",
+    "Kent Free Library\nDuring the 2004–06 expansion, the three previous additions to the original Carnegie library were demolished and a new three-story addition was built in their places while the original Carnegie library was renovated and restored. The addition tripled available space to approximately . During construction, the library was housed in Kent's University Plaza shopping center. The current building and the renovated Carnegie portion opened on September 26, 2006, 103 years after the Carnegie library first opened.",
+    "Roger Kanet\nRoger E. Kanet is an American professor, author and researcher. Before 1994, his work focused mainly on the Cold War, but now he looks at issues of nationalism and Russian foreign policy. He has been the Associate Vice Chancellor and Chair of the Political Science Department at the University of Illinois at Urbana-Champaign, and Dean of the School of International Studies at the University of Miami.",
+    "Art Annex\nThe Art Annex is a historic building on the campus of the University of New Mexico in Albuquerque, New Mexico. Built in 1926, it originally served as the university's library. The building was designed by Trost & Trost and Elson H. Norris and features a Mayan-influenced hybrid form of Pueblo Revival architecture. It was listed in the New Mexico State Register of Cultural Properties in 1975 and the National Register of Historic Places in 1988.",
+    "Joan Shorenstein\nIn 1985 Joan Shorenstein died of breast cancer and the following year, her parents donated $5 million to Harvard University to establish what is now known as the Shorenstein Center on Media, Politics and Public Policy. It is currently run by the former Senior Vice President and Deputy Publisher of the \"Los Angeles Times,\" Nicco Mele.",
+    "Jerald Posman\nJerald Posman is Vice President for Administration and Finance at the City College of New York, a senior college of the City University of New York. Prior to that, he served most recently as Senior Vice President and COO for six and a half years at York College, City University of New York. He received his undergraduate degree in English Literature from the City College of New York and MBA from the Harvard Business School, Harvard University.",
+    "Walter P. Reuther Library\nThe Walter P. Reuther Library, Archives of Labor and Urban Affairs, located on the campus of Wayne State University in Detroit, Michigan, contains millions of primary source documents related to the labor history of the United States, urban affairs, and the Wayne State University Archives. The building is named for UAW President and Congress of Industrial Organizations President Walter Reuther."
+   ]
+  },
+  {
+   "id": "2b8422412afe4999",
+   "gold": [
+    {
+     "sentence": "Mickey's Revue is a 1932 Walt Disney cartoon, directed by Wilfred Jackson, which features Mickey Mouse, Minnie Mouse, Horace Horsecollar and Clarabelle Cow performing a song and dance show.",
+     "facts": {
+      "0.0": "Mickey's Revue is a 1932 Walt Disney cartoon.",
+      "0.1": "Mickey's Revue was directed by Wilfred Jackson.",
+      "0.2": "Mickey's Revue features Mickey Mouse, Minnie Mouse, Horace Horsecollar and Clarabelle Cow.",
+      "0.3": "In Mickey's Revue, those characters perform a song and dance show."
+     }
+    },
+    {
+     "sentence": "Mickey generally appears alongside his girlfriend Minnie Mouse, his pet dog Pluto, his friends Donald Duck and Goofy, and his nemesis Pete, among others (see Mickey Mouse universe). Though originally characterized as a cheeky lovable rogue, Mickey was rebranded over time as a nice guy, usually seen as an honest and bodacious hero. In 2009, Disney began to rebrand the character again by putting less emphasis on his friendly, well-meaning persona and reintroducing the more menacing and stubborn sides of his personality, beginning with the video game \"Epic Mickey\".",
+     "facts": {
+      "1.0": "Mickey generally appears alongside his girlfriend Minnie Mouse.",
+      "1.1": "Mickey generally appears alongside his pet dog Pluto.",
+      "1.2": "Mickey generally appears alongside his friend Donald Duck.",
+      "1.3": "Mickey generally appears alongside his friend Goofy.",
+      "1.4": "Mickey generally appears alongside his nemesis Pete.",
+      "1.5": "Mickey generally appears alongside other characters besides these, see Mickey Mouse universe.",
+      "1.6": "Originally, Mickey was characterized as a cheeky lovable rogue.",
+      "1.7": "Over time, Mickey was rebranded as a nice guy.",
+      "1.8": "Mickey was usually seen as an honest and bodacious hero.",
+      "1.9": "In 2009, Disney began to rebrand the character again.",
+      "1.10": "The 2009 rebranding put less emphasis on Mickey's friendly, well-meaning persona.",
+      "1.11": "The 2009 rebranding reintroduced the more menacing and stubborn sides of Mickey's personality.",
+      "1.12": "The 2009 rebranding began with the video game 'Epic Mickey'."
+     }
+    }
+   ],
+   "items": [
+    "Mickey Mouse\nIn the spring of 1928, Disney asked Ub Iwerks to start drawing up new character ideas. Iwerks tried sketches of various animals, such as dogs and cats, but none of these appealed to Disney. A female cow and male horse were also rejected. They would later turn up as Clarabelle Cow and Horace Horsecollar. A male frog was also rejected. It would later show up in Iwerks' own Flip the Frog series. Walt Disney got the inspiration for Mickey Mouse from a tame mouse at his desk at Laugh - O - Gram Studio in Kansas City, Missouri. In 1925, Hugh Harman drew some sketches of mice around a photograph of Walt Disney. These inspired Ub Iwerks to create a new mouse character for Disney. ``Mortimer Mouse ''had been Disney's original name for the character before his wife, Lillian, convinced him to change it, and ultimately Mickey Mouse came to be. The actor Mickey Rooney claimed that, during his Mickey McGuire days, he met cartoonist Walt Disney at the Warner Brothers studio, and that Disney was inspired to name Mickey Mouse after him.",
+    "Mickey Mouse\nThis claim, however, has been debunked by Disney historian Jim Korkis, since at the time of Mickey Mouse's development, Disney Studios had been located on Hyperion Avenue for several years, and Walt Disney never kept an office or other working space at Warner Brothers, having no professional relationship with Warner Brothers, as the Alice Comedies and Oswald cartoons were distributed by Universal.",
+    "Mickey Mouse\nMickey generally appears alongside his girlfriend Minnie Mouse, his pet dog Pluto, his friends Donald Duck and Goofy, and his nemesis Pete, among others (see Mickey Mouse universe). Though originally characterized as a cheeky lovable rogue, Mickey was rebranded over time as a nice guy, usually seen as an honest and bodacious hero. In 2009, Disney began to rebrand the character again by putting less emphasis on his friendly, well-meaning persona and reintroducing the more menacing and stubborn sides of his personality, beginning with the video game \"Epic Mickey\".",
+    "Mickey Mouse\nMickey first appeared in the short Plane Crazy, debuting publicly in the short film Steamboat Willie (1928), one of the first sound cartoons. He went on to appear in over 130 films, including The Band Concert (1935), Brave Little Tailor (1938), and Fantasia (1940). Mickey appeared primarily in short films, but also occasionally in feature - length films. Ten of Mickey's cartoons were nominated for the Academy Award for Best Animated Short Film, one of which, Lend a Paw, won the award in 1942. In 1978, Mickey became the first cartoon character to have a star on the Hollywood Walk of Fame.",
+    "Universal Pictures\nUniversal owned the rights to the \"Oswald the Lucky Rabbit\" character, although Walt Disney and Ub Iwerks had created Oswald, and their films had enjoyed a successful theatrical run. After Charles Mintz had unsuccessfully demanded that Disney accept a lower fee for producing the property, Mintz produced the films with his own group of animators. Instead, Disney and Iwerks created Mickey Mouse who in 1928 stared in the first \"sync\" sound animated short, Steamboat Willie. This moment effectively launched Walt Disney Studios' foothold, while Universal became a minor player in film animation. Universal subsequently severed its link to Mintz and formed its own in-house animation studio to produce Oswald cartoons headed by Walter Lantz.",
+    "Clarabelle Cow\nClarabelle Cow is a Disney fictional character within the Mickey Mouse universe of characters. Clarabelle Cow was created by Walt Disney and Ub Iwerks in 1928. Clarabelle is one of Minnie Mouse's best friends and is usually depicted as the girlfriend of Horace Horsecollar, although she has also been paired with Goofy occasionally (especially in the Super Goof comic book series). Clarabelle has remained a supporting character in the United States; only in Italy has she been treated as a major character.",
+    "Mickey Mouse Clubhouse\nWayne Allwine as Mickey Mouse and Martian Mickey (2006 -- 09) Bret Iwan as Mickey Mouse, Martian Mickey, and Count Mickula (2009 -- 16) Russi Taylor as Minnie Mouse, Martian Minnie, and Quoodles Tony Anselmo as Donald Duck Tress MacNeille as Daisy Duck, Chip, Baby Red Bird, and Mommy Red Bird Bill Farmer as Goofy, Pluto, Goofbot, and Goofles Rob Paulsen as Toodles",
+    "Mickey Mouse\nMickey Mouse First appearance Steamboat Willie November 18, 1928 Created by Walt Disney Ub Iwerks Voiced by Walt Disney (1928 -- 1966) Carl W. Stalling (1929) Clarence Nash (1934) Jimmy MacDonald (1947 -- 1977) Wayne Allwine (1977 -- 2009) Les Perkins (1986 -- 1987) Bret Iwan (2009 -- present) Chris Diamantopoulos (2013 -- present) (see voice actors) Developed by Floyd Gottfredson Les Clark Fred Moore Information Full name Michael Mouse Aliases Bob Cratchit King Mickey Mickey (Wizards of Mickey) Species Mouse Gender Male Occupation Detective (MM Mickey Mouse Mystery Magazine) Family Mickey Mouse family Significant other (s) Minnie Mouse Pet dog Pluto",
+    "Phantom Blot\nThe Phantom Blot is a fictional character featured in various media by The Walt Disney Company. He is an enemy of Mickey Mouse. He first appeared in the \"Mickey Mouse\" comic strip adventure \"Mickey Mouse Outwits the Phantom Blot\" by Floyd Gottfredson, which was published in the form of daily strips from May 20 to September 9, 1939.",
+    "Mickey Mouse\nMickey Mouse is a funny animal cartoon character and the mascot of The Walt Disney Company. He was created by Walt Disney and Ub Iwerks at the Walt Disney Studios in 1928. An anthropomorphic mouse who typically wears red shorts, large yellow shoes, and white gloves, Mickey is one of the world's most recognizable characters."
+   ]
+  },
+  {
+   "id": "5a0ed3df2c110a74",
+   "gold": [
+    {
+     "sentence": "John Knox (1505–1572), a Scot who had spent time studying under Calvin in Geneva, returned to Scotland and urged his countrymen to reform the Church in line with Calvinist doctrines. After a period of religious convulsion and political conflict culminating in a victory for the Protestant party at the Siege of Leith the authority of the Church of Rome was abolished in favour of Reformation by the legislation of the Scottish Reformation Parliament in 1560. The Church was eventually organised by Andrew Melville along Presbyterian lines to become the national Church of Scotland. King James VI and I moved the Church of Scotland towards an episcopal form of government, and in 1637, James' successor, Charles I and William Laud, the Archbishop of Canterbury, attempted to force the Church of Scotland to use the Book of Common Prayer. What resulted was an armed insurrection, with many Scots signing the Solemn League and Covenant. The Covenanters would serve as the government of Scotland for nearly a decade, and would also send military support to the Parliamentarians during the English Civil War. Following the restoration of the monarchy in 1660, Charles II, despite the initial support that he received from the Covenanters, reinstated an episcopal form of government on the church.",
+     "facts": {
+      "0.0": "John Knox (1505–1572) was a Scot.",
+      "0.1": "John Knox had spent time studying under Calvin in Geneva.",
+      "0.2": "John Knox returned to Scotland.",
+      "0.3": "John Knox urged his countrymen to reform the Church in line with Calvinist doctrines.",
+      "0.4": "A period of religious convulsion and political conflict culminated in a victory for the Protestant party at the Siege of Leith.",
+      "0.5": "The authority of the Church of Rome was abolished in favour of Reformation by the legislation of the Scottish Reformation Parliament in 1560.",
+      "0.6": "The Church was eventually organised by Andrew Melville along Presbyterian lines.",
+      "0.7": "The Church became the national Church of Scotland.",
+      "0.8": "King James VI and I moved the Church of Scotland towards an episcopal form of government.",
+      "0.9": "In 1637, Charles I and William Laud, the Archbishop of Canterbury, attempted to force the Church of Scotland to use the Book of Common Prayer.",
+      "0.10": "Charles I was the successor of James VI and I.",
+      "0.11": "The attempt resulted in an armed insurrection, with many Scots signing the Solemn League and Covenant.",
+      "0.12": "The Covenanters served as the government of Scotland for nearly a decade.",
+      "0.13": "The Covenanters sent military support to the Parliamentarians during the English Civil War.",
+      "0.14": "Following the restoration of the monarchy in 1660, Charles II reinstated an episcopal form of government on the church.",
+      "0.15": "Charles II initially received support from the Covenanters."
+     }
+    },
+    {
+     "sentence": "Margaret Knox (née Stewart; 1547 – after 1612) was a Scottish noblewoman and the second wife of Scottish reformer John Knox, whom she married when she was 17 years old and he 54. The marriage caused consternation from Mary, Queen of Scots, as the couple had married without having obtained royal consent.",
+     "facts": {
+      "1.0": "Margaret Knox (née Stewart; 1547 – after 1612) was a Scottish noblewoman.",
+      "1.1": "Margaret Knox was the second wife of Scottish reformer John Knox.",
+      "1.2": "Margaret Knox married John Knox when she was 17 years old and he was 54.",
+      "1.3": "The marriage caused consternation from Mary, Queen of Scots.",
+      "1.4": "The couple had married without having obtained royal consent."
+     }
+    }
+   ],
+   "items": [
+    "Margaret Boozer\nMargaret A Boozer (born 1966) is an American ceramist and sculpture artist, best known for her clay and ceramic compositions, or landscapes, that focus on the individuality, history, and geology of the clay used as subject matters.",
+    "Margaret Tudor\nMargaret Tudor (28 November 1489 – 18 October 1541) was Queen of Scots from 1503 until 1513 by marriage to James IV of Scotland and then, after her husband died fighting the English, she became regent for their son James V of Scotland from 1513 until 1515. She was born at Westminster Palace as the eldest daughter of King Henry VII of England and Elizabeth of York, and granddaughter of Margaret Beaufort, Edward IV of England and Queen Elizabeth Woodville. Margaret Tudor had several pregnancies, but most of her children died young or were stillborn. As queen dowager she married Archibald Douglas, 6th Earl of Angus. Through her first and second marriages, respectively, Margaret was the grandmother of both Mary, Queen of Scots, and Mary's second husband, Lord Darnley. Margaret's marriage in 1503 to James IV linked the royal houses of England and Scotland, which a century later resulted in the Union of the Crowns. Upon his ascent to the English throne, Margaret's great-grandson, James VI and I, was the first person to be monarch of both Scotland and England.",
+    "Princess Louise Margaret of Prussia\nPrincess Louise Margaret of Prussia (Louise Margaret Alexandra Victoria Agnes; later Duchess of Connaught and Strathearn; 25 July 1860 – 14 March 1917) was a German princess, and later a member of the British Royal Family, the wife of Prince Arthur, Duke of Connaught and Strathearn. She also served as the Viceregal Consort of Canada, when her husband served as the Governor General of Canada from 1911 to 1916. King Carl XVI Gustaf of Sweden and Queens Margrethe II of Denmark and Anne-Marie of Greece are among her great-grandchildren.",
+    "Yoko Matsuoka McClain\nYoko Matsuoka McClain (January 1, 1924 – November 2, 2011) was a Japanese-born American professor of Japanese language and literature at the University of Oregon. She was the granddaughter of Japanese novelist, Natsume Sōseki, from her maternal lineage.",
+    "Margaret McWade\nTwo years after performing in her last movie, Margaret McWade died on April 1, 1956, in Los Angeles at the age of 83. She was buried in her hometown of Chicago, Illinois, in the Rosehill Cemetery.",
+    "Margaret Knox\nMargaret Knox (née Stewart; 1547 – after 1612) was a Scottish noblewoman and the second wife of Scottish reformer John Knox, whom she married when she was 17 years old and he 54. The marriage caused consternation from Mary, Queen of Scots, as the couple had married without having obtained royal consent.",
+    "Fleur Adcock\nFleur Adcock; the oldest of two sisters; was born in Papakura by Cyril John Adcock and Irene Robinson Adcock. She spent eight (8) years in England. Marilyn Duckworth; her sibling is the novelist. Fleur Adcock studied Classics at Victoria University of Wellington, graduating with an MA. She worked as an assistant lecturer and later an assistant librarian at the University of Otago in Dunedin until 1962. She was married to two famous New Zealand literary personalities. In August 1952, she married Alistair Campbell (divorced 1958). Then in February 1962 she married Barry Crump, divorcing in 1963.",
+    "Margaret Keyes\nMargaret Naumann Keyes (March 4, 1918 – October 14, 2015) was an American academic and heritage preserver. She was a professor of Home Economics at the University of Iowa and is a nationally recognized leader in the field of heritage conservation, best known for her work to preserve the Iowa Old Capitol Building.",
+    "Margaret Doherty\nMargaret Doherty (born c. 1951) is an American politician and a Democratic member of the Oregon House of Representatives representing District 35 since her September 21, 2009 appointment by Multnomah and Washington County Commissioners to fill the vacancy caused by the resignation of Larry Galizio.",
+    "Margaret Mayo (playwright)\nMargaret Mayo, born Lillian Elizabeth Slatten (November 19, 1882 in Brownsville, Illinois – February 25, 1951), was an American actress, playwright and screenwriter."
+   ]
+  },
+  {
+   "id": "9729c9308ac0dceb",
+   "gold": [
+    {
+     "sentence": "WOCA is a commercial radio station in Ocala, Florida, broadcasting to the Ocala area on 1370 AM. WOCA broadcasts a variety of syndicated and conservative-leaning programs, including \"The Glenn Beck Program\" and \"The Clark Howard Show\" each weekday, and Fox Sports Radio on weekends. The station also produces shows for a number of local commentators. WOCA signed on on November 19, 1957 as WHYS. In 1959, the call letters were changed to WKOS. In 1965, the station adopted a Top 40 format as WWKE. The station then switched to the current calls, WOCA in 1983.",
+     "facts": {
+      "0.0": "WOCA is a commercial radio station in Ocala, Florida.",
+      "0.1": "WOCA broadcasts to the Ocala area on 1370 AM.",
+      "0.2": "WOCA broadcasts a variety of syndicated and conservative-leaning programs.",
+      "0.3": "WOCA broadcasts 'The Glenn Beck Program' each weekday.",
+      "0.4": "WOCA broadcasts 'The Clark Howard Show' each weekday.",
+      "0.5": "WOCA broadcasts Fox Sports Radio on weekends.",
+      "0.6": "The station also produces shows for a number of local commentators.",
+      "0.7": "WOCA signed on November 19, 1957 as WHYS.",
+      "0.8": "In 1959, WOCA's call letters were changed to WKOS.",
+      "0.9": "In 1965, the station adopted a Top 40 format as WWKE.",
+      "0.10": "The station then switched to the current call letters, WOCA, in 1983."
+     }
+    },
+    {
+     "sentence": "Ocala (/ oʊ ˈkælə / oh - KAL - ə) is a city located in Northern Florida. As of the 2013 census, its population, estimated by the United States Census Bureau, was 57,468, making it the 45th most populated city in Florida.",
+     "facts": {
+      "1.0": "Ocala is a city located in Northern Florida.",
+      "1.1": "As of the 2013 census, Ocala's population, estimated by the United States Census Bureau, was 57,468.",
+      "1.2": "Ocala is the 45th most populated city in Florida."
+     }
+    }
+   ],
+   "items": [
+    "List of counties in Florida\nThere are 67 counties in the state of Florida. It became a territory of the U.S. in 1821 with two counties complementing the provincial divisions retained as a Spanish territory: Escambia to the west and St. Johns to the east, divided by the Suwannee River. All of the other counties were apportioned from these two original counties. Florida became the 27th U.S. state in 1845, and its last county was created in 1925 with the formation of Gilchrist County from a segment of Alachua County. Florida's counties are subdivisions of the state government. In 1968, counties gained the power to develop their own charters. All but two of Florida's county seats are incorporated municipalities. The exceptions are Crawfordville, county seat of rural Wakulla County, and East Naples, located outside Naples city limits in Collier County.",
+    "WOLR\nWOLR (91.3 FM) is a Christian contemporary music formatted radio station licensed to serve the community of Lake City, Florida, United States. The station's broadcast license is held by Faith Radio Network, Inc.",
+    "WKTK\nWKTK is a commercial radio station licensed in Crystal River, Florida, broadcasting to the Gainesville–Ocala, Florida area on 98.5 FM.",
+    "WOCA\nWOCA is a commercial radio station in Ocala, Florida, broadcasting to the Ocala area on 1370 AM. WOCA broadcasts a variety of syndicated and conservative-leaning programs, including \"The Glenn Beck Program\" and \"The Clark Howard Show\" each weekday, and Fox Sports Radio on weekends. The station also produces shows for a number of local commentators. WOCA signed on on November 19, 1957 as WHYS. In 1959, the call letters were changed to WKOS. In 1965, the station adopted a Top 40 format as WWKE. The station then switched to the current calls, WOCA in 1983.",
+    "South Beach, Florida\nSouth Beach is a census-designated place (CDP) on Orchid Island in Indian River County, Florida, United States. The population was 3,501 at the 2010 census. It is ranked tenth in Florida locations by per capita income as of 2010.",
+    "WIOD\nWIOD (610 AM) is a talk radio-formatted radio station in Miami, Florida, owned by iHeartMedia. Its studios are located at the iHeart Broadcasting Complex in Miramar and the transmitter site is in North Bay Village next to studios and offices of FOX Television affiliate WSVN. Most of WIOD's weekday schedule is made up of nationally syndicated talk programs, including Rush Limbaugh, Sean Hannity, Glenn Beck and George Noory. A weekday morning news-talk program is hosted by Jimmy Cefalo.",
+    "Alafaya, Florida\nAlafaya is a census-designated place and unincorporated area in Orange County, Florida, United States. The population was 78,113 at the 2010 census. It is part of the Orlando–Kissimmee–Sanford, Florida Metropolitan Statistical Area. It is most known for the Waterford Lakes Town Center, a commercial outlet with various shops.",
+    "Wright, Florida\nWright is a census-designated place (CDP) in Okaloosa County, Florida, United States. The population was 23,127 at the 2010 United States Census. It is part of the Fort Walton Beach–Crestview–Destin Metropolitan Statistical Area.",
+    "Technical Education Center Osceola\nThe Technical Education Center Osceola (TECO) is an institution in unincorporated Osceola County, Florida, United States designed to train individuals for entry-level employment and to improve current job skills for employed students. In August 1999 the \"Professional And Technical High School (PATHS)\" opened on TECO’s Central Florida campus. PATHS allows high school students from all over the Osceola County School District to take advantage of TECO’s technical programs.",
+    "WKWL\nWKWL (1230 AM) is a radio station licensed to serve the community of Florala, Alabama. The station is owned by Florala Broadcasting Co., Inc. It airs a Classic Pop format to the central Florida Panhandle and central southern Alabama.",
+    "Vero Beach, Florida\n63 km) Water 1.91 sq mi (4.93 km) 14.31% Elevation 13 ft (4 m) Population (2010) City 15,220 Estimate (2016) 16,751 Density 1,464.38 / sq mi (565.42 / km) Metro 130,100 Census Bureau Time zone Eastern (EST) (UTC - 5) Summer (DST) EDT (UTC - 4) ZIP codes 32960 thru 32969 Area code (s) 772 FIPS code 12 - 74150 GNIS feature ID 0292760 Website http://www.covb.org",
+    "WaterColor, Florida\nWaterColor is an unincorporated master-planned community located in Seagrove Beach on the Northwest Gulf Coast of Florida, United States near Destin. This Southern resort and residential community was planned by Cooper, Robertson & Partners, under the direction of The St. Joe Company. The St. Joe Company has owned the land since 1927. WaterColor is located in Walton County.",
+    "Vero Beach, Florida\nCity of Vero Beach, Florida City Nickname (s): Hibiscus City Motto (s): Where the Tropics Begin Location in Indian River County and the state of Florida Vero Beach Location in the United States Vero Beach Vero Beach (the US) Show map of Florida Show map of the US Show all Coordinates: 27 ° 39 ′ N 80 ° 23 ′ W ﻿ / ﻿ 27.650 ° N 80.383 ° W ﻿ / 27.650; - 80.383 Coordinates: 27 ° 39 ′ N 80 ° 23 ′ W ﻿ / ﻿ 27.650 ° N 80.383 ° W ﻿ / 27.650; - 80.383 Country United States State Florida County Indian River Settled 1870 Incorporated (Vero) 1919 Incorporated (Vero Beach) 1925 Government Type Commission - Manager Area City 13.34 sq mi (34.56 km) Land 11.44 sq mi (29.63 km) Water 1.91 sq mi (4.93 km) 14.",
+    "WGGG\nWGGG is a commercial radio station in Gainesville, Florida, broadcasting to the Gainesville-Ocala, Florida area on 1230 AM. WGGG is the NBC Sports Radio affiliate for Gainesville; additionally, it broadcasts local content provided by Ocala station WMOP, owned by the same company and co-marketed together with WGGG as \"Florida Sports Talk\".",
+    "Lacoochee, Florida\nLacoochee is a census-designated place (CDP) in Pasco County, Florida, United States. The population was 1,345 at the 2000 census.",
+    "West DeLand, Florida\nWest DeLand is a census-designated place (CDP) in Volusia County, Florida, United States. The population was 3,535 at the 2010 census.",
+    "WMOP\nWMOP is a commercial radio station in Ocala, Florida, broadcasting to the Gainesville-Ocala, Florida area on 900 AM. WMOP is the FOX Sports Radio affiliate for Ocala; additionally, it produces local content which is also broadcast on Gainesville station WGGG, owned by the same company and co-marketed together with WMOP as \"Florida Sports Talk Radio\". WMOP originally signed on in 1953. The current sports format began in 1996.",
+    "Ocala, Florida\nOcala (/ oʊ ˈkælə / oh - KAL - ə) is a city located in Northern Florida. As of the 2013 census, its population, estimated by the United States Census Bureau, was 57,468, making it the 45th most populated city in Florida.",
+    "WGLF\nWGLF (104.1 FM) is a classic hits radio station in the Tallahassee, Florida, market owned by Cumulus Licensing LLC. Its studios are located in the westside of Tallahassee and its transmitter is based east of the city near Lloyd, Florida.",
+    "Florida\nFlorida i/ˈflɒrɪdə/ (Spanish for \"flowery land\") is a state located in the southeastern region of the United States. The state is bordered to the west by the Gulf of Mexico, to the north by Alabama and Georgia, to the east by the Atlantic Ocean, and to the south by the Straits of Florida and the sovereign state of Cuba. Florida is the 22nd most extensive, the 3rd most populous, and the 8th most densely populated of the United States. Jacksonville is the most populous city in Florida, and the largest city by area in the contiguous United States. The Miami metropolitan area is the eighth-largest metropolitan area in the United States. Tallahassee is the state capital."
+   ]
+  },
+  {
+   "id": "ae75079f331b8ccd",
+   "gold": [
+    {
+     "sentence": "Planetary geologists have measured different abundances of oxygen isotopes in samples from the Earth, the Moon, Mars, and meteorites, but were long unable to obtain reference values for the isotope ratios in the Sun, believed to be the same as those of the primordial solar nebula. Analysis of a silicon wafer exposed to the solar wind in space and returned by the crashed Genesis spacecraft has shown that the Sun has a higher proportion of oxygen-16 than does the Earth. The measurement implies that an unknown process depleted oxygen-16 from the Sun's disk of protoplanetary material prior to the coalescence of dust grains that formed the Earth.",
+     "facts": {
+      "0.0": "Planetary geologists have measured different abundances of oxygen isotopes in samples from the Earth, the Moon, Mars, and meteorites.",
+      "0.1": "Planetary geologists were long unable to obtain reference values for the isotope ratios in the Sun.",
+      "0.2": "The isotope ratios in the Sun are believed to be the same as those of the primordial solar nebula.",
+      "0.3": "Analysis of a silicon wafer exposed to the solar wind and returned by the crashed Genesis spacecraft has shown that the Sun has a higher proportion of oxygen-16 than the Earth.",
+      "0.4": "The measurement implies that an unknown process depleted oxygen-16 from the Sun's disk of protoplanetary material prior to the coalescence of the dust grains that formed the Earth."
+     }
+    },
+    {
+     "sentence": "Heliocentrism is the astronomical model in which the Earth and planets revolve around the Sun at the center of the Solar System. Historically, Heliocentrism was opposed to geocentrism, which placed the Earth at the center. The notion that the Earth revolves around the Sun had been proposed as early as the 3rd century BC by Aristarchus of Samos, but at least in the medieval world, Aristarchus's Heliocentrism attracted little attention -- possibly because of the loss of scientific works of the Hellenistic Era.",
+     "facts": {
+      "1.0": "Heliocentrism is the astronomical model in which the Earth and planets revolve around the Sun at the center of the Solar System.",
+      "1.1": "Historically, Heliocentrism was opposed to geocentrism, which placed the Earth at the center.",
+      "1.2": "The notion that the Earth revolves around the Sun was proposed as early as the 3rd century BC by Aristarchus of Samos.",
+      "1.3": "At least in the medieval world, Aristarchus's Heliocentrism attracted little attention.",
+      "1.4": "Aristarchus's Heliocentrism possibly attracted little attention because of the loss of scientific works of the Hellenistic Era."
+     }
+    }
+   ],
+   "items": [
+    "Jupiter\nJupiter has been called the Solar System's vacuum cleaner, because of its immense gravity well and location near the inner Solar System. It receives the most frequent comet impacts of the Solar System's planets. It was thought that the planet served to partially shield the inner system from cometary bombardment. However, recent computer simulations suggest that Jupiter does not cause a net decrease in the number of comets that pass through the inner Solar System, as its gravity perturbs their orbits inward roughly as often as it accretes or ejects them. This topic remains controversial among scientists, as some think it draws comets towards Earth from the Kuiper belt while others think that Jupiter protects Earth from the alleged Oort cloud. Jupiter experiences about 200 times more asteroid and comet impacts than Earth.A 1997 survey of early astronomical records and drawings suggested that a certain dark surface feature discovered by astronomer Giovanni Cassini in 1690 may have been an impact scar. The survey initially produced eight more candidate sites as potential impact observations that he and others had recorded between 1664 and 1839. It was later determined, however, that these candidate sites had little or no possibility of being the results of the proposed impacts.More recent discoveries include the following:",
+    "Nebular hypothesis\nThe nebular hypothesis is the most widely accepted model in the field of cosmogony to explain the formation and evolution of the Solar System (as well as other planetary systems). It suggests that the Solar System formed from nebulous material. The theory was developed by Immanuel Kant and published in his Allgemeine Naturgeschichte und Theorie des Himmels (``Universal Natural History and Theory of the Heavens ''), published in 1755. Originally applied to the Solar System, the process of planetary system formation is now thought to be at work throughout the Universe. The widely accepted modern variant of the nebular hypothesis is the solar nebular disk model (SNDM) or solar nebular model. It offered explanations for a variety of properties of the Solar System, including the nearly circular and coplanar orbits of the planets, and their motion in the same direction as the Sun's rotation. Some elements of the original nebular hypothesis are echoed in modern theories of planetary formation, but most elements have been superseded.",
+    "2997 Cabrera\nIt was discovered by the Felix Aguilar Observatory at Leoncito Astronomical Complex, Argentina, on 17 June 1974. It orbits the Sun in the central main-belt at a distance of 2.0–3.1 AU once every 4 years and 1 month (1,492 days). Its orbit has an eccentricity of 0.20 and an inclination of 7° with respect to the ecliptic.",
+    "Heliocentrism\nHeliocentrism is the astronomical model in which the Earth and planets revolve around the Sun at the center of the Solar System. Historically, Heliocentrism was opposed to geocentrism, which placed the Earth at the center. The notion that the Earth revolves around the Sun had been proposed as early as the 3rd century BC by Aristarchus of Samos, but at least in the medieval world, Aristarchus's Heliocentrism attracted little attention -- possibly because of the loss of scientific works of the Hellenistic Era.",
+    "Oxygen\nOxygen was discovered independently by Carl Wilhelm Scheele, in Uppsala, in 1773 or earlier, and Joseph Priestley in Wiltshire, in 1774, but Priestley is often given priority because his work was published first. The name oxygen was coined in 1777 by Antoine Lavoisier, whose experiments with oxygen helped to discredit the then-popular phlogiston theory of combustion and corrosion. Its name derives from the Greek roots ὀξύς oxys, \"acid\", literally \"sharp\", referring to the sour taste of acids and -γενής -genes, \"producer\", literally \"begetter\", because at the time of naming, it was mistakenly thought that all acids required oxygen in their composition. Common uses of oxygen includes the production cycle of steel, plastics and textiles, brazing, welding and cutting of steels and other metals, rocket propellant, in oxygen therapy and life support systems in aircraft, submarines, spaceflight and diving.",
+    "Hellenistic period\nAstronomers like Hipparchus (c. 190 – c. 120 BC) built upon the measurements of the Babylonian astronomers before him, to measure the precession of the Earth. Pliny reports that Hipparchus produced the first systematic star catalog after he observed a new star (it is uncertain whether this was a nova or a comet) and wished to preserve astronomical record of the stars, so that other new stars could be discovered. It has recently been claimed that a celestial globe based on Hipparchus's star catalog sits atop the broad shoulders of a large 2nd-century Roman statue known as the Farnese Atlas. Another astronomer, Aristarchos of Samos developed a heliocentric system.",
+    "Oxygen\nPlanetary geologists have measured different abundances of oxygen isotopes in samples from the Earth, the Moon, Mars, and meteorites, but were long unable to obtain reference values for the isotope ratios in the Sun, believed to be the same as those of the primordial solar nebula. Analysis of a silicon wafer exposed to the solar wind in space and returned by the crashed Genesis spacecraft has shown that the Sun has a higher proportion of oxygen-16 than does the Earth. The measurement implies that an unknown process depleted oxygen-16 from the Sun's disk of protoplanetary material prior to the coalescence of dust grains that formed the Earth.",
+    "WASP-12\nIn 2008, the extrasolar planet WASP-12b was discovered orbiting WASP-12 by the transit method. Its high carbon-to-oxygen ratio indicates that rocky planets that might have formed in the star system; it may be a carbon planet.",
+    "Sun\nThe Sun is the star at the center of the Solar System. It is a nearly perfect sphere of hot plasma, with internal convective motion that generates a magnetic field via a dynamo process. It is by far the most important source of energy for life on Earth. Its diameter is about 1.39 million kilometers, i.e. 109 times that of Earth, and its mass is about 330,000 times that of Earth, accounting for about 99.86% of the total mass of the Solar System. About three quarters of the Sun's mass consists of hydrogen (~ 73%); the rest is mostly helium (~ 25%), with much smaller quantities of heavier elements, including oxygen, carbon, neon, and iron.",
+    "Charles T. Kowal\nCharles Thomas Kowal (November 8, 1940 – November 28, 2011) was an American astronomer known for his observations and discoveries in the Solar System. As a staff astronomer at Caltech's Mount Wilson and Palomar Mountain observatories between 1961 and 1984, he found the first of a new class of Solar System objects, the centaurs, discovered two moons of the planet Jupiter, and discovered or co-discovered a number of asteroids, comets and supernovae. He was awarded the James Craig Watson Medal for his contributions to astronomy in 1979."
+   ]
+  },
+  {
+   "id": "1b35c2e45f7a1628",
+   "gold": [
+    {
+     "sentence": "The Nintendo Entertainment System (also abbreviated as NES) is an 8-bit home video game console that was developed and manufactured by Nintendo. It was initially released in Japan as the Family Computer (Japanese: ファミリーコンピュータ, Hepburn: Famirī Konpyūta?) (also known by the portmanteau abbreviation Famicom (ファミコン, Famikon?) and abbreviated as FC) on July 15, 1983, and was later released in North America during 1985, in Europe during 1986, and Australia in 1987. In South Korea, it was known as the Hyundai Comboy (현대 컴보이 Hyeondae Keomboi) and was distributed by SK Hynix which then was known as Hyundai Electronics. It was succeeded by the Super Nintendo Entertainment System.",
+     "facts": {
+      "0.0": "The Nintendo Entertainment System (NES) is an 8-bit home video game console.",
+      "0.1": "The NES was developed and manufactured by Nintendo.",
+      "0.2": "The NES was initially released in Japan as the Family Computer (also known as Famicom, abbreviated FC) on July 15, 1983.",
+      "0.3": "The NES was later released in North America during 1985.",
+      "0.4": "The NES was later released in Europe during 1986.",
+      "0.5": "The NES was released in Australia in 1987.",
+      "0.6": "In South Korea, the NES was known as the Hyundai Comboy.",
+      "0.7": "In South Korea, the Hyundai Comboy was distributed by SK Hynix, which was then known as Hyundai Electronics.",
+      "0.8": "The NES was succeeded by the Super Nintendo Entertainment System."
+     }
+    },
+    {
+     "sentence": "Drac's Night Out is the title of an unreleased video game developed by Mark Lesser and Rex Bradford of Microsmiths that was produced for the Nintendo Entertainment System. The game featured the sponsorship of the Reebok Pump shoe.",
+     "facts": {
+      "1.0": "Drac's Night Out is the title of an unreleased video game.",
+      "1.1": "Drac's Night Out was developed by Mark Lesser and Rex Bradford of Microsmiths.",
+      "1.2": "Drac's Night Out was produced for the Nintendo Entertainment System.",
+      "1.3": "The Drac's Night Out game featured the sponsorship of the Reebok Pump shoe."
+     }
+    },
+    {
+     "sentence": "To compete with the popular Family Computer in Japan, NEC Home Electronics launched the PC Engine in 1987, and Sega Enterprises followed suit with the Mega Drive in 1988. The two platforms were later launched in North America in 1989 as the TurboGrafx-16 and the Genesis respectively. Both systems were built on 16-bit architectures and offered improved graphics and sound over the 8-bit NES. However, it took several years for Sega's system to become successful. Nintendo executives were in no rush to design a new system, but they reconsidered when they began to see their dominance in the market slipping.",
+     "facts": {
+      "2.0": "NEC Home Electronics launched the PC Engine in 1987 to compete with the popular Family Computer in Japan.",
+      "2.1": "Sega Enterprises followed suit with the Mega Drive in 1988.",
+      "2.2": "The PC Engine and the Mega Drive were later launched in North America in 1989 as the TurboGrafx-16 and the Genesis, respectively.",
+      "2.3": "Both the PC Engine and the Mega Drive were built on 16-bit architectures.",
+      "2.4": "Both the PC Engine and the Mega Drive offered improved graphics and sound over the 8-bit NES.",
+      "2.5": "It took several years for Sega's system to become successful.",
+      "2.6": "Nintendo executives were in no rush to design a new system.",
+      "2.7": "Nintendo executives reconsidered when they began to see their dominance in the market slipping."
+     }
+    }
+   ],
+   "items": [
+    "Dracula Unleashed\nDracula Unleashed is a 1993 video game created by ICOM Simulations and published by Viacom New Media for the Sega CD, Apple Macintosh and DOS platforms.",
+    "Drac's Night Out\nDrac's Night Out is the title of an unreleased video game developed by Mark Lesser and Rex Bradford of Microsmiths that was produced for the Nintendo Entertainment System. The game featured the sponsorship of the Reebok Pump shoe.",
+    "Super Nintendo Entertainment System\nThe rivalry between Nintendo and Sega resulted in what has been described as one of the most notable console wars in video game history, in which Sega positioned the Genesis as the \"cool\" console, with more mature titles aimed at older gamers, and edgy advertisements that occasionally attacked the competition. Nintendo however, scored an early public relations advantage by securing the first console conversion of Capcom's arcade classic Street Fighter II for SNES, which took over a year to make the transition to Genesis. Despite the Genesis's head start, much larger library of games, and lower price point, the Genesis only represented an estimated 60% of the American 16-bit console market in June 1992, and neither console could maintain a definitive lead for several years. Donkey Kong Country is said to have helped establish the SNES's market prominence in the latter years of the 16-bit generation, and for a time, maintain against the PlayStation and Saturn. According to Nintendo, the company had sold more than 20 million SNES units in the U.S. According to a 2014 Wedbush Securities report based on NPD sales data, the SNES ultimately outsold the Genesis in the U.S. market.",
+    "Xbox 360\nThe Xbox 360's advantage over its competitors was due to the release of high profile titles from both first party and third party developers. The 2007 Game Critics Awards honored the platform with 38 nominations and 12 wins – more than any other platform. By March 2008, the Xbox 360 had reached a software attach rate of 7.5 games per console in the US; the rate was 7.0 in Europe, while its competitors were 3.8 (PS3) and 3.5 (Wii), according to Microsoft. At the 2008 Game Developers Conference, Microsoft announced that it expected over 1,000 games available for Xbox 360 by the end of the year. As well as enjoying exclusives such as additions to the Halo franchise and Gears of War, the Xbox 360 has managed to gain a simultaneous release of titles that were initially planned to be PS3 exclusives, including Devil May Cry, Ace Combat, Virtua Fighter, Grand Theft Auto IV, Final Fantasy XIII, Tekken 6, Metal Gear Solid : Rising, and L.A. Noire.",
+    "Celeste (video game)\nNoel Berry (Skytorn) and Matt Thorson (TowerFall) created a prototype of Celeste in four days during a game jam, now named Celeste Classic. The result was a difficult platformer with 30 levels for the Pico-8 fantasy video game console designed for speedrunning and precision reflexes. Kill Screen noted that the game was a departure from Thorson's TowerFall, and had more in common with the game mechanics of his older games and Super Mario Maker work. The developers also took inspiration from difficult, Super Nintendo-era platformers. Berry and Thorson developed the game into a standalone release with over 200 rooms spread between eight chapters. They livestreamed parts of their development process on Twitch. The game was also demoed at the 2016 PAX West Indie Megabooth. Celeste released on Nintendo Switch, PlayStation 4, Xbox One, Windows, Linux and macOS on January 25, 2018. The original Pico-8 prototype is included in the game as an unlockable minigame. The game will eventually receive a limited collector's edition.",
+    "Super Genjin 2\n, is a 1995 2D platform video game by Hudson Soft for Super Famicom. It is the sequel to \"Super Bonk\" in the \"Bonk\" series, and the only platform game in the series never to be released outside Japan.",
+    "Sonic the Hedgehog (1991 video game)\nSonic the Hedgehog is a platform video game developed by Sonic Team and published by Sega for the Sega Genesis console. The game was first released in North America in June 1991, and in PAL regions and Japan the following month. The game features an anthropomorphic hedgehog named Sonic in a quest to defeat Doctor Robotnik, a scientist who has imprisoned animals in robots and stolen the magical Chaos Emeralds. Sonic the Hedgehog's gameplay involves collecting rings as a form of health and a simple control scheme, with jumping and attacking controlled by a single button.",
+    "Sega Genesis\nThe Sega Genesis, known as the Mega Drive in regions outside of North America, is a 16 - bit home video game console developed and sold by Sega. The Genesis was Sega's third console and the successor to the Master System. Sega released the console as the Mega Drive in Japan in 1988, followed by North America as the Genesis in 1989. In 1990, the console was distributed as the Mega Drive by Virgin Mastertronic in Europe, Ozisoft in Australasia, and Tectoy in Brazil. In South Korea, the systems were distributed by Samsung as the Super Gam * Boy and later the Super Aladdin Boy.",
+    "Xbox 360\nNoire. In addition, Xbox 360 versions of cross-platform games were generally considered superior to their PS3 counterparts in 2006 and 2007, due in part to the difficulties of programming for the PS3.",
+    "Super Nintendo Entertainment System\nTo compete with the popular Family Computer in Japan, NEC Home Electronics launched the PC Engine in 1987, and Sega Enterprises followed suit with the Mega Drive in 1988. The two platforms were later launched in North America in 1989 as the TurboGrafx-16 and the Genesis respectively. Both systems were built on 16-bit architectures and offered improved graphics and sound over the 8-bit NES. However, it took several years for Sega's system to become successful. Nintendo executives were in no rush to design a new system, but they reconsidered when they began to see their dominance in the market slipping."
+   ]
+  }
+ ]
+}

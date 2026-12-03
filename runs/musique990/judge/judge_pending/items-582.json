@@ -1,0 +1,46 @@
+{
+ "prompt_version": "2026-11-10.haiku.2",
+ "guide": "You check whether retrieved text states the facts of gold evidence sentences.\n\nUse only the retrieved items. Do not use outside knowledge and do not reason\nyour way to a fact the text does not state; plain rewording, synonyms,\nabbreviations and different formatting are fine.\n\nFor every fact give one status:\n- stated: some item says it, with every specific matching (names, numbers,\n  dates, places, who did what, qualifiers).\n- contradicted: some item gives a different value for the same specific, such\n  as another year or another person.\n- missing: neither of the above.\nIf one item states the fact and another contradicts it, the status is contradicted.\n\nEvidence for stated or contradicted facts: copy one continuous passage from\none item, character for character, with no ellipses or edits, and give that\nitem's number. Never join separate words into a quote that does not appear as\nwritten; if the words are apart, quote the longer continuous passage that\ncontains them. A fact spread across items may take several quotes. The quotes\ntogether must contain the words that state every specific of the fact (who,\nwhat, numbers, dates, reasons); a quote that only sets the topic, or stops\nbefore the specific, is not evidence. Missing facts take no evidence. Every quote is checked against the item text by a\nprogram, and a quote that does not appear there counts as missing.\n\nWrite the verdict file named in your task as a JSON array with one object per\nitem, in any order:\n{\"id\": \"<item id>\", \"facts\": [{\"fact\": \"S.F\", \"status\": \"stated\", \"evidence\": [{\"item\": 3, \"quote\": \"...\"}]}, ...]}\nwhere \"S.F\" is the fact's label as given (sentence number, fact number).\nGive exactly one entry for every fact label of the item. Use only ids from\nthis file and do not skip any item.",
+ "items": [
+  {
+   "id": "490d5537f028d576",
+   "gold": [
+    {
+     "sentence": "Lostock Dam is a minor rockfill and clay core embankment dam with a concrete lined, flip bucket spillway across the Paterson River upstream of the village of East Gresford in the Hunter region of New South Wales, Australia. The dam's purpose includes flood mitigation, irrigation, water supply and conservation. Mini hydro-power facilities were retrofitted in 2010. The impounded reservoir is also called Lostock Dam.",
+     "facts": {
+      "0.0": "Lostock Dam is a minor rockfill and clay core embankment dam.",
+      "0.1": "Lostock Dam has a concrete lined, flip bucket spillway across the Paterson River.",
+      "0.2": "Lostock Dam is located upstream of the village of East Gresford.",
+      "0.3": "Lostock Dam is in the Hunter region of New South Wales, Australia.",
+      "0.4": "The purpose of Lostock Dam includes flood mitigation.",
+      "0.5": "The purpose of Lostock Dam includes irrigation.",
+      "0.6": "The purpose of Lostock Dam includes water supply.",
+      "0.7": "The purpose of Lostock Dam includes conservation.",
+      "0.8": "Mini hydro-power facilities were retrofitted to Lostock Dam in 2010.",
+      "0.9": "The impounded reservoir is also called Lostock Dam."
+     }
+    },
+    {
+     "sentence": "Paterson River, a perennial river that is part of the Hunter River catchment, is located in the Hunter and Mid North Coast regions of New South Wales, Australia.",
+     "facts": {
+      "1.0": "Paterson River is a perennial river.",
+      "1.1": "Paterson River is part of the Hunter River catchment.",
+      "1.2": "Paterson River is located in the Hunter and Mid North Coast regions of New South Wales, Australia."
+     }
+    }
+   ],
+   "items": [
+    "Lostock Dam\nLostock Dam is a minor rockfill and clay core embankment dam with a concrete lined, flip bucket spillway across the Paterson River upstream of the village of East Gresford in the Hunter region of New South Wales, Australia. The dam's purpose includes flood mitigation, irrigation, water supply and conservation. Mini hydro-power facilities were retrofitted in 2010. The impounded reservoir is also called Lostock Dam.",
+    "Maria River (Australia)\nMaria River, a watercourse of the Hastings River catchment, is located in the Mid North Coast region of New South Wales, Australia.",
+    "Parramatta River\nThe Parramatta River is an intermediate tide dominated, drowned valley estuary located in Sydney, New South Wales, Australia. With an average depth of , the Parramatta River is the main tributary of Sydney Harbour, a branch of Port Jackson. Secondary tributaries include the smaller Lane Cove and Duck rivers.",
+    "Wallingat River\nWallingat River, a watercourse of the Mid-Coast Council system, is located in the Mid North Coast district of New South Wales, Australia.",
+    "Paterson River\nPaterson River, a perennial river that is part of the Hunter River catchment, is located in the Hunter and Mid North Coast regions of New South Wales, Australia.",
+    "Wangat River\nWangat River, a perennial river of the Hunter River catchment, is located in the Hunter region of New South Wales, Australia.",
+    "Nambucca River\nNambucca River rises below Killiekrankie Mountain on the Dorrigo Plateau, part of the Great Dividing Range, and flows generally east southeast, joined by four tributaries including Taylors Arm, before reaching its mouth at the Tasman Sea of the South Pacific Ocean, at Nambucca Heads. The river descends over its course; adjacent to the towns of Bowraville, Macksville and Nambucca Heads.",
+    "Munmurra River\nMunmurra River, a perennial river of the Hunter River catchment, is located in the Upper Hunter region of New South Wales, Australia.",
+    "Little River (Wingecarribee)\nThe Little River, a watercourse that is part of the Hawkesbury-Nepean catchment, is located in the Southern Highlands region of New South Wales, Australia.",
+    "Tomaga River\nTomaga River rises about northeast of Mogo Hill and flows generally southwest and then southeast, joined by one minor tributary, before reaching its mouth at the Tasman Sea of the South Pacific Ocean at Mossy Point. The river descends over its course."
+   ]
+  }
+ ]
+}
