@@ -118,7 +118,7 @@ is wrong. A row with no model output counts as wrong.
 | HotpotQA, all four architectures | done | done | done |
 | Natural Questions, all four architectures | done | done | done |
 | MuSiQue, Normal RAG 10/20/50/100 | 990 each | done | claims ready, facts pending |
-| MuSiQue, agent | 990 | done | claims ready, facts judging (1,065 of 2,241 files) |
-| MuSiQue, agent graph off | 990 | done | claims ready, facts judging (1,065 of 2,241 files) |
-| MuSiQue, RAPTOR k20 | tree built on the VM | retrieval running | pending |
+| MuSiQue, agent | 990 | done | claims ready, facts judging |
+| MuSiQue, agent graph off | 990, two passes (flex and relay) | done | claims ready, facts judging |
+| MuSiQue, RAPTOR k20 | 990 | done | claims ready, facts judging |
 | MuSiQue, HippoRAG | extractor failing | pending | pending |

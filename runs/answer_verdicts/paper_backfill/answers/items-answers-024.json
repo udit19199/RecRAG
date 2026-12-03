@@ -1,0 +1,568 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "3a90a29c5c0177eb",
+   "kind": "answer",
+   "question": "How many ethnic minorities were looked at differently in the city where the headquarters of the only group larger than Vilaiyaadu Mankatha's record label is located?",
+   "gold_answers": [
+    "two"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "b2f48d3bec79c22a",
+   "kind": "answer",
+   "question": "What was the form of the language that the last name Sylvester comes from, used in the era of Fastrada's spouse, later known as?",
+   "gold_answers": [
+    "Medieval Latin"
+   ],
+   "model_answer": "Post-Classical Latin"
+  },
+  {
+   "id": "73e83d95f2e1931d",
+   "kind": "answer",
+   "question": "Which has more national championships, university of the state having Fort Hill or university of the state whose primary was won by Edwards besides the state having Ted Wright Stadium?",
+   "gold_answers": [
+    "University of South Carolina",
+    "USC",
+    "SC"
+   ],
+   "model_answer": "University of South Carolina (10)"
+  },
+  {
+   "id": "7f29e5dbdf50c5b7",
+   "kind": "answer",
+   "question": "What was where the last name sylvester comes from of who was Rotrude's father's era later known as?",
+   "gold_answers": [
+    "Medieval Latin"
+   ],
+   "model_answer": "The Carolingian Renaissance"
+  },
+  {
+   "id": "521749706d7d40a6",
+   "kind": "answer",
+   "question": "What city shares a border with the city where a person went to work during the gold rush in the state where the Shakespeare Bridge is located?",
+   "gold_answers": [
+    "Rio Linda"
+   ],
+   "model_answer": "Daly City"
+  },
+  {
+   "id": "77b1256a7955dc28",
+   "kind": "answer",
+   "question": "A country gained control of Florida after the war in which Charles Edward Nugent saw action. Besides being in different parts of that country, what other differences are there between Real Madrid and Hostafrancs's city's team?",
+   "gold_answers": [
+    "two cities"
+   ],
+   "model_answer": "They have different kit colours—Real Madrid wears white, while Barcelona wears blue and red—and different stadiums and trophy records."
+  },
+  {
+   "id": "96e0c926b3f7ea98",
+   "kind": "answer",
+   "question": "What is the longest win streak, in the history of the league, that includes the team with the most titles, from the event preceding the awarding of the MLB MVP?",
+   "gold_answers": [
+    "26"
+   ],
+   "model_answer": "13 games (unbeaten)"
+  },
+  {
+   "id": "24f5317c6dea7048",
+   "kind": "answer",
+   "question": "What place gets the most rain where Sandy High School is?",
+   "gold_answers": [
+    "the Coast Range"
+   ],
+   "model_answer": "The Oregon Coast Range\n"
+  },
+  {
+   "id": "301d3358ae4d60a8",
+   "kind": "answer",
+   "question": "What is the longest home run hit in the league where the team with the most games in the series after which the MLB MVP is awarded plays?",
+   "gold_answers": [
+    "about 575 feet"
+   ],
+   "model_answer": "Babe Ruth’s 575-foot home run"
+  },
+  {
+   "id": "2a36818430fd6c1b",
+   "kind": "answer",
+   "question": "What is the capital of the county that shares a border with the county where WAPL is licensed to broadcast?",
+   "gold_answers": [
+    "Green Bay"
+   ],
+   "model_answer": "Oshkosh"
+  },
+  {
+   "id": "0c13c5c59277597f",
+   "kind": "answer",
+   "question": "What is the capital of the county, that shares a border with the other county, that includes the city where Main Hall is located?",
+   "gold_answers": [
+    "Green Bay"
+   ],
+   "model_answer": "Oshkosh"
+  },
+  {
+   "id": "933e7feaa7d6595e",
+   "kind": "answer",
+   "question": "Besides areas of the country gaining control of Florida after the conflict Charles Edmund Nugent participated in, what other differences exist between where Simon Sabiani died and Real Madrid?",
+   "gold_answers": [
+    "two cities"
+   ],
+   "model_answer": "Barcelona is in Catalonia, while Real Madrid is based in Madrid, Castile."
+  },
+  {
+   "id": "ccfa53a92f91efad",
+   "kind": "answer",
+   "question": "What is the average daytime temperature in the region where Richmond is found, in the state where WGCK-FM is located?",
+   "gold_answers": [
+    "upper 40s–lower 50s °F"
+   ],
+   "model_answer": "Upper 40s to lower 50s °F\n"
+  },
+  {
+   "id": "afcfe8b8fb1be060",
+   "kind": "answer",
+   "question": "What's the longest homer in the history of the league where the team with the most titles from the event after which they give out the MLB MVP award plays?",
+   "gold_answers": [
+    "582 feet (177 m)"
+   ],
+   "model_answer": "About 575 feet\n"
+  },
+  {
+   "id": "8ac5634d176cbe33",
+   "kind": "answer",
+   "question": "What is the direction of flow of the body of water by the city sharing a border with Elizabeth Berg's birthplace?",
+   "gold_answers": [
+    "rises in northern Minnesota and meanders slowly southwards",
+    "Minnesota"
+   ],
+   "model_answer": "Southwards"
+  },
+  {
+   "id": "36701c01d66a2424",
+   "kind": "answer",
+   "question": "When was the region immediately north of the region where the country in which Sar-El can be found is located and the Persian Gulf created?",
+   "gold_answers": [
+    "1930"
+   ],
+   "model_answer": "About 140 million years ago"
+  },
+  {
+   "id": "abf8d82744bebf62",
+   "kind": "answer",
+   "question": "What day is the Feast in the city where the headquarters of the only group larger than Desde El Principio's record label held on?",
+   "gold_answers": [
+    "May 4"
+   ],
+   "model_answer": "25 December–5 January, inclusive"
+  },
+  {
+   "id": "6d91f941db477469",
+   "kind": "answer",
+   "question": "Why did Roncalli leave the city where the creator of The Entombment died?",
+   "gold_answers": [
+    "for the conclave in Rome",
+    "Rome",
+    "Roma"
+   ],
+   "model_answer": "To attend the conclave in Rome after Pope Pius XII’s death."
+  },
+  {
+   "id": "c3893e2aaf18a53e",
+   "kind": "answer",
+   "question": "What major conflict is the country between the country that hosted the tournament and the country where That Dam is from known for?",
+   "gold_answers": [
+    "one of the world's longest-running ongoing civil wars."
+   ],
+   "model_answer": "The Lao–Siamese War of 1826–1828 (Anouvong’s Rebellion)"
+  },
+  {
+   "id": "5aa548ac2b32e9a4",
+   "kind": "answer",
+   "question": "who has had the most hits in the league that includes the team that has played the most games of the type played just before the league MVP is awarded?",
+   "gold_answers": [
+    "Pete Rose"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "5acbc87422467808",
+   "kind": "answer",
+   "question": "How long are the city council terms in the second largest city in the state where Yuma is located?",
+   "gold_answers": [
+    "four-year"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "2174f0ef0f4865dd",
+   "kind": "answer",
+   "question": "Where did the arguer that Oleg Lomakin's country of citizenship had become an imperialist power declare he would intervene in the Korean conflict?",
+   "gold_answers": [
+    "the Politburo",
+    "Politburo"
+   ],
+   "model_answer": "The Politburo"
+  },
+  {
+   "id": "b8febc0eb44a7d57",
+   "kind": "answer",
+   "question": "What are the Genesis's advantages over the game platform with a 3 letter name abbreviation, featuring a game named after the league that chooses where the Super Bowl is held?",
+   "gold_answers": [
+    "built on 16-bit architectures and offered improved graphics and sound",
+    "16-bit",
+    "16-bit architecture"
+   ],
+   "model_answer": "16-bit architecture with improved graphics and sound."
+  },
+  {
+   "id": "ab08ff58de266765",
+   "kind": "answer",
+   "question": "Where is the district that the person who wanted to reform and address Brian Nobles's religion preached a sermon on Marian devotion before his death located?",
+   "gold_answers": [
+    "Saxony-Anhalt"
+   ],
+   "model_answer": "East of Saxony-Anhalt, Germany"
+  },
+  {
+   "id": "a4c235a71faaaec9",
+   "kind": "answer",
+   "question": "What were the Genesis's advantages over the game system with a 3 letter abbreviation, featuring a game named after the football league that the Los Angeles Rams are representative of?",
+   "gold_answers": [
+    "built on 16-bit architectures and offered improved graphics and sound",
+    "16-bit",
+    "16-bit architecture"
+   ],
+   "model_answer": "16-bit architecture with improved graphics and sound over the NES"
+  },
+  {
+   "id": "afb7110771908512",
+   "kind": "answer",
+   "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and Vat Yotkeo's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "Thousands were expelled by the French before the referendum."
+  },
+  {
+   "id": "cbdcb8963871055e",
+   "kind": "answer",
+   "question": "When was the region immediately north of the region of the country in Strangers No More and the Persian Gulf established?",
+   "gold_answers": [
+    "1932"
+   ],
+   "model_answer": "1932"
+  },
+  {
+   "id": "50434612c66c84fa",
+   "kind": "answer",
+   "question": "How many ethnic minorities were looked at differently where the only group larger than BMG's partner from 2005 to 2007 is headquartered?",
+   "gold_answers": [
+    "two"
+   ],
+   "model_answer": "About five"
+  },
+  {
+   "id": "c6aa7a46fefb126c",
+   "kind": "answer",
+   "question": "When did the explorer reach the city where the headquarters of the only group larger than Vilaiyaadu Mankatha's record label is located?",
+   "gold_answers": [
+    "August 3, 1769"
+   ],
+   "model_answer": "June 24, 1497"
+  },
+  {
+   "id": "c1695b4f551e7f91",
+   "kind": "answer",
+   "question": "Among the top five largest urban areas in the state Infest's performers were formed, what is the ranking of the city Pathology was formed in?",
+   "gold_answers": [
+    "third-largest"
+   ],
+   "model_answer": "3rd\n"
+  },
+  {
+   "id": "b0f1f3da597a8995",
+   "kind": "answer",
+   "question": "Who holds veto power in the organization that the victors of the conflict active when Hayek began \"Abuse of power\" were given permanent seats in.",
+   "gold_answers": [
+    "permanent members of the United Nations Security Council",
+    "United Nations Security Council",
+    "UN Security Council"
+   ],
+   "model_answer": "The five permanent members of the Security Council."
+  },
+  {
+   "id": "0b28a91fba7bc60c",
+   "kind": "answer",
+   "question": "When was \"Slavs\" used in the national anthem of the country whose military having the Air Defense Artillery was unprepared for the invasion of the country conquered by the Pact?",
+   "gold_answers": [
+    "1943–1992"
+   ],
+   "model_answer": "1943–1992, 1992–2003, and 2003–2006"
+  },
+  {
+   "id": "f8d1b98398049dcf",
+   "kind": "answer",
+   "question": "Where is the district that the person who wanted to reform and address Bernhard Lichtenberg's religion preached a sermon on Marian devotion before his death located?",
+   "gold_answers": [
+    "Saxony-Anhalt"
+   ],
+   "model_answer": "East of Saxony-Anhalt, Germany"
+  },
+  {
+   "id": "e7e86497934ae492",
+   "kind": "answer",
+   "question": "What is the capital of the county that shares a border with the county where KRSU is licensed to broadcast?",
+   "gold_answers": [
+    "Green Bay"
+   ],
+   "model_answer": "Ortonville"
+  },
+  {
+   "id": "931c956e594f140d",
+   "kind": "answer",
+   "question": "What was Germany's main goal in the battle of the ocean region adjacent to the city where WIOD is licensed?",
+   "gold_answers": [
+    "to stem the flow of merchant shipping that enabled Britain to keep fighting",
+    "United Kingdom",
+    "UK"
+   ],
+   "model_answer": "To stop the flow of merchant shipping supplying Britain."
+  },
+  {
+   "id": "ac14c4360e124a6a",
+   "kind": "answer",
+   "question": "What is the direction of flow of the body of water by the home of the juicy lucy?",
+   "gold_answers": [
+    "rises in northern Minnesota and meanders slowly southwards",
+    "Minnesota"
+   ],
+   "model_answer": "Eastward"
+  },
+  {
+   "id": "513d747aae16170a",
+   "kind": "answer",
+   "question": "Why did Roncalli leave the place where Violante's painter died?",
+   "gold_answers": [
+    "for the conclave in Rome",
+    "Rome",
+    "Roma"
+   ],
+   "model_answer": "To attend the conclave after Pope Pius XII’s death."
+  },
+  {
+   "id": "ce1fd540f5881769",
+   "kind": "answer",
+   "question": "Why did the leader who broke the Molotov–Ribbentrop Pact by invading Bukovina first sign it?",
+   "gold_answers": [
+    "reinforce a public affection for Germany",
+    "Germany",
+    "de",
+    "GER"
+   ],
+   "model_answer": "After talks with France and Britain broke down, Stalin signed it to secure a non-aggression pact with Germany."
+  },
+  {
+   "id": "a5ba5c0a03814581",
+   "kind": "answer",
+   "question": "A country's military branch, the equivalent of which in the US contains the Air Defense Artillery, was unprepared for the invasion of Ivo Werner's country. When was the word \"Slavs\" used in the national anthem of the unprepared country?",
+   "gold_answers": [
+    "1943–1992"
+   ],
+   "model_answer": "1943–2003"
+  },
+  {
+   "id": "9f7ad427a7863104",
+   "kind": "answer",
+   "question": "When is the opening day of the league of the team with the most titles from the event after which they give out the MLB MVP award?",
+   "gold_answers": [
+    "Thursday, March 29"
+   ],
+   "model_answer": "March 29, 2018"
+  },
+  {
+   "id": "3d25c53ec7b5c51d",
+   "kind": "answer",
+   "question": "What location borders the city founded by a former newspaper publisher selling supplies in the state where the valley girl accent originated?",
+   "gold_answers": [
+    "Rio Linda"
+   ],
+   "model_answer": "American River"
+  },
+  {
+   "id": "b4207f2682a50bba",
+   "kind": "answer",
+   "question": "When was the region that lies to the north of the region where Aluf is located and the Persian Gulf created?",
+   "gold_answers": [
+    "1930"
+   ],
+   "model_answer": "The first half of the 18th century"
+  },
+  {
+   "id": "25c224f17e74bee1",
+   "kind": "answer",
+   "question": "What shares a border with the city where the person who went to the state where the 951 area code is used during the gold rush works?",
+   "gold_answers": [
+    "Rio Linda"
+   ],
+   "model_answer": "Pacific Ocean"
+  },
+  {
+   "id": "8a7d6f9eb819755b",
+   "kind": "answer",
+   "question": "What country is between Lithuania and the country many expelled French Jews relocated to, along with the country of citizenship of Marie Antoinette's mother?",
+   "gold_answers": [
+    "Kaliningrad Oblast"
+   ],
+   "model_answer": "Belarus"
+  },
+  {
+   "id": "96c57d8d1e0fb95a",
+   "kind": "answer",
+   "question": "What is the capital of the county that shares a border with the county that contains the birthplace of Erik Jensen?",
+   "gold_answers": [
+    "Green Bay"
+   ],
+   "model_answer": "Oshkosh"
+  },
+  {
+   "id": "f38ce3008751e4d0",
+   "kind": "answer",
+   "question": "How were the people from whom the new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the country between Thailand and Tham Non's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "By the Yaruba dynasty, which expelled them from coastal strongholds in Muscat."
+  },
+  {
+   "id": "fb88493bec582102",
+   "kind": "answer",
+   "question": "A country gained control of Florida after the war in which Charles Edmund Nugent saw action. Besides their locations in that country, what other differences are there between Real Madrid and the football team from the city where Aleran died?",
+   "gold_answers": [
+    "two cities"
+   ],
+   "model_answer": "Real Madrid wear white and have more La Liga titles (33 vs. Barcelona’s 25); Barcelona wear blue and red and play at Camp Nou."
+  },
+  {
+   "id": "32301a23e56fc085",
+   "kind": "answer",
+   "question": "When was the region that lies to the north of where Eyal Golan is located and the Persian Gulf created?",
+   "gold_answers": [
+    "1930"
+   ],
+   "model_answer": "Around 200 million years ago"
+  },
+  {
+   "id": "3d0f1cf8d6b7b615",
+   "kind": "answer",
+   "question": "How many ethnic minorities were looked at differently in the city where the headquarters of the company that Study in Brown's record label is a part of?",
+   "gold_answers": [
+    "two"
+   ],
+   "model_answer": "50 minority nationalities"
+  },
+  {
+   "id": "a4f1fc7b9e268bb8",
+   "kind": "answer",
+   "question": "When was the region immediately north of the region prevailing with the disgrace of the Near East and the final destination for the export crops established?",
+   "gold_answers": [
+    "1932"
+   ],
+   "model_answer": "1869"
+  },
+  {
+   "id": "dbbb19070d53cc2a",
+   "kind": "answer",
+   "question": "How were the people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the country between Thailand and A Lim's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "Yaruba forces expelled them from Oman."
+  },
+  {
+   "id": "3c960b334a68d08e",
+   "kind": "answer",
+   "question": "Where is the district that the person who wanted to reform and address Jesus Varela's religion preached a sermon on Marian devotion before his death located?",
+   "gold_answers": [
+    "Saxony-Anhalt"
+   ],
+   "model_answer": "East of Saxony-Anhalt, Germany"
+  },
+  {
+   "id": "da98807e8fa0b4b5",
+   "kind": "answer",
+   "question": "When did the majority party in the body which determines the rules of the US House and US Senate gain control of the House?",
+   "gold_answers": [
+    "the 2010 election"
+   ],
+   "model_answer": "2010 elections"
+  },
+  {
+   "id": "2ccfebfa12fb1d6f",
+   "kind": "answer",
+   "question": "Besides areas of the country that gained control of Florida after the conflict Charles Edmund Nugent participated in, what other differences are there between Paco Godia's birthplace and Real Madrid?",
+   "gold_answers": [
+    "two cities"
+   ],
+   "model_answer": "Barcelona is a city in Catalonia; Real Madrid is a professional football club based in Madrid."
+  },
+  {
+   "id": "280ece2e65b89795",
+   "kind": "answer",
+   "question": "What county is the city that shares a border with the state capital of the state where the RBC Heritage Golf Tournament is played in?",
+   "gold_answers": [
+    "Richland County",
+    "Richland County, South Carolina"
+   ],
+   "model_answer": "Richland County, South Carolina"
+  },
+  {
+   "id": "398c8a7a8a19b8dd",
+   "kind": "answer",
+   "question": "What is the highest city in the state where Dell ranks sixth by revenue?",
+   "gold_answers": [
+    "Fort Davis"
+   ],
+   "model_answer": "Fort Davis"
+  },
+  {
+   "id": "883df5ff08b62fc4",
+   "kind": "answer",
+   "question": "Where is the embassy in the only communist country whose military branch helping the Old West's inadequate local police was unprepared for invasion of the country conquered by the Pact?",
+   "gold_answers": [
+    "Alfredo Stroessner's Paraguay",
+    "Alfredo Stroessner"
+   ],
+   "model_answer": "Prague, Czechoslovakia"
+  },
+  {
+   "id": "73a2032e5202c24b",
+   "kind": "answer",
+   "question": "Where is the district that the person who wanted to reform and address Medardo Joseph Mazombwe's religion preached a sermon on Marian devotion before his death located?",
+   "gold_answers": [
+    "Saxony-Anhalt"
+   ],
+   "model_answer": "East of Saxony-Anhalt, Germany"
+  },
+  {
+   "id": "c024bb5393c2bc60",
+   "kind": "answer",
+   "question": "When did the place of birth of the performer of Mother-in-Law elect its first black Mayor?",
+   "gold_answers": [
+    "1970s"
+   ],
+   "model_answer": "1970s"
+  },
+  {
+   "id": "2584a0386a551e8d",
+   "kind": "answer",
+   "question": "What date did Gaspar reach the region which would be the headquarters of the record label of which the only larger label is the one that signed Desde El Principio?",
+   "gold_answers": [
+    "August 3, 1769"
+   ],
+   "model_answer": "June 29, 1769"
+  }
+ ],
+ "evidence": []
+}
