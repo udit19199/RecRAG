@@ -284,6 +284,106 @@ def retrieve_rag(workers: int, limit: int | None) -> None:
         raise
 
 
+def retrieve_raptor(k: int, workers: int) -> None:
+    load_dotenv(ROOT / ".env", override=True)
+    for key in (
+        "RECRAG_LLM_BASE_URL",
+        "RECRAG_LLM_API_KEY",
+        "RECRAG_RESPONSES_BASE_URL",
+        "RECRAG_RESPONSES_API_KEY",
+        "RECRAG_CHAT_BASE_URL",
+    ):
+        os.environ.pop(key, None)
+    settings = load_settings()
+    build_record = json.loads((MUSIQUE / "raptor/build/build.json").read_text())
+    index_dir = Path(build_record["index_dir"])
+    corpus_key = build_record["corpus_sha256"]
+    if not (index_dir / "raptor_tree.json").exists():
+        raise SystemExit(f"missing RAPTOR tree in {index_dir}")
+    path = cell_path("raptor", f"k{k}")
+    path.mkdir(parents=True, exist_ok=True)
+    (path / "settings.json").write_text(settings.model_dump_json(indent=1))
+    retrieval_path = path / "retrieval.jsonl"
+    rows = read_saved(retrieval_path)
+    done = {row.record_id for row in rows}
+    records = [record for record in source_records() if record.id not in done]
+    total = len(expected_ids(None))
+    storage = benchmark.index_size_mb(index_dir)
+    write_status("running", f"raptor k{k} retrieval {len(done)}/{total}")
+
+    from raptor_retrieval import retrieve as retrieve_tree
+
+    with (
+        metering_builds(settings.pricing),
+        benchmark.method_setup("rag")(settings, index_dir, DATASET) as pipeline,
+    ):
+
+        def one(record):
+            started_at = datetime.now(UTC)
+            failures: list[benchmark.FailedAttempt] = []
+            context = None
+            with measure(settings.pricing) as cost:
+                for _ in range(benchmark.QUESTION_ATTEMPTS):
+                    started = time.perf_counter()
+                    try:
+                        context = retrieve_tree(
+                            documents=[],
+                            question=record.question,
+                            index_dir=index_dir,
+                            embeddings=pipeline.embeddings,
+                            llm=pipeline.llm,
+                            top_k=k,
+                        )
+                        break
+                    except Exception as exc:  # noqa: BLE001
+                        failures.append(
+                            benchmark.FailedAttempt(
+                                error=repr(exc)[:500],
+                                seconds=time.perf_counter() - started,
+                            )
+                        )
+            if context is None:
+                raise RuntimeError(f"{record.id} retrieval failed: {failures[-1].error}")
+            return benchmark.SavedRetrieval(
+                method="raptor",
+                dataset=DATASET,
+                record_id=record.id,
+                question_type=record.question_type,
+                question=record.question,
+                canonical_answer=record.answer,
+                expected_answers=list(record.answer_aliases()),
+                supporting_sentences=list(record.supporting_sentences()),
+                retrieval=context,
+                index_dir=index_dir,
+                storage_mb=storage,
+                llm_usage=[],
+                question_cost=cost,
+                options=settings.retrieval.model_copy(update={"top_k": k}),
+                corpus_sha256=corpus_key,
+                retrieval_error=None,
+                failed_attempts=failures,
+                started_at=started_at,
+                concurrency=workers,
+            )
+
+        if records:
+            first = one(records[0])
+            with retrieval_path.open("a", encoding="utf-8") as file:
+                file.write(first.model_dump_json() + "\n")
+            done.add(first.record_id)
+            print(f"raptor k{k} {first.record_id}: {len(first.retrieval.passages)} passages", flush=True)
+            with ThreadPoolExecutor(workers) as pool:
+                for row in pool.map(one, records[1:]):
+                    with retrieval_path.open("a", encoding="utf-8") as file:
+                        file.write(row.model_dump_json() + "\n")
+                    done.add(row.record_id)
+                    if len(done) % 25 == 0 or len(done) == total:
+                        write_status("running", f"raptor k{k} retrieval {len(done)}/{total}")
+        rewrite_in_question_order(retrieval_path, read_saved(retrieval_path), None)
+    write_status("running", f"raptor k{k} retrieval complete ({total} questions)")
+    print(f"COMPLETE raptor k{k}: {total} questions", flush=True)
+
+
 def relay_reset_seconds(exc: BaseException) -> int | None:
     text = str(exc)
     if "429" not in text and "cooldown" not in text and "rate_limit" not in text:
@@ -1004,6 +1104,7 @@ def main() -> None:
         "command",
         choices=[
             "retrieve-rag",
+            "retrieve-raptor",
             "retrieve-agent",
             "merge-agent",
             "smoke",
@@ -1018,6 +1119,8 @@ def main() -> None:
     args = parser.parse_args()
     if args.command == "retrieve-rag":
         retrieve_rag(args.workers or 3, args.limit)
+    elif args.command == "retrieve-raptor":
+        retrieve_raptor(int(args.args[0]) if args.args else 20, args.workers or 2)
     elif args.command == "retrieve-agent":
         retrieve_agent(
             args.args[0],

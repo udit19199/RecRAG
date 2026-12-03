@@ -107,7 +107,7 @@ Split every result by question type. The older-500 and new-500 split is retired
 | HotpotQA, all four architectures | done | done | done |
 | Natural Questions, all four architectures | done | done | done |
 | MuSiQue, Normal RAG 10/20/50/100 | 990 each | done | claims ready, facts pending |
-| MuSiQue, agent | 990 | running | claims ready, facts pending |
-| MuSiQue, agent graph off | 990 | running | claims ready, facts pending |
-| MuSiQue, RAPTOR | index built on the VM | retrieval pending | pending |
+| MuSiQue, agent | 990 | done | claims ready, facts judging (1,065 of 2,241 files) |
+| MuSiQue, agent graph off | 990 | done | claims ready, facts judging (1,065 of 2,241 files) |
+| MuSiQue, RAPTOR k20 | tree built on the VM | retrieval running | pending |
 | MuSiQue, HippoRAG | extractor failing | pending | pending |
