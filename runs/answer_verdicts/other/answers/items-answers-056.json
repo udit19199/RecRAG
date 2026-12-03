@@ -1,0 +1,585 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "6b8d519a8db960a1",
+   "kind": "answer",
+   "question": "Where does the body of water by the city where Write This Down was formed and Ohio River meet?",
+   "gold_answers": [
+    "at the city of Cairo, Illinois"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "28942825b021bfc2",
+   "kind": "answer",
+   "question": "In 1900, what was the population of the second largest city, in the state that the cross-border transactions committee focuses on?",
+   "gold_answers": [
+    "7,531"
+   ],
+   "model_answer": "7,531"
+  },
+  {
+   "id": "305ba86d0ff7b19a",
+   "kind": "answer",
+   "question": "Which mythological tradition has the group of heroes that includes Aegialeus?",
+   "gold_answers": [
+    "Greek mythology"
+   ],
+   "model_answer": "The Epigoni tradition"
+  },
+  {
+   "id": "6c7042caacd10dd0",
+   "kind": "answer",
+   "question": "Which two features were played up the person who had the biggest net worth in 2017?",
+   "gold_answers": [
+    "ease of use and enhanced support for Plug and Play"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "62d29c87c279d31b",
+   "kind": "answer",
+   "question": "What county is the city that shares a border with the state capital of the state where Velma Barfield was born located in?",
+   "gold_answers": [
+    "Richland County",
+    "Richland County, South Carolina"
+   ],
+   "model_answer": "Richland County, South Carolina"
+  },
+  {
+   "id": "7d7402802e33159f",
+   "kind": "answer",
+   "question": "What is the meaning of the word that is also a majority religion in India when the country where Banna is located was created in the Arabic dictionary?",
+   "gold_answers": [
+    "the country of India",
+    "IND",
+    "IN",
+    "India",
+    "in",
+    "Republic of India"
+   ],
+   "model_answer": "India (Al-Hind)"
+  },
+  {
+   "id": "30297130b9f6fe41",
+   "kind": "answer",
+   "question": "Where into the Gulf of Mexico does the body of water by the city where the Lots More Blues, Rags and Hollers performer was formed empty?",
+   "gold_answers": [
+    "the Mississippi River Delta",
+    "Mississippi River Delta"
+   ],
+   "model_answer": "Mississippi River Delta"
+  },
+  {
+   "id": "c7eb4382272343ab",
+   "kind": "answer",
+   "question": "What is the average daytime temperature in the region where Richmond is found, in the state where WGCK-FM is located?",
+   "gold_answers": [
+    "upper 40s–lower 50s °F"
+   ],
+   "model_answer": "Upper 40s to lower 50s °F (8–12 °C) in winter"
+  },
+  {
+   "id": "d77ff5fae8a7eb31",
+   "kind": "answer",
+   "question": "The military unit that operates destroyers and once had a ship named the USS Sanderling has a force called the seals. What does seal stand for?",
+   "gold_answers": [
+    "Sea, Air, and Land"
+   ],
+   "model_answer": "Sea, Air, and Land (SEAL)"
+  },
+  {
+   "id": "bdfe2f6b0f4f480b",
+   "kind": "answer",
+   "question": "What date did the creator of Autumn Leaves die?",
+   "gold_answers": [
+    "13 August 1896"
+   ],
+   "model_answer": "13 August 1896"
+  },
+  {
+   "id": "aa2b830eca0a9c45",
+   "kind": "answer",
+   "question": "What's the PBS station located in the city contained within the county where Summit is also located?",
+   "gold_answers": [
+    "KUAT-TV 6",
+    "KUAT-TV"
+   ],
+   "model_answer": "KUAT-TV 6"
+  },
+  {
+   "id": "ed0f73bcd8298de1",
+   "kind": "answer",
+   "question": "Which professional sports team would you not see play a home game where Jim Foster came up with the idea for arena football?",
+   "gold_answers": [
+    "Brooklyn Nets NBA",
+    "Brooklyn"
+   ],
+   "model_answer": "New York Yankees"
+  },
+  {
+   "id": "ade294adc6578d50",
+   "kind": "answer",
+   "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and Hiam district's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "The French expelled thousands of Somalis before the referendum."
+  },
+  {
+   "id": "3320f7fa1791b1d0",
+   "kind": "answer",
+   "question": "What went down after the Soviet President visiting the country of origin of Ethella Chupryk while the protests were taking place departed from the Kremlin?",
+   "gold_answers": [
+    "Soviet flag",
+    "USSR",
+    "Soviet Union",
+    "SU",
+    "the Soviet Union"
+   ],
+   "model_answer": "The Soviet flag was lowered for the last time and the Russian tricolor was raised."
+  },
+  {
+   "id": "5d0785a8e62529f7",
+   "kind": "answer",
+   "question": "What is the name of the famous bridge in the place of birth of who composed the Concerto in C Major Op 3 6?",
+   "gold_answers": [
+    "Rialto Bridge",
+    "Ponte di Rialto"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "2ffe2121d9fe840d",
+   "kind": "answer",
+   "question": "When did the location of the basilica named after the same saint at San Pietro in Ciel d'Oro become its own country?",
+   "gold_answers": [
+    "11 February 1929"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "cc12e3ed911da7c8",
+   "kind": "answer",
+   "question": "What major conflict is the country between the country that hosted the tournament and the country where That Dam is from known for?",
+   "gold_answers": [
+    "one of the world's longest-running ongoing civil wars."
+   ],
+   "model_answer": "Vietnam War"
+  },
+  {
+   "id": "3455afb806d04fbf",
+   "kind": "answer",
+   "question": "When did the city where Souvenir's performer was born become the capitol of the state Knowles was from?",
+   "gold_answers": [
+    "1839"
+   ],
+   "model_answer": "1839"
+  },
+  {
+   "id": "13021932d48b9b84",
+   "kind": "answer",
+   "question": "What is the name of the famous bridge in the place of birth of the composer of La fida ninfa?",
+   "gold_answers": [
+    "Rialto Bridge",
+    "Ponte di Rialto"
+   ],
+   "model_answer": "Bridge of Sighs"
+  },
+  {
+   "id": "a3f991de0c4534bb",
+   "kind": "answer",
+   "question": "What is the average salary of a working citizen of the same nationality as the author of The Feminine Mystique?",
+   "gold_answers": [
+    "$59,039"
+   ],
+   "model_answer": "$72,641 per year"
+  },
+  {
+   "id": "bf917dba25f662a8",
+   "kind": "answer",
+   "question": "Who is the president of the newly declared independent country that is part of the Commission of Truth and Friendship with the country where Kotamadya is located?",
+   "gold_answers": [
+    "Francisco Guterres"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "519799b6e61a9e23",
+   "kind": "answer",
+   "question": "Who won more national championships between the university that contains Fort Hill and the university of the state where Edwards won the primary besides the state where WSFN is located?",
+   "gold_answers": [
+    "University of South Carolina",
+    "USC",
+    "SC"
+   ],
+   "model_answer": "University of South Carolina (10 national championships)"
+  },
+  {
+   "id": "8b6c68554d206a0b",
+   "kind": "answer",
+   "question": "To what division of languages does one with an innovative form belong?",
+   "gold_answers": [
+    "Eastern block"
+   ],
+   "model_answer": "Central Catalan\n"
+  },
+  {
+   "id": "e6c8219f7d053bb0",
+   "kind": "answer",
+   "question": "When was the country Merewalh was a citizen of abolished?",
+   "gold_answers": [
+    "918"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "83e40a3e2b27aa50",
+   "kind": "answer",
+   "question": "Who is the spouse of the current queen of England?",
+   "gold_answers": [
+    "Philip Mountbatten"
+   ],
+   "model_answer": "Philip, Duke of Edinburgh"
+  },
+  {
+   "id": "14f466886ef68b77",
+   "kind": "answer",
+   "question": "What were the Genesis's advantages over the platform that plays Drac's Night Out?",
+   "gold_answers": [
+    "built on 16-bit architectures and offered improved graphics and sound",
+    "16-bit",
+    "16-bit architecture"
+   ],
+   "model_answer": "16-bit graphics and sound, a larger game library, lower price, and more mature titles."
+  },
+  {
+   "id": "a7457edfea17fe2f",
+   "kind": "answer",
+   "question": "In the Arabic dictionary what is the meaning of the word that also refers to the majority religion in India when the country containing Attabad was created?",
+   "gold_answers": [
+    "the country of India",
+    "IND",
+    "IN",
+    "India",
+    "in",
+    "Republic of India"
+   ],
+   "model_answer": "India"
+  },
+  {
+   "id": "6ac49bd5a366f7ec",
+   "kind": "answer",
+   "question": "Where was Tyler MacDuff's child educated?",
+   "gold_answers": [
+    "Blair High School"
+   ],
+   "model_answer": "Blair International Baccalaureate School"
+  },
+  {
+   "id": "4ea21a5fddea4a29",
+   "kind": "answer",
+   "question": "What year did the author of Prince Prigio die?",
+   "gold_answers": [
+    "1912"
+   ],
+   "model_answer": "1912"
+  },
+  {
+   "id": "4e9b4d2829e19a9b",
+   "kind": "answer",
+   "question": "The carnival of Guido Maus's birth place is linked to a European culture. In the era of Rotrude's father the language of that culture was later referred to by what name?",
+   "gold_answers": [
+    "Medieval Latin"
+   ],
+   "model_answer": "Romance (Gallo-Romance)"
+  },
+  {
+   "id": "158c3aec88ea902f",
+   "kind": "answer",
+   "question": "The language of a film titled and about the city where Tito was interred is the co-official language of a county. In what city is the national Radio and Television broadcaster for that country?",
+   "gold_answers": [
+    "Pristina"
+   ],
+   "model_answer": "Zagreb"
+  },
+  {
+   "id": "123db9bb2223da53",
+   "kind": "answer",
+   "question": "When did the team that won the 1959 fa cup final beating luton town 2-1 win the fa cup?",
+   "gold_answers": [
+    "1898 and 1959"
+   ],
+   "model_answer": "1898"
+  },
+  {
+   "id": "1d06ce4be3cfeab3",
+   "kind": "answer",
+   "question": "What territorial entity does the town where John the Hairy lived belong to?",
+   "gold_answers": [
+    "Yaroslavl Oblast"
+   ],
+   "model_answer": "Yaroslavl Oblast, Russia"
+  },
+  {
+   "id": "05316ee3bb1440c3",
+   "kind": "answer",
+   "question": "When is Celebrity Big Brother coming to the network which, along with ABC and the network which broadcasted The Chisholms, is the other major broadcaster based in NY?",
+   "gold_answers": [
+    "February 7, 2018"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "54737d708dab9f4d",
+   "kind": "answer",
+   "question": "When was the region immediately north of the region where the country in which Sar-El can be found is located and the Persian Gulf created?",
+   "gold_answers": [
+    "1930"
+   ],
+   "model_answer": "1802"
+  },
+  {
+   "id": "3ac6d8e3213bcd7d",
+   "kind": "answer",
+   "question": "What dissolved the privileges of the empire using Pan-Slavism as a political tool, the kingdom acquiring some Thuringian territory or Habsburg Monarchy?",
+   "gold_answers": [
+    "March Constitution of Poland",
+    "PL",
+    "POL",
+    "Poland"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "03f99351261f3166",
+   "kind": "answer",
+   "question": "Whose sister played Susie in miracle on 34th street?",
+   "gold_answers": [
+    "Lana Wood"
+   ],
+   "model_answer": "Natalie Wood"
+  },
+  {
+   "id": "b41ef737fc3ba201",
+   "kind": "answer",
+   "question": "What were the Genesis's advantages over the platform that plays Sunman?",
+   "gold_answers": [
+    "built on 16-bit architectures and offered improved graphics and sound",
+    "16-bit",
+    "16-bit architecture"
+   ],
+   "model_answer": "A head start, a larger game library, and a lower price point."
+  },
+  {
+   "id": "67fa8b503963aea4",
+   "kind": "answer",
+   "question": "What is the enrollment at Jack Clay's employer?",
+   "gold_answers": [
+    "16,801"
+   ],
+   "model_answer": "16,801 students"
+  },
+  {
+   "id": "c8a03f0e9280d266",
+   "kind": "answer",
+   "question": "When is the opening day of the league that Jim Wilson plays for?",
+   "gold_answers": [
+    "Thursday, March 29"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "96130b11f2d41081",
+   "kind": "answer",
+   "question": "Where is the district that the person who wanted to reform and address John Kodwo Amissah's religion preached a sermon on Marian devotion before his death located?",
+   "gold_answers": [
+    "Saxony-Anhalt"
+   ],
+   "model_answer": "East of Saxony-Anhalt, Germany"
+  },
+  {
+   "id": "5bca89f7dbb2e8bc",
+   "kind": "answer",
+   "question": "Among the top five largest urban areas in the state where Infest's performer was formed, where does Tammy Leitner's birth city rank?",
+   "gold_answers": [
+    "third-largest"
+   ],
+   "model_answer": "Third-largest"
+  },
+  {
+   "id": "982776b26fa35b20",
+   "kind": "answer",
+   "question": "What is the longest home run in the history of the league of the team that has played the most games in the competition they give out MVP awards after?",
+   "gold_answers": [
+    "582 feet (177 m)"
+   ],
+   "model_answer": "About 575 feet (175 m) — Babe Ruth\n"
+  },
+  {
+   "id": "361007552bd5f4ce",
+   "kind": "answer",
+   "question": "The country that Eyal Golan is from lies within a certain region. When was the area that lies immediately to the north of that region established?",
+   "gold_answers": [
+    "1932"
+   ],
+   "model_answer": "Late 6th century BC"
+  },
+  {
+   "id": "874158b950b7399c",
+   "kind": "answer",
+   "question": "What body of water is by the headquarters location of Wipac?",
+   "gold_answers": [
+    "River Great Ouse",
+    "Great Ouse"
+   ],
+   "model_answer": "River Great Ouse"
+  },
+  {
+   "id": "19a7f2c5653ee86c",
+   "kind": "answer",
+   "question": "When was the region immediately north of the region where the country that secured southern Lebanon is located and the Persian Gulf established?",
+   "gold_answers": [
+    "1932"
+   ],
+   "model_answer": "1802"
+  },
+  {
+   "id": "8d31c126ece93c15",
+   "kind": "answer",
+   "question": "When was the company who abolished the dual system of government in bengal founded?",
+   "gold_answers": [
+    "1600"
+   ],
+   "model_answer": "1600"
+  },
+  {
+   "id": "3f1a4e2ea4965905",
+   "kind": "answer",
+   "question": "When was the last time George Hollis's team beat the 1894-95 FA Cup winner?",
+   "gold_answers": [
+    "1 December 2010"
+   ],
+   "model_answer": "1 December 2010"
+  },
+  {
+   "id": "c4aeb21650d004a1",
+   "kind": "answer",
+   "question": "How many students attend the school that employs Roberto Andorno?",
+   "gold_answers": [
+    "nearly 25,000",
+    "University of Zurich"
+   ],
+   "model_answer": "Nearly 25,000 students"
+  },
+  {
+   "id": "fcafc46c97d2c3d1",
+   "kind": "answer",
+   "question": "What is the capital of the county that shares a border with the county where Pierce Manufacturing's headquarters are located?",
+   "gold_answers": [
+    "Green Bay"
+   ],
+   "model_answer": "Oshkosh"
+  },
+  {
+   "id": "65c42fa4a07bebfe",
+   "kind": "answer",
+   "question": "The largest city in the state the performer of Pithecanthropus Erectus was from is also the state capital. Who won the indy car race in that city?",
+   "gold_answers": [
+    "Mario Andretti"
+   ],
+   "model_answer": "Will Power"
+  },
+  {
+   "id": "06f8cca228c145a6",
+   "kind": "answer",
+   "question": "When was the region immediately north of the region prevailing with the disgrace of the Near East and the site of the most growth in desalination for agricultural use established?",
+   "gold_answers": [
+    "1932"
+   ],
+   "model_answer": "1991"
+  },
+  {
+   "id": "ea9ea82bf3b0a67f",
+   "kind": "answer",
+   "question": "What shares a border with the city where the person who went to the state where most billionaires in America live during the gold rush works?",
+   "gold_answers": [
+    "Rio Linda"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "fa1ba562fef4c22f",
+   "kind": "answer",
+   "question": "Who was in charge of the place where Bergen is located?",
+   "gold_answers": [
+    "Johan Remkes"
+   ],
+   "model_answer": "Per Borten"
+  },
+  {
+   "id": "b006a06e4fa6c9a7",
+   "kind": "answer",
+   "question": "What place gets the most rain where Sandy High School is?",
+   "gold_answers": [
+    "the Coast Range"
+   ],
+   "model_answer": "The Oregon Coast Range’s coastal mountains\n"
+  },
+  {
+   "id": "79d01e99f73ba8a6",
+   "kind": "answer",
+   "question": "What is the abbreviation for Angela Merkel's original home country that once had border troops called the Deutsche Grenzpolizei?",
+   "gold_answers": [
+    "GDR",
+    "German Democratic Republic",
+    "East Germany"
+   ],
+   "model_answer": "DDR (GDR)"
+  },
+  {
+   "id": "ef89b4a0a27d3794",
+   "kind": "answer",
+   "question": "In which county did Snappy Tomato Pizza form?",
+   "gold_answers": [
+    "Kenton County",
+    "Kenton County, Kentucky"
+   ],
+   "model_answer": "Kenton County, Kentucky"
+  },
+  {
+   "id": "103a8e9f3656b787",
+   "kind": "answer",
+   "question": "What is the meaning in the arabic dictionary of the majority religion in the area of British India that become India when the country for A Music Fairy was created?",
+   "gold_answers": [
+    "the country of India",
+    "IND",
+    "IN",
+    "India",
+    "in",
+    "Republic of India"
+   ],
+   "model_answer": "India (Al-Hind)"
+  },
+  {
+   "id": "15588fb4a929319d",
+   "kind": "answer",
+   "question": "Where is the district that the person who wanted to reform and address Medardo Joseph Mazombwe's religion preached a sermon on Marian devotion before his death located?",
+   "gold_answers": [
+    "Saxony-Anhalt"
+   ],
+   "model_answer": "Saxony-Anhalt, Germany"
+  },
+  {
+   "id": "9950cd14e410e1ac",
+   "kind": "answer",
+   "question": "When was the region immediately north of the region where the country that secured southern Lebanon is located and the Persian Gulf established?",
+   "gold_answers": [
+    "1932"
+   ],
+   "model_answer": "Insufficient Information"
+  }
+ ],
+ "evidence": []
+}

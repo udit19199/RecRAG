@@ -102,10 +102,12 @@ Split every result by question type. The older-500 and new-500 split is retired
 
 | Dataset | Answers | Answer judging | Gold facts |
 |---|---|---|---|
-| MultiHop-RAG, gpt-6-luna | 20,750 | done | done, every cell from 10 to 100 passages |
-| MultiHop-RAG, Qwen | 6,500 | done | same passages as the matching gpt-6-luna cell |
-| HotpotQA, Normal RAG | 2,000 | done | done |
-| HotpotQA, agent, RAPTOR, HippoRAG | 1,500 | done | done |
-| Natural Questions, Normal RAG | 2,000 | done | done |
-| Natural Questions, agent, RAPTOR, HippoRAG | 1,500 | done | done |
-| MuSiQue, Normal RAG | 3,960 | done | not started; agent cells deferred |
+| MultiHop-RAG, gpt-6-luna | 20,750 | done | done |
+| MultiHop-RAG, Qwen | 6,500 | done | same passages as gpt-6-luna |
+| HotpotQA, all four architectures | done | done | done |
+| Natural Questions, all four architectures | done | done | done |
+| MuSiQue, Normal RAG 10/20/50/100 | 990 each | done | claims ready, facts pending |
+| MuSiQue, agent | 990 | running | claims ready, facts pending |
+| MuSiQue, agent graph off | 990 | running | claims ready, facts pending |
+| MuSiQue, RAPTOR | index built on the VM | retrieval pending | pending |
+| MuSiQue, HippoRAG | extractor failing | pending | pending |

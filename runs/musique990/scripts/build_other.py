@@ -32,6 +32,7 @@ os.environ["RECRAG_CONFIG"] = str(RELAY_CONFIG)
 from dotenv import load_dotenv
 
 load_dotenv(ROOT / ".env", override=True)
+ROUTE = os.environ.get("RECRAG_ROUTE", "relay")
 config_path = Path.home() / ".relay/config.yaml"
 if config_path.exists():
     import yaml
@@ -43,10 +44,13 @@ else:
         for line in env.read_text().splitlines()
         if line.replace("export ", "").startswith("ANTHROPIC_API_KEY=")
     )
-os.environ["RECRAG_LLM_BASE_URL"] = "http://127.0.0.1:8317/v1"
-os.environ["RECRAG_LLM_API_KEY"] = key
-os.environ["RECRAG_RESPONSES_BASE_URL"] = "http://127.0.0.1:8317/v1"
-os.environ["RECRAG_RESPONSES_API_KEY"] = key
+if ROUTE == "flex":
+    os.environ["RECRAG_BUILD_SERVICE_TIER"] = "flex"
+else:
+    os.environ["RECRAG_LLM_BASE_URL"] = "http://127.0.0.1:8317/v1"
+    os.environ["RECRAG_LLM_API_KEY"] = key
+    os.environ["RECRAG_RESPONSES_BASE_URL"] = "http://127.0.0.1:8317/v1"
+    os.environ["RECRAG_RESPONSES_API_KEY"] = key
 os.environ.pop("RECRAG_CHAT_BASE_URL", None)
 
 import benchmark

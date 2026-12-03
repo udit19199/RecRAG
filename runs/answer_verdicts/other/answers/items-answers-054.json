@@ -1,0 +1,578 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "af27892387fa0d0d",
+   "kind": "answer",
+   "question": "Where did the actor in The Woman in the Window study or work?",
+   "gold_answers": [
+    "American Academy of Dramatic Arts",
+    "The City College of New York",
+    "City College",
+    "City College of New York"
+   ],
+   "model_answer": "City College of New York and Townsend Harris High School"
+  },
+  {
+   "id": "01f3a6b3ded8a33c",
+   "kind": "answer",
+   "question": "A country's military branch, which in the US contains the Air Defense Artillery, was unprepared for the invasion of Hana Mandlikova's birth country. When was the word \"Slavs\" used in the national anthem of the unprepared country?",
+   "gold_answers": [
+    "1943–1992"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "d4e3b5aa4e79d0ca",
+   "kind": "answer",
+   "question": "What does the U.S. believe caused the country where the birthplace of Yaovabha Bongsanid is located, to help Japan?",
+   "gold_answers": [
+    "blackmail",
+    "Blackmail"
+   ],
+   "model_answer": "Japanese blackmail and subsequent occupation by Japanese troops"
+  },
+  {
+   "id": "21d0ab3e96e8a361",
+   "kind": "answer",
+   "question": "What was Germany's main goal in the battle of the ocean region adjacent to the city where WIOD is licensed?",
+   "gold_answers": [
+    "to stem the flow of merchant shipping that enabled Britain to keep fighting",
+    "United Kingdom",
+    "UK"
+   ],
+   "model_answer": "To stem Allied shipping and cut off Britain’s supplies."
+  },
+  {
+   "id": "6629fc81ea78ba2f",
+   "kind": "answer",
+   "question": "What is the direction of flow of the body of water by the city sharing a border with Elizabeth Berg's birthplace?",
+   "gold_answers": [
+    "rises in northern Minnesota and meanders slowly southwards",
+    "Minnesota"
+   ],
+   "model_answer": "Southward\n"
+  },
+  {
+   "id": "d1dc62fb4baabd80",
+   "kind": "answer",
+   "question": "When did the team that Jamie Ward is a member of win the FA Cup?",
+   "gold_answers": [
+    "1898 and 1959"
+   ],
+   "model_answer": "1959"
+  },
+  {
+   "id": "7d180d62029a9719",
+   "kind": "answer",
+   "question": "How were the people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the country between Thailand and A Lim's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "The Yaruba dynasty expelled them from coastal strongholds in Muscat."
+  },
+  {
+   "id": "49bb32685c56b8d7",
+   "kind": "answer",
+   "question": "What does the name of the organization the Haiti national football team belongs to stand for?",
+   "gold_answers": [
+    "International Federation of Association Football",
+    "FIFA"
+   ],
+   "model_answer": "Fédération Internationale de Football Association (FIFA)"
+  },
+  {
+   "id": "bcd1989c8397471c",
+   "kind": "answer",
+   "question": "In what county is the city that shares a border with the capital of the state where Levi Casey was born?",
+   "gold_answers": [
+    "Richland County",
+    "Richland County, South Carolina"
+   ],
+   "model_answer": "Richland County, South Carolina"
+  },
+  {
+   "id": "197256cb6edd15e3",
+   "kind": "answer",
+   "question": "When did the party that is the current majority in the political assembly that passed a bill giving regulators discretion to prohibit proprietary trades, gain control of the House?",
+   "gold_answers": [
+    "the 2010 election"
+   ],
+   "model_answer": "2010"
+  },
+  {
+   "id": "ba75dc005869fdcd",
+   "kind": "answer",
+   "question": "What is the direction of the flow of the river near the city where the designer of Southeast Library died?",
+   "gold_answers": [
+    "rises in northern Minnesota and meanders slowly southwards",
+    "Minnesota"
+   ],
+   "model_answer": "Southwards"
+  },
+  {
+   "id": "c64d12060ce09528",
+   "kind": "answer",
+   "question": "Why did the leader who broke the Molotov–Ribbentrop Pact by invading Bukovina first sign it?",
+   "gold_answers": [
+    "reinforce a public affection for Germany",
+    "Germany",
+    "de",
+    "GER"
+   ],
+   "model_answer": "Stalin signed it to secure non-aggression with Germany and divide territories into spheres of influence."
+  },
+  {
+   "id": "710250be365bf0dd",
+   "kind": "answer",
+   "question": "Where is the mission for the bank that began to increase their coverage of weaker debts found?",
+   "gold_answers": [
+    "Article 2 of the Statute of the ECB"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "a7baeceb665276e3",
+   "kind": "answer",
+   "question": "What is the seat of the county sharing a border with the county with a town to which KRSU is licensed to broadcast?",
+   "gold_answers": [
+    "Green Bay"
+   ],
+   "model_answer": "Ortonville"
+  },
+  {
+   "id": "c679309333cd5667",
+   "kind": "answer",
+   "question": "During which era was the company that makes Nirbhay founded?",
+   "gold_answers": [
+    "From the 1950s to the 1970s"
+   ],
+   "model_answer": "1950s to 1970s"
+  },
+  {
+   "id": "8aa469ec9ecde242",
+   "kind": "answer",
+   "question": "The military group of which the Air Defense Artillery is a branch was unprepared for the invasion of the territory the Nazis occupied. The country of this group was the only communist country to have an embassy where?",
+   "gold_answers": [
+    "Alfredo Stroessner's Paraguay",
+    "Alfredo Stroessner"
+   ],
+   "model_answer": "Alfredo Stroessner’s Paraguay"
+  },
+  {
+   "id": "fdd566cac6acf904",
+   "kind": "answer",
+   "question": "Between the state university in the state without North Point Mall and where Edwards won the primary and the university in Fort Hill's town which has the more national championships?",
+   "gold_answers": [
+    "University of South Carolina",
+    "SC"
+   ],
+   "model_answer": "University of South Carolina (10 national championships)"
+  },
+  {
+   "id": "90cfa8ff2461eb9f",
+   "kind": "answer",
+   "question": "Besides areas of the country gaining control of Florida after the conflict Charles Edmund Nugent participated in, what other differences exist between where Simon Sabiani died and Real Madrid?",
+   "gold_answers": [
+    "two cities"
+   ],
+   "model_answer": "Barcelona is in Catalonia, while Madrid is in Castile."
+  },
+  {
+   "id": "1f8cefa6e0be3391",
+   "kind": "answer",
+   "question": "Where is the district that the person who wanted to reform and address John Kodwo Amissah's religion preached a sermon on Marian devotion before his death located?",
+   "gold_answers": [
+    "Saxony-Anhalt"
+   ],
+   "model_answer": "Wittenberg district, Saxony-Anhalt, Germany"
+  },
+  {
+   "id": "a9daf656ec1264fa",
+   "kind": "answer",
+   "question": "When did the headquarters city of Kentucky Tavern's manufacturer elect its first black mayor?",
+   "gold_answers": [
+    "1970s"
+   ],
+   "model_answer": "In the 1970s"
+  },
+  {
+   "id": "f98401de8c95bd40",
+   "kind": "answer",
+   "question": "Which two features were played up by the author of Business @ the Speed of Thought?",
+   "gold_answers": [
+    "ease of use and enhanced support for Plug and Play"
+   ],
+   "model_answer": "Business and technology integration; digital infrastructures and information networks\n"
+  },
+  {
+   "id": "34afe761dbd6b064",
+   "kind": "answer",
+   "question": "Why did Roncali leave the place of death of the creator of Malchiostro Annunciation?",
+   "gold_answers": [
+    "for the conclave in Rome",
+    "Rome",
+    "Roma"
+   ],
+   "model_answer": "To attend the papal conclave in Rome."
+  },
+  {
+   "id": "4a57ef63de7ce051",
+   "kind": "answer",
+   "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and Nahe mine's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "The French expelled thousands of Somalis before the referendum."
+  },
+  {
+   "id": "85d0f536ac0445c6",
+   "kind": "answer",
+   "question": "The MLB MVP award is given out after a competition where a team has played the most games. What is the longest win streak in the history of league that team plays for?",
+   "gold_answers": [
+    "26"
+   ],
+   "model_answer": "22 games — Cleveland Indians (2017)"
+  },
+  {
+   "id": "6646b1022e6fdd92",
+   "kind": "answer",
+   "question": "What county shares a border with the county where the birthplace of Tonight You're Mine's performer is located?",
+   "gold_answers": [
+    "Cabarrus County"
+   ],
+   "model_answer": "Lorain County"
+  },
+  {
+   "id": "c1f5cd14606ce1d6",
+   "kind": "answer",
+   "question": "By approximately what percentage did the Black Death reduce the population of the region that the Soviet Union feared invasion from?",
+   "gold_answers": [
+    "30% to 65%"
+   ],
+   "model_answer": "About 24%"
+  },
+  {
+   "id": "b245395cff7abfee",
+   "kind": "answer",
+   "question": "The largest city in the state the performer of Pithecanthropus Erectus was from is also the state capital. Who won the indy car race in that city?",
+   "gold_answers": [
+    "Mario Andretti"
+   ],
+   "model_answer": "Scott Dixon"
+  },
+  {
+   "id": "e26e69f9563bb01f",
+   "kind": "answer",
+   "question": "A country gained control of Florida after the war in which Charles Edmund Nugent saw action. Besides their locations in that country, what other differences are there between Real Madrid and the football team from the city where Aleran died?",
+   "gold_answers": [
+    "two cities"
+   ],
+   "model_answer": "Barcelona is Barça/Blaugrana, founded in 1899, and plays at Camp Nou; Real Madrid is the Royal Madrid Football Club."
+  },
+  {
+   "id": "0c7efe6a4e278a45",
+   "kind": "answer",
+   "question": "Who did the producer of Big Jim McLain play in True Grit?",
+   "gold_answers": [
+    "U.S. Marshal Rooster Cogburn",
+    "the US",
+    "America",
+    "U.S.",
+    "United States",
+    "US"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "5287ca6b5d9a3015",
+   "kind": "answer",
+   "question": "When did the town WLUJ is licensed in become capitol of the state where Brantley York was born?",
+   "gold_answers": [
+    "1839"
+   ],
+   "model_answer": "1839"
+  },
+  {
+   "id": "80c1c80344159163",
+   "kind": "answer",
+   "question": "In which county is Kimbrough Memorial Stadium located?",
+   "gold_answers": [
+    "Randall County",
+    "Randall County, Texas"
+   ],
+   "model_answer": "Randall County"
+  },
+  {
+   "id": "ca174465b2baf51b",
+   "kind": "answer",
+   "question": "When did the city where the author of Sacerdotii Nostri Primordia died become its own country?",
+   "gold_answers": [
+    "11 February 1929"
+   ],
+   "model_answer": "1929"
+  },
+  {
+   "id": "d279579e19cb3a50",
+   "kind": "answer",
+   "question": "What area shares a border, with the city that was the work location of an individual, who went to the U.S. state with a Mediterranean climate, during the Gold Rush?",
+   "gold_answers": [
+    "Rio Linda"
+   ],
+   "model_answer": "Pacific Ocean"
+  },
+  {
+   "id": "6f55a474dadb1a18",
+   "kind": "answer",
+   "question": "Who published Communications of the organization that Andries van Dam is a member of?",
+   "gold_answers": [
+    "Association for Computing Machinery",
+    "ACM"
+   ],
+   "model_answer": "ACM"
+  },
+  {
+   "id": "df27f207d12d0e1e",
+   "kind": "answer",
+   "question": "Who won more national championships between the university featuring Fort Hill and the university of the state where Edwards won the primary besides the state containing Redan High School?",
+   "gold_answers": [
+    "University of South Carolina",
+    "SC"
+   ],
+   "model_answer": "University of South Carolina, by 5 championships"
+  },
+  {
+   "id": "3cdb0e8f04d4e06e",
+   "kind": "answer",
+   "question": "A country gained control of Florida after the war in which Charles Edward Nugent saw action. Besides being in different parts of that country, what other differences are there between Real Madrid and Hostafrancs's city's team?",
+   "gold_answers": [
+    "two cities"
+   ],
+   "model_answer": "Kits, stadiums, trophy counts, and head-to-head records."
+  },
+  {
+   "id": "00a20a8770d9135c",
+   "kind": "answer",
+   "question": "When was the region that lies to the north of where Eyal Golan is located and the Persian Gulf created?",
+   "gold_answers": [
+    "1930"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "ba553f77f335d39d",
+   "kind": "answer",
+   "question": "Why did Roncalli leave the place where the composer of Al gran sole carico d'amore worked?",
+   "gold_answers": [
+    "for the conclave in Rome",
+    "Rome"
+   ],
+   "model_answer": "To attend the conclave in Rome after Pope Pius XII’s death."
+  },
+  {
+   "id": "b993c0a6fad67dca",
+   "kind": "answer",
+   "question": "How many times did the plague occur in the city where Flora's painter died?",
+   "gold_answers": [
+    "22"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "d6d1144811856746",
+   "kind": "answer",
+   "question": "When was \"Slavs\" used in the national anthem of the country whose military having the Air Defense Artillery was unprepared for the invasion of the country conquered by the Pact?",
+   "gold_answers": [
+    "1943–1992"
+   ],
+   "model_answer": "1943–2006"
+  },
+  {
+   "id": "7904dac8fd7d8c51",
+   "kind": "answer",
+   "question": "When did the explorer reach the city where the only group larger than the record label of The Lost Trident Sessions is headquartered?",
+   "gold_answers": [
+    "August 3, 1769"
+   ],
+   "model_answer": "1497"
+  },
+  {
+   "id": "1e8a8a7c3801012e",
+   "kind": "answer",
+   "question": "Where did the author of A Lion's Tale: Around the World in Spandex win in 2008?",
+   "gold_answers": [
+    "Great American Bash",
+    "The Great American Bash"
+   ],
+   "model_answer": "The Great American Bash\n"
+  },
+  {
+   "id": "c045af7cd6201de7",
+   "kind": "answer",
+   "question": "What was the cast member in After Hours nominated for?",
+   "gold_answers": [
+    "Academy Award for Best Live Action Short Film"
+   ],
+   "model_answer": "Best Live Action Short Film (for “Duke of Groove”)"
+  },
+  {
+   "id": "0e62a53e5466f75b",
+   "kind": "answer",
+   "question": "When did the majority party in the House of Representatives gain control of the body which approves members of the Cabinet?",
+   "gold_answers": [
+    "January 2015"
+   ],
+   "model_answer": "In the 2006 elections."
+  },
+  {
+   "id": "8fe044a05ddf2594",
+   "kind": "answer",
+   "question": "Why did Roncalli leave the place where Crucifixion's creator died?",
+   "gold_answers": [
+    "for the conclave in Rome",
+    "Rome",
+    "Roma"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "1dfab13b5e9159c6",
+   "kind": "answer",
+   "question": "Who burned down the death city of the artist responsible for Dunn Dunn in the war after which the first time black people declined in living in NYC?",
+   "gold_answers": [
+    "Confederate Gen. John Bell Hood"
+   ],
+   "model_answer": "William T. Sherman"
+  },
+  {
+   "id": "3a209d0da01ba876",
+   "kind": "answer",
+   "question": "What is the population in 2010 of they city popular with tourists?",
+   "gold_answers": [
+    "8.005 million"
+   ],
+   "model_answer": "430,332"
+  },
+  {
+   "id": "55793f2b1f71e7d6",
+   "kind": "answer",
+   "question": "When did the crowning of the person under whom the Chapter House was built happen?",
+   "gold_answers": [
+    "1216"
+   ],
+   "model_answer": "1216 (with a second coronation on 17 May 1220)"
+  },
+  {
+   "id": "57b4eda5a80141c6",
+   "kind": "answer",
+   "question": "How were the Portuguese expelled from the country that is a natural boundary between the country that hosted the tournament and the country That Dam is located?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "Through Brazil’s independence, proclaimed by Dom Pedro I, without significant bloodshed."
+  },
+  {
+   "id": "df5249a51039ddb0",
+   "kind": "answer",
+   "question": "How were the people from whom the new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the country between Thailand and Tham Non's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "By the Yaruba dynasty’s forces, which expelled them from coastal strongholds in Muscat."
+  },
+  {
+   "id": "c5e8b162042c2777",
+   "kind": "answer",
+   "question": "What city is the capital of the county, that shares a border with the other county, that contains the city where Western Islands is headquartered?",
+   "gold_answers": [
+    "Green Bay"
+   ],
+   "model_answer": "Oshkosh"
+  },
+  {
+   "id": "3797f8e4e2361c62",
+   "kind": "answer",
+   "question": "What gun does Amy Madigan's spouse used in westworld?",
+   "gold_answers": [
+    "LeMat revolver",
+    "LeMat Revolver"
+   ],
+   "model_answer": "Colt Walker"
+  },
+  {
+   "id": "6d2bc2b839e187bc",
+   "kind": "answer",
+   "question": "Who holds veto power in the organization that the victors of the conflict active when Hayek began \"Abuse of power\" were given permanent seats in.",
+   "gold_answers": [
+    "permanent members of the United Nations Security Council",
+    "United Nations Security Council",
+    "UN Security Council"
+   ],
+   "model_answer": "The five permanent members of the UN Security Council: China, France, Russia, the United Kingdom, and the United States."
+  },
+  {
+   "id": "7f89b9cffb5ba743",
+   "kind": "answer",
+   "question": "A country gained control of Florida after the war in which Charles Edmund Nugent saw action. Besides their locations in that country, what other differences are there between Real Madrid and the football team from the city where Aleran died?",
+   "gold_answers": [
+    "two cities"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "eda7aef4a086261c",
+   "kind": "answer",
+   "question": "What is the capital of the county that shares a border with the county whose capital is the birthplace of Erik Jensen?",
+   "gold_answers": [
+    "Green Bay"
+   ],
+   "model_answer": "Oshkosh"
+  },
+  {
+   "id": "fb9a06ca753e5ccb",
+   "kind": "answer",
+   "question": "Who played who sang is she really going out with him in the performer of The One movie?",
+   "gold_answers": [
+    "Lawrence Hilton - Jacobs"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "1a4f8c246f6341a8",
+   "kind": "answer",
+   "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and Ban Kenpha's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "Thousands of Somalis were expelled by the French before the referendum."
+  },
+  {
+   "id": "2c1c4a93cb8402da",
+   "kind": "answer",
+   "question": "The carnival in the town where Jean Mathonet died is rooted in a European culture. In Rotrude's father's era, the language of that culture was later known by what name?",
+   "gold_answers": [
+    "Medieval Latin"
+   ],
+   "model_answer": "Vulgar Latin"
+  },
+  {
+   "id": "0c26137f561166a2",
+   "kind": "answer",
+   "question": "What was the language from which the last name Sylvester originated during the era of the Frankish king who formed the Holy Roman Empire later known as?",
+   "gold_answers": [
+    "Medieval Latin"
+   ],
+   "model_answer": "Classical Latin"
+  },
+  {
+   "id": "ef661b590140ccd3",
+   "kind": "answer",
+   "question": "Whose sister played Susie in miracle on 34th street?",
+   "gold_answers": [
+    "Lana Wood"
+   ],
+   "model_answer": "Lana Wood"
+  }
+ ],
+ "evidence": []
+}

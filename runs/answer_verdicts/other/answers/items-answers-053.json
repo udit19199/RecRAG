@@ -1,0 +1,572 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "afe0529d4c3708e4",
+   "kind": "answer",
+   "question": "What year did the Governor of the city where the basilica named after the same saint as the one that Mantua Cathedral is dedicated to die?",
+   "gold_answers": [
+    "1952"
+   ],
+   "model_answer": "1448"
+  },
+  {
+   "id": "f96d2f0a82e30298",
+   "kind": "answer",
+   "question": "Where does the body of water by the city that shares a border with Elizabeth Berg's birthplace and Ohio River meet?",
+   "gold_answers": [
+    "at the city of Cairo, Illinois"
+   ],
+   "model_answer": "Gulf of Mexico"
+  },
+  {
+   "id": "33bff899637c2eda",
+   "kind": "answer",
+   "question": "Where is the district that the person who wanted to reform and address the religion that practices candidacy preach a sermon on Marian devotion before his death located?",
+   "gold_answers": [
+    "Saxony-Anhalt"
+   ],
+   "model_answer": "Wittenberg, Saxony-Anhalt, Germany"
+  },
+  {
+   "id": "d2577bbf828af626",
+   "kind": "answer",
+   "question": "What were the Genesis's advantages over the platform with a three letter abbreviation, that had a video game named after the league in charge of the Super Bowl halftime show?",
+   "gold_answers": [
+    "built on 16-bit architectures and offered improved graphics and sound",
+    "16-bit",
+    "16-bit architecture"
+   ],
+   "model_answer": "Improved graphics and sound, a larger game library, and a lower price point."
+  },
+  {
+   "id": "e386d6a0de1b8590",
+   "kind": "answer",
+   "question": "What county shares a border with the other county, that contains the city, that is the birthplace of the performer of Never Gonna Fall in Love Again?",
+   "gold_answers": [
+    "Cabarrus County"
+   ],
+   "model_answer": "Lorain County"
+  },
+  {
+   "id": "91e3c25d123704c3",
+   "kind": "answer",
+   "question": "How many ethnic minorities were looked at differently in the city where the headquarters of the only group larger than Vilaiyaadu Mankatha's record label is located?",
+   "gold_answers": [
+    "two"
+   ],
+   "model_answer": "4"
+  },
+  {
+   "id": "cf65322b78088903",
+   "kind": "answer",
+   "question": "What else happened in the northern part of Erich Zakowski's birthplace in the now Russian area?",
+   "gold_answers": [
+    "names were replaced by new Russian names"
+   ],
+   "model_answer": "Ethnic Russians, Belarusians, and Ukrainians settled there, and German place names and historical remnants were removed."
+  },
+  {
+   "id": "ea612d00f4594045",
+   "kind": "answer",
+   "question": "In the top five largest urban areas in the US state in which the band performing Scars was formed, where does the city having Pathology rank?",
+   "gold_answers": [
+    "third-largest"
+   ],
+   "model_answer": "Third\n"
+  },
+  {
+   "id": "c5f65f76fe04e8d8",
+   "kind": "answer",
+   "question": "Where do greyhound buses depart from, in the city where the performer of Sleep Is the Enemy was formed?",
+   "gold_answers": [
+    "Toronto Coach Terminal"
+   ],
+   "model_answer": "Toronto Coach Terminal"
+  },
+  {
+   "id": "42005adb031b9294",
+   "kind": "answer",
+   "question": "Where is the district that the person who wanted to reform and address Jesus Varela's religion preached a sermon on Marian devotion before his death located?",
+   "gold_answers": [
+    "Saxony-Anhalt"
+   ],
+   "model_answer": "East Saxony-Anhalt, Germany"
+  },
+  {
+   "id": "c0009ec8c8ae12d2",
+   "kind": "answer",
+   "question": "When did the death city of Taito Kantonen become the capital of the US state having the statue being the title of the various Latin Mother goddess?",
+   "gold_answers": [
+    "1839"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "70646e098a9ddf61",
+   "kind": "answer",
+   "question": "In which county did Snappy Tomato Pizza form?",
+   "gold_answers": [
+    "Kenton County",
+    "Kenton County, Kentucky"
+   ],
+   "model_answer": "Kenton County"
+  },
+  {
+   "id": "77b9428f395b8754",
+   "kind": "answer",
+   "question": "What area shares a border, with the city that was the work location of an individual, who went to the U.S. state with a Mediterranean climate, during the Gold Rush?",
+   "gold_answers": [
+    "Rio Linda"
+   ],
+   "model_answer": "San Mateo County"
+  },
+  {
+   "id": "34db53cbf757f1d6",
+   "kind": "answer",
+   "question": "What other county does the county where Imperial is located share a border with?",
+   "gold_answers": [
+    "Crockett County"
+   ],
+   "model_answer": "Crockett County"
+  },
+  {
+   "id": "2f300b77144eb714",
+   "kind": "answer",
+   "question": "The German priest, who wanted Abraham Shimonaya's religious denomination to reform, preached a sermon on Marian devotion soon before his death in which German state?",
+   "gold_answers": [
+    "Saxony-Anhalt"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "373b20f716a0d8f2",
+   "kind": "answer",
+   "question": "What is the farthest home run ever hit in the league where the team that Jim Wilson plays for?",
+   "gold_answers": [
+    "about 575 feet"
+   ],
+   "model_answer": "About 575 feet (175 m)"
+  },
+  {
+   "id": "859ad32452766916",
+   "kind": "answer",
+   "question": "What was where the Yongle emperor greeted who the edict addressed GDP per person in 2013?",
+   "gold_answers": [
+    "RMB 98,174(US$16041)"
+   ],
+   "model_answer": "Nanjing; Deshin Shekpa; RMB 98,174 (US$16,041)"
+  },
+  {
+   "id": "1fba0ebd7207f662",
+   "kind": "answer",
+   "question": "When did the rx 350 model of the luxury division of the company that built Daihatsu boon change body style?",
+   "gold_answers": [
+    "Sales began worldwide in April 2012"
+   ],
+   "model_answer": "April 2012"
+  },
+  {
+   "id": "df16cfe01f105324",
+   "kind": "answer",
+   "question": "What city is the star of 'Three Strangers in Rome' from?",
+   "gold_answers": [
+    "La Goulette",
+    "Tunis",
+    "Rome",
+    "Roma"
+   ],
+   "model_answer": "La Goulette, Tunis"
+  },
+  {
+   "id": "8d4455335328abc3",
+   "kind": "answer",
+   "question": "How many members in the seats of the organization that enacted the Directory of Public Worship into law are members of the Scottish Government?",
+   "gold_answers": [
+    "2"
+   ],
+   "model_answer": "2 members"
+  },
+  {
+   "id": "3d1866abeeb7049c",
+   "kind": "answer",
+   "question": "After what is the body of water Partridge Lake is part of named?",
+   "gold_answers": [
+    "Vitus Bering"
+   ],
+   "model_answer": "Vitus Bering"
+  },
+  {
+   "id": "24017d4579c42dc8",
+   "kind": "answer",
+   "question": "What event caused the Liberal Party of Australia's longest-serving leader to become Prime Minister?",
+   "gold_answers": [
+    "Lyons' death in 1939"
+   ],
+   "model_answer": "Joseph Lyons’ death in 1939"
+  },
+  {
+   "id": "6dd6d48171dff692",
+   "kind": "answer",
+   "question": "An Indy car race was held in the capital of the state where the performer of Mingus Plays Piano was born. Who won the race?",
+   "gold_answers": [
+    "Mario Andretti"
+   ],
+   "model_answer": "Scott Dixon"
+  },
+  {
+   "id": "4828ee93db7b28fe",
+   "kind": "answer",
+   "question": "Who is the child of the actor who is a cast member of Love in Pawn?",
+   "gold_answers": [
+    "Kim Braden"
+   ],
+   "model_answer": "Kim Braden"
+  },
+  {
+   "id": "3ba665ab25605c7e",
+   "kind": "answer",
+   "question": "When did the majority party in the body which determines the rules of the US House and US Senate gain control of the House?",
+   "gold_answers": [
+    "the 2010 election"
+   ],
+   "model_answer": "In the 2006 midterm elections"
+  },
+  {
+   "id": "5c4b13982f9f8198",
+   "kind": "answer",
+   "question": "When did the country the top-ranking Warsaw Pact operatives came from, despite it being headquartered in the country known as the nobilities commonwealth, agree to a unified Germany inside NATO?",
+   "gold_answers": [
+    "May 1990",
+    "1990"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "e2594ac60a2857d0",
+   "kind": "answer",
+   "question": "Who is the Chief Judge of the place where Orezi was born?",
+   "gold_answers": [
+    "Honorable Justice Abiodun Smith"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "934696f519f9ce58",
+   "kind": "answer",
+   "question": "When is the opening day of the league that Jim Wilson plays for?",
+   "gold_answers": [
+    "Thursday, March 29"
+   ],
+   "model_answer": "Typically during the first week of April\n"
+  },
+  {
+   "id": "74a9513807c12c68",
+   "kind": "answer",
+   "question": "When did the team that won the AL East in 2017 last play in the event after which the MLB MVP is awarded?",
+   "gold_answers": [
+    "the 2009 season"
+   ],
+   "model_answer": "2013 World Series"
+  },
+  {
+   "id": "4a1f93dbd7fe1d90",
+   "kind": "answer",
+   "question": "Who burned down the city where Dunn Dunn's recording artist died during the conflict after which occurred the historical period of A Rose for Emily?",
+   "gold_answers": [
+    "Confederate Gen. John Bell Hood"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "2c003604e6c361d7",
+   "kind": "answer",
+   "question": "What is the birth date of the By Your Side performer?",
+   "gold_answers": [
+    "1 January 1986"
+   ],
+   "model_answer": "1 January 1986"
+  },
+  {
+   "id": "f177be96e3461f55",
+   "kind": "answer",
+   "question": "What was the form of the language that the last name Sylvester comes from, used in the era of Rotrude's father, later known as?",
+   "gold_answers": [
+    "Medieval Latin"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "d3d657d5175b4a26",
+   "kind": "answer",
+   "question": "Hana Mandlikova was born in Country A that invaded Country B because the military branch that helped Old West's local police was unprepared. Country B was the only communist country to have an embassy where?",
+   "gold_answers": [
+    "Alfredo Stroessner's Paraguay",
+    "Alfredo Stroessner"
+   ],
+   "model_answer": "Paraguay"
+  },
+  {
+   "id": "3665001eab374543",
+   "kind": "answer",
+   "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and Vat Yotkeo's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "By the French, who expelled thousands of Somalis before the referendum."
+  },
+  {
+   "id": "3fff9ca9a76acbcc",
+   "kind": "answer",
+   "question": "When was the region immediately north of the region home to Israel and the location of Operation Earnest Will established?",
+   "gold_answers": [
+    "1932"
+   ],
+   "model_answer": "Late 6th century BC"
+  },
+  {
+   "id": "4bd78a90c5643d68",
+   "kind": "answer",
+   "question": "In which county is Kimbrough Memorial Stadium located?",
+   "gold_answers": [
+    "Randall County",
+    "Randall County, Texas"
+   ],
+   "model_answer": "Randall County, Texas"
+  },
+  {
+   "id": "4a3af5e5ebc82da9",
+   "kind": "answer",
+   "question": "A country's military branch, the equivalent of which in the US helped the Old West's local police, was unprepared for the invasion of the country that developed the ZH-29. The unprepared country was the only communist country to have an embassy where?",
+   "gold_answers": [
+    "Alfredo Stroessner's Paraguay",
+    "Alfredo Stroessner"
+   ],
+   "model_answer": "Paraguay"
+  },
+  {
+   "id": "5bf9bb3ca7673fe6",
+   "kind": "answer",
+   "question": "Where are NASCAR races held in the city in the same county as Allen?",
+   "gold_answers": [
+    "Tucson Raceway Park",
+    "Tucson, Arizona",
+    "Tucson"
+   ],
+   "model_answer": "Tucson Raceway Park, Tucson, Arizona"
+  },
+  {
+   "id": "432f6a02ad3d654f",
+   "kind": "answer",
+   "question": "In New Zealand, 12.6% of Christians belong to a church that is also active in Lesotho. What movement was led by a man who challenged this church?",
+   "gold_answers": [
+    "German Renaissance"
+   ],
+   "model_answer": "The Reformation\n"
+  },
+  {
+   "id": "74cb260a89773f21",
+   "kind": "answer",
+   "question": "What happened to Buckingham after the departure of the queen who Martha Ann Ricks presented the famed Liberian coffee tree to?",
+   "gold_answers": [
+    "palace was seldom used, even neglected",
+    "palace",
+    "Palace"
+   ],
+   "model_answer": "It was seldom used and fell into neglect."
+  },
+  {
+   "id": "7a8e95d3ee153e4e",
+   "kind": "answer",
+   "question": "What is the record label of the co-writer and recording artist of Permission to Fly?",
+   "gold_answers": [
+    "Hollywood Records"
+   ],
+   "model_answer": "Hollywood Records"
+  },
+  {
+   "id": "93d7cef5d12ca01f",
+   "kind": "answer",
+   "question": "What county contains the city with a radio station that broadcasts to the capital city of the state where the Peace center is located?",
+   "gold_answers": [
+    "Richland County",
+    "Richland County, South Carolina"
+   ],
+   "model_answer": "El Paso County"
+  },
+  {
+   "id": "84c02a3a2ee087f1",
+   "kind": "answer",
+   "question": "When did the location of the basilica named after the same saint at San Pietro in Ciel d'Oro become its own country?",
+   "gold_answers": [
+    "11 February 1929"
+   ],
+   "model_answer": "February 11, 1929"
+  },
+  {
+   "id": "e8b45ae0a498011b",
+   "kind": "answer",
+   "question": "Who burned down the city where Dunn Dunn's recording artist died during the conflict after which the government got involved in healthcare?",
+   "gold_answers": [
+    "Confederate Gen. John Bell Hood"
+   ],
+   "model_answer": "John Bell Hood"
+  },
+  {
+   "id": "8a6392b3201cc77e",
+   "kind": "answer",
+   "question": "When did the rx 350 model of the luxury division of the company that built Daihatsu boon change body style?",
+   "gold_answers": [
+    "Sales began worldwide in April 2012"
+   ],
+   "model_answer": "March 2012 (unveiled)"
+  },
+  {
+   "id": "d95d4109856b5167",
+   "kind": "answer",
+   "question": "The queen of england in 1890 is portrayed on the network that broadcast The Pacific Century by whom?",
+   "gold_answers": [
+    "Jenna - Louise Coleman",
+    "Jenna Coleman"
+   ],
+   "model_answer": "Jenna Coleman"
+  },
+  {
+   "id": "208fced1dfd0e5a0",
+   "kind": "answer",
+   "question": "How many ethnic minorities were looked at differently in the city where the headquarters of the only group larger than Desde El Principio's record label is located?",
+   "gold_answers": [
+    "two"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "8001734324261812",
+   "kind": "answer",
+   "question": "When did the majority party in the body which approves members of the American Cabinet gain control of the House?",
+   "gold_answers": [
+    "the 2010 election"
+   ],
+   "model_answer": "2010”】【"
+  },
+  {
+   "id": "a51bc3f0374ded8c",
+   "kind": "answer",
+   "question": "What are the Genesis's advantages over the game platform with a 3 letter name abbreviation, featuring a game named after the league that chooses where the Super Bowl is held?",
+   "gold_answers": [
+    "built on 16-bit architectures and offered improved graphics and sound",
+    "16-bit",
+    "16-bit architecture"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "46f79876592b4d16",
+   "kind": "answer",
+   "question": "Who has more national championships, the university where Fort Hill is, or the university in the state where Edwards won the primary, along with winning in the state containing WDXQ?",
+   "gold_answers": [
+    "University of South Carolina",
+    "USC",
+    "SC"
+   ],
+   "model_answer": "University of South Carolina (10)"
+  },
+  {
+   "id": "3231e5fc6156d60e",
+   "kind": "answer",
+   "question": "What is the median household income for people today of the same country as the witness to the Blitz?",
+   "gold_answers": [
+    "$59,039"
+   ],
+   "model_answer": "$59,039 (in 2016)"
+  },
+  {
+   "id": "422056088499c32d",
+   "kind": "answer",
+   "question": "Where did the author of A Lion's Tale: Around the World in Spandex win in 2008?",
+   "gold_answers": [
+    "Great American Bash",
+    "The Great American Bash"
+   ],
+   "model_answer": "The Great American Bash 2008"
+  },
+  {
+   "id": "47b905f40c13bebd",
+   "kind": "answer",
+   "question": "In the Arabic dictionary, what's the meaning of the word for the majority religion in the area of British India that became India when Dourkhan's country was created?",
+   "gold_answers": [
+    "the country of India",
+    "IND",
+    "IN",
+    "India",
+    "in",
+    "Republic of India"
+   ],
+   "model_answer": "A large body of water (river or ocean)"
+  },
+  {
+   "id": "c3af529dcf4c5d0f",
+   "kind": "answer",
+   "question": "What was the director of Lisa Picard is Famous nominated for?",
+   "gold_answers": [
+    "Academy Award for Best Live Action Short Film"
+   ],
+   "model_answer": "Academy Award for Best Live Action Short Film for “Duke of Groove”"
+  },
+  {
+   "id": "c1694b4bf54f82ea",
+   "kind": "answer",
+   "question": "The city where Dmitry Borisovich was born is located where in Russia?",
+   "gold_answers": [
+    "Yaroslavl Oblast"
+   ],
+   "model_answer": "Yaroslavl Oblast, northeastern Russia."
+  },
+  {
+   "id": "227131a26ac224d4",
+   "kind": "answer",
+   "question": "In what region of the country containing the district of A Lưới is the city that has the Zone 5 Military Museum located?",
+   "gold_answers": [
+    "South Central Coast"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "f9a72938db69be30",
+   "kind": "answer",
+   "question": "Besides areas of the country that gained control of Florida after the conflict Charles Edmund Nugent participated in, what other differences are there between Paco Godia's birthplace and Real Madrid?",
+   "gold_answers": [
+    "two cities"
+   ],
+   "model_answer": "Barcelona is in Catalonia, while Real Madrid represents Castile."
+  },
+  {
+   "id": "86c19e45139cc500",
+   "kind": "answer",
+   "question": "When did the political party Alaska generally supports take control of the determiner of rules of the US House and US Senate?",
+   "gold_answers": [
+    "January 2015"
+   ],
+   "model_answer": "January 3, 2015"
+  },
+  {
+   "id": "e4d3b0b3e09ee27d",
+   "kind": "answer",
+   "question": "How many games are in a season for the league that had the most Champions League wins between 1992 and 2013?",
+   "gold_answers": [
+    "38"
+   ],
+   "model_answer": "38 games per team"
+  },
+  {
+   "id": "ff0296b01be6a2fc",
+   "kind": "answer",
+   "question": "What is the enrollment where the first debate between Kerry and Bush took place?",
+   "gold_answers": [
+    "16,801"
+   ],
+   "model_answer": "16,801 students"
+  }
+ ],
+ "evidence": []
+}

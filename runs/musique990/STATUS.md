@@ -1,4 +1,4 @@
-stage: rag done, builds deferred
-progress: Normal RAG k10/k20/k50/k100 answered, judged, validated (990 each); graph built (10182 chunks); RAPTOR and HippoRAG builds stopped and deferred until the judging frees the Mac (VM has 1 GB free disk and no MuSiQue corpus); agent and graph-off answers (1980) also deferred
-last error: none
-updated: 2026-12-03 01:00 UTC
+stage: failed
+progress: building hipporag
+last error: RuntimeError("NER failed for 65 chunk(s): ['chunk-79ce0ddd3e3b6a6c7b0fa329ae9794cc', 'chunk-1eec806f77f533d79916942c3534bcb2', 'chunk-a474ec2e6caa6df69907735ed71fc44d', 'chunk-ba72e3b513107c2efe829a58cddddfc5', 'chunk-65bd075fdee725211a48cdc4438b67a8', 'chunk-e739179f23b783690b2875b9cf7879b3', 'chun
+updated: 2026-12-03 13:55:18 UTC

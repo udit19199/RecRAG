@@ -1,0 +1,596 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "d0fa4570cc1a1789",
+   "kind": "answer",
+   "question": "Who is the spouse of the Redcap cast member?",
+   "gold_answers": [
+    "Sheila Hancock"
+   ],
+   "model_answer": "Sheila Hancock"
+  },
+  {
+   "id": "96bc6c368f8367c9",
+   "kind": "answer",
+   "question": "Who is the king that translated the Bible and was on the throne when MacBeth was written?",
+   "gold_answers": [
+    "King James I of England",
+    "England"
+   ],
+   "model_answer": "King James I of England"
+  },
+  {
+   "id": "f021000d00104f4f",
+   "kind": "answer",
+   "question": "Why did Roncalli leave the place where the composer of Al gran sole carico d'amore worked?",
+   "gold_answers": [
+    "for the conclave in Rome",
+    "Rome"
+   ],
+   "model_answer": "To attend the conclave to elect Pope Pius XII’s successor."
+  },
+  {
+   "id": "29f877ae77acb799",
+   "kind": "answer",
+   "question": "What is the seat of the county sharing a border with the county where Don Werner was born?",
+   "gold_answers": [
+    "Green Bay"
+   ],
+   "model_answer": "Oshkosh"
+  },
+  {
+   "id": "abba8348bb204124",
+   "kind": "answer",
+   "question": "What does the US believe caused the country where Ercole Manfredi died to help Japan?",
+   "gold_answers": [
+    "blackmail",
+    "Blackmail"
+   ],
+   "model_answer": "Japanese blackmail and pressure from occupying Japanese troops"
+  },
+  {
+   "id": "9b1137ed32b2b1b4",
+   "kind": "answer",
+   "question": "What went down after the Soviet President visiting the country of origin of Ethella Chupryk while the protests were taking place departed from the Kremlin?",
+   "gold_answers": [
+    "Soviet flag",
+    "USSR",
+    "Soviet Union",
+    "SU",
+    "the Soviet Union"
+   ],
+   "model_answer": "The Soviet flag was lowered for the last time and replaced by the Russian tricolor."
+  },
+  {
+   "id": "ce32420a4b52cf65",
+   "kind": "answer",
+   "question": "When did the majority party in the House of Representatives gain control of the body which determines rules of the US House and US Senate?",
+   "gold_answers": [
+    "January 2015"
+   ],
+   "model_answer": "2010 elections"
+  },
+  {
+   "id": "e61c3b652b471c25",
+   "kind": "answer",
+   "question": "Who is the sibling of the actress who played Susan Walker in Miracle on 34th street?",
+   "gold_answers": [
+    "Lana Wood"
+   ],
+   "model_answer": "Lana Wood"
+  },
+  {
+   "id": "1882a66dc1984d84",
+   "kind": "answer",
+   "question": "What city is the star of 'Three Strangers in Rome' from?",
+   "gold_answers": [
+    "La Goulette",
+    "Tunis",
+    "Rome",
+    "Roma"
+   ],
+   "model_answer": "La Goulette"
+  },
+  {
+   "id": "d8f3e6a701d88dd3",
+   "kind": "answer",
+   "question": "When was \"Slavs\" used in the national anthem of the country whose military having the Air Defense Artillery was unprepared for the invasion of the country conquered by the Pact?",
+   "gold_answers": [
+    "1943–1992"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "1db535d2c5cc8fc0",
+   "kind": "answer",
+   "question": "A country gained control of Florida after the war in which Charles Edward Nugent saw action. Besides being in different parts of that country, what other differences are there between Real Madrid and Hostafrancs's city's team?",
+   "gold_answers": [
+    "two cities"
+   ],
+   "model_answer": "Barcelona is FC Barcelona, founded in 1899 and playing in blue and red; Real Madrid plays in white."
+  },
+  {
+   "id": "e0a32d73b64bd701",
+   "kind": "answer",
+   "question": "Where is the district that the person who wanted to reform and address the religion that practices candidacy preach a sermon on Marian devotion before his death located?",
+   "gold_answers": [
+    "Saxony-Anhalt"
+   ],
+   "model_answer": "East of Saxony-Anhalt, Germany\n"
+  },
+  {
+   "id": "1f502354d64a0f48",
+   "kind": "answer",
+   "question": "What is the capital of the county that shares a border with the county where Don Werner was born?",
+   "gold_answers": [
+    "Green Bay"
+   ],
+   "model_answer": "Oshkosh"
+  },
+  {
+   "id": "757f5e8c0a32f9c8",
+   "kind": "answer",
+   "question": "Who led the military expedition to where now Min dialects are spoken on border with Zhejiang?",
+   "gold_answers": [
+    "Chen Zheng"
+   ],
+   "model_answer": "Chen Zheng and his son Chen Yuanguang; later, Wang Chao and Wang Shenzhi."
+  },
+  {
+   "id": "c112516422498e43",
+   "kind": "answer",
+   "question": "Where did they film The Beach in the country where Bodindecha died?",
+   "gold_answers": [
+    "Ko Phi Phi Leh",
+    "Ko Phi Phi Le"
+   ],
+   "model_answer": "Ko Phi Phi Leh, Thailand"
+  },
+  {
+   "id": "1750f2867f90c3b2",
+   "kind": "answer",
+   "question": "Who is the father of the person who came up with the concept of the \"new\" police?",
+   "gold_answers": [
+    "Sir Robert Peel, 1st Baronet"
+   ],
+   "model_answer": "Sidney Peel"
+  },
+  {
+   "id": "2669b343df4c4ed8",
+   "kind": "answer",
+   "question": "What was the wettest year in the second largest city of the state where the Oh Yeah performer is from?",
+   "gold_answers": [
+    "1905"
+   ],
+   "model_answer": "1983"
+  },
+  {
+   "id": "a2b1483bdc2db84d",
+   "kind": "answer",
+   "question": "How many ethnic minorities were looked at differently in the city where the headquarters of the only group larger than Vilaiyaadu Mankatha's record label is located?",
+   "gold_answers": [
+    "two"
+   ],
+   "model_answer": "4 ethnic minorities"
+  },
+  {
+   "id": "d0871f19028fad78",
+   "kind": "answer",
+   "question": "Williamsburg, Main Street station and another station share a track in a state bounded by an ocean. Where does that ocean meet the Gulf of Mexico?",
+   "gold_answers": [
+    "Florida Straits",
+    "FL",
+    "Florida"
+   ],
+   "model_answer": "At the Florida Straits\n"
+  },
+  {
+   "id": "84da2cafabcc87a1",
+   "kind": "answer",
+   "question": "What was the director of Lisa Picard is Famous nominated for?",
+   "gold_answers": [
+    "Academy Award for Best Live Action Short Film"
+   ],
+   "model_answer": "Best Live Action Short Film for “Duke of Groove”"
+  },
+  {
+   "id": "f9cfc6741c5e40b1",
+   "kind": "answer",
+   "question": "Why did the leader who broke the Molotov–Ribbentrop Pact by invading Bukovina first sign it?",
+   "gold_answers": [
+    "reinforce a public affection for Germany",
+    "Germany",
+    "de",
+    "GER"
+   ],
+   "model_answer": "Because Britain and France rejected Soviet demands, Stalin sought a non-aggression pact with Germany."
+  },
+  {
+   "id": "d728d5818a63908f",
+   "kind": "answer",
+   "question": "The People's Socialist Republic of Albania was a member of an organization which was dissolved in Country A. Who invaded the country where many expelled French Jews relocated, other than Country A?",
+   "gold_answers": [
+    "Soviet",
+    "USSR",
+    "the Soviet Union",
+    "SU",
+    "the Union of Soviet Socialist Republics",
+    "Soviet Union",
+    "Union of Soviet Socialist Republics"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "b2ade628da9fbe36",
+   "kind": "answer",
+   "question": "Where is the headquarters of the Radio Television of the country that has a co-official language in the language that Kuhinjica is in?",
+   "gold_answers": [
+    "Pristina"
+   ],
+   "model_answer": "Belgrade, Serbia"
+  },
+  {
+   "id": "2aeca02d511a155d",
+   "kind": "answer",
+   "question": "What was where the Yongle emperor greeted who the edict addressed GDP per person in 2013?",
+   "gold_answers": [
+    "RMB 98,174(US$16041)"
+   ],
+   "model_answer": "Nanjing; Deshin Shekpa (the Karmapa); RMB 98,174 per person."
+  },
+  {
+   "id": "c355accb6b6cdade",
+   "kind": "answer",
+   "question": "Where does the body of water by the city where the Southeast Library designer died empty into the Gulf of Mexico?",
+   "gold_answers": [
+    "the Mississippi River Delta",
+    "Mississippi River Delta"
+   ],
+   "model_answer": "Mississippi River"
+  },
+  {
+   "id": "acf7c99fde5e4bae",
+   "kind": "answer",
+   "question": "Where does the city where Veoh's headquarters is located rank in the top five largest urban areas of the state where Scars' performers were formed?",
+   "gold_answers": [
+    "third-largest"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "6b6626111b835035",
+   "kind": "answer",
+   "question": "The Beach was filmed in what location of the country that contains the birth city of Siddhi Savetsila?",
+   "gold_answers": [
+    "island Koh Phi Phi"
+   ],
+   "model_answer": "Thailand"
+  },
+  {
+   "id": "cb70f4aecdad31e9",
+   "kind": "answer",
+   "question": "The capital of the state where Mary Boykin Chesnut lived borders a city within which county?",
+   "gold_answers": [
+    "Richland County",
+    "Richland County, South Carolina"
+   ],
+   "model_answer": "Richland County, South Carolina"
+  },
+  {
+   "id": "16b9e2892eb86a64",
+   "kind": "answer",
+   "question": "What is the meaning of the word that is also a majority religion in the area that became India when the country where Masherbrum is located was created in the Arabic dictionary?",
+   "gold_answers": [
+    "the country of India",
+    "IND",
+    "IN",
+    "India",
+    "in",
+    "Republic of India"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "a17775a51df3d1f5",
+   "kind": "answer",
+   "question": "What field of work did the person who first recognized that hydrogen was a discrete substance work in?",
+   "gold_answers": [
+    "physic",
+    "Physic"
+   ],
+   "model_answer": "Physics and chemistry"
+  },
+  {
+   "id": "f75c01441d4457bd",
+   "kind": "answer",
+   "question": "Who is the Chief Judge of the Tebesa Nemine's birthplace?",
+   "gold_answers": [
+    "Honorable Justice Abiodun Smith"
+   ],
+   "model_answer": "Rosaline Bozimo"
+  },
+  {
+   "id": "743d29e30740647f",
+   "kind": "answer",
+   "question": "What is the meaning in the Arabic Dictionary of the word for the majority religion in the area of British India that became India when Bedari's country was created?",
+   "gold_answers": [
+    "the country of India",
+    "IND",
+    "IN",
+    "India",
+    "in",
+    "Republic of India",
+    "Hindustan"
+   ],
+   "model_answer": "India (the country)"
+  },
+  {
+   "id": "7da81a5330246be4",
+   "kind": "answer",
+   "question": "What was the cast member in After Hours nominated for?",
+   "gold_answers": [
+    "Academy Award for Best Live Action Short Film"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "fdaa4044da067f6e",
+   "kind": "answer",
+   "question": "New coins by the Somali Muslim Ajuran Empire were a proclamation of independence from a nation. How were the people of that nation expelled from country that borders Thailand and Ban Nampo village's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "The Yaruba dynasty expelled the Portuguese from coastal strongholds in Muscat."
+  },
+  {
+   "id": "51ac709690d17af6",
+   "kind": "answer",
+   "question": "What county shares a border with Cedar Springs?",
+   "gold_answers": [
+    "Bell County"
+   ],
+   "model_answer": "Falls County"
+  },
+  {
+   "id": "619d9bfa77e82b33",
+   "kind": "answer",
+   "question": "A country's military branch, the equivalent of which in the US contains the Air Defense Artillery, was unprepared for the invasion of the country occupied by the Nazi's. When was the word \"Slavs\" used in the national anthem of the unprepared country?",
+   "gold_answers": [
+    "1943–1992"
+   ],
+   "model_answer": "1943–1992, and 1992–2006"
+  },
+  {
+   "id": "4c5aca87e579753f",
+   "kind": "answer",
+   "question": "Which has more national championships, university of the state having Fort Hill or university of the state whose primary was won by Edwards besides the state having Ted Wright Stadium?",
+   "gold_answers": [
+    "University of South Carolina",
+    "USC",
+    "SC"
+   ],
+   "model_answer": "10 (University of South Carolina)"
+  },
+  {
+   "id": "34feb71f675f231f",
+   "kind": "answer",
+   "question": "What is the meaning of the word that is also a majority religion in India when the country where Banna is located was created in the Arabic dictionary?",
+   "gold_answers": [
+    "the country of India",
+    "IND",
+    "IN",
+    "India",
+    "in",
+    "Republic of India"
+   ],
+   "model_answer": "A large body of water (river or ocean)"
+  },
+  {
+   "id": "fc5708223b584ca5",
+   "kind": "answer",
+   "question": "Who won the Indy car race in the largest populated city in the state where the Oh Yeah performer is from?",
+   "gold_answers": [
+    "Mario Andretti"
+   ],
+   "model_answer": "Simon Pagenaud"
+  },
+  {
+   "id": "3322ce1b0739b58a",
+   "kind": "answer",
+   "question": "How were the same people who the Somali Muslim Ajuran Empire declared independence from expelled from the natural boundary between Thailand and the country where Nam Khan is found?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "Defeated by the Toungoo dynasty in 1613"
+  },
+  {
+   "id": "cf99607c16a985c6",
+   "kind": "answer",
+   "question": "What administrative territorial entity does Heinrich Gross's birth place located?",
+   "gold_answers": [
+    "Senica District"
+   ],
+   "model_answer": "Senica District"
+  },
+  {
+   "id": "107edb8e85aa17cd",
+   "kind": "answer",
+   "question": "How far is Hod Lisenbee's place of death in TN from Nashville?",
+   "gold_answers": [
+    "45"
+   ],
+   "model_answer": "About 45 miles northwest of Nashville."
+  },
+  {
+   "id": "9837bad9e4670974",
+   "kind": "answer",
+   "question": "Which county has the location that shares a border with the city that became the state capital of where Representative Thomas Tucker was from?",
+   "gold_answers": [
+    "Richland County",
+    "Richland County, South Carolina"
+   ],
+   "model_answer": "Richland County, South Carolina"
+  },
+  {
+   "id": "cfdf7dda836837ea",
+   "kind": "answer",
+   "question": "Where does the city where Pathology was formed rank among the top five largest urban areas of the state where the performer of Getting Away With Murder was formed?",
+   "gold_answers": [
+    "third-largest"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "77b83f626768956d",
+   "kind": "answer",
+   "question": "When did the rx 350 model of the luxury division of the company that manufactures Scion Fuse change body style?",
+   "gold_answers": [
+    "Sales began worldwide in April 2012"
+   ],
+   "model_answer": "2012\n"
+  },
+  {
+   "id": "f24e2d0aa8116ccc",
+   "kind": "answer",
+   "question": "Which war did the operator of Finnish coastal defence ship Väinämöinen serve in?",
+   "gold_answers": [
+    "Winter War"
+   ],
+   "model_answer": "Continuation War"
+  },
+  {
+   "id": "e2f195d520b38a77",
+   "kind": "answer",
+   "question": "what is meaning of the word that is a majority religion of the area that became India when the country origin of Mizraab was created in Arabic dictionary?",
+   "gold_answers": [
+    "the country of India",
+    "IND",
+    "IN",
+    "India",
+    "in",
+    "Republic of India"
+   ],
+   "model_answer": "India"
+  },
+  {
+   "id": "4f703ba3cb0615f5",
+   "kind": "answer",
+   "question": "What is the longest home run in the history of the league that Jim Wilson's team is a part of?",
+   "gold_answers": [
+    "582 feet (177 m)"
+   ],
+   "model_answer": "About 575 feet (175 m)"
+  },
+  {
+   "id": "53961f14ca12f97d",
+   "kind": "answer",
+   "question": "When did the party that had majorities in Congress prior to the 1954 elections, take control of the organization that determines the rules of the US house and US senate?",
+   "gold_answers": [
+    "January 2015"
+   ],
+   "model_answer": "January 1955"
+  },
+  {
+   "id": "8c516576da3a3e7f",
+   "kind": "answer",
+   "question": "What major conflict is the country between the country that hosted the tournament and the country where That Dam is from known for?",
+   "gold_answers": [
+    "one of the world's longest-running ongoing civil wars."
+   ],
+   "model_answer": "The Lao–Siamese War (1826–1828)"
+  },
+  {
+   "id": "32d42296be1eae31",
+   "kind": "answer",
+   "question": "When did the people who first imported slaves to New York, come to the country where Lord of the Rings was filmed?",
+   "gold_answers": [
+    "13 December 1642"
+   ],
+   "model_answer": "The Dutch arrived in 1642; the British in 1769."
+  },
+  {
+   "id": "ef7a970239f5f66f",
+   "kind": "answer",
+   "question": "Where did the author of The National Dream go to university?",
+   "gold_answers": [
+    "University of British Columbia",
+    "The University of British Columbia"
+   ],
+   "model_answer": "University of British Columbia"
+  },
+  {
+   "id": "59ace8162aac6b87",
+   "kind": "answer",
+   "question": "When was the all-star game played for the league that includes the team with the most titles won just before the mlb mvp is awarded?",
+   "gold_answers": [
+    "July 11, 2017"
+   ],
+   "model_answer": "2018"
+  },
+  {
+   "id": "27dcac4bed0db5b0",
+   "kind": "answer",
+   "question": "What date did the Japanese get to the city where New Plaza Stadium is located, and the rest of the Guangdong province?",
+   "gold_answers": [
+    "November 5"
+   ],
+   "model_answer": "Foshan by November 5; the rest of Guangdong by the end of November."
+  },
+  {
+   "id": "2572f0132836b29c",
+   "kind": "answer",
+   "question": "Who is the spouse of the leading actor in the film The 6th Day?",
+   "gold_answers": [
+    "Maria Shriver"
+   ],
+   "model_answer": "Maria Shriver"
+  },
+  {
+   "id": "5e75f55b38e8cb85",
+   "kind": "answer",
+   "question": "What is the life expectancy of the type of retriever named after the body of water the Patuxent River turns into?",
+   "gold_answers": [
+    "average lifespan at 9.4 years"
+   ],
+   "model_answer": "10.75 years (median lifespan)"
+  },
+  {
+   "id": "ccb8dd296000b4ba",
+   "kind": "answer",
+   "question": "When was the region that lies to the north of the region Israel is located and where The World is located created?",
+   "gold_answers": [
+    "1930"
+   ],
+   "model_answer": "Approximately 300 million years ago"
+  },
+  {
+   "id": "1be861006767307d",
+   "kind": "answer",
+   "question": "Who discovered the country near the country of citizenship of the author of The Book Thief for the Dutch?",
+   "gold_answers": [
+    "Abel Tasman"
+   ],
+   "model_answer": "Willem Janszoon"
+  },
+  {
+   "id": "cb73a298490bac09",
+   "kind": "answer",
+   "question": "Who is the child of the Victim of Romance performer?",
+   "gold_answers": [
+    "Chynna Phillips"
+   ],
+   "model_answer": "Chynna Phillips"
+  },
+  {
+   "id": "2c4ca9d0451fd159",
+   "kind": "answer",
+   "question": "Who founded the company that distributed the film UHF?",
+   "gold_answers": [
+    "Mike Medavoy"
+   ],
+   "model_answer": "Mike Medavoy, a co-founder of Orion Pictures"
+  }
+ ],
+ "evidence": []
+}

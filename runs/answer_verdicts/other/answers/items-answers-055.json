@@ -1,0 +1,579 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "603a81353a840fdc",
+   "kind": "answer",
+   "question": "Where does the body of water by the city where Write This Down was formed and Ohio River meet?",
+   "gold_answers": [
+    "at the city of Cairo, Illinois"
+   ],
+   "model_answer": "At Cairo, Illinois."
+  },
+  {
+   "id": "b55874c856cead9c",
+   "kind": "answer",
+   "question": "How many refugees emigrated to the European country where Huguenots felt a kinship for emigration?",
+   "gold_answers": [
+    "75,000 to 100,000"
+   ],
+   "model_answer": "75,000 to 100,000 people"
+  },
+  {
+   "id": "d141c65d51f429a0",
+   "kind": "answer",
+   "question": "In which county is the city sharing a border with the capitol of the state where WYFG is located?",
+   "gold_answers": [
+    "Richland County",
+    "Richland County, South Carolina"
+   ],
+   "model_answer": "Richland County"
+  },
+  {
+   "id": "ee8adb455e924b16",
+   "kind": "answer",
+   "question": "Who has the lowest batting average in the league that the team that has won the most titles from the competition they give out MVP awards plays for?",
+   "gold_answers": [
+    "Bill Bergen"
+   ],
+   "model_answer": "Bill Bergen, .170 career batting average"
+  },
+  {
+   "id": "c85ca4b5270e4c0d",
+   "kind": "answer",
+   "question": "Who won the Indy Car Race in the largest city and state of the state where the performer of East Coasting is from?",
+   "gold_answers": [
+    "Mario Andretti"
+   ],
+   "model_answer": "Will Power"
+  },
+  {
+   "id": "bbe1f3cece22c06c",
+   "kind": "answer",
+   "question": "In which county is the city sharing a border with the capitol of the state where Borough House Plantation is located?",
+   "gold_answers": [
+    "Richland County",
+    "Richland County, South Carolina"
+   ],
+   "model_answer": "Richland County"
+  },
+  {
+   "id": "b41f37ec862c7007",
+   "kind": "answer",
+   "question": "Where is the country with ISO code ISO 3166-2:CV located?",
+   "gold_answers": [
+    "central Atlantic Ocean",
+    "Atlantic Ocean",
+    "Atlantic"
+   ],
+   "model_answer": "In the central Atlantic Ocean, west of Northwest Africa."
+  },
+  {
+   "id": "2e51eaea43860095",
+   "kind": "answer",
+   "question": "When is the opening day of the league, that includes the team that played in the most games. of the event that the MLB MVP award is handed out after?",
+   "gold_answers": [
+    "March 29, 2018"
+   ],
+   "model_answer": "Typically the first week of April"
+  },
+  {
+   "id": "2f33839df4f34e39",
+   "kind": "answer",
+   "question": "What administrative territorial entity contains the headquarters of the Mono Lake Committee?",
+   "gold_answers": [
+    "Mono County",
+    "Mono County, California"
+   ],
+   "model_answer": "Mono County"
+  },
+  {
+   "id": "9eaf45d0da274e02",
+   "kind": "answer",
+   "question": "What is the meaning of the word that is also a majority religion in what became India when the country that disavowed the Taliban was created in the Arabic dictionary?",
+   "gold_answers": [
+    "the country of India",
+    "IND",
+    "IN",
+    "India",
+    "in",
+    "Republic of India"
+   ],
+   "model_answer": "The country of India"
+  },
+  {
+   "id": "f4a63b116495cd2c",
+   "kind": "answer",
+   "question": "When did the majority party in the House of Representatives gain control of the body which determines rules of the US House and US Senate?",
+   "gold_answers": [
+    "January 2015"
+   ],
+   "model_answer": "After the 2010 elections, in January 2011"
+  },
+  {
+   "id": "07befcb26081a6e5",
+   "kind": "answer",
+   "question": "Where do Greyhound buses leave from in the city where Arna Selznick's employer is headquartered?",
+   "gold_answers": [
+    "Toronto Coach Terminal"
+   ],
+   "model_answer": "Toronto Coach Terminal"
+  },
+  {
+   "id": "aac3cb8d5d6b39fe",
+   "kind": "answer",
+   "question": "Which university has more national championships, university of the state having Fort Hill or university of the state whose primary was won by Edwards besides the state having WEKL?",
+   "gold_answers": [
+    "University of South Carolina",
+    "USC",
+    "SC"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "3554a4a7e0bc6927",
+   "kind": "answer",
+   "question": "How many ethnic minorities were looked at differently in the city where the headquarters of the only group larger than Långa nätter's record label is located?",
+   "gold_answers": [
+    "two"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "21b8ffa8e597fd1b",
+   "kind": "answer",
+   "question": "There exists a country A that forms a boundary between Thailand and the country containing the Khong District. How were the people that the Ajuran Empire declared independence from by minting coins expelled from country A?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "They were defeated by the Toungoo dynasty in 1613."
+  },
+  {
+   "id": "0b9cc9e39a048609",
+   "kind": "answer",
+   "question": "When did the country with a co-official language used in the film titled after the city that is the final resting place of Tito first attend the Olympics games?",
+   "gold_answers": [
+    "2016"
+   ],
+   "model_answer": "1992 Summer Olympics"
+  },
+  {
+   "id": "b326868daf0709c4",
+   "kind": "answer",
+   "question": "Who was the British general in the birthplace of the performer of Here Come the Girls?",
+   "gold_answers": [
+    "General Edward Pakenham",
+    "Edward Pakenham"
+   ],
+   "model_answer": "Philip Maud"
+  },
+  {
+   "id": "d5527bc6a6046b74",
+   "kind": "answer",
+   "question": "When was the ruler that was dissolved after the Indian Rebellion of 1857 established?",
+   "gold_answers": [
+    "1599"
+   ],
+   "model_answer": "16th century"
+  },
+  {
+   "id": "477dffc040c3e681",
+   "kind": "answer",
+   "question": "Where is the embassy in the only communist country whose military branch helping the Old West's inadequate local police was unprepared for invasion of the country conquered by the Pact?",
+   "gold_answers": [
+    "Alfredo Stroessner's Paraguay",
+    "Alfredo Stroessner"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "62fb89634ec45ee7",
+   "kind": "answer",
+   "question": "What is the competition the 1972 Federation Cup is part of named after?",
+   "gold_answers": [
+    "International Tennis Federation",
+    "ITF"
+   ],
+   "model_answer": "The International Tennis Federation’s 50th anniversary"
+  },
+  {
+   "id": "7372362e54c4d1e0",
+   "kind": "answer",
+   "question": "Another world leader said that Vladimir Rapoport's country was imperialist. Where did that leader announce that he would intervene in the Korean conflict?",
+   "gold_answers": [
+    "the Politburo",
+    "Politburo"
+   ],
+   "model_answer": "At the Politburo meeting."
+  },
+  {
+   "id": "e7205ccc41e0a2a8",
+   "kind": "answer",
+   "question": "What is an example of a railroad line in the country first to invade Manchuria?",
+   "gold_answers": [
+    "Yamanote Line loop",
+    "Yamanote Line"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "6d071162989d7f2f",
+   "kind": "answer",
+   "question": "What county shares a border with the other county, that contains the city, where the singer of Hungry Eyes in the movie Dirty Dancing, was born?",
+   "gold_answers": [
+    "Cabarrus County"
+   ],
+   "model_answer": "Lorain County"
+  },
+  {
+   "id": "653e7cd5f8850d31",
+   "kind": "answer",
+   "question": "How many ethnic minorities were looked at differently in the city where the headquarters of the company that Study in Brown's record label is a part of?",
+   "gold_answers": [
+    "two"
+   ],
+   "model_answer": "4 groups"
+  },
+  {
+   "id": "e0041ce38878d0a4",
+   "kind": "answer",
+   "question": "What were the Genesis's advantages over the platform that plays Drac's Night Out?",
+   "gold_answers": [
+    "built on 16-bit architectures and offered improved graphics and sound",
+    "16-bit",
+    "16-bit architecture"
+   ],
+   "model_answer": "Improved graphics and sound from its 16-bit architecture."
+  },
+  {
+   "id": "37bb85f5b985d645",
+   "kind": "answer",
+   "question": "What is the average yearly income for someone with the same nationality as the producer of The Wild Women of Chastity Gulch?",
+   "gold_answers": [
+    "$72,641"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "57e9db191739f13c",
+   "kind": "answer",
+   "question": "The beautiful country used as a backdrop for the movie The Lord of the Rings was founded on what date?",
+   "gold_answers": [
+    "6 February 1840"
+   ],
+   "model_answer": "1858"
+  },
+  {
+   "id": "4031bd27fe8e1d9b",
+   "kind": "answer",
+   "question": "What was Germany's main goal in the battle of the ocean region adjacent to the city where WIOD is licensed?",
+   "gold_answers": [
+    "to stem the flow of merchant shipping that enabled Britain to keep fighting",
+    "United Kingdom",
+    "UK"
+   ],
+   "model_answer": "To stop Allied supplies from reaching Britain and build-up preparations for invading occupied Europe."
+  },
+  {
+   "id": "89275c4b9957ae34",
+   "kind": "answer",
+   "question": "Why did Roncalli leave the city where the creator of La Schiavona died?",
+   "gold_answers": [
+    "for the conclave in Rome",
+    "Rome",
+    "Roma"
+   ],
+   "model_answer": "To attend the conclave to elect a new pope."
+  },
+  {
+   "id": "a78f7addb2c4749d",
+   "kind": "answer",
+   "question": "What is the longest home run hit in the league where the team with the most games in the series after which the MLB MVP is awarded plays?",
+   "gold_answers": [
+    "about 575 feet"
+   ],
+   "model_answer": "643 feet (Mickey Mantle)"
+  },
+  {
+   "id": "8062cdd95f6767c6",
+   "kind": "answer",
+   "question": "Who is part of the group performing Ask the Fish?",
+   "gold_answers": [
+    "Vince Herman"
+   ],
+   "model_answer": "Vince Herman"
+  },
+  {
+   "id": "60ee6f2c047df492",
+   "kind": "answer",
+   "question": "When did the city that contains the basilica named after the saint who is holding a knife in the last supper become a country?",
+   "gold_answers": [
+    "11 February 1929"
+   ],
+   "model_answer": "February 11, 1929"
+  },
+  {
+   "id": "9a152ac64e1fca21",
+   "kind": "answer",
+   "question": "What season was the performer of Addicted a part of?",
+   "gold_answers": [
+    "season five"
+   ],
+   "model_answer": "Season five"
+  },
+  {
+   "id": "3dbb2b72b9d655f0",
+   "kind": "answer",
+   "question": "A country's military branch, which in the US contains the Air Defense Artillery, was unprepared for the invasion of Hana Mandlikova's birth country. When was the word \"Slavs\" used in the national anthem of the unprepared country?",
+   "gold_answers": [
+    "1943–1992"
+   ],
+   "model_answer": "1943–1992, 1992–2003, and 2003–2006"
+  },
+  {
+   "id": "462c6342c008dd06",
+   "kind": "answer",
+   "question": "When was the region immediately north of the region where Urim's country is located and the Persian Gulf created?",
+   "gold_answers": [
+    "1930"
+   ],
+   "model_answer": "Approximately 300 million years ago"
+  },
+  {
+   "id": "20e8235928fc6804",
+   "kind": "answer",
+   "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and A Don's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "The French expelled thousands of Somalis before the referendum."
+  },
+  {
+   "id": "6ade082ab7762ef8",
+   "kind": "answer",
+   "question": "What happened to Buckingham after the departure of the queen who Martha Ann Ricks presented the famed Liberian coffee tree to?",
+   "gold_answers": [
+    "palace was seldom used, even neglected",
+    "palace",
+    "Palace"
+   ],
+   "model_answer": "Buckingham Palace was seldom used and remained shuttered for most of the year."
+  },
+  {
+   "id": "43244d8132e210a4",
+   "kind": "answer",
+   "question": "What were the Genesis's advantages over the system which had a three letter abbreviation and was also the platform for Star Voyager?",
+   "gold_answers": [
+    "built on 16-bit architectures and offered improved graphics and sound",
+    "16-bit",
+    "16-bit architecture"
+   ],
+   "model_answer": "Improved graphics and sound from its 16-bit architecture."
+  },
+  {
+   "id": "045670759e017215",
+   "kind": "answer",
+   "question": "When did the state where Kashinka Hollow is located in reinstate the death penalty?",
+   "gold_answers": [
+    "1984"
+   ],
+   "model_answer": "1978"
+  },
+  {
+   "id": "638b0f9bb9a103a1",
+   "kind": "answer",
+   "question": "How were people from whom the new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and A Doi's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "The French expelled thousands of Somalis before the referendum."
+  },
+  {
+   "id": "6edce11d8e714c4a",
+   "kind": "answer",
+   "question": "What was the lifespan of the person who proposed explanations for the origins of earthquakes and the formation of mountains?",
+   "gold_answers": [
+    "980–1037"
+   ],
+   "model_answer": "56 years"
+  },
+  {
+   "id": "35e58acca7daf77a",
+   "kind": "answer",
+   "question": "When did the state where Coles Creek is located reinstate the death penalty?",
+   "gold_answers": [
+    "1984"
+   ],
+   "model_answer": "1978"
+  },
+  {
+   "id": "63454850f3145861",
+   "kind": "answer",
+   "question": "In which county is the city sharing a border with the capitol of the state where Ocean Forest Country Club is located?",
+   "gold_answers": [
+    "Richland County",
+    "Richland County, South Carolina"
+   ],
+   "model_answer": "Richland County, South Carolina"
+  },
+  {
+   "id": "90f3b07a8c2c39b4",
+   "kind": "answer",
+   "question": "What date did Gaspar reach the region which would be the headquarters of the record label of which the only larger label is the one that signed Desde El Principio?",
+   "gold_answers": [
+    "August 3, 1769"
+   ],
+   "model_answer": "July 1, 1769"
+  },
+  {
+   "id": "16592b4f53a3c4b4",
+   "kind": "answer",
+   "question": "In what part of Florida is Bob Steele's place of death located?",
+   "gold_answers": [
+    "in Northern Florida",
+    "Northern Florida"
+   ],
+   "model_answer": "Ocala, Northern Florida"
+  },
+  {
+   "id": "9852cee79003fbc7",
+   "kind": "answer",
+   "question": "When was the region immediately north of the area where the country that released Atalia is located and the Persian Gulf established?",
+   "gold_answers": [
+    "1932"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "407a53420dc9e011",
+   "kind": "answer",
+   "question": "The country in what was the Near East and bordering the sea over which shamal winds blow was established when?",
+   "gold_answers": [
+    "1932"
+   ],
+   "model_answer": "May 14, 1948"
+  },
+  {
+   "id": "48dd7a1b696aac44",
+   "kind": "answer",
+   "question": "Why did Roncalli leave the place of death of The Punishment of Tythus' creator?",
+   "gold_answers": [
+    "for the conclave in Rome",
+    "Rome",
+    "Roma"
+   ],
+   "model_answer": "To attend the papal conclave in Rome after Pope Pius XII’s death."
+  },
+  {
+   "id": "4ab0dd84869d8403",
+   "kind": "answer",
+   "question": "Where is the district that the person who wanted to reform and address Vincentas Sladkevičius' religion preached a sermon on Marian devotion before his death located?",
+   "gold_answers": [
+    "Saxony-Anhalt"
+   ],
+   "model_answer": "East of Saxony-Anhalt, Germany"
+  },
+  {
+   "id": "9ac81107067e045d",
+   "kind": "answer",
+   "question": "Where is the district that the person who wanted to reform and address Brian Nobles's religion preached a sermon on Marian devotion before his death located?",
+   "gold_answers": [
+    "Saxony-Anhalt"
+   ],
+   "model_answer": "East Saxony-Anhalt, Germany"
+  },
+  {
+   "id": "d846b7b6a64ecab6",
+   "kind": "answer",
+   "question": "Where does the body of water by the home of the Juicy Lucy empty into the gulf of Mexico?",
+   "gold_answers": [
+    "the Mississippi River Delta",
+    "Mississippi River Delta"
+   ],
+   "model_answer": "Mississippi River Delta, Louisiana"
+  },
+  {
+   "id": "3b7168ed5a408bd3",
+   "kind": "answer",
+   "question": "What is the name of the city where Tess Gallagher's spouse was born in?",
+   "gold_answers": [
+    "Clatskanie",
+    "Clatskanie, Oregon"
+   ],
+   "model_answer": "Clatskanie, Oregon"
+  },
+  {
+   "id": "09e03466088d3e4c",
+   "kind": "answer",
+   "question": "Where is the district that the person who wanted to reform and address Jesus Varela's religion preached a sermon on Marian devotion before his death located?",
+   "gold_answers": [
+    "Saxony-Anhalt"
+   ],
+   "model_answer": "Eastern Saxony-Anhalt, Germany"
+  },
+  {
+   "id": "59aba273d550b372",
+   "kind": "answer",
+   "question": "Who is the spouse of the longest reigning British monarch?",
+   "gold_answers": [
+    "Philip Mountbatten"
+   ],
+   "model_answer": "Philip Mountbatten, Duke of Edinburgh"
+  },
+  {
+   "id": "12f649f5ecda82bd",
+   "kind": "answer",
+   "question": "What was the language from which the last name Sylvester originates during the era of the Frankish king who formed the Holy Roman Empire later known as?",
+   "gold_answers": [
+    "Medieval Latin"
+   ],
+   "model_answer": "Latin\n"
+  },
+  {
+   "id": "a0558cb423fea03c",
+   "kind": "answer",
+   "question": "When did the majority party in the body which determines rules of the US House and US Senate gain control of the House?",
+   "gold_answers": [
+    "the 2010 election"
+   ],
+   "model_answer": "2010 elections"
+  },
+  {
+   "id": "1f26c48c317fa5d0",
+   "kind": "answer",
+   "question": "Which city shares border with the area having Bella Vista High School?",
+   "gold_answers": [
+    "Citrus Heights"
+   ],
+   "model_answer": "Citrus Heights"
+  },
+  {
+   "id": "b195eb75c8fca54c",
+   "kind": "answer",
+   "question": "When did the U.S. stop trading with the country that started hostilities?",
+   "gold_answers": [
+    "1940"
+   ],
+   "model_answer": "1938"
+  },
+  {
+   "id": "6324ad92ab266ed1",
+   "kind": "answer",
+   "question": "When did the majority party in the body which approves members of the American Cabinet gain control of the House?",
+   "gold_answers": [
+    "the 2010 election"
+   ],
+   "model_answer": "November 7, 2006"
+  },
+  {
+   "id": "37ca60dd040127a6",
+   "kind": "answer",
+   "question": "What group was the performer of Be the One a member of?",
+   "gold_answers": [
+    "Jackson 5"
+   ],
+   "model_answer": "The Jackson 5"
+  }
+ ],
+ "evidence": []
+}

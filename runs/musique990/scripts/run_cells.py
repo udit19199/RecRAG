@@ -307,7 +307,10 @@ def wait_for_relay_window() -> None:
 def prepare_agent(variant: str) -> None:
     if variant not in {"live", "nograph"}:
         raise ValueError("variant must be live or nograph")
-    relay_env()
+    if os.environ.get("RECRAG_ROUTE") == "flex":
+        flex_env()
+    else:
+        relay_env()
     if variant == "nograph":
         os.environ["RECRAG_AGENT_NO_GRAPH"] = "1"
     else:
@@ -776,6 +779,8 @@ def existing_route(path: Path) -> str | None:
 
 
 def choose_answer_route(method: str, setup: str) -> str:
+    if os.environ.get("RECRAG_ROUTE") == "flex":
+        return "flex"
     path = cell_path(method, setup)
     started = existing_route(path)
     if started:
