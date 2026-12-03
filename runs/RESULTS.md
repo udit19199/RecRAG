@@ -105,7 +105,7 @@ Split every result by question type. The older-500 and new-500 split is retired
 | MultiHop-RAG, gpt-6-luna | 20,750 | done | done, every cell from 10 to 100 passages |
 | MultiHop-RAG, Qwen | 6,500 | done | same passages as the matching gpt-6-luna cell |
 | HotpotQA, Normal RAG | 2,000 | done | done |
-| HotpotQA, agent, RAPTOR, HippoRAG | 1,500 | done | not started |
-| Natural Questions, Normal RAG | 2,000 | done | 1,068 of 1,500 |
-| Natural Questions, agent, RAPTOR, HippoRAG | 1,500 | done | not started |
+| HotpotQA, agent, RAPTOR, HippoRAG | 1,500 | done | done |
+| Natural Questions, Normal RAG | 2,000 | done | done |
+| Natural Questions, agent, RAPTOR, HippoRAG | 1,500 | done | done |
 | MuSiQue, Normal RAG | 3,960 | done | not started; agent cells deferred |
