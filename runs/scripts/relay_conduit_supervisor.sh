@@ -4,9 +4,9 @@
 set -u
 LOG=/tmp/relay_conduit_supervisor.log
 while :; do
-  if ! pgrep -f relay_tunnel_mac.py >/dev/null 2>&1; then
+  if ! pgrep -f relay_conduit_mac.py >/dev/null 2>&1; then
     echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) conduit down, restarting" >> "$LOG"
-    nohup python3 /tmp/relay_tunnel_mac.py >> /tmp/relay_tunnel_mac.log 2>&1 &
+    nohup python3 /Users/uditagarwal19199/Workspace/HPE/RecRAG/runs/scripts/relay_conduit_mac.py >> /tmp/relay_conduit.log 2>&1 &
     sleep 8
   fi
   sleep 45
