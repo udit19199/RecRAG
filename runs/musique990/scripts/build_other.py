@@ -29,12 +29,20 @@ os.environ["RECRAG_RUN_NAMESPACE"] = "musique990"
 os.environ["RECRAG_MUSIQUE_ROWS"] = str(ROWS)
 os.environ["RECRAG_CONFIG"] = str(RELAY_CONFIG)
 
-import yaml
 from dotenv import load_dotenv
 
 load_dotenv(ROOT / ".env", override=True)
-config = yaml.safe_load((Path.home() / ".relay/config.yaml").read_text())
-key = config["access"]["api-keys"][0]
+config_path = Path.home() / ".relay/config.yaml"
+if config_path.exists():
+    import yaml
+    key = yaml.safe_load(config_path.read_text())["access"]["api-keys"][0]
+else:
+    env = Path.home() / ".relay_env"
+    key = next(
+        line.replace("export ", "").split("=", 1)[1].strip().strip('"').strip("'")
+        for line in env.read_text().splitlines()
+        if line.replace("export ", "").startswith("ANTHROPIC_API_KEY=")
+    )
 os.environ["RECRAG_LLM_BASE_URL"] = "http://127.0.0.1:8317/v1"
 os.environ["RECRAG_LLM_API_KEY"] = key
 os.environ["RECRAG_RESPONSES_BASE_URL"] = "http://127.0.0.1:8317/v1"

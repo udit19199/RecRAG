@@ -560,6 +560,14 @@ Cypher query:
 
 
 CYPHER_INPUT_MARK = "Input:\n"
+LENIENT_CYPHER_RULES = """
+- Do not filter an Article on a topic word: Article.name is a headline and rarely contains words like 'patent' or 'tariff'. Filter on the names, aliases, outlets or dates the question gives.
+- Prefer a broader query that returns related rows over an exact one that returns nothing; if a name may be spelled differently, match toLower(n.name) CONTAINS on any node label.
+- If the question names no entity, return the neighbours of the most specific entity you can match rather than nothing.
+"""
+if os.environ.get("RECRAG_CYPHER_LENIENT") == "1":
+    CYPHER_PROMPT = CYPHER_PROMPT.replace("Rules:\n", "Rules:" + LENIENT_CYPHER_RULES + "\n", 1)
+
 assert CYPHER_PROMPT.count(CYPHER_INPUT_MARK) == 1
 
 
