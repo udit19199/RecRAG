@@ -22,3 +22,7 @@ resume: use the existing response cache and finished rows; never redo finished r
 ## Extraction concurrency, 4 Dec 2026
 
 extraction_concurrency_deviation: 16, not 8. At 8 the resumed build averaged about 37 chunks a minute and the process stayed near 335 MB, far under the 2 GB Mac limit. The work is network-waiting; the model, prompts, cache keys and budget cap are unchanged.
+
+## Output-field variants, 4 Dec 2026
+
+The first completed extraction pass produced two more model-output variants. Besides the 65 NER rows already recorded, 79 triple replies put the list under `triple_list` rather than HippoRAG's expected `triples`. These count as malformed model outputs, not a HippoRAG architecture failure. The runner accepts the alias so the cached replies can be parsed. Three further chunks had transient flex `429 flex_unavailable` errors and are re-asked on retry. No prompt, graph, retrieval, ranking, or scoring rule changes.
