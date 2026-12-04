@@ -943,8 +943,14 @@ pending = R / "musique990/judge/judge_pending"
 haiku_f = {}
 for path in sorted(pending.glob("verdict-*.json")):
     for row in json.loads(path.read_text()):
+        task = JudgeTask.model_validate(tasks[row["id"]]) if row["id"] in tasks else None
         for fact in row.get("facts", []):
-            haiku_f[(row["id"], fact["fact"])] = fact["status"] == "stated" and bool(fact.get("evidence"))
+            verified = bool(task) and any(
+                (quote := normalize(str(evidence.get("quote") or "")))
+                and any(quote in normalize(item) for item in task.items)
+                for evidence in fact.get("evidence", [])
+            )
+            haiku_f[(row["id"], fact["fact"])] = fact["status"] == "stated" and verified
 agree = total = 0
 for path in sorted((AUDIT / "facts/verdicts").glob("batch-*.json")):
     for row in json.loads(path.read_text()):
@@ -992,158 +998,301 @@ def check(line: int, what: str, paper: float, ours, source: str, tol: float = 0.
 
 
 E3 = dict(dataset="multihop_rag", model="gpt-6-luna", question_set="1000_earlier_half_3rep", passages=10)
-paper_t1 = {  # line: (type, measure, values in method order Normal, Agentic, RAPTOR, HippoRAG)
-    260: ("comparison", "answered_right", [51.7, 70.4, 49.1, 48.3]),
-    261: ("comparison", "gold_facts_ge50", [54.4, 74.7, 55.2, 55.2]),
-    262: ("comparison", "gold_facts_ge75", [28.8, 49.3, 28.8, 29.6]),
-    263: ("comparison", "gold_facts_100", [16.5, 36.5, 20.0, 23.2]),
-    266: ("temporal", "answered_right", [47.7, 76.5, 47.7, 56.8]),
-    267: ("temporal", "gold_facts_ge50", [52.0, 74.1, 52.0, 49.6]),
-    268: ("temporal", "gold_facts_ge75", [24.8, 43.7, 22.4, 20.8]),
-    269: ("temporal", "gold_facts_100", [15.2, 31.5, 15.2, 13.6]),
-    272: ("inference", "answered_right", [96.5, 98.1, 97.6, 96.5]),
-    273: ("inference", "gold_facts_ge50", [51.2, 66.7, 48.8, 36.0]),
-    274: ("inference", "gold_facts_ge75", [14.4, 37.6, 12.8, 13.6]),
-    275: ("inference", "gold_facts_100", [8.8, 20.0, 8.0, 6.4]),
-    278: ("null", "answered_right", [93.6, 92.5, 93.3, 91.7]),
-}
-ML = list(METHODS.values())
-for line, (t, m, vals) in paper_t1.items():
-    for label, pv in zip(ML, vals):
-        check(line, f"Table 1 {t} {m} {label} (earlier 500, 10 passages, 3-repeat mean)", pv,
-              val(**E3, type=t, method=label, measure=m), "question_set=1000_earlier_half_3rep")
-paper_top100 = {264: ("comparison", [80.8, 83.2, 83.2, 81.6]), 270: ("temporal", [84.8, 84.0, 81.6, 85.6]),
-                276: ("inference", [99.2, 99.2, 99.2, 99.2]), 279: ("null", [88.0, 86.4, 85.6, 87.2])}
-for line, (t, vals) in paper_top100.items():
-    for label, pv in zip(ML, vals):
-        check(line, f"Table 1 Acc. top 100 {t} {label} (earlier half, budget_ladder k100)", pv,
-              val(dataset="multihop_rag", model="gpt-6-luna", question_set="1000_earlier_half", type=t, method=label,
-                  passages=100, measure="answered_right"), "question_set=1000_earlier_half, passages 100")
-paper_hqa = {294: ("bridge", "answered_right", [82.8, 87.9, 80.1, 84.9]),
-             295: ("bridge", "gold_facts_ge50", [91.6, 95.7, 90.0, 98.0]),
-             296: ("bridge", "gold_facts_ge75", [81.2, 88.4, 76.0, 92.0]),
-             297: ("bridge", "gold_facts_100", [76.8, 84.7, 72.3, 89.2]),
-             300: ("comparison", "answered_right", [89.3, 89.3, 88.5, 89.7]),
-             301: ("comparison", "gold_facts_ge50", [98.8, 99.7, 98.8, 99.2]),
-             302: ("comparison", "gold_facts_ge75", [96.0, 97.3, 95.2, 96.0]),
-             303: ("comparison", "gold_facts_100", [90.8, 92.4, 90.4, 90.8])}
-for line, (t, m, vals) in paper_hqa.items():
-    for label, pv in zip(ML, vals):
-        check(line, f"HotpotQA {t} {m} {label} (10 passages, 3 repeats)", pv,
-              val(dataset="hotpotqa", question_set="500", type=t, method=label, passages=10, measure=m), "hotpotqa passages 10")
-for line, t, vals in [(298, "bridge", [84.8, 88.8, 86.0, 88.0]), (304, "comparison", [89.6, 90.0, 89.2, 89.6])]:
-    for label, pv in zip(ML, vals):
-        check(line, f"HotpotQA {t} Acc. top 100 {label}", pv,
-              val(dataset="hotpotqa", type=t, method=label, passages=100, measure="answered_right"), "budget_ladder hotpotqa k100")
-paper_nq = {319: ("answered_right", [68.5, 67.3, 66.9, 66.8]), 320: ("gold_facts_ge50", [82.6, 83.3, 81.7, 81.2]),
-            321: ("gold_facts_ge75", [72.8, 75.1, 69.4, 71.6]), 322: ("gold_facts_100", [63.5, 65.4, 59.1, 61.8])}
-for line, (m, vals) in paper_nq.items():
-    for label, pv in zip(ML, vals):
-        check(line, f"NQ {m} {label} (10 passages, 3 repeats)", pv,
-              val(dataset="natural_questions", type="all", method=label, passages=10, measure=m), "natural_questions passages 10")
-for label, pv in zip(ML, [67.8, 68.6, 67.2, 67.2]):
-    check(323, f"NQ Acc. top 100 {label}", pv,
-          val(dataset="natural_questions", type="all", method=label, passages=100, measure="answered_right"), "budget_ladder NQ k100")
-QE = dict(dataset="multihop_rag", model="qwen3.8-27b", question_set="1000_earlier_half", measure="answered_right")
-for line, label, k, vals in [(342, "Normal RAG", 10, [49.6, 48.8]), (343, "Normal RAG", 100, [85.6, 83.2]),
-                             (344, "Agentic Hybrid RAG", 10, [75.2, 80.8]), (345, "Agentic Hybrid RAG", 100, [85.6, 85.6]),
-                             (346, "RAPTOR", 10, [52.0, 48.0]), (347, "HippoRAG 2", 10, [48.0, 54.4])]:
-    for t, pv in zip(("comparison", "temporal"), vals):
-        check(line, f"Qwen {label} {k} {t} (paper: '500 questions' = earlier half)", pv,
-              val(**QE, type=t, method=label, passages=k), "qwen earlier half")
-for line, label, k, vals in [(377, "Normal RAG", 10, [48.2, 49.7, 26.4, 41.4]), (378, "Normal RAG", 50, [57.3, 67.0, 39.4, 54.5]),
-                             (379, "Normal RAG", 100, [61.2, 71.2, 40.3, 57.6]), (380, "Agentic Hybrid RAG", 10, [60.9, 60.0, 37.0, 52.6]),
-                             (381, "Agentic Hybrid RAG, graph off", 10, [67.0, 67.6, 40.0, 58.2]), (382, "RAPTOR", 20, [53.6, 63.0, 34.2, 50.3])]:
-    for t, pv in zip(("2hop", "3hop", "4hop", "all_depths"), vals):
-        check(line, f"MuSiQue {label} {k} {t}", pv,
-              val(dataset="musique", type=t, method=label, passages=k, measure="answered_right"), "musique")
-for line, label, k, pv in [(391, "Normal RAG", 10, 19.9), (391, "Agentic Hybrid RAG", 10, 27.3),
-                           (392, "Agentic Hybrid RAG, graph off", 10, 38.4), (392, "Normal RAG", 50, 41.1), (392, "Normal RAG", 100, 51.3)]:
-    check(line, f"MuSiQue facts 100% {label} {k} (all depths)", pv,
-          val(dataset="musique", type="all_depths", method=label, passages=k, measure="gold_facts_100"),
-          "musique all_depths gold_facts_100; paper's graph-off 38.4 is the relay pass's facts")
-for line, label, pv in [(389, "Normal RAG", 38.0), (389, "Agentic Hybrid RAG", 28.0)]:
-    r = val(dataset="musique", type="all_depths", method=label, passages=10, measure="abstention_rate")
-    check(line, f"MuSiQue abstention {label} 10 (paper rounds to whole percent)", pv, r, "musique abstention", tol=0.5)
-for line, name, g, pv, lo, hi in [(360, "agent_vs_normal_rag_10", "all_depths", 11.2, 8.4, 14.1),
-                                  (361, "normal_rag_100_vs_agent", "all_depths", 4.9, 2.1, 7.8),
-                                  (362, "graph_off_flex_vs_agent", "all_depths", 5.6, 2.9, 8.1),
-                                  (363, "graph_off_flex_vs_normal_rag_100", "all_depths", 0.6, -1.9, 3.1)]:
-    r = find(dataset="musique", comparison=name, type=g)
-    for part, pvv in (("value", pv), ("ci95_low", lo), ("ci95_high", hi)):
-        check(line, f"MuSiQue paired {name} {part}", pvv, None if r is None else r.get(part), "musique paired")
-for line, name, t, pv, lo, hi in [(239, "agent_10_vs_normal_rag_10", "comparison", 18.7, 11.2, 26.1),
-                                  (239, "agent_10_vs_normal_rag_10", "temporal", 28.8, 21.3, 36.5),
-                                  (410, "agent_10_vs_graph_off_10", "comparison", 0.3, -4.8, 5.1),
-                                  (410, "agent_10_vs_graph_off_10", "temporal", 1.6, -2.7, 5.9)]:
-    r = find(dataset="multihop_rag", question_set="1000_earlier_half_3rep", comparison=name, type=t)
-    for part, pvv in (("value", pv), ("ci95_low", lo), ("ci95_high", hi)):
-        check(line, f"MultiHop earlier-half 3-rep paired {name} {t} {part}",
-              pvv, None if r is None else r.get(part), "1000_earlier_half_3rep paired")
-for line, t, pv in [(420, "comparison", 70.1), (421, "temporal", 74.9)]:
-    check(line, f"graph-off answered right {t} (3-rep mean)", pv,
-          val(**E3, type=t, method="Agentic Hybrid RAG, graph off", measure="answered_right"), "nograph 3 repeats")
-for line, t, pv in [(422, "comparison", 39.5), (423, "temporal", 32.8)]:
-    check(line, f"graph-off facts 100% {t} (3-rep mean)", pv,
-          val(**E3, type=t, method="Agentic Hybrid RAG, graph off", measure="gold_facts_100"), "nograph 3 repeats")
 SE = dict(dataset="multihop_rag", model="gpt-6-luna", question_set="earlier250_selection")
-SEL_PAPER = [  # line, key-or-method label, passages, measure, comp, temp
-    (454, "Agentic Hybrid RAG, picks + fill", 100, "answered_right", 85.6, 85.6),
-    (454, "Agentic Hybrid RAG, picks + fill", 100, "gold_facts_100", 81.9, 84.5),
-    (455, "Normal RAG", 100, "answered_right", 82.7, 84.8),
-    (455, "Normal RAG", 100, "gold_facts_100", 78.4, 81.1),
-    (451, "Agentic Hybrid RAG, hits only", 10, "answered_right", 56.3, 66.9),
-    (451, "Agentic Hybrid RAG, hits only", 10, "gold_facts_100", 24.3, 23.5),
-    (452, "Normal RAG, bge reranker 10 of 50", 10, "answered_right", 59.7, 62.7),
-    (452, "Normal RAG, bge reranker 10 of 50", 10, "gold_facts_100", 41.6, 24.0),
-    (478, "Normal RAG", 20, "answered_right", 64.8, 55.5),
-    (478, "Normal RAG", 20, "gold_facts_100", 38.4, 24.8),
-    (479, "Normal RAG", 30, "answered_right", 70.4, 63.5),
-    (479, "Normal RAG", 30, "gold_facts_100", 48.5, 36.0),
-    (480, "Normal RAG", 50, "answered_right", 76.3, 73.3),
-    (480, "Normal RAG", 50, "gold_facts_100", 65.1, 53.9),
-    (482, "Normal RAG", 200, "answered_right", 85.6, 85.3),
-    (592, "No passages", 0, "answered_right", 0.5, 4.5),
-    (593, "Another question's passages", 10, "answered_right", 0.0, 0.0),
-    (594, "No passages, forced", 0, "answered_right", 76.8, 78.7),
-    (595, "Normal RAG, forced", 10, "answered_right", 67.7, 83.5),
-    (633, "Normal RAG, top 50 reversed", 50, "answered_right", 78.1, 75.7),
-    (634, "Normal RAG, top 50 shuffled", 50, "answered_right", 77.3, 76.8),
-    (637, "Normal RAG, Milvus", 10, "answered_right", 50.9, 50.7),
-    (639, "Agentic Hybrid RAG, graph off, Milvus", 10, "answered_right", 71.7, 76.0),
+ML = list(METHODS.values())
+OFF = "Agentic Hybrid RAG, graph off"
+METHODS5 = ML + [OFF]
+
+
+def check_paired(line: int, what: str, dataset: str, question_set: str, comparison: str, type_: str,
+                 paper: float, low: float | None = None, high: float | None = None) -> None:
+    r = find(dataset=dataset, question_set=question_set, measure="paired_diff_answered_right", comparison=comparison, type=type_)
+    for part, paper_value in (("value", paper), ("ci95_low", low), ("ci95_high", high)):
+        if paper_value is not None:
+            check(line, f"{what} {part}", paper_value, None if r is None else r.get(part), f"{dataset} {question_set} paired")
+
+
+# generated/tab_multihop.tex: 1,000 questions, one repeat, ten passages; the fifth column is the graph-off ablation.
+paper_mh = {
+    1: ("comparison", "answered_right", [47.6, 64.8, 45.6, 50.8, 74.8]),
+    2: ("comparison", "gold_facts_ge50", [52.8, 72.0, 51.6, 53.2, 76.8]),
+    3: ("comparison", "gold_facts_ge75", [26.4, 46.4, 25.2, 28.0, 54.4]),
+    4: ("comparison", "gold_facts_100", [19.2, 37.6, 18.4, 20.4, 45.2]),
+    6: ("temporal", "answered_right", [46.4, 71.2, 46.8, 55.6, 74.8]),
+    7: ("temporal", "gold_facts_ge50", [47.6, 69.2, 47.6, 47.6, 69.6]),
+    8: ("temporal", "gold_facts_ge75", [24.0, 40.8, 23.2, 23.2, 44.0]),
+    9: ("temporal", "gold_facts_100", [17.2, 30.0, 17.6, 16.8, 32.4]),
+    11: ("inference", "answered_right", [96.4, 97.6, 97.2, 95.6, 97.2]),
+    12: ("inference", "gold_facts_ge50", [44.4, 57.2, 45.2, 34.8, 67.6]),
+    13: ("inference", "gold_facts_ge75", [14.4, 31.2, 13.2, 12.0, 38.4]),
+    14: ("inference", "gold_facts_100", [7.6, 17.6, 6.8, 5.6, 19.6]),
+    16: ("null", "answered_right", [94.4, 94.4, 94.0, 94.8, 95.2]),
+}
+for line, (t, m, vals) in paper_mh.items():
+    for label, pv in zip(METHODS5, vals):
+        check(line, f"generated/tab_multihop.tex {t} {m} {label}", pv,
+              val(dataset="multihop_rag", model="gpt-6-luna", question_set="1000", type=t, method=label,
+                  passages=10, measure=m), "tab_multihop.tex; question_set=1000, passages 10")
+
+# generated/tab_hotpot_nq.tex: ten passages, means of three repeats.
+paper_hotpot_nq = [
+    (1, "hotpotqa", "bridge", "answered_right", [82.8, 87.9, 80.1, 84.9]),
+    (2, "hotpotqa", "bridge", "gold_facts_ge50", [91.6, 95.7, 90.0, 98.0]),
+    (3, "hotpotqa", "bridge", "gold_facts_ge75", [81.2, 88.4, 76.0, 92.0]),
+    (4, "hotpotqa", "bridge", "gold_facts_100", [76.8, 84.7, 72.3, 89.2]),
+    (6, "hotpotqa", "comparison", "answered_right", [89.3, 89.3, 88.5, 89.7]),
+    (7, "hotpotqa", "comparison", "gold_facts_ge50", [98.8, 99.7, 98.8, 99.2]),
+    (8, "hotpotqa", "comparison", "gold_facts_ge75", [96.0, 97.3, 95.2, 96.0]),
+    (9, "hotpotqa", "comparison", "gold_facts_100", [90.8, 92.4, 90.4, 90.8]),
+    (11, "natural_questions", "all", "answered_right", [68.5, 67.3, 66.9, 66.8]),
+    (12, "natural_questions", "all", "gold_facts_ge50", [82.6, 83.3, 81.7, 81.2]),
+    (13, "natural_questions", "all", "gold_facts_ge75", [72.8, 75.1, 69.4, 71.6]),
+    (14, "natural_questions", "all", "gold_facts_100", [63.5, 65.4, 59.1, 61.8]),
 ]
-for line, label, k, m, pc, pt in SEL_PAPER:
-    for t, pv in (("comparison", pc), ("temporal", pt)):
-        check(line, f"selection {label} {k} {m} {t} (3-rep mean)", pv,
-              val(**SE, type=t, method=label, passages=k, measure=m), "question_set=earlier250_selection")
-for line, t, part, pv in [(567, "comparison", "right", 51.7), (567, "temporal", "right", 47.7),
-                          (567, "comparison", "wrong", 16.5), (567, "temporal", "wrong", 8.0),
-                          (567, "comparison", "abstained", 31.7), (567, "temporal", "abstained", 44.3),
-                          (568, "comparison", "right", 82.7), (568, "temporal", "right", 84.8),
-                          (568, "comparison", "wrong", 16.5), (568, "temporal", "wrong", 10.9),
-                          (568, "comparison", "abstained", 0.8), (568, "temporal", "abstained", 4.3)]:
-    k = 10 if line == 567 else 100
-    ours = val(**SE, type=t, method="Normal RAG", passages=k, measure=f"answer_mix_{part}")
-    check(line, f"Table answer changes Normal RAG {k} {t} {part} (earlier 250, 3 repeats)", pv, ours,
-          "earlier250_selection " + ("final500 rag" if k == 10 else "B4_100"))
-for line, t, pv in [(252, "comparison", 62.4), (252, "temporal", 48.0)]:
-    check(line, f"always-Yes floor {t} (earlier 250)", pv,
-          val(dataset="multihop_rag", question_set="earlier250_selection", type=t, measure="always_yes_floor"), "gold answers")
-for line, name, t, pv, lo, hi in [(615, "null_top100_vs_final500_normal_rag_10", "null", -4.0, -8.3, 0.0),
-                                  (439, "picks_fill_100_vs_top100", "comparison", 2.9, -0.3, 6.7),
-                                  (439, "picks_fill_100_vs_top100", "temporal", 0.8, -2.9, 4.5),
-                                  (606, "agent_vs_forced_closed", "comparison", -6.4, None, None),
-                                  (606, "agent_vs_forced_closed", "temporal", -2.1, None, None),
-                                  (615, "null_top100_vs_normal_rag_10", "null", -4.0, -8.3, 0.0)]:
-    r = find(question_set="earlier250_selection", comparison=name, type=t)
-    for part, pvv in (("value", pv), ("ci95_low", lo), ("ci95_high", hi)):
-        if pvv is not None:
-            check(line, f"selection paired {name} {t} {part}", pvv, None if r is None else r.get(part), "earlier250_selection paired")
-check(614, "null made-up answers Normal RAG 10 (final500, 3 repeats)", 6.4,
-      val(**E3, type="null", method="Normal RAG", measure="answer_mix_wrong"), "1000_earlier_half_3rep")
-for line, k, pv in [(614, 100, 10.4), (615, 200, 9.6)]:
-    check(line, f"null made-up answers Normal RAG {k} (infnull, 1 repeat)", pv,
-          val(**SE, type="null", method="Normal RAG", passages=k, measure="answer_mix_wrong"), "infnull cells")
+for line, ds, t, m, vals in paper_hotpot_nq:
+    for label, pv in zip(ML, vals):
+        check(line, f"generated/tab_hotpot_nq.tex {ds} {t} {m} {label}", pv,
+              val(dataset=ds, model="gpt-6-luna", question_set="500", type=t, method=label, passages=10, measure=m),
+              "tab_hotpot_nq.tex; passages 10")
+
+# generated/tab_musique.tex: right / abstained / all facts at each depth. Graph-off facts use the relay pass,
+# as the table footnote says; its retrieval is shared with the flex pass.
+paper_musique = [
+    (1, "Normal RAG", 10, [[48.2, 37.9, 44.8], [49.7, 27.9, 14.5], [26.4, 49.7, 0.3]]),
+    (2, "Normal RAG", 20, [[52.1, 33.6, 54.2], [56.4, 24.2, 29.1], [30.0, 41.8, 3.6]]),
+    (3, "Normal RAG", 50, [[57.3, 28.2, 63.9], [67.0, 17.6, 47.0], [39.4, 34.5, 12.4]]),
+    (4, "Normal RAG", 100, [[61.2, 24.8, 73.6], [71.2, 11.5, 59.7], [40.3, 32.7, 20.6]]),
+    (5, "Agentic Hybrid RAG", 10, [[60.9, 23.6, 53.0], [60.0, 20.3, 23.3], [37.0, 41.2, 5.5]]),
+    (6, OFF, 10, [[67.3, 18.8, 71.5], [67.6, 15.5, 32.1], [40.0, 37.0, 11.5]]),
+    (7, "RAPTOR", 20, [[53.9, 32.7, 53.0], [63.0, 18.5, 28.2], [34.2, 38.2, 1.8]]),
+    (8, "HippoRAG 2", 20, [[66.7, 19.7, 75.5], [63.9, 17.6, 38.5], [36.1, 38.8, 7.9]]),
+]
+for line, method, k, by_depth in paper_musique:
+    for d, vals in zip(("2hop", "3hop", "4hop"), by_depth):
+        for m, pv in zip(("answered_right", "abstention_rate", "gold_facts_100"), vals):
+            row_method = "Agentic Hybrid RAG, graph off (relay pass)" if method == OFF and m == "gold_facts_100" else method
+            check(line, f"generated/tab_musique.tex {method} {k} {d} {m}", pv,
+                  val(dataset="musique", model="gpt-6-luna", question_set="990", type=d, method=row_method,
+                      passages=k, measure=m), "tab_musique.tex")
+
+# generated/tab_graph.tex: graph on, graph off and the paired difference.
+paper_graph = [
+    (1, "multihop_rag", "1000", "comparison", 64.8, 74.8, 10.0, 4.4, 16.0, "graph_off_10_vs_agent_10"),
+    (2, "multihop_rag", "1000", "temporal", 71.2, 74.8, 3.6, -2.0, 9.2, "graph_off_10_vs_agent_10"),
+    (3, "musique", "990", "2hop", 60.9, 67.3, 6.4, 2.1, 10.9, "graph_off_flex_vs_agent"),
+    (4, "musique", "990", "3hop", 60.0, 67.6, 7.6, 3.0, 12.1, "graph_off_flex_vs_agent"),
+    (5, "musique", "990", "4hop", 37.0, 40.0, 3.0, -1.2, 7.3, "graph_off_flex_vs_agent"),
+]
+for line, ds, qs, t, agent, off, diff, lo, hi, comparison in paper_graph:
+    base = dict(dataset=ds, model="gpt-6-luna", question_set=qs, type=t, passages=10, measure="answered_right")
+    check(line, f"generated/tab_graph.tex {ds} {t} agent", agent, val(**base, method="Agentic Hybrid RAG"), "tab_graph.tex")
+    check(line, f"generated/tab_graph.tex {ds} {t} graph off", off, val(**base, method=OFF), "tab_graph.tex")
+    check_paired(line, f"generated/tab_graph.tex {ds} {t} graph-off minus agent", ds, qs, comparison, t, diff, lo, hi)
+
+# generated/fig_budget.tex: MultiHop-RAG comparison and temporal, one repeat, k in 10/20/50/100.
+paper_budget = {
+    "comparison": {
+        "answered_right": {
+            "Normal RAG": [47.6, 62.8, 76.8, 82.4],
+            "Agentic Hybrid RAG": [64.8, 75.2, 82.0, 82.8],
+            "RAPTOR": [45.6, 63.2, 78.8, 84.0],
+            "HippoRAG 2": [50.8, 65.6, 81.2, 82.4],
+        },
+        "gold_facts_100": {
+            "Normal RAG": [19.2, 38.4, 65.2, 78.8],
+            "Agentic Hybrid RAG": [37.6, 50.0, 71.6, 80.0],
+            "RAPTOR": [18.4, 37.6, 65.2, 80.0],
+            "HippoRAG 2": [20.4, 37.6, 66.0, 82.4],
+        },
+    },
+    "temporal": {
+        "answered_right": {
+            "Normal RAG": [46.4, 56.0, 76.0, 82.8],
+            "Agentic Hybrid RAG": [71.2, 69.6, 79.2, 80.0],
+            "RAPTOR": [46.8, 57.2, 75.2, 81.6],
+            "HippoRAG 2": [55.6, 58.4, 76.8, 80.8],
+        },
+        "gold_facts_100": {
+            "Normal RAG": [17.2, 28.4, 54.4, 78.8],
+            "Agentic Hybrid RAG": [30.0, 39.6, 60.8, 80.4],
+            "RAPTOR": [17.6, 29.6, 52.8, 74.8],
+            "HippoRAG 2": [16.8, 34.8, 54.0, 78.4],
+        },
+    },
+}
+for t in ("comparison", "temporal"):
+    for measure_index, m in enumerate(("answered_right", "gold_facts_100")):
+        for method_index, label in enumerate(ML):
+            line = method_index + 1 + 4 * measure_index + (8 if t == "temporal" else 0)
+            for k, pv in zip((10, 20, 50, 100), paper_budget[t][m][label]):
+                check(line, f"generated/fig_budget.tex {t} {m} {label} k{k}", pv,
+                      val(dataset="multihop_rag", model="gpt-6-luna", question_set="1000", type=t, method=label,
+                          passages=k, measure=m), "fig_budget.tex; question_set=1000")
+
+# generated/tab_qwen.tex: both answer models on the 1,000-question MultiHop-RAG set.
+paper_qwen = [
+    (1, "Normal RAG, 10", "Normal RAG", 10, [49.2, 47.2], [47.6, 46.4]),
+    (2, "Normal RAG, 20", "Normal RAG", 20, [66.4, 60.4], [62.8, 56.0]),
+    (3, "Normal RAG, 50", "Normal RAG", 50, [77.2, 78.0], [76.8, 76.0]),
+    (4, "Normal RAG, 100", "Normal RAG", 100, [86.4, 82.0], [82.4, 82.8]),
+    (5, "Agentic Hybrid RAG, 10", "Agentic Hybrid RAG", 10, [70.8, 74.8], [64.8, 71.2]),
+    (6, "Agent picks + fill, 100", "Agentic Hybrid RAG", 100, [85.2, 83.2], [82.8, 80.0]),
+    (7, "RAPTOR, 10", "RAPTOR", 10, [48.8, 48.4], [45.6, 46.8]),
+    (8, "RAPTOR, 100", "RAPTOR", 100, [84.4, 82.4], [84.0, 81.6]),
+    (9, "HippoRAG 2, 10", "HippoRAG 2", 10, [52.0, 57.2], [50.8, 55.6]),
+    (10, "HippoRAG 2, 100", "HippoRAG 2", 100, [85.6, 83.2], [82.4, 80.8]),
+]
+for line, row_label, method, k, qwen_vals, gpt_vals in paper_qwen:
+    for model, model_vals in (("qwen3.8-27b", qwen_vals), ("gpt-6-luna", gpt_vals)):
+        for t, pv in zip(("comparison", "temporal"), model_vals):
+            check(line, f"generated/tab_qwen.tex {row_label} {model} {t}", pv,
+                  val(dataset="multihop_rag", model=model, question_set="1000", type=t, method=method,
+                      passages=k, measure="answered_right"), "tab_qwen.tex; question_set=1000")
+
+# generated/tab_controls.tex. Dashes are not checked; they mean no fact measurement in the paper.
+for t, pv in zip(("comparison", "temporal"), (62.4, 48.0)):
+    check(2, f"generated/tab_controls.tex always-Yes floor {t}", pv,
+          val(dataset="multihop_rag", question_set="earlier250_selection", type=t, measure="always_yes_floor"),
+          "tab_controls.tex; gold answers")
+control_rows = [
+    (3, "No passages", "No passages", 0, [0.5, 4.5], [0.0, 0.0]),
+    (4, "Another question's passages", "Another question's passages", 10, [0.0, 0.0], [0.0, 0.0]),
+    (5, "No passages, forced", "No passages, forced", 0, [76.8, 78.7], None),
+    (6, "Normal RAG 10, forced", "Normal RAG, forced", 10, [67.7, 83.5], None),
+    (9, "Agent, hits only", "Agentic Hybrid RAG, hits only", 10, [56.3, 66.9], [24.3, 23.5]),
+    (10, "Reranker, 10 of 50", "Normal RAG, bge reranker 10 of 50", 10, [59.7, 62.7], [41.6, 24.0]),
+    (12, "Normal RAG 100", "Normal RAG", 100, [82.7, 84.8], [78.4, 81.1]),
+    (13, "Agent picks + fill", "Agentic Hybrid RAG, picks + fill", 100, [85.6, 85.6], [81.9, 84.5]),
+    (15, "Top 50, ranked", "Normal RAG", 50, [76.3, 73.3], [65.1, 53.9]),
+    (16, "Top 50, reversed", "Normal RAG, top 50 reversed", 50, [78.1, 75.7], None),
+    (17, "Top 50, shuffled", "Normal RAG, top 50 shuffled", 50, [77.3, 76.8], None),
+    (18, "Normal RAG 10, Milvus", "Normal RAG, Milvus", 10, [50.9, 50.7], [17.3, 15.2]),
+    (19, "Agent, graph off, Milvus", "Agentic Hybrid RAG, graph off, Milvus", 10, [71.7, 76.0], [37.3, 34.4]),
+]
+for line, row_label, method, k, answer_vals, fact_vals in control_rows:
+    for t, pv in zip(("comparison", "temporal"), answer_vals):
+        check(line, f"generated/tab_controls.tex {row_label} answered right {t}", pv,
+              val(**SE, type=t, method=method, passages=k, measure="answered_right"), "tab_controls.tex")
+    if fact_vals is not None:
+        for t, pv in zip(("comparison", "temporal"), fact_vals):
+            check(line, f"generated/tab_controls.tex {row_label} facts 100 {t}", pv,
+                  val(**SE, type=t, method=method, passages=k, measure="gold_facts_100"), "tab_controls.tex")
+for t, answer_pv, fact_pv in zip(("comparison", "temporal"), (70.4, 76.5), (36.5, 31.5)):
+    check(8, f"generated/tab_controls.tex agent's own picks answered right {t}", answer_pv,
+          val(**E3, type=t, method="Agentic Hybrid RAG", measure="answered_right"), "tab_controls.tex; final500 3 repeats")
+    check(8, f"generated/tab_controls.tex agent's own picks facts 100 {t}", fact_pv,
+          val(**E3, type=t, method="Agentic Hybrid RAG", measure="gold_facts_100"), "tab_controls.tex; final500 3 repeats")
+
+# generated/tab_cost.tex: only the answered-right cells are recomputed here; tokens, calls and dollars come
+# from runs/judge_paper/paper_numbers.json, outside this script's rows.
+for line, k, vals in [(1, 10, [51.7, 47.7]), (2, 20, [64.8, 55.5]), (3, 30, [70.4, 63.5]),
+                      (4, 50, [76.3, 73.3]), (5, 100, [82.7, 84.8]), (6, 200, [85.6, 85.3])]:
+    for t, pv in zip(("comparison", "temporal"), vals):
+        if k == 10:
+            ours = val(**E3, type=t, method="Normal RAG", measure="answered_right")
+        else:
+            ours = val(**SE, type=t, method="Normal RAG", passages=k, measure="answered_right")
+        check(line, f"generated/tab_cost.tex Normal RAG {k} answered right {t}", pv, ours,
+              "tab_cost.tex; " + ("final500 3 repeats" if k == 10 else "selection ladder"))
+for line, label, vals in [(8, "Agentic Hybrid RAG", [70.4, 76.5]), (9, OFF, [70.1, 74.9])]:
+    for t, pv in zip(("comparison", "temporal"), vals):
+        check(line, f"generated/tab_cost.tex {label} answered right {t}", pv,
+              val(**E3, type=t, method=label, measure="answered_right"), "tab_cost.tex; final500 3 repeats")
+
+# generated/fig_forest.tex, in the order its coordinates appear on line 3.
+forest_items = [
+    (1, "multihop_rag", "1000", "agent_10_vs_normal_rag_10", "comparison", 17.2, 10.8, 23.6),
+    (2, "multihop_rag", "1000", "agent_10_vs_normal_rag_10", "temporal", 24.8, 18.4, 31.6),
+    (3, "musique", "990", "agent_vs_normal_rag_10", "2hop", 12.7, 7.9, 17.6),
+    (4, "musique", "990", "agent_vs_normal_rag_10", "3hop", 10.3, 5.5, 15.5),
+    (5, "musique", "990", "agent_vs_normal_rag_10", "4hop", 10.6, 5.8, 15.5),
+    (6, "multihop_rag", "1000", "normal_rag_100_vs_agent_10", "comparison", 17.6, 11.6, 23.6),
+    (7, "multihop_rag", "1000", "normal_rag_100_vs_agent_10", "temporal", 11.6, 5.6, 17.2),
+    (8, "musique", "990", "normal_rag_100_vs_agent", "2hop", 0.3, -4.8, 5.5),
+    (9, "musique", "990", "normal_rag_100_vs_agent", "3hop", 11.2, 6.4, 16.1),
+    (10, "musique", "990", "normal_rag_100_vs_agent", "4hop", 3.3, -1.2, 7.9),
+    (11, "multihop_rag", "1000", "graph_off_10_vs_agent_10", "comparison", 10.0, 4.4, 16.0),
+    (12, "multihop_rag", "1000", "graph_off_10_vs_agent_10", "temporal", 3.6, -2.0, 9.2),
+    (13, "musique", "990", "graph_off_flex_vs_agent", "2hop", 6.4, 2.1, 10.9),
+    (14, "musique", "990", "graph_off_flex_vs_agent", "3hop", 7.6, 3.0, 12.1),
+    (15, "musique", "990", "graph_off_flex_vs_agent", "4hop", 3.0, -1.2, 7.3),
+]
+for pos, ds, qs, comparison, t, diff, lo, hi in forest_items:
+    check_paired(3, f"generated/fig_forest.tex item {pos} {comparison} {t}", ds, qs, comparison, t, diff, lo, hi)
+
+# generated/macros.tex entries used only in prose (the other macro values duplicate the tables or figures above).
+check_paired(7, "generated/macros.tex mhFillVsRagHundredComp", "multihop_rag", "1000",
+             "picks_fill_100_vs_normal_rag_100", "comparison", 0.4, -3.6, 4.8)
+check_paired(27, "generated/macros.tex mhFillVsRagHundredTemp", "multihop_rag", "1000",
+             "picks_fill_100_vs_normal_rag_100", "temporal", -2.8, -7.2, 1.6)
+for line, t, measure, pv in [(19, "comparison", "always_yes_floor", 61.2),
+                             (20, "comparison", "gold_yes_or_no_share", 97.2),
+                             (39, "temporal", "always_yes_floor", 47.2),
+                             (40, "temporal", "gold_yes_or_no_share", 89.6)]:
+    check(line, f"generated/macros.tex {measure} {t} (1,000 set)", pv,
+          val(dataset="multihop_rag", question_set="1000", type=t, measure=measure), "macros.tex; gold answers")
+
+# main.tex prose numbers that are hard-coded rather than generated macros, and that these rows recompute.
+for d, pv in (("2hop", 12.7), ("3hop", 10.3), ("4hop", 10.6)):
+    check_paired(332, f"main.tex MuSiQue agent minus Normal RAG 10 {d}", "musique", "990",
+                 "agent_vs_normal_rag_10", d, pv)
+for line, method, d, pv in [(333, "Normal RAG", "2hop", 38), (333, "Normal RAG", "3hop", 28), (333, "Normal RAG", "4hop", 50),
+                            (334, "Agentic Hybrid RAG", "2hop", 24), (334, "Agentic Hybrid RAG", "3hop", 20),
+                            (334, "Agentic Hybrid RAG", "4hop", 41)]:
+    check(line, f"main.tex MuSiQue abstention {method} {d} (rounded whole percent)", pv,
+          val(dataset="musique", model="gpt-6-luna", question_set="990", type=d, method=method, passages=10,
+              measure="abstention_rate"), "main.tex MuSiQue prose", tol=0.5)
+check_paired(335, "main.tex MuSiQue Normal RAG 100 minus agent 2hop", "musique", "990",
+             "normal_rag_100_vs_agent", "2hop", 0.3, -4.8, 5.5)
+check_paired(336, "main.tex MuSiQue Normal RAG 100 minus agent 3hop", "musique", "990",
+             "normal_rag_100_vs_agent", "3hop", 11.2, 6.4, 16.1)
+for d, pv in (("2hop", 14.5), ("3hop", 7.6), ("4hop", 6.1)):
+    check_paired(339, f"main.tex MuSiQue HippoRAG minus Normal RAG 20 {d}", "musique", "990",
+                 "hipporag_vs_normal_rag_20", d, pv)
+check_paired(340, "main.tex MuSiQue HippoRAG minus RAPTOR all depths", "musique", "990",
+             "hipporag_vs_raptor_20", "all_depths", 5.2, 2.6, 7.7)
+check_paired(341, "main.tex MuSiQue HippoRAG minus RAPTOR 2hop", "musique", "990",
+             "hipporag_vs_raptor_20", "2hop", 12.7, 8.2, 17.3)
+check_paired(389, "main.tex MuSiQue graph-off relay minus agent 2hop", "musique", "990",
+             "graph_off_relay_vs_agent", "2hop", 3.6, -0.9, 8.2)
+check_paired(430, "main.tex MuSiQue graph off minus Normal RAG 100 2hop", "musique", "990",
+             "graph_off_flex_vs_normal_rag_100", "2hop", 6.1, 1.8, 10.3)
+for line, k, pv in [(426, 10, 82.8), (427, 100, 85.2)]:
+    check(line, f"main.tex HotpotQA bridge Normal RAG {k} answered right", pv,
+          val(dataset="hotpotqa", model="gpt-6-luna", question_set="500", type="bridge", method="Normal RAG",
+              passages=k, measure="answered_right"), "main.tex more-chunks prose")
+for t, pv in zip(("comparison", "temporal"), (14.1, 9.6)):
+    check_paired(460, f"main.tex agent minus hits-only {t}", "multihop_rag", "earlier250_selection",
+                 "agent_vs_hits_only", t, pv)
+for t, pv in zip(("comparison", "temporal"), (10.7, 13.9)):
+    check_paired(461, f"main.tex agent minus reranker {t}", "multihop_rag", "earlier250_selection",
+                 "agent_vs_reranker", t, pv)
+for t, pv, lo, hi in (("comparison", 2.9, -0.3, 6.7), ("temporal", 0.8, -2.9, 4.5)):
+    check_paired(463, f"main.tex picks+fill 100 minus top 100 {t}", "multihop_rag", "earlier250_selection",
+                 "picks_fill_100_vs_top100", t, pv, lo, hi)
+for t, pv in zip(("comparison", "temporal"), (-6.4, -2.1)):
+    check_paired(493, f"main.tex agent minus forced closed book {t}", "multihop_rag", "earlier250_selection",
+                 "agent_vs_forced_closed", t, pv)
+for t, pv, lo, hi in (("comparison", 5.9, -2.4, 14.1), ("temporal", 6.1, 0.3, 12.3)):
+    check_paired(494, f"main.tex top 100 minus forced closed book {t}", "multihop_rag", "earlier250_selection",
+                 "top100_vs_forced_closed", t, pv, lo, hi)
+for t, pv in zip(("comparison", "temporal"), (62.4, 48.0)):
+    check(490, f"main.tex always-Yes floor {t} (earlier 250)", pv,
+          val(dataset="multihop_rag", question_set="earlier250_selection", type=t, measure="always_yes_floor"),
+          "main.tex floors prose")
+for line, k, t, part, pv in [
+    (496, 10, "comparison", "abstained", 31.7), (496, 100, "comparison", "abstained", 0.8),
+    (496, 10, "temporal", "abstained", 44.3), (497, 100, "temporal", "abstained", 4.3),
+    (497, 10, "comparison", "wrong", 16.5), (497, 100, "comparison", "wrong", 16.5),
+    (497, 10, "temporal", "wrong", 8.0), (497, 100, "temporal", "wrong", 10.9),
+]:
+    check(line, f"main.tex answer mix Normal RAG {k} {t} {part}", pv,
+          val(**SE, type=t, method="Normal RAG", passages=k, measure=f"answer_mix_{part}"), "main.tex floors prose")
+for k, pv in [(10, 5.6), (100, 10.4)]:
+    check(504, f"main.tex null made-up answers Normal RAG {k}", pv,
+          val(**SE, type="null", method="Normal RAG", passages=k, measure="answer_mix_wrong"), "main.tex null prose")
+check_paired(505, "main.tex null Normal RAG 100 minus Normal RAG 10", "multihop_rag", "earlier250_selection",
+             "null_top100_vs_normal_rag_10", "null", -4.8, -8.8, -1.3)
 
 json_out = {
     "generated_by": "runs/paper_numbers/build.py",
