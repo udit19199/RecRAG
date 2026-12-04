@@ -1,7 +1,7 @@
 import csv, json
 from collections import defaultdict
 
-CELLS = ["rag/k10", "rag/k20", "rag/k50", "rag/k100", "graphrag/agent", "graphrag_nograph/agent"]
+CELLS = ["rag/k10", "rag/k20", "rag/k50", "rag/k100", "graphrag/agent", "graphrag_nograph/agent_flex", "raptor/k20", "hipporag/k20"]
 
 def load(cell):
     out = {}
@@ -24,7 +24,7 @@ for cell in CELLS:
 
 print()
 pairs = [("agent vs rag k10", "graphrag/agent", "rag/k10"), ("agent vs rag k100", "graphrag/agent", "rag/k100"),
-         ("graph off vs graph on", "graphrag_nograph/agent", "graphrag/agent")]
+         ("graph off vs graph on", "graphrag_nograph/agent_flex", "graphrag/agent"), ("hipporag vs rag k20", "hipporag/k20", "rag/k20"), ("hipporag vs raptor", "hipporag/k20", "raptor/k20")]
 for name, a, b in pairs:
     both = only_a = only_b = neither = 0
     for rid, (_, ok_a, _) in data[a].items():
