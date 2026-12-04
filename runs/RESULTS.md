@@ -121,7 +121,7 @@ is wrong. A row with no model output counts as wrong.
 | MuSiQue, agent | 990 | done | done |
 | MuSiQue, agent graph off | 990, two passes (flex and relay) | done | done |
 | MuSiQue, RAPTOR k20 | 990 | done | judging |
-| MuSiQue, HippoRAG | extractor failing | pending | pending |
+| MuSiQue, HippoRAG | not built: 65 model output errors in entity extraction (0.6% of 10,182 chunks) | pending | pending |
 
 Judge audits (Claude Opus, blind to the Haiku verdict):
 
