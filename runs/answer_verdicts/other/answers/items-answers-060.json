@@ -1,0 +1,587 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "56536b8acb93b5a8",
+   "kind": "answer",
+   "question": "In the Arabic dictionary what is the meaning of the word that also refers to the majority religion in India when the country containing Attabad was created?",
+   "gold_answers": [
+    "the country of India",
+    "IND",
+    "IN",
+    "India",
+    "in",
+    "Republic of India"
+   ],
+   "model_answer": "Country of India"
+  },
+  {
+   "id": "3a90a29c5c0177eb",
+   "kind": "answer",
+   "question": "How many ethnic minorities were looked at differently in the city where the headquarters of the only group larger than Vilaiyaadu Mankatha's record label is located?",
+   "gold_answers": [
+    "two"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "2083a76be2da59bd",
+   "kind": "answer",
+   "question": "What is the meaning of the word that is also the majority religion in India when the country where Dubbi is located was created in the Arabic dictionary?",
+   "gold_answers": [
+    "the country of India",
+    "IND",
+    "IN",
+    "India",
+    "in",
+    "Republic of India"
+   ],
+   "model_answer": "People who lived beyond the Indus River\n"
+  },
+  {
+   "id": "96015ec7203826eb",
+   "kind": "answer",
+   "question": "When is the opening day of the league in which the team with the most games in the series after which the MLB MVP is awarded plays?",
+   "gold_answers": [
+    "Thursday, March 29"
+   ],
+   "model_answer": "During the first week of April"
+  },
+  {
+   "id": "955f06a510e01311",
+   "kind": "answer",
+   "question": "Which professional sports team would you not see play a home game where Jim Foster came up with the idea for arena football?",
+   "gold_answers": [
+    "Brooklyn Nets NBA",
+    "Brooklyn"
+   ],
+   "model_answer": "Brooklyn Nets"
+  },
+  {
+   "id": "4adfef0e939a6d17",
+   "kind": "answer",
+   "question": "When did the birthplace of the Live and Beyond performer become the capitol of the state Knowles was from?",
+   "gold_answers": [
+    "1839"
+   ],
+   "model_answer": "1837"
+  },
+  {
+   "id": "d68707d5b862e1cd",
+   "kind": "answer",
+   "question": "Where did who argued the country of citizenship of Maya Kopitseva had itself become an imperialist power declare that he would intervene in the Korean conflict?",
+   "gold_answers": [
+    "the Politburo",
+    "Politburo"
+   ],
+   "model_answer": "The Politburo\n"
+  },
+  {
+   "id": "ff852929703d744e",
+   "kind": "answer",
+   "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and Nahe mine's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "By Yaruba forces."
+  },
+  {
+   "id": "1d3e3b98eb347351",
+   "kind": "answer",
+   "question": "The carnival in the town where Jean Mathonet died is rooted in a European culture. In Rotrude's father's era, the language of that culture was later known by what name?",
+   "gold_answers": [
+    "Medieval Latin"
+   ],
+   "model_answer": "Old French"
+  },
+  {
+   "id": "0384506040e4ade9",
+   "kind": "answer",
+   "question": "How were the same people who the Somali Muslim Ajuran Empire declared independence from expelled from the natural boundary between Thailand and the country where Route 3 is found?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "Defeated by the Restored Toungoo dynasty in 1613."
+  },
+  {
+   "id": "b61a70f8d62c74f3",
+   "kind": "answer",
+   "question": "Who did the producer of Big Jim McLain play in True Grit?",
+   "gold_answers": [
+    "U.S. Marshal Rooster Cogburn",
+    "the US",
+    "America",
+    "U.S.",
+    "United States",
+    "US"
+   ],
+   "model_answer": "U.S. Marshal Rooster Cogburn"
+  },
+  {
+   "id": "094cad9cb6cdb5fc",
+   "kind": "answer",
+   "question": "Who is the president of the newly declared independent country, that established the Timor Leste Commission of Truth and Friendship, with the country containing the airport that includes Lion Air?",
+   "gold_answers": [
+    "Francisco Guterres"
+   ],
+   "model_answer": "Susilo Bambang Yudhoyono"
+  },
+  {
+   "id": "88394fe0235ed81f",
+   "kind": "answer",
+   "question": "What else happened in the northern part of Erich Zakowski's birthplace in the now Russian area?",
+   "gold_answers": [
+    "names were replaced by new Russian names"
+   ],
+   "model_answer": "German place names were replaced, and the area became a restricted military zone."
+  },
+  {
+   "id": "09fd284a22393f52",
+   "kind": "answer",
+   "question": "What region is directly north of where Israel and the final destination of export crops is?",
+   "gold_answers": [
+    "Kingdom of Saudi Arabia",
+    "sa",
+    "Saudi Arabia"
+   ],
+   "model_answer": "Near East"
+  },
+  {
+   "id": "77e404bb141135c0",
+   "kind": "answer",
+   "question": "Why did Roncalli leave the place of death of The Punishment of Tythus' creator?",
+   "gold_answers": [
+    "for the conclave in Rome",
+    "Rome",
+    "Roma"
+   ],
+   "model_answer": "To attend the conclave in Rome."
+  },
+  {
+   "id": "16dcc222bc33be8a",
+   "kind": "answer",
+   "question": "What place gets the most rain where Sandy High School is?",
+   "gold_answers": [
+    "the Coast Range"
+   ],
+   "model_answer": "The Oregon Coast Range mountains"
+  },
+  {
+   "id": "799e910bcf361767",
+   "kind": "answer",
+   "question": "How were the people from whom the new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the country between Thailand and Ban Hinlat's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "By the Yaruba dynasty’s forces, which expelled them from coastal strongholds in Muscat."
+  },
+  {
+   "id": "7761617fbfbd1186",
+   "kind": "answer",
+   "question": "When was the last time Krystian Pearce's sports team beat the winner of the 1894-95 FA Cup?",
+   "gold_answers": [
+    "1 December 2010"
+   ],
+   "model_answer": "23 May 1963"
+  },
+  {
+   "id": "48666434bf44b3cd",
+   "kind": "answer",
+   "question": "How were the people from whom the new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the country between Thailand and Tham Non's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "Yaruba forces expelled the Portuguese from Muscat’s coastal strongholds."
+  },
+  {
+   "id": "5f1578c1120340a5",
+   "kind": "answer",
+   "question": "What is the longest home run hit in the league where the team with the most titles from the event after which the MLB MVP is awarded plays?",
+   "gold_answers": [
+    "about 575 feet"
+   ],
+   "model_answer": "About 575 feet (Babe Ruth)"
+  },
+  {
+   "id": "a194c4e0f2472130",
+   "kind": "answer",
+   "question": "What is the term for the prime minister in the country where legislators are elected for six year terms?",
+   "gold_answers": [
+    "Wazir-e-Azam"
+   ],
+   "model_answer": "Five years"
+  },
+  {
+   "id": "155db4bca3d1e410",
+   "kind": "answer",
+   "question": "Why did Roncalli leave the city where the painter of Venus with a Mirror died?",
+   "gold_answers": [
+    "for the conclave in Rome",
+    "Rome",
+    "Roma"
+   ],
+   "model_answer": "To attend the conclave after Pope Pius XII died."
+  },
+  {
+   "id": "122a3ab96b05b5be",
+   "kind": "answer",
+   "question": "When did the party that had majorities in Congress prior to the 1954 elections, take control of the organization that determines the rules of the US house and US senate?",
+   "gold_answers": [
+    "January 2015"
+   ],
+   "model_answer": "January 1947"
+  },
+  {
+   "id": "470f735ffc65207b",
+   "kind": "answer",
+   "question": "When did the city where Souvenir's performer was born become the capitol of the state Knowles was from?",
+   "gold_answers": [
+    "1839"
+   ],
+   "model_answer": "1910"
+  },
+  {
+   "id": "3a666632b3b3d483",
+   "kind": "answer",
+   "question": "How many games are in a season for the league that had the most Champions League wins between 1992 and 2013?",
+   "gold_answers": [
+    "38"
+   ],
+   "model_answer": "38 games per club"
+  },
+  {
+   "id": "69535d74e1d80589",
+   "kind": "answer",
+   "question": "When did the country, whose co-official language was used by the director of Group Portrait with a Lady, first attend the Olympics as an independent team?",
+   "gold_answers": [
+    "2016"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "2aca3cf9fa3e4b6f",
+   "kind": "answer",
+   "question": "How were the people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the country between Thailand and A Lim's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "By Yaruba forces, which expelled the Portuguese from Muscat and coastal strongholds."
+  },
+  {
+   "id": "e06371d968df2ea0",
+   "kind": "answer",
+   "question": "When did the city where Superior Drill Company is located become capitol of the state where the screenwriter of The Poor Boob was born?",
+   "gold_answers": [
+    "1839"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "3993cab337ff16aa",
+   "kind": "answer",
+   "question": "What was the first OS to support the Hyper-V protocol, developed by the company that the letters MS stand for, in the network where The Rachel Maddow Show is found?",
+   "gold_answers": [
+    "Windows 8"
+   ],
+   "model_answer": "Windows Server 2008"
+  },
+  {
+   "id": "2675736ca55197ce",
+   "kind": "answer",
+   "question": "A country gained control of Florida after the war in which Charles Edward Nugent saw action. Besides being in different parts of that country, what other differences are there between Real Madrid and Hostafrancs's city's team?",
+   "gold_answers": [
+    "two cities"
+   ],
+   "model_answer": "Real Madrid wears white and plays at Santiago Bernabéu; Barcelona wears blue and red and plays at Camp Nou."
+  },
+  {
+   "id": "20e736eef97dc0e2",
+   "kind": "answer",
+   "question": "The People's Socialist Republic of Albania was a member of an organization which was dissolved in Country A. Who invaded the country where many expelled French Jews relocated, other than Country A?",
+   "gold_answers": [
+    "Soviet",
+    "USSR",
+    "the Soviet Union",
+    "SU",
+    "the Union of Soviet Socialist Republics",
+    "Soviet Union",
+    "Union of Soviet Socialist Republics"
+   ],
+   "model_answer": "Germany"
+  },
+  {
+   "id": "b7af7f7f962a03d0",
+   "kind": "answer",
+   "question": "Why did Roncalli leave the place where the composer of Al gran sole carico d'amore worked?",
+   "gold_answers": [
+    "for the conclave in Rome",
+    "Rome"
+   ],
+   "model_answer": "To attend the conclave following Pope Pius XII’s death."
+  },
+  {
+   "id": "a1b54f6e709dac1d",
+   "kind": "answer",
+   "question": "Who is the actress who plays the Queen of England in 1890 on the station that aired High Feather?",
+   "gold_answers": [
+    "Jenna - Louise Coleman",
+    "Jenna Coleman"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "eb59e3cd3ea5d82f",
+   "kind": "answer",
+   "question": "What is the maximum load drawn by the device that was designed to standardize connection of computer peripherals?",
+   "gold_answers": [
+    "five unit loads"
+   ],
+   "model_answer": "500 mA (USB 1.x/2.0) or 900 mA (USB 3.0)"
+  },
+  {
+   "id": "f6627cfb21181200",
+   "kind": "answer",
+   "question": "When did the majority party in the body which approves members of the American Cabinet gain control of the House?",
+   "gold_answers": [
+    "the 2010 election"
+   ],
+   "model_answer": "2006"
+  },
+  {
+   "id": "31f158ccf71b1de5",
+   "kind": "answer",
+   "question": "What was the form of the language that the last name Sylvester comes from, used in the era of Fastrada's spouse, later known as?",
+   "gold_answers": [
+    "Medieval Latin"
+   ],
+   "model_answer": "Latin"
+  },
+  {
+   "id": "702dd332397c1cd0",
+   "kind": "answer",
+   "question": "On what date did Governor of the location of the Basilica named after the same saint as Đakovo Cathedral and the head of the catholic religion end?",
+   "gold_answers": [
+    "1952"
+   ],
+   "model_answer": "22 February 2001"
+  },
+  {
+   "id": "8d9f8b592d0676f4",
+   "kind": "answer",
+   "question": "When did the city that contains the basilica named after the saint who is holding a knife in the last supper become a country?",
+   "gold_answers": [
+    "11 February 1929"
+   ],
+   "model_answer": "1929"
+  },
+  {
+   "id": "d234a3685972e554",
+   "kind": "answer",
+   "question": "What is the competition the 1972 Federation Cup is part of named after?",
+   "gold_answers": [
+    "International Tennis Federation",
+    "ITF"
+   ],
+   "model_answer": "The 50th anniversary of the International Tennis Federation (ITF)"
+  },
+  {
+   "id": "7342063222067afa",
+   "kind": "answer",
+   "question": "The city where Dmitry Borisovich was born is located where in Russia?",
+   "gold_answers": [
+    "Yaroslavl Oblast"
+   ],
+   "model_answer": "Yaroslavl Oblast, Russia\n"
+  },
+  {
+   "id": "ce4828b681b77a55",
+   "kind": "answer",
+   "question": "New coins by the Somali Muslim Ajuran Empire were a proclamation of independence from a nation. How were the people of that nation expelled from country that borders Thailand and Ban Nampo village's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "By the Yaruba dynasty’s military forces."
+  },
+  {
+   "id": "e625bc376ef0be0d",
+   "kind": "answer",
+   "question": "How many ethnic minorities were looked at differently in the city where the headquarters of the company that Study in Brown's record label is a part of?",
+   "gold_answers": [
+    "two"
+   ],
+   "model_answer": "Four\n"
+  },
+  {
+   "id": "392d5e2e31e81df8",
+   "kind": "answer",
+   "question": "When did the political party of Stewart and Harlan take control of the body that has Standing Rules derived from Article One that do not apply to the House?",
+   "gold_answers": [
+    "January 2015"
+   ],
+   "model_answer": "2015, at the start of the 114th Congress"
+  },
+  {
+   "id": "f82dce9329d968ea",
+   "kind": "answer",
+   "question": "What company is Zena Tsarfin's school a part of?",
+   "gold_answers": [
+    "City University of New York",
+    "The City University of New York"
+   ],
+   "model_answer": "City University of New York (CUNY)"
+  },
+  {
+   "id": "2a173bb6a87b163d",
+   "kind": "answer",
+   "question": "When did the RX 350 from the Scion owner's luxury division change body style?",
+   "gold_answers": [
+    "Sales began worldwide in April 2012"
+   ],
+   "model_answer": "March 2012 (unveiled)\n"
+  },
+  {
+   "id": "4e1022df3e25fed8",
+   "kind": "answer",
+   "question": "Among the top five largest urban areas in the state Infest's performers were formed, what is the ranking of the city Pathology was formed in?",
+   "gold_answers": [
+    "third-largest"
+   ],
+   "model_answer": "2nd\n"
+  },
+  {
+   "id": "4b5533e01db23d12",
+   "kind": "answer",
+   "question": "What date did the Japanese get to the city where New Plaza Stadium is located, and the rest of the Guangdong province?",
+   "gold_answers": [
+    "November 5"
+   ],
+   "model_answer": "Foshan by November 5; all of Guangdong by the end of November."
+  },
+  {
+   "id": "b3a05850c184ce56",
+   "kind": "answer",
+   "question": "The city where Dmitry Borisovich was born is located where in Russia?",
+   "gold_answers": [
+    "Yaroslavl Oblast"
+   ],
+   "model_answer": "Yaroslavl Oblast, northeast of Moscow, Russia"
+  },
+  {
+   "id": "dcdb1bcc79e6ecd6",
+   "kind": "answer",
+   "question": "Where do greyhound buses leave from in the city where the performer of Darlings formed?",
+   "gold_answers": [
+    "Toronto Coach Terminal"
+   ],
+   "model_answer": "Port Authority Bus Terminal"
+  },
+  {
+   "id": "ce806b5f45aebea8",
+   "kind": "answer",
+   "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and Phommathat's country of citizenship?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "By the Yaruba dynasty, which expelled them from coastal strongholds in Muscat."
+  },
+  {
+   "id": "50463d6bc072179e",
+   "kind": "answer",
+   "question": "When did the party that controls the House of Representatives take control of the branch that approves the appointees to the american cabinet?",
+   "gold_answers": [
+    "January 2015"
+   ],
+   "model_answer": "January 2007"
+  },
+  {
+   "id": "2044dfb8ed6cd75c",
+   "kind": "answer",
+   "question": "University of the state having Fort Hill or university of the state whose primary was won by Edwards besides the state having James B. Simmons House has more national championships?",
+   "gold_answers": [
+    "University of South Carolina",
+    "SCar",
+    "USC",
+    "SC"
+   ],
+   "model_answer": "University of South Carolina (10 national championships)"
+  },
+  {
+   "id": "ca720817b27db734",
+   "kind": "answer",
+   "question": "Where is Amílcar Cabral International Airport?",
+   "gold_answers": [
+    "central Atlantic Ocean",
+    "Atlantic Ocean",
+    "Atlantic"
+   ],
+   "model_answer": "On Sal Island, Cabo Verde\n"
+  },
+  {
+   "id": "345d8d8113fe763e",
+   "kind": "answer",
+   "question": "How were the people from whom the new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the country between Thailand and Ban Hinlat's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "By Yaruba dynasty forces, who expelled them from Muscat’s coastal strongholds."
+  },
+  {
+   "id": "413ee601f08756f7",
+   "kind": "answer",
+   "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and A Don's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "By Yaruba forces."
+  },
+  {
+   "id": "350d7e6ef792935c",
+   "kind": "answer",
+   "question": "What does the name of the organization the Haiti national football team belongs to stand for?",
+   "gold_answers": [
+    "International Federation of Association Football",
+    "FIFA"
+   ],
+   "model_answer": "Confederation of North, Central American and Caribbean Association Football"
+  },
+  {
+   "id": "236f0c1b5a8cde8f",
+   "kind": "answer",
+   "question": "Who discovered the country near the country of citizenship of the author of The Book Thief for the Dutch?",
+   "gold_answers": [
+    "Abel Tasman"
+   ],
+   "model_answer": "Frederick de Houtman"
+  },
+  {
+   "id": "a48b672455053c46",
+   "kind": "answer",
+   "question": "When was the last time the sports team employing Winston Foster beat the 1894-95 FA Cup winner?",
+   "gold_answers": [
+    "1 December 2010"
+   ],
+   "model_answer": "23 May 1963"
+  },
+  {
+   "id": "f861bd2b7015ec38",
+   "kind": "answer",
+   "question": "When did the place of death of the author of Quadragesimo Anno become its own country?",
+   "gold_answers": [
+    "11 February 1929"
+   ],
+   "model_answer": "1929 (under the Lateran Treaty)"
+  },
+  {
+   "id": "e731408d7212896c",
+   "kind": "answer",
+   "question": "Why did Roncalli leave the city where the creator of La Schiavona died?",
+   "gold_answers": [
+    "for the conclave in Rome",
+    "Rome",
+    "Roma"
+   ],
+   "model_answer": "To attend the conclave in Rome."
+  }
+ ],
+ "evidence": []
+}

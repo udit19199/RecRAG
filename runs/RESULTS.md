@@ -73,19 +73,22 @@ Split every result by question type. The older-500 and new-500 split is retired
 
 - Normal RAG at 10 / 20 / 50 / 100 passages: `runs/musique990/cells/rag/k<N>`,
   990 answers each, one repeat.
-- Agent and agent with the graph off: the graph is built (`runs/musique990/graphrag`,
-  10,182 chunks); the 1,980 answers are deferred until the machines are free.
+- Agent: `runs/musique990/cells/graphrag/agent`, 990 answers, one repeat.
+- Agent with the graph off: `runs/musique990/cells/graphrag_nograph/agent_flex`
+  (reported answers) and `runs/musique990/cells/graphrag_nograph/agent` (relay pass).
+- RAPTOR at 20 tree items: `runs/musique990/cells/raptor/k20`, 990 answers.
+- HippoRAG 2 at 20 passages: `runs/musique990/cells/hipporag/k20`, 990 answers.
 - Answer verdicts: `runs/answer_verdicts/other/answers`.
-- Gold-fact verdicts: none yet.
-- Shareable per-question files: `runs/musique990/cells/rag/k*/results_compact.csv`
-  and `runs/musique990/results_by_hop.csv`.
+- Gold-fact verdicts: `runs/musique990/judge/per_question.jsonl`.
+- Shareable per-question files: each cell's `results_compact.csv` and
+  `runs/musique990/results_by_hop.csv`.
 
 ## Judge queues
 
 - Answers: `runs/answer_verdicts/multihop` (done) and `runs/answer_verdicts/other`
-  (HotpotQA, Natural Questions, MuSiQue; running).
+  (HotpotQA, Natural Questions, MuSiQue; done).
 - Facts: `runs/fresh500/judge` (running), `runs/final500/judge`,
-  `runs/budget_ladder/judge`.
+  `runs/budget_ladder/judge`, `runs/musique990/judge` (done).
 - Same runner, prompt, guide and model everywhere:
   `runs/fresh500/scripts/haiku_claude_runner.py`, model `claude-haiku-5-5`.
   Only the folder changes, through `RECRAG_JUDGE_DIR` and
@@ -120,8 +123,8 @@ is wrong. A row with no model output counts as wrong.
 | MuSiQue, Normal RAG 10/20/50/100 | 990 each | done | done |
 | MuSiQue, agent | 990 | done | done |
 | MuSiQue, agent graph off | 990, two passes (flex and relay) | done | done |
-| MuSiQue, RAPTOR k20 | 990 | done | judging |
-| MuSiQue, HippoRAG | not built: 65 model output errors in entity extraction (0.6% of 10,182 chunks) | pending | pending |
+| MuSiQue, RAPTOR k20 | 990 | done | done |
+| MuSiQue, HippoRAG 2 k20 | 990 | done | done |
 
 Judge audits (Claude Opus, blind to the Haiku verdict):
 

@@ -26,3 +26,11 @@ extraction_concurrency_deviation: 16, not 8. At 8 the resumed build averaged abo
 ## Output-field variants, 4 Dec 2026
 
 The first completed extraction pass produced two more model-output variants. Besides the 65 NER rows already recorded, 79 triple replies put the list under `triple_list` rather than HippoRAG's expected `triples`. These count as malformed model outputs, not a HippoRAG architecture failure. The runner accepts the alias so the cached replies can be parsed. Three further chunks had transient flex `429 flex_unavailable` errors and are re-asked on retry. No prompt, graph, retrieval, ranking, or scoring rule changes.
+
+## Final state, 4 Dec 2026
+
+complete: yes. The index finished, all 990 questions were retrieved and answered, and every answer and gold fact was judged.
+
+index: 73,883 phrase nodes, 10,182 passage nodes, 105,538 extracted triples, 250,907 total triples; final resumed build process 771 seconds.
+
+costs: the metered final resumed build process cost $0.0453767, mostly embeddings, because earlier extraction generations were replayed from cache. Across all HippoRAG extraction attempts the unique extraction generations are about 2.66M prompt / 1.50M completion tokens for NER and 6.21M prompt / 4.07M completion tokens for triples, about $2.00 at the mixed standard/flex rates used. Retrieval plus answering cost $0.408807235: retrieval $0.2292059875 and answering $0.1796012475. The reproducible construction plus question-time total is therefore about $2.45; judging is excluded.
