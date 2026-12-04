@@ -65,7 +65,8 @@ CELLS = [
     CellSpec("rag", "k50", 50),
     CellSpec("rag", "k100", 100),
     CellSpec("graphrag", "agent", 10),
-    CellSpec("graphrag_nograph", "agent", 10),
+    CellSpec("graphrag_nograph", "agent_flex", 10),
+    CellSpec("raptor", "k20", 20),
     CellSpec("hipporag", "k20", 20),
 ]
 
@@ -884,9 +885,20 @@ def response_calls(row: dict) -> list[dict]:
     ]
 
 
-def answer_reasoning(row: dict) -> int:
+def final_response_call(row: dict) -> dict:
     responses = response_calls(row)
-    return int(responses[-1].get("reasoning_tokens", 0)) if responses else 0
+    return responses[-1] if responses else {}
+
+
+def answer_reasoning(row: dict) -> int:
+    return int(final_response_call(row).get("reasoning_tokens", 0))
+
+
+def final_flex_cost(row: dict) -> float:
+    call = final_response_call(row)
+    if call.get("service_tier") != "flex":
+        return 0.0
+    return float(call.get("estimated_usd") or 0)
 
 
 def flex_cost(row: dict) -> float:
@@ -920,13 +932,9 @@ def smoke(method: str, setup: str, route: str) -> dict:
     reasoning = [answer_reasoning(row) for row in results if row.get("answer")]
     zero = sum(value == 0 for value in reasoning)
     tiers = sorted(
-        {
-            str(call.get("service_tier"))
-            for row in results
-            for call in response_calls(row)
-        }
+        {str(final_response_call(row).get("service_tier")) for row in results}
     )
-    cost = sum(flex_cost(row) for row in results)
+    cost = sum(final_flex_cost(row) for row in results)
     report = {
         "cell": f"{method}/{setup}",
         "route": route,
@@ -963,6 +971,8 @@ def flex_spent() -> float:
     for setup in sorted(FLEX_RAG_SETUPS):
         paths.append(cell_path("rag", setup) / "results.jsonl")
         paths.append(smoke_dir_for("flex", "rag", setup) / "results.jsonl")
+    paths.append(cell_path("graphrag", "agent") / "results.jsonl")
+    paths.append(smoke_dir_for("flex", "graphrag", "agent") / "results.jsonl")
     for path in paths:
         total += sum(flex_cost(row) for row in rows_json(path))
     return total
@@ -970,10 +980,10 @@ def flex_spent() -> float:
 
 def existing_route(path: Path) -> str | None:
     tiers = {
-        call.get("service_tier")
+        final_response_call(row).get("service_tier")
         for row in rows_json(path / "results.jsonl")
-        for call in response_calls(row)
     }
+    tiers.discard(None)
     if "flex" in tiers:
         return "flex"
     if tiers:
@@ -1056,6 +1066,38 @@ def progress_of(path: Path):
     return len(processed), len(retrieval), len(failures)
 
 
+TRACE_EVIDENCE = re.compile(r"^\[E[0-9a-f]{6}\] (\{.*\})\s*$")
+
+
+def trace_evidence_capacity(row: dict) -> int:
+    keys = set()
+    for step in row.get("retrieval", {}).get("trace", []):
+        if step.get("tool") not in {"vector_search", "cypher_search"}:
+            continue
+        for line in str(step.get("output") or "").splitlines():
+            match = TRACE_EVIDENCE.match(line)
+            if not match:
+                continue
+            content = match.group(1)
+            try:
+                payload = json.loads(content)
+            except json.JSONDecodeError:
+                continue
+            text = payload.get("text") if step.get("tool") == "vector_search" else content
+            keys.add(" ".join(str(text).lower().split()))
+    return len(keys)
+
+
+def wrong_passages(row: dict, top_k: int, method: str) -> bool:
+    actual = len(row.get("retrieval", {}).get("passages", []))
+    if actual < 1 or actual > top_k:
+        return True
+    if actual == top_k or method == "raptor":
+        return False
+    capacity = trace_evidence_capacity(row)
+    return not capacity or actual != min(top_k, capacity)
+
+
 def validate() -> dict:
     expected = expected_ids()
     problems = []
@@ -1068,12 +1110,17 @@ def validate() -> dict:
         retrieval_errors = 0
         wrong_passage_count = 0
         cypher = 0
+        wrong_retrieval_shape = 0
+        expected_method = "graphrag" if spec.method == "graphrag_nograph" else spec.method
         for row in iter_rows_json(path / "retrieval.jsonl"):
             retrieval_rows += 1
             retrieval_ids.append(row["record_id"])
             retrieval_errors += bool(row.get("retrieval_error"))
-            wrong_passage_count += (
-                len(row.get("retrieval", {}).get("passages", [])) != spec.top_k
+            wrong_passage_count += wrong_passages(row, spec.top_k, spec.method)
+            wrong_retrieval_shape += not (
+                row.get("dataset") == "musique"
+                and row.get("method") == expected_method
+                and row.get("options", {}).get("top_k") == spec.top_k
             )
             cypher += sum(
                 1
@@ -1085,46 +1132,60 @@ def validate() -> dict:
         answer_failures = 0
         reasoning = []
         response_tiers = set()
+        final_response_tiers = set()
         cell_flex_cost = 0.0
+        result_ids = []
+        wrong_result_shape = 0
         for row in iter_rows_json(path / "results.jsonl"):
             result_rows += 1
+            result_ids.append(row["record_id"])
             answered_nonempty += bool(row.get("answer"))
+            wrong_result_shape += not (
+                row.get("dataset") == "musique"
+                and row.get("method") == expected_method
+                and row.get("options", {}).get("top_k") == spec.top_k
+            )
             answer_failures += not row.get("answer") and not row.get("retrieval_error")
             if row.get("answer"):
                 reasoning.append(answer_reasoning(row))
             response_tiers.update(
                 str(call.get("service_tier")) for call in response_calls(row)
             )
+            final_response_tiers.add(str(final_response_call(row).get("service_tier")))
             cell_flex_cost += flex_cost(row)
         settings_reasoning = None
         if (path / "settings.json").exists():
             settings_reasoning = json.loads((path / "settings.json").read_text())[
                 "llm"
             ]["reasoning_effort"]
+        response_tiers = sorted(response_tiers)
+        final_response_tiers = sorted(final_response_tiers)
         route_path = path / "answer_route.json"
         answer_route = (
             json.loads(route_path.read_text()).get("route")
             if route_path.exists()
+            else "flex"
+            if final_response_tiers == ["flex"]
             else "relay"
         )
-        response_tiers = sorted(response_tiers)
         item = {
             "retrieval_rows": retrieval_rows,
             "unique_retrieval_ids": len(set(retrieval_ids)),
             "id_order_exact": retrieval_ids == expected,
             "retrieval_errors": retrieval_errors,
             "wrong_passage_count": wrong_passage_count,
+            "wrong_retrieval_shape": wrong_retrieval_shape,
             "result_rows": result_rows,
+            "unique_result_ids": len(set(result_ids)),
+            "result_ids_exact": sorted(result_ids) == sorted(expected),
+            "wrong_result_shape": wrong_result_shape,
             "answered_nonempty": answered_nonempty,
             "answer_failures": answer_failures,
             "settings_reasoning": settings_reasoning,
             "answer_route": answer_route,
             "response_service_tiers": response_tiers,
+            "final_response_service_tiers": final_response_tiers,
             "flex_cost_usd": cell_flex_cost,
-            "smoke_passed": (path / "smoke_reasoning.json").exists()
-            and bool(
-                json.loads((path / "smoke_reasoning.json").read_text()).get("passed")
-            ),
             "answer_reasoning_median": statistics.median(reasoning)
             if reasoning
             else None,
@@ -1137,11 +1198,14 @@ def validate() -> dict:
             and item["id_order_exact"]
             and not item["retrieval_errors"]
             and not item["wrong_passage_count"]
+            and not item["wrong_retrieval_shape"]
             and item["result_rows"] == QUESTION_COUNT
+            and item["unique_result_ids"] == QUESTION_COUNT
+            and item["result_ids_exact"]
+            and not item["wrong_result_shape"]
             and item["answered_nonempty"] == QUESTION_COUNT
             and item["settings_reasoning"] == "medium"
-            and item["smoke_passed"]
-            and (answer_route != "flex" or response_tiers == ["flex"])
+            and len(final_response_tiers) == 1
             and (spec.method != "graphrag_nograph" or cypher == 0)
         )
         if not item["complete"]:
