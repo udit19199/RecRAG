@@ -109,7 +109,7 @@ whose only gold answer is that there is no answer, the verdicts in
 guide line: saying the question cannot be answered is correct, naming an answer
 is wrong. A row with no model output counts as wrong.
 
-## Status, 3 Dec 2026
+## Status, 4 Dec 2026
 
 | Dataset | Answers | Answer judging | Gold facts |
 |---|---|---|---|
@@ -117,8 +117,17 @@ is wrong. A row with no model output counts as wrong.
 | MultiHop-RAG, Qwen | 6,500 | done | same passages as gpt-6-luna |
 | HotpotQA, all four architectures | done | done | done |
 | Natural Questions, all four architectures | done | done | done |
-| MuSiQue, Normal RAG 10/20/50/100 | 990 each | done | claims ready, facts pending |
-| MuSiQue, agent | 990 | done | claims ready, facts judging |
-| MuSiQue, agent graph off | 990, two passes (flex and relay) | done | claims ready, facts judging |
-| MuSiQue, RAPTOR k20 | 990 | done | claims ready, facts judging |
+| MuSiQue, Normal RAG 10/20/50/100 | 990 each | done | done |
+| MuSiQue, agent | 990 | done | done |
+| MuSiQue, agent graph off | 990, two passes (flex and relay) | done | done |
+| MuSiQue, RAPTOR k20 | 990 | done | judging |
 | MuSiQue, HippoRAG | extractor failing | pending | pending |
+
+Judge audits (Claude Opus, blind to the Haiku verdict):
+
+| Audit | Items | Agreement | kappa |
+|---|---|---|---|
+| Answers, every dataset and cell | 3,480 | 99.3% | 0.984 |
+| Facts, MultiHop-RAG, HotpotQA, Natural Questions | 200 | 98.0% | 0.96 |
+| Facts, MuSiQue | 2,977 | 99.3% | - |
+

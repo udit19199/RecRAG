@@ -26,7 +26,12 @@ import requests
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from evals.haiku_fact_judge import JudgeTask, JudgeVerdict, _verified  # noqa: E402
+from evals.haiku_fact_judge import JudgeTask, normalize  # noqa: E402
+
+
+def quote_in_items(quote: str, items: list[str]) -> bool:
+    text = normalize(quote or "")
+    return bool(text) and any(text in normalize(item) for item in items)
 
 OUT = ROOT / "runs/audit/opus_2026-12-04/facts"
 CENTRAL = ROOT / "runs/musique990/judge/judge"
@@ -151,7 +156,7 @@ def report() -> None:
                     continue
                 status = facts[label].get("status", "missing")
                 quote = facts[label].get("quote") or ""
-                opus_found = status == "stated" and bool(quote) and _verified(quote, task.items)
+                opus_found = status == "stated" and quote_in_items(quote, task.items)
                 if status == "stated" and not opus_found:
                     unverified += 1
                 key_ = (task_id, label)
