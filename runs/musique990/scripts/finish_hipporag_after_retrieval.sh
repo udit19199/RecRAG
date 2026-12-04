@@ -43,7 +43,7 @@ say "running gold-fact judge"
 attempt=0
 while :; do
   attempt=$((attempt + 1))
-  PYTHONPATH=. RECRAG_JUDGE_DIR=runs/musique990/judge RECRAG_JUDGE_STATUS=runs/musique990/status/facts.md .venv/bin/python runs/fresh500/scripts/haiku_claude_runner.py judge_pending --workers 4 >> runs/musique990/logs/judge-hipporag.log 2>&1 && break
+  PYTHONPATH=. RECRAG_JUDGE_DIR=runs/musique990/judge RECRAG_JUDGE_STATUS=runs/musique990/status/facts.md .venv/bin/python runs/fresh500/scripts/haiku_claude_runner.py judge_pending --workers 8 >> runs/musique990/logs/judge-hipporag.log 2>&1 && break
   if grep -qi 'rate limit' runs/musique990/status/facts.md 2>/dev/null && [ "$attempt" -lt 8 ]; then
     say "fact judge rate limited; waiting 10 minutes"
     sleep 600
