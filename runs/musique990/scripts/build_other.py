@@ -54,7 +54,27 @@ else:
 os.environ.pop("RECRAG_CHAT_BASE_URL", None)
 
 import benchmark
+from cost import metering_builds
 from dataset import load_musique_corpus
+
+if method == "hipporag":
+    from hipporag.information_extraction import openie_openai
+
+    upstream_extract_ner = openie_openai._extract_ner_from_response
+
+    def extract_named_entities(response):
+        try:
+            return upstream_extract_ner(response)
+        except ValueError:
+            pass
+        try:
+            return openie_openai._extract_json_list_field(response, "entities")
+        except ValueError:
+            if json.loads(response.strip() or "{}") == {}:
+                return []
+            raise
+
+    openie_openai._extract_ner_from_response = extract_named_entities
 
 settings = benchmark.Settings.model_validate(
     tomllib.loads(RELAY_CONFIG.read_text(encoding="utf-8"))
@@ -78,24 +98,36 @@ index_dir.mkdir(parents=True, exist_ok=True)
 write_status("running", f"building {method} index over {len(documents)} chunks")
 started = time.perf_counter()
 try:
-    with benchmark.method_setup(method)(settings, index_dir, DATASET) as pipeline:
-        benchmark.search_method(
-            benchmark.WARMUP_QUESTION,
-            method=method,
-            pipeline=pipeline,
-            documents=documents,
-            pages=pages,
-            corpus_key=corpus_key,
-            indexed_corpora=set(),
-            index_dir=index_dir,
-            top_k=settings.retrieval.top_k,
-        )
+    with metering_builds(settings.pricing) as build_cost:
+        with benchmark.method_setup(method)(settings, index_dir, DATASET) as pipeline:
+            benchmark.search_method(
+                benchmark.WARMUP_QUESTION,
+                method=method,
+                pipeline=pipeline,
+                documents=documents,
+                pages=pages,
+                corpus_key=corpus_key,
+                indexed_corpora=set(),
+                index_dir=index_dir,
+                top_k=settings.retrieval.top_k,
+            )
 except Exception as exc:
     write_status("failed", f"building {method}", repr(exc)[:300])
     raise
 
 seconds = time.perf_counter() - started
 (MUSIQUE / method / "build").mkdir(parents=True, exist_ok=True)
+(MUSIQUE / method / "build" / "build_cost.json").write_text(
+    json.dumps(
+        {
+            "cost": json.loads(build_cost.model_dump_json()),
+            "billed_usd": build_cost.estimated_usd,
+            "list_usd": build_cost.list_usd(settings.pricing),
+        },
+        indent=1,
+    )
+    + "\n"
+)
 (MUSIQUE / method / "build" / "build.json").write_text(
     json.dumps(
         {
