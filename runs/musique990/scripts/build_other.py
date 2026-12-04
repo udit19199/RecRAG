@@ -54,29 +54,6 @@ else:
 os.environ.pop("RECRAG_CHAT_BASE_URL", None)
 
 import benchmark
-
-if method == "hipporag":
-    # HippoRAG's NER parser accepts only {"named_entities": [...]}; the model
-    # sometimes answers {"entities": [...]} with the same list. Read both
-    # envelopes instead of failing the chunk (65 of 10,182 on MuSiQue).
-    from hipporag.information_extraction import openie_openai
-
-    _named_entities = openie_openai._extract_ner_from_response
-
-    def _extract_named_entities(response):
-        try:
-            return _named_entities(response)
-        except ValueError:
-            pass
-        try:
-            return openie_openai._extract_json_list_field(response, "entities")
-        except ValueError:
-            if json.loads(response.strip() or "{}") == {}:
-                return []
-            raise
-
-    openie_openai._extract_ner_from_response = _extract_named_entities
-
 from dataset import load_musique_corpus
 
 settings = benchmark.Settings.model_validate(
