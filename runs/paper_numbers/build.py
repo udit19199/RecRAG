@@ -2,7 +2,8 @@
 
 Measures (AGENTS.md "Reporting results", runs/RESULTS.md):
 - answered right: the Claude Haiku answer verdict for every row; a row with no output is wrong;
-  a gold "No answer" question uses runs/answer_verdicts/no_answer_gold.
+  a gold "No answer" (NQ) or "Insufficient information." (MultiHop-RAG null) question uses
+  runs/answer_verdicts/no_answer_gold.
 - gold facts found >=50% / >=75% / 100%: a fact is found only when judged stated with a verified
   quote (facts[].found).
 Always split by question type. No model or API calls.
@@ -89,7 +90,7 @@ note("answer verdict ids with different verdicts in two general stores (first st
 
 
 def is_no_answer_gold(gold: list[str]) -> bool:
-    return [g.strip() for g in gold] == ["No answer"]
+    return [g.strip() for g in gold] in (["No answer"], ["Insufficient information."])
 
 
 def judge(row: dict) -> tuple[bool | None, str]:
@@ -845,8 +846,8 @@ no_output = {label: c["no_output"] for label, c in STATUS_BY_CELL.items() if c["
 note("answer rows with no model output across every scored cell (each scored wrong)",
      count=sum(no_output.values()), cells=no_output)
 note("MultiHop-RAG null questions: the model abstained ('Insufficient Information', matching the gold "
-     "'Insufficient information.') yet the Haiku verdict is wrong; the judge guide counts 'says it cannot answer' "
-     "as wrong, and only NQ has the no_answer_gold rejudge. Rows per cell (all repeats, both models):",
+     "'Insufficient information.') yet the verdict is wrong (expected 0: these rows use the no_answer_gold verdicts). "
+     "Rows per cell (all repeats, both models):",
      total_rows=sum(NULL_ABSTAIN_WRONG.values()), cells=NULL_ABSTAIN_WRONG)
 for label, count in sorted(compact_disagree.items()):
     note("answered_right in committed results_compact.csv differs from the verdict recomputed here", source=label, count=count)
