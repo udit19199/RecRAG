@@ -275,6 +275,29 @@ Steps for any deck change:
    agent chooses its model task by task under the global model-choice rule.
    Done when it passes and the screenshots are clean; only then show the user.
 
+## Running an experiment
+
+Machine limits, the run spec and monitoring come from the global `long-runs` skill. These steps are what this repo adds.
+
+1. Read `runs/RESULTS.md` and the run folders first. A cell that exists is reused as it is; plan only the missing cells.
+2. New questions come from the unused pool: freeze them with a seed and commit the file before the run starts.
+3. Keep the setup of the earlier runs: same prompts, `medium` reasoning, same Claude Haiku judge.
+4. Give Udit the cost per model and per item, and start after his yes. Every run, restart and extra run needs that yes; a small probe that answers one question he asked is the exception.
+5. Judge every answered question. A run is "complete" only when its judging is. When limits are tight, judge the cells the paper tables use first, in table order.
+6. Report when the grid finishes: the two measures, as percentages, split by question type.
+7. Commit and push the results with `runs/RESULTS.md` and the scene updated in the same change. Copy scores and data off the VM first, and keep each run's cost and token figures.
+
+## Paper
+
+The draft is `~/Workspace/HPE/work/paper/main.tex`, on the standard IEEE template.
+
+1. Recalculate every number from the saved runs. An update adds to the paper; existing content stays unless Udit names the cut.
+2. Follow the deck's story: headline results, then the breakdowns, then judging. Finish the tables before the prose.
+3. One complete table per dataset and per measure, one number per cell. Prefer a table or chart to a paragraph, and draw each architecture.
+4. Write formally: a formal term for every internal label, short headings, all questions of a dataset as one set.
+5. Compile, render every page to an image and look at each for alignment and font size. Look up LaTeX behaviour in its docs.
+6. A separate reviewer checks that every new finding reached the paper and that the text has plain punctuation and no filler. Then show Udit the compiled PDF.
+
 ## Setup
 
 There is no Makefile. Run from repository root:
