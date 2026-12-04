@@ -76,6 +76,18 @@ if method == "hipporag":
 
     openie_openai._extract_ner_from_response = extract_named_entities
 
+    upstream_extract_json_list_field = openie_openai._extract_json_list_field
+
+    def extract_json_list_field(response, field_name):
+        try:
+            return upstream_extract_json_list_field(response, field_name)
+        except ValueError:
+            if field_name == "triples":
+                return upstream_extract_json_list_field(response, "triple_list")
+            raise
+
+    openie_openai._extract_json_list_field = extract_json_list_field
+
 settings = benchmark.Settings.model_validate(
     tomllib.loads(RELAY_CONFIG.read_text(encoding="utf-8"))
 )
