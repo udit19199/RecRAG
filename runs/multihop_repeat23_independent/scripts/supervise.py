@@ -20,23 +20,15 @@ def state(group):
 
 def main():
     write("running", "retrieval starting")
-    procs = {}
-    for group in ["graph", "other"]:
-        log = (RUN / f"logs/retrieval-{group}.log").open("a")
-        procs[group] = subprocess.Popen([str(ROOT / ".venv/bin/python"), str(RUN / "scripts/retrieval_group.py"), group], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
-    while procs:
+    log = (RUN / "logs/retrieval-all.log").open("a")
+    proc = subprocess.Popen([str(ROOT / ".venv/bin/python"), str(RUN / "scripts/retrieval_group.py"), "all"], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
+    while proc.poll() is None:
         time.sleep(30)
-        parts = []
-        for group, proc in list(procs.items()):
-            code = proc.poll()
-            s = state(group)
-            parts.append(f"{group}: {s.get('stage')} {s.get('progress')}")
-            if code is not None:
-                procs.pop(group)
-                if code != 0:
-                    write("failed", "; ".join(parts), f"{group} retrieval exited {code}")
-                    raise SystemExit(code)
-        write("running", "; ".join(parts))
+        s = state("all")
+        write("running", f"retrieval: {s.get('stage')} {s.get('progress')}")
+    if proc.returncode:
+        write("failed", "retrieval stopped", f"retrieval exited {proc.returncode}")
+        raise SystemExit(proc.returncode)
     write("running", "merging independent retrieval")
     subprocess.run([str(ROOT / ".venv/bin/python"), str(RUN / "scripts/merge_build.py")], cwd=ROOT, check=True)
     write("running", "answering and judging")

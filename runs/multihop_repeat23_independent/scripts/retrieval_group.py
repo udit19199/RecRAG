@@ -15,12 +15,14 @@ def group_jobs(group: str):
     jobs = retrieval_jobs()
     if group == "graph":
         return [j for j in jobs if j["method"] == "graphrag"]
-    return [j for j in jobs if j["method"] != "graphrag"]
+    if group == "other":
+        return [j for j in jobs if j["method"] != "graphrag"]
+    return jobs
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("group", choices=["graph", "other"])
+    parser.add_argument("group", choices=["graph", "other", "all"])
     args = parser.parse_args()
     jobs = group_jobs(args.group)
     status = RUN / f"status/retrieval-{args.group}.json"
@@ -37,7 +39,7 @@ def main() -> None:
             str(ROOT / "runs/multihop_repeat23_independent/scripts/retrieve_worker.py"),
             "--half", job["half"], "--method", job["method"], "--k", str(job["k"]),
             "--repeat", str(job["rep"]), "--subset", job["subset"], "--shard", "0", "--shards", "1",
-            "--workers", "2" if job["method"] in {"rag", "raptor"} else "1",
+            "--workers", "1",
         ]
         log = RUN / "logs" / f"{args.group}-{number}.log"
         with log.open("a") as out:
