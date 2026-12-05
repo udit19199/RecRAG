@@ -62,6 +62,11 @@ def main() -> None:
     folder = OUT / "answers"
     folder.mkdir(parents=True, exist_ok=True)
     have = known()
+    for path in folder.glob("items-answers-*.json"):
+        try:
+            have.update(row["id"] for row in json.loads(path.read_text())["answers"])
+        except (json.JSONDecodeError, KeyError):
+            continue
     items, seen = [], set()
     rows = 0
     for cell in cells():

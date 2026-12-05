@@ -300,6 +300,9 @@ def retrieve_raptor(k: int, workers: int) -> None:
     ):
         os.environ.pop(key, None)
     settings = load_settings()
+    if k == 100:
+        os.environ["RECRAG_RAPTOR_TOKEN_CAP"] = "0"
+        settings.retrieval.top_k = k
     build_record = json.loads((MUSIQUE / "raptor/build/build.json").read_text())
     index_dir = Path(build_record["index_dir"])
     corpus_key = build_record["corpus_sha256"]
@@ -1095,10 +1098,12 @@ def wrong_passages(row: dict, top_k: int, method: str) -> bool:
     actual = len(row.get("retrieval", {}).get("passages", []))
     if actual < 1 or actual > top_k:
         return True
-    if actual == top_k or method == "raptor":
+    if actual == top_k:
         return False
+    if method == "raptor":
+        return top_k != 100
     if any(step.get("tool") == "agent_then_rag_k100_fill" for step in row.get("retrieval", {}).get("trace", [])):
-        return False
+        return actual not in {98, 99, 100}
     capacity = trace_evidence_capacity(row)
     return not capacity or actual != min(top_k, capacity)
 

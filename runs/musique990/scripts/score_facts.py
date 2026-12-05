@@ -23,8 +23,6 @@ def verdict_files(folder: Path):
     if not folder.exists():
         return
     for path in sorted(folder.glob("verdict-*.json")):
-        if path.name == "verdict-reused.json":
-            continue
         try:
             rows = json.loads(path.read_text())
         except json.JSONDecodeError:
@@ -86,7 +84,7 @@ def main() -> None:
 
     missing = needed - set(per_task)
     if missing:
-        print(f"warning: no verdict for {len(missing)} tasks yet; scoring the completed ones")
+        raise SystemExit(f"no verdict for {len(missing)} tasks")
     rows = []
     for link in links:
         if link["task"] not in per_task:
