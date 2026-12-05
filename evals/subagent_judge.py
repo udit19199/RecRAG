@@ -105,13 +105,7 @@ def answer_key(question: str, answer: str) -> str:
 
 
 def needs_answer_judge(result: _Result) -> bool:
-    normalized = normalize_answer(result.answer)
-    return (
-        result.exact_match == 0
-        and bool(normalized)
-        and normalized != ABSTENTION
-        and bool(result.expected_answers)
-    )
+    return bool(normalize_answer(result.answer)) and bool(result.expected_answers)
 
 
 def answer_items(run_dirs: Sequence[Path]) -> list[AnswerItem]:
