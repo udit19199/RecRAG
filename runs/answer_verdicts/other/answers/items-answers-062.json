@@ -1,0 +1,573 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "6a0436bf2bfc4aa3",
+   "kind": "answer",
+   "question": "A country gained control of Florida after the war in which Charles Edward Nugent saw action. Besides being in different parts of that country, what other differences are there between Real Madrid and Hostafrancs's city's team?",
+   "gold_answers": [
+    "two cities"
+   ],
+   "model_answer": "Real Madrid represents Castile, while Barcelona represents Catalonia; they are fierce rivals."
+  },
+  {
+   "id": "192bdc57ad73d141",
+   "kind": "answer",
+   "question": "Why did Roncalli leave the city where the creator of La Schiavona died?",
+   "gold_answers": [
+    "for the conclave in Rome",
+    "Rome",
+    "Roma"
+   ],
+   "model_answer": "To attend the papal conclave after Pope Pius XII’s death."
+  },
+  {
+   "id": "0b29cf7556e61055",
+   "kind": "answer",
+   "question": "In which county is the city sharing a border with the capitol of the first state to formally secede?",
+   "gold_answers": [
+    "Richland County",
+    "Richland County, South Carolina"
+   ],
+   "model_answer": "Richland County"
+  },
+  {
+   "id": "970b1ce5fae8d24a",
+   "kind": "answer",
+   "question": "The original language of the film titled and about the city of Tito's final resting place is the co-official language of a country. Where are the headquarters for that country's national radio and TV broadcaster?",
+   "gold_answers": [
+    "Pristina"
+   ],
+   "model_answer": "Sarajevo, Bosnia and Herzegovina"
+  },
+  {
+   "id": "131cdad9295dc6ad",
+   "kind": "answer",
+   "question": "Who is the uncle of Liu Bin?",
+   "gold_answers": [
+    "Liu Yin"
+   ],
+   "model_answer": "Liu Yin"
+  },
+  {
+   "id": "f95c56c5ddaa7cf8",
+   "kind": "answer",
+   "question": "Where does the city where Alexander Golitzen died rank in the top five largest urban areas of the state where Still Swingin's performers were formed?",
+   "gold_answers": [
+    "third-largest"
+   ],
+   "model_answer": "Third-largest, after Los Angeles and San Francisco."
+  },
+  {
+   "id": "62170a8dae7f6488",
+   "kind": "answer",
+   "question": "When did the city where the manufacturer of Ten High is headquartered elect its first black mayor?",
+   "gold_answers": [
+    "1970s"
+   ],
+   "model_answer": "1977"
+  },
+  {
+   "id": "de99ffc000f8d7f0",
+   "kind": "answer",
+   "question": "Who won the Indy car race in the largest city and capital of the state where the performer of Tijuana Moods was born?",
+   "gold_answers": [
+    "Mario Andretti"
+   ],
+   "model_answer": "Scott Dixon"
+  },
+  {
+   "id": "749c5c41372a470a",
+   "kind": "answer",
+   "question": "What does seal stand for in who is the operator of destroyer class of the operator of the USS Venus seals?",
+   "gold_answers": [
+    "Sea, Air, and Land"
+   ],
+   "model_answer": "Sea, Air, and Land Teams"
+  },
+  {
+   "id": "7ed9b1881b115daf",
+   "kind": "answer",
+   "question": "What county is the city that shares a border with the state capital of the state where Purrysburg is located?",
+   "gold_answers": [
+    "Richland County",
+    "Richland County, South Carolina"
+   ],
+   "model_answer": "Lexington County"
+  },
+  {
+   "id": "b5ebdf1777c4e13a",
+   "kind": "answer",
+   "question": "What is the name of the castle in city where the performer of Darlings was formed?",
+   "gold_answers": [
+    "Casa Loma"
+   ],
+   "model_answer": "Casa Loma"
+  },
+  {
+   "id": "fddb25223588738b",
+   "kind": "answer",
+   "question": "Edwards won a primary in a state excluding the state where a jury sentenced Demarcus Sears to death. Who has more national championships between that state's university and Fort Hill's city's university?",
+   "gold_answers": [
+    "University of South Carolina",
+    "SC"
+   ],
+   "model_answer": "University of South Carolina (10 national championships)"
+  },
+  {
+   "id": "9ac8ae4e72005eeb",
+   "kind": "answer",
+   "question": "Why did Roncalli leave the city where the creator of The Entombment died?",
+   "gold_answers": [
+    "for the conclave in Rome",
+    "Rome",
+    "Roma"
+   ],
+   "model_answer": "To attend the conclave following Pope Pius XII’s death."
+  },
+  {
+   "id": "75b04c87ff1f302b",
+   "kind": "answer",
+   "question": "what is meaning of the word that is a majority religion of the area that became India when the country origin of Mizraab was created in Arabic dictionary?",
+   "gold_answers": [
+    "the country of India",
+    "IND",
+    "IN",
+    "India",
+    "in",
+    "Republic of India"
+   ],
+   "model_answer": "Al-Hind (“India”)"
+  },
+  {
+   "id": "5f0312447931736a",
+   "kind": "answer",
+   "question": "What shares a border with the city where the person who went to the state where Baskin-Robbins was founded during the gold rush works?",
+   "gold_answers": [
+    "Rio Linda"
+   ],
+   "model_answer": "Daly City"
+  },
+  {
+   "id": "26f1187229b5d3c4",
+   "kind": "answer",
+   "question": "What is the farthest home run ever hit in the league where the team that Jim Wilson plays for?",
+   "gold_answers": [
+    "about 575 feet"
+   ],
+   "model_answer": "About 575 feet (Babe Ruth)"
+  },
+  {
+   "id": "356ba86d8f8b8c69",
+   "kind": "answer",
+   "question": "When did the majority party in the House of Representatives gain control of the body which approves members of the Cabinet?",
+   "gold_answers": [
+    "January 2015"
+   ],
+   "model_answer": "2007 (the 110th Congress)"
+  },
+  {
+   "id": "f8d1b98398049dcf",
+   "kind": "answer",
+   "question": "Where is the district that the person who wanted to reform and address Bernhard Lichtenberg's religion preached a sermon on Marian devotion before his death located?",
+   "gold_answers": [
+    "Saxony-Anhalt"
+   ],
+   "model_answer": "East of Saxony-Anhalt, Germany"
+  },
+  {
+   "id": "eaf9ed7c56cdd6c0",
+   "kind": "answer",
+   "question": "How long had the city containing some of the finest and oldest museums in China been the capitol city of Yaxing Coach's headquarters location?",
+   "gold_answers": [
+    "about 400 years"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "ae639744f0b2b541",
+   "kind": "answer",
+   "question": "The Paracel islands are share a province with what city?",
+   "gold_answers": [
+    "Danzhou"
+   ],
+   "model_answer": "Da Nang"
+  },
+  {
+   "id": "922c33dec02dfc52",
+   "kind": "answer",
+   "question": "In what region of the country where Lam Dong is located is John Phan's birthplace?",
+   "gold_answers": [
+    "South Central Coast"
+   ],
+   "model_answer": "South Central Coast of Vietnam"
+  },
+  {
+   "id": "8f4e53ddb10d76cd",
+   "kind": "answer",
+   "question": "Among the top five largest urban areas in the state where Getting Away with Murder's performer was formed, where does Veoh's headquarters city rank?",
+   "gold_answers": [
+    "third-largest"
+   ],
+   "model_answer": "3rd\n"
+  },
+  {
+   "id": "e24c7d2e76771908",
+   "kind": "answer",
+   "question": "What record label does the artist who sang you belong to me belong to?",
+   "gold_answers": [
+    "MGM Records",
+    "MGM"
+   ],
+   "model_answer": "Sharp Records (M-G-M Records nationally)"
+  },
+  {
+   "id": "23819350190255be",
+   "kind": "answer",
+   "question": "When was the region that lies to the north of where Israel is located and where The World is located established?",
+   "gold_answers": [
+    "1932"
+   ],
+   "model_answer": "14 May 1948"
+  },
+  {
+   "id": "5b3657bbb97ee8c1",
+   "kind": "answer",
+   "question": "What were Genesis's advantages over the platform that plays Bigfoot?",
+   "gold_answers": [
+    "built on 16-bit architectures and offered improved graphics and sound",
+    "16-bit",
+    "16-bit architecture"
+   ],
+   "model_answer": "A head start, a larger game library, and a lower price."
+  },
+  {
+   "id": "c191eb25ec5d89a6",
+   "kind": "answer",
+   "question": "What field of work did the person who first recognized that hydrogen was a discrete substance work in?",
+   "gold_answers": [
+    "physic",
+    "Physic"
+   ],
+   "model_answer": "Chemistry"
+  },
+  {
+   "id": "93da7ee26675123f",
+   "kind": "answer",
+   "question": "Where is the district that the person who wanted to reform and address the religion that practices candidacy preach a sermon on Marian devotion before his death located?",
+   "gold_answers": [
+    "Saxony-Anhalt"
+   ],
+   "model_answer": "Eastern Saxony-Anhalt, Germany"
+  },
+  {
+   "id": "547d1826c2d2f08a",
+   "kind": "answer",
+   "question": "What record label does the artist who sang you belong to me belong to?",
+   "gold_answers": [
+    "MGM Records",
+    "MGM"
+   ],
+   "model_answer": "Sharp Records and M-G-M Records"
+  },
+  {
+   "id": "de2499e23910a030",
+   "kind": "answer",
+   "question": "In what region of the country containing A Lưới is the birthplace of John Phan located?",
+   "gold_answers": [
+    "South Central Coast"
+   ],
+   "model_answer": "South Central Coast region of Vietnam"
+  },
+  {
+   "id": "7b7d3829258a3356",
+   "kind": "answer",
+   "question": "A country gained control of Florida after the war in which Charles Edmund Nugent saw action. Besides their locations in that country, what other differences are there between Real Madrid and the football team from the city where Aleran died?",
+   "gold_answers": [
+    "two cities"
+   ],
+   "model_answer": "Real Madrid plays at Santiago Bernabéu; Barcelona (Barça/Blaugrana) plays at Camp Nou."
+  },
+  {
+   "id": "3683f9dcea193e21",
+   "kind": "answer",
+   "question": "Why did Roncalli leave the city where the creator of Flora died?",
+   "gold_answers": [
+    "for the conclave in Rome",
+    "Rome"
+   ],
+   "model_answer": "To attend the conclave in Rome."
+  },
+  {
+   "id": "bf87b4e5b54f10e8",
+   "kind": "answer",
+   "question": "Where did the arguer that the country Directive 10/2 called for actions against had become an imperialist power declare he would intervene in the Korean conflict?",
+   "gold_answers": [
+    "the Politburo",
+    "Politburo"
+   ],
+   "model_answer": "Korea"
+  },
+  {
+   "id": "53d9e1c083eb59e4",
+   "kind": "answer",
+   "question": "The language of a film titled and about the city where Tito was interred is the co-official language of a county. In what city is the national Radio and Television broadcaster for that country?",
+   "gold_answers": [
+    "Pristina"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "7c48fb9914f75163",
+   "kind": "answer",
+   "question": "What is the median household income for people today of the same country as the witness to the Blitz?",
+   "gold_answers": [
+    "$59,039"
+   ],
+   "model_answer": "$59,039 a year\n"
+  },
+  {
+   "id": "8bf1bb8670de68b5",
+   "kind": "answer",
+   "question": "What was where the Yongle emperor greeted who the edict addressed GDP per person in 2013?",
+   "gold_answers": [
+    "RMB 98,174(US$16041)"
+   ],
+   "model_answer": "Nanjing; Deshin Shekpa, the Karmapa; RMB 98,174 per capita."
+  },
+  {
+   "id": "a351ebc045971be3",
+   "kind": "answer",
+   "question": "Where did who argued that the country of citizenship of Victor Denisov had itself beome an imperialist power declare that he would intervene in the Korean conflict?",
+   "gold_answers": [
+    "the Politburo",
+    "Politburo"
+   ],
+   "model_answer": "Mao Zedong told the Politburo."
+  },
+  {
+   "id": "7b6132e734f8f1fb",
+   "kind": "answer",
+   "question": "A country gained control of Florida after the war in which Charles Edmund Nugent saw action. Besides their locations in that country, what other differences are there between Real Madrid and the football team from the city where Aleran died?",
+   "gold_answers": [
+    "two cities"
+   ],
+   "model_answer": "Real Madrid wear white; Barcelona wear blue and red."
+  },
+  {
+   "id": "6539270706f27a7f",
+   "kind": "answer",
+   "question": "When did the party that had majorities in Congress prior to the 1954 elections, take control of the organization that determines the rules of the US house and US senate?",
+   "gold_answers": [
+    "January 2015"
+   ],
+   "model_answer": "1946 elections"
+  },
+  {
+   "id": "4a0ff17794e02cf8",
+   "kind": "answer",
+   "question": "What is the position of the first Viceroy of the British Empire in India?",
+   "gold_answers": [
+    "Governor-General of India",
+    "Viceroy of India"
+   ],
+   "model_answer": "Lord Canning was the first Viceroy of India."
+  },
+  {
+   "id": "8f62100913ce3fab",
+   "kind": "answer",
+   "question": "Why did Roncalli leave the city where the painter of Venus with a Mirror died?",
+   "gold_answers": [
+    "for the conclave in Rome",
+    "Rome",
+    "Roma"
+   ],
+   "model_answer": "To attend the conclave after Pope Pius XII’s death."
+  },
+  {
+   "id": "9f7ad040b9a058bd",
+   "kind": "answer",
+   "question": "What else happened in the northern part of Erich Zakowski's birthplace in the now Russian area?",
+   "gold_answers": [
+    "names were replaced by new Russian names"
+   ],
+   "model_answer": "German place names were replaced with Russian ones."
+  },
+  {
+   "id": "efea720a72a80b00",
+   "kind": "answer",
+   "question": "When was the all-star game played for the league that includes the team with the most titles won just before the mlb mvp is awarded?",
+   "gold_answers": [
+    "July 11, 2017"
+   ],
+   "model_answer": "July 17, 2018"
+  },
+  {
+   "id": "c78c02367fbd6254",
+   "kind": "answer",
+   "question": "When did the majority party in the House of Representatives gain control of the body which determines rules of the US House and US Senate?",
+   "gold_answers": [
+    "January 2015"
+   ],
+   "model_answer": "January 3, 2011"
+  },
+  {
+   "id": "8fbf7c4b9ba67986",
+   "kind": "answer",
+   "question": "When was the region immediately north of the region where the country that secured southern Lebanon is located and the Persian Gulf established?",
+   "gold_answers": [
+    "1932"
+   ],
+   "model_answer": "Late 6th century BCE"
+  },
+  {
+   "id": "7340260e4972f210",
+   "kind": "answer",
+   "question": "A country's military branch, which in the US contains the Air Defense Artillery, was unprepared for the invasion of the country whose ccTLD was \".cs\". The unprepared country was the only communist country to have an embassy where?",
+   "gold_answers": [
+    "Alfredo Stroessner's Paraguay",
+    "Alfredo Stroessner"
+   ],
+   "model_answer": "Alfredo Stroessner’s Paraguay"
+  },
+  {
+   "id": "8a11bda18f1c93b2",
+   "kind": "answer",
+   "question": "Why did Roncalli leave the place where Crucifixion's creator died?",
+   "gold_answers": [
+    "for the conclave in Rome",
+    "Rome",
+    "Roma"
+   ],
+   "model_answer": "To attend the conclave following Pope Pius XII’s death."
+  },
+  {
+   "id": "277a924004bc3a6d",
+   "kind": "answer",
+   "question": "Among the top five largest urban areas in the state where Infest's performer was formed, where does Tammy Leitner's birth city rank?",
+   "gold_answers": [
+    "third-largest"
+   ],
+   "model_answer": "Third-largest, after Los Angeles and San Francisco."
+  },
+  {
+   "id": "142cf8add42d1db4",
+   "kind": "answer",
+   "question": "When did the people who first settled the Delaware Valley come to the country which produced the show @Seven?",
+   "gold_answers": [
+    "13 December 1642"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "e18df772595f59e1",
+   "kind": "answer",
+   "question": "How many groups were involved in the war when Hayek started working on Abuse of Reason?",
+   "gold_answers": [
+    "two alliances"
+   ],
+   "model_answer": "Two groups: the Allies and the Axis."
+  },
+  {
+   "id": "b3610f539dcf3c50",
+   "kind": "answer",
+   "question": "When did the country whose co-official language was used by the director of And Love Has Vanished first attend the Olympics games as an independent team?",
+   "gold_answers": [
+    "2016"
+   ],
+   "model_answer": "2016 Summer Olympics"
+  },
+  {
+   "id": "376f1cba6427d7c2",
+   "kind": "answer",
+   "question": "A line with Williamsburg, Main Street and another station are in a state that's next to an ocean. When did that ocean start to open up?",
+   "gold_answers": [
+    "around 140 million years ago"
+   ],
+   "model_answer": "Around 140 million years ago"
+  },
+  {
+   "id": "a0cf5b32cf8836b3",
+   "kind": "answer",
+   "question": "Who burned down the city where Dunn Dunn's artist died in the war during which income tax started?",
+   "gold_answers": [
+    "Confederate Gen. John Bell Hood"
+   ],
+   "model_answer": "William Sherman"
+  },
+  {
+   "id": "7a2e555c166d5acb",
+   "kind": "answer",
+   "question": "Where do greyhound buses leave from in the city where the performer of Spirit If... was formed?",
+   "gold_answers": [
+    "Toronto Coach Terminal"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "33de235d75ae826f",
+   "kind": "answer",
+   "question": "What county is the city that shares a border with the state capital of the state where Purrysburg is located?",
+   "gold_answers": [
+    "Richland County",
+    "Richland County, South Carolina"
+   ],
+   "model_answer": "Richland County, South Carolina"
+  },
+  {
+   "id": "85313f223ca20186",
+   "kind": "answer",
+   "question": "How were the people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the country between Thailand and A Lim's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "By the Yaruba dynasty’s military forces."
+  },
+  {
+   "id": "8f388e01dc6af7d7",
+   "kind": "answer",
+   "question": "Among the top five largest urban areas in the state where Getting Away with Murder's performer was formed, where does city in which Alexander Golitzen died rank?",
+   "gold_answers": [
+    "third-largest"
+   ],
+   "model_answer": "Second-largest"
+  },
+  {
+   "id": "da88f2af0dc6eceb",
+   "kind": "answer",
+   "question": "What is the average yearly income for a person of the same nationality as the creator of MacGruder and Loud?",
+   "gold_answers": [
+    "$72,641"
+   ],
+   "model_answer": "$72,641 per household annually"
+  },
+  {
+   "id": "8a3e055b4a963741",
+   "kind": "answer",
+   "question": "When does the new season of the Carolina Hurricanes' league start?",
+   "gold_answers": [
+    "October 3, 2018"
+   ],
+   "model_answer": "Early October (October 3, 2018 for the 2018–19 season)"
+  },
+  {
+   "id": "68ef5c6cdc327f85",
+   "kind": "answer",
+   "question": "On Knight Rider's console, what was maximum games per year per developer imposed by Nintendo?",
+   "gold_answers": [
+    "five"
+   ],
+   "model_answer": "5 games per year"
+  },
+  {
+   "id": "c5fa6a0185e78e13",
+   "kind": "answer",
+   "question": "Who was in charge in the country that is the natural boundary between the country that hosted the tournament and the country where A Don is located?",
+   "gold_answers": [
+    "Thein Sein"
+   ],
+   "model_answer": "Zhou Enlai"
+  }
+ ],
+ "evidence": []
+}

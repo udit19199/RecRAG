@@ -76,8 +76,13 @@ Split every result by question type. The older-500 and new-500 split is retired
 - Agent: `runs/musique990/cells/graphrag/agent`, 990 answers, one repeat.
 - Agent with the graph off: `runs/musique990/cells/graphrag_nograph/agent_flex`
   (reported answers) and `runs/musique990/cells/graphrag_nograph/agent` (relay pass).
-- RAPTOR at 20 tree items: `runs/musique990/cells/raptor/k20`, 990 answers.
-- HippoRAG 2 at 20 passages: `runs/musique990/cells/hipporag/k20`, 990 answers.
+- RAPTOR at 20 and 100 tree items: `runs/musique990/cells/raptor/k20` and
+  `runs/musique990/cells/raptor/k100`, 990 answers each.
+- HippoRAG 2 at 20 and 100 passages: `runs/musique990/cells/hipporag/k20` and
+  `runs/musique990/cells/hipporag/k100`, 990 answers each.
+- Agent picks filled to 100 with Normal RAG:
+  `runs/musique990/cells/graphrag/agent_fill100`, 990 answers. This reuses the
+  saved agent picks and is a counterfactual fill cell, not a fresh agent search.
 - Answer verdicts: `runs/answer_verdicts/other/answers`.
 - Gold-fact verdicts: `runs/musique990/judge/per_question.jsonl`.
 - Shareable per-question files: each cell's `results_compact.csv` and
@@ -112,7 +117,7 @@ whose only gold answer is that there is no answer, the verdicts in
 guide line: saying the question cannot be answered is correct, naming an answer
 is wrong. A row with no model output counts as wrong.
 
-## Status, 4 Dec 2026
+## Status, 5 Dec 2026
 
 | Dataset | Answers | Answer judging | Gold facts |
 |---|---|---|---|
@@ -123,8 +128,9 @@ is wrong. A row with no model output counts as wrong.
 | MuSiQue, Normal RAG 10/20/50/100 | 990 each | done | done |
 | MuSiQue, agent | 990 | done | done |
 | MuSiQue, agent graph off | 990, two passes (flex and relay) | done | done |
-| MuSiQue, RAPTOR k20 | 990 | done | done |
-| MuSiQue, HippoRAG 2 k20 | 990 | done | done |
+| MuSiQue, RAPTOR k20/k100 | 990 each | done | done |
+| MuSiQue, HippoRAG 2 k20/k100 | 990 each | done | done |
+| MuSiQue, agent picks + fill 100 | 990 | done | done |
 
 Judge audits (Claude Opus, blind to the Haiku verdict):
 

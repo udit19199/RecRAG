@@ -1,0 +1,559 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "4ea4f6a7e56f8ff3",
+   "kind": "answer",
+   "question": "When did the majority party in the body which approves members of the American Cabinet gain control of the House?",
+   "gold_answers": [
+    "the 2010 election"
+   ],
+   "model_answer": "2010 midterm elections"
+  },
+  {
+   "id": "66150683451f94e5",
+   "kind": "answer",
+   "question": "In what region of the country of S-Fone is The place of birth of John Phan located?",
+   "gold_answers": [
+    "South Central Coast"
+   ],
+   "model_answer": "South Central Coast of Vietnam"
+  },
+  {
+   "id": "8d786ff748d6e5bf",
+   "kind": "answer",
+   "question": "Where does the body of water by the home of the Juicy Lucy empty into the gulf of Mexico?",
+   "gold_answers": [
+    "the Mississippi River Delta",
+    "Mississippi River Delta"
+   ],
+   "model_answer": "The Mississippi River Delta in the Gulf of Mexico"
+  },
+  {
+   "id": "99a6d6e871ca56c7",
+   "kind": "answer",
+   "question": "What was where the Yongle emperor greeted who the edict addressed GDP per person in 2013?",
+   "gold_answers": [
+    "RMB 98,174(US$16041)"
+   ],
+   "model_answer": "Nanjing; the Karmapa; RMB 98,174."
+  },
+  {
+   "id": "0a4c233daa97b7a7",
+   "kind": "answer",
+   "question": "Who burned down the city where Dunn Dunn's artist died in the war during which income tax started?",
+   "gold_answers": [
+    "Confederate Gen. John Bell Hood"
+   ],
+   "model_answer": "John Bell Hood"
+  },
+  {
+   "id": "cbdcb8963871055e",
+   "kind": "answer",
+   "question": "When was the region immediately north of the region of the country in Strangers No More and the Persian Gulf established?",
+   "gold_answers": [
+    "1932"
+   ],
+   "model_answer": "1932"
+  },
+  {
+   "id": "2684551b97cc2138",
+   "kind": "answer",
+   "question": "When was the region immediately north of the region prevailing with the disgrace of the Near East and the site of the most growth in desalination for agricultural use established?",
+   "gold_answers": [
+    "1932"
+   ],
+   "model_answer": "1958"
+  },
+  {
+   "id": "bec7454d34c40135",
+   "kind": "answer",
+   "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and A Magne's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "By Yaruba forces, who expelled the Portuguese from coastal strongholds."
+  },
+  {
+   "id": "19a72843124fc541",
+   "kind": "answer",
+   "question": "When did the luxury division of the manufacturer change the body style of RX 350?",
+   "gold_answers": [
+    "Sales began worldwide in April 2012"
+   ],
+   "model_answer": "March 2012, at the Geneva Motor Show."
+  },
+  {
+   "id": "5f990b92f614eec7",
+   "kind": "answer",
+   "question": "What does the name of the organization the Haiti national football team belongs to stand for?",
+   "gold_answers": [
+    "International Federation of Association Football",
+    "FIFA"
+   ],
+   "model_answer": "Confederation of North, Central America and Caribbean Association Football (CONCACAF)"
+  },
+  {
+   "id": "53d768c96ed027c3",
+   "kind": "answer",
+   "question": "Besides areas of the country gaining control of Florida after the conflict Charles Edmund Nugent participated in, what other differences exist between where Simon Sabiani died and Real Madrid?",
+   "gold_answers": [
+    "two cities"
+   ],
+   "model_answer": "Barcelona is in Catalonia; Real Madrid is based in Madrid, representing rival regions of Spain."
+  },
+  {
+   "id": "728f17f757019cff",
+   "kind": "answer",
+   "question": "Who were the leaders of the opposition of the party that controlled the house of representatives in 2002?",
+   "gold_answers": [
+    "anti-slavery activists, modernizers, ex Whigs and ex Free Soilers"
+   ],
+   "model_answer": "Dick Gephardt, House Minority Leader."
+  },
+  {
+   "id": "b36d544830236151",
+   "kind": "answer",
+   "question": "What dissolved privileges in Poland held by the empire that used Pan-Slavism as a tool, the leader of the North German Confederation during the Franco-Prussian War, and the Habsburg Monarchy?",
+   "gold_answers": [
+    "March Constitution of Poland",
+    "PL",
+    "POL",
+    "Poland"
+   ],
+   "model_answer": "The legal privileges of the Polish szlachta (nobility)"
+  },
+  {
+   "id": "73e83d95f2e1931d",
+   "kind": "answer",
+   "question": "Which has more national championships, university of the state having Fort Hill or university of the state whose primary was won by Edwards besides the state having Ted Wright Stadium?",
+   "gold_answers": [
+    "University of South Carolina",
+    "USC",
+    "SC"
+   ],
+   "model_answer": "University of South Carolina (10)"
+  },
+  {
+   "id": "a50060b82292b09e",
+   "kind": "answer",
+   "question": "What date did the Japanese get to the city where New Plaza Stadium is located, and the rest of the Guangdong province?",
+   "gold_answers": [
+    "November 5"
+   ],
+   "model_answer": "November 5, 1938"
+  },
+  {
+   "id": "14737c3d3b2dbbe2",
+   "kind": "answer",
+   "question": "When was the country established that lies immediately north of the Persian Gulf and the region where the country containing Urim is located?",
+   "gold_answers": [
+    "1932"
+   ],
+   "model_answer": "1932"
+  },
+  {
+   "id": "98b7ce2115bbdc89",
+   "kind": "answer",
+   "question": "When did the majority party in the body which determines the rules of the US House and US Senate gain control of the House?",
+   "gold_answers": [
+    "the 2010 election"
+   ],
+   "model_answer": "2006 midterm elections"
+  },
+  {
+   "id": "1f3a7905628635f4",
+   "kind": "answer",
+   "question": "What area shares a border, with the city that was the work location of an individual, who went to the U.S. state with a Mediterranean climate, during the Gold Rush?",
+   "gold_answers": [
+    "Rio Linda"
+   ],
+   "model_answer": "The Peninsula\n"
+  },
+  {
+   "id": "584dcb1607f8d49d",
+   "kind": "answer",
+   "question": "What shares a border with the city where the person who went to the state where most billionaires in America live during the gold rush works?",
+   "gold_answers": [
+    "Rio Linda"
+   ],
+   "model_answer": "The Pacific Ocean and San Francisco Bay"
+  },
+  {
+   "id": "d272bf3a05402a10",
+   "kind": "answer",
+   "question": "When did the country whose co-official language was used in the movie named after the place where Bela Linder died first attend the Olympics games as an independent team?",
+   "gold_answers": [
+    "2016"
+   ],
+   "model_answer": "2008 Summer Olympics"
+  },
+  {
+   "id": "a3fd158dd6b1cce9",
+   "kind": "answer",
+   "question": "What is the longest home run hit in the league where the team with the most games in the series after which the MLB MVP is awarded plays?",
+   "gold_answers": [
+    "about 575 feet"
+   ],
+   "model_answer": "About 575 feet"
+  },
+  {
+   "id": "817fefc714010a5c",
+   "kind": "answer",
+   "question": "Besides areas of the country gaining control of Florida after the conflict Charles Edmund Nugent participated in, what other differences exist between where Simon Sabiani died and Real Madrid?",
+   "gold_answers": [
+    "two cities"
+   ],
+   "model_answer": "Barcelona is in Catalonia; Real Madrid is based in Madrid, in Castile."
+  },
+  {
+   "id": "6a531347936f37e2",
+   "kind": "answer",
+   "question": "What does the US believe caused the country where Ercole Manfredi died to help Japan?",
+   "gold_answers": [
+    "blackmail",
+    "Blackmail"
+   ],
+   "model_answer": "Japanese blackmail and subsequent occupation by Japanese troops"
+  },
+  {
+   "id": "7bd3c1fab35b0801",
+   "kind": "answer",
+   "question": "In New Zealand, 12.6% of Christians belong to a church that is also active in Lesotho. What movement was led by a man who challenged this church?",
+   "gold_answers": [
+    "German Renaissance"
+   ],
+   "model_answer": "The Protestant Reformation, led by Martin Luther"
+  },
+  {
+   "id": "47bc353673ecfc20",
+   "kind": "answer",
+   "question": "By approximately what percentage did the Black Death reduce the population of the region that the Soviet Union feared invasion from?",
+   "gold_answers": [
+    "30% to 65%"
+   ],
+   "model_answer": "30–65%"
+  },
+  {
+   "id": "966ed9773f5cb40d",
+   "kind": "answer",
+   "question": "The military unit that operates destroyers and once had a ship named the USS Sanderling has a force called the seals. What does seal stand for?",
+   "gold_answers": [
+    "Sea, Air, and Land"
+   ],
+   "model_answer": "Sea, Air, and Land Teams"
+  },
+  {
+   "id": "8e3d3491b53c230a",
+   "kind": "answer",
+   "question": "When was the region immediately north of the region where the country in which Aluf can be found is located and the Persian Gulf established?",
+   "gold_answers": [
+    "1932"
+   ],
+   "model_answer": "1802"
+  },
+  {
+   "id": "8ac5634d176cbe33",
+   "kind": "answer",
+   "question": "What is the direction of flow of the body of water by the city sharing a border with Elizabeth Berg's birthplace?",
+   "gold_answers": [
+    "rises in northern Minnesota and meanders slowly southwards",
+    "Minnesota"
+   ],
+   "model_answer": "Southwards"
+  },
+  {
+   "id": "5762c761d47f76d7",
+   "kind": "answer",
+   "question": "Among the top five largest urban areas in the state where Infest's performer was formed, where does Veoh's headquarters city rank?",
+   "gold_answers": [
+    "third-largest"
+   ],
+   "model_answer": "3rd\n"
+  },
+  {
+   "id": "82b63bf436350865",
+   "kind": "answer",
+   "question": "When was the ruler that was dissolved after the Indian Rebellion of 1857 established?",
+   "gold_answers": [
+    "1599"
+   ],
+   "model_answer": "1599 (chartered in 1600)"
+  },
+  {
+   "id": "a069227454ada897",
+   "kind": "answer",
+   "question": "Who has the most hits in the league whose member team has the most wins of the championship series which proceeds the MVP award?",
+   "gold_answers": [
+    "Pete Rose"
+   ],
+   "model_answer": "Pete Rose"
+  },
+  {
+   "id": "2174f0ef0f4865dd",
+   "kind": "answer",
+   "question": "Where did the arguer that Oleg Lomakin's country of citizenship had become an imperialist power declare he would intervene in the Korean conflict?",
+   "gold_answers": [
+    "the Politburo",
+    "Politburo"
+   ],
+   "model_answer": "The Politburo\n"
+  },
+  {
+   "id": "56a5c049aaf02d5f",
+   "kind": "answer",
+   "question": "When was the country established that lies north of the region that prevailed with the disgrace of the \"Near East\" and the body of water containing The World islands?",
+   "gold_answers": [
+    "1932"
+   ],
+   "model_answer": "1867"
+  },
+  {
+   "id": "b1d1a35e77c696b9",
+   "kind": "answer",
+   "question": "When was the region immediately north of the region prevailing with the disgrace of the Near East and the final destination for the export crops established?",
+   "gold_answers": [
+    "1932"
+   ],
+   "model_answer": "The second half of the 19th century."
+  },
+  {
+   "id": "ab00928a775d4d1c",
+   "kind": "answer",
+   "question": "In what region of Phu Luong's country is John Phan's birthplace located?",
+   "gold_answers": [
+    "South Central Coast"
+   ],
+   "model_answer": "South Central Coast region of Vietnam"
+  },
+  {
+   "id": "9f7ad427a7863104",
+   "kind": "answer",
+   "question": "When is the opening day of the league of the team with the most titles from the event after which they give out the MLB MVP award?",
+   "gold_answers": [
+    "Thursday, March 29"
+   ],
+   "model_answer": "March 29, 2018"
+  },
+  {
+   "id": "87369dc8dad885da",
+   "kind": "answer",
+   "question": "How were the people from whom the new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the country between Thailand and Ban Hinlat's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "By Yaruba forces led by the Yaruba dynasty."
+  },
+  {
+   "id": "0476d78020dd7c64",
+   "kind": "answer",
+   "question": "Where is the headquarters of Radio Television of this country that has a co-official language that is the same as the language of Olivera Markovic?",
+   "gold_answers": [
+    "Pristina"
+   ],
+   "model_answer": "Sarajevo, Bosnia and Herzegovina"
+  },
+  {
+   "id": "9d5eaf5f4d204182",
+   "kind": "answer",
+   "question": "How many times did plague occur in the place of death of the creator of Violante?",
+   "gold_answers": [
+    "22"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "18e1067567a8d603",
+   "kind": "answer",
+   "question": "How long was the city where the Yongle emperor greeted the person the Ming court thought the representatives were sent by the capitol of Yaxing Coach's headquarters location?",
+   "gold_answers": [
+    "about 400 years"
+   ],
+   "model_answer": "53 years"
+  },
+  {
+   "id": "b4cbfdb21be150ab",
+   "kind": "answer",
+   "question": "Among the top five largest urban areas in the state where Getting Away with Murder's performer was formed, where does Veoh's headquarters city rank?",
+   "gold_answers": [
+    "third-largest"
+   ],
+   "model_answer": "Third-largest constituent urban area"
+  },
+  {
+   "id": "36e4b84ad2d26fdc",
+   "kind": "answer",
+   "question": "To what division of languages does one with an innovative form belong?",
+   "gold_answers": [
+    "Eastern block"
+   ],
+   "model_answer": "Eastern block"
+  },
+  {
+   "id": "e1121039b097a822",
+   "kind": "answer",
+   "question": "How were the people from whom the new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the country between Thailand and Ban Hinlat's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "They were defeated in 1613."
+  },
+  {
+   "id": "d09a471682fc4877",
+   "kind": "answer",
+   "question": "Where do Greyhound buses leave from in the city where the creator of Scene in the Northwest: Portrait of John Henry Lefroy lived when he died?",
+   "gold_answers": [
+    "Toronto Coach Terminal"
+   ],
+   "model_answer": "Toronto Coach Terminal"
+  },
+  {
+   "id": "ac192c027233a17d",
+   "kind": "answer",
+   "question": "What is the life expectancy of the type of retriever named after the body of water the Patuxent River turns into?",
+   "gold_answers": [
+    "average lifespan at 9.4 years"
+   ],
+   "model_answer": "9–11 years"
+  },
+  {
+   "id": "33cd8586826c9570",
+   "kind": "answer",
+   "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and Hiam district's country?",
+   "gold_answers": [
+    "The dynasty regrouped and defeated the Portuguese"
+   ],
+   "model_answer": "Yaruba forces expelled the Portuguese from Muscat and East African coastal strongholds."
+  },
+  {
+   "id": "d11d791664cfc351",
+   "kind": "answer",
+   "question": "What is the life expectancy of the type of retriever named after the body of water the Patuxent River turns into?",
+   "gold_answers": [
+    "average lifespan at 9.4 years"
+   ],
+   "model_answer": "About 9.4 years on average."
+  },
+  {
+   "id": "0ff69ade4df1e3d5",
+   "kind": "answer",
+   "question": "Where did the arguer that the country Directive 10/2 called for actions against had become an imperialist power declare he would intervene in the Korean conflict?",
+   "gold_answers": [
+    "the Politburo",
+    "Politburo"
+   ],
+   "model_answer": "To the Politburo of the Chinese Communist Party."
+  },
+  {
+   "id": "7e6f4b7be84ec7fe",
+   "kind": "answer",
+   "question": "What were the Genesis's advantages over the platform that plays Sunman?",
+   "gold_answers": [
+    "built on 16-bit architectures and offered improved graphics and sound",
+    "16-bit",
+    "16-bit architecture"
+   ],
+   "model_answer": "A 16-bit architecture, better graphics and sound, a larger game library, and a lower price."
+  },
+  {
+   "id": "a487f4d555d83cb0",
+   "kind": "answer",
+   "question": "When was the all-star game played for the league that includes the team with the most titles won just before the mlb mvp is awarded?",
+   "gold_answers": [
+    "July 11, 2017"
+   ],
+   "model_answer": "July 12, 2016"
+  },
+  {
+   "id": "2279fecb0e331db0",
+   "kind": "answer",
+   "question": "During British rule, what wood product was produced primarily in the country between the country that hosted the tournament and the country where That Dam is from?",
+   "gold_answers": [
+    "75% of the world's teak"
+   ],
+   "model_answer": "Teakwood"
+  },
+  {
+   "id": "9d4b3f1908d10670",
+   "kind": "answer",
+   "question": "Who won the Indy Car Race in the largest city and state of the state where the performer of East Coasting is from?",
+   "gold_answers": [
+    "Mario Andretti"
+   ],
+   "model_answer": "Josef Newgarden"
+  },
+  {
+   "id": "3d25c53ec7b5c51d",
+   "kind": "answer",
+   "question": "What location borders the city founded by a former newspaper publisher selling supplies in the state where the valley girl accent originated?",
+   "gold_answers": [
+    "Rio Linda"
+   ],
+   "model_answer": "American River"
+  },
+  {
+   "id": "7860fea01e11a253",
+   "kind": "answer",
+   "question": "When did the headquarters city of Kentucky Tavern's manufacturer elect its first black mayor?",
+   "gold_answers": [
+    "1970s"
+   ],
+   "model_answer": "The 1970s"
+  },
+  {
+   "id": "7e137665cf6583da",
+   "kind": "answer",
+   "question": "What event caused the Liberal Party of Australia's longest-serving leader to become Prime Minister?",
+   "gold_answers": [
+    "Lyons' death in 1939"
+   ],
+   "model_answer": "Joseph Lyons’s death\n"
+  },
+  {
+   "id": "a32eec66250a7701",
+   "kind": "answer",
+   "question": "Where does the city where Alexander Golitzen died rank in the top five largest urban areas of the state where the band that Jacoby Shaddix is a member of formed?",
+   "gold_answers": [
+    "third-largest"
+   ],
+   "model_answer": "Third-largest urban area"
+  },
+  {
+   "id": "7156495651b4a201",
+   "kind": "answer",
+   "question": "In what state is the district where the one who wanted to reform and address the institution behind the religion of Egidio Vagnozzi preached a sermon?",
+   "gold_answers": [
+    "Saxony-Anhalt"
+   ],
+   "model_answer": "New York"
+  },
+  {
+   "id": "c50f4fbca07fe0fe",
+   "kind": "answer",
+   "question": "When did the majority party in the body which approves members of the American Cabinet gain control of the House?",
+   "gold_answers": [
+    "the 2010 election"
+   ],
+   "model_answer": "2010"
+  },
+  {
+   "id": "243fe17bd48e49af",
+   "kind": "answer",
+   "question": "When was the region immediately north of the region where Israel is located and the final destination for the export crops established?",
+   "gold_answers": [
+    "1932"
+   ],
+   "model_answer": "Second half of the 19th century"
+  },
+  {
+   "id": "77a693c4cb331491",
+   "kind": "answer",
+   "question": "What country is between Lithuania and the country many expelled French Jews relocated to, along with the country of citizenship of Marie Antoinette's mother?",
+   "gold_answers": [
+    "Kaliningrad Oblast"
+   ],
+   "model_answer": "Russia"
+  }
+ ],
+ "evidence": []
+}

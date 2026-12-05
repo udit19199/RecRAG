@@ -1072,9 +1072,12 @@ paper_musique = [
     (3, "Normal RAG", 50, [[57.3, 28.2, 63.9], [67.0, 17.6, 47.0], [39.4, 34.5, 12.4]]),
     (4, "Normal RAG", 100, [[61.2, 24.8, 73.6], [71.2, 11.5, 59.7], [40.3, 32.7, 20.6]]),
     (5, "Agentic Hybrid RAG", 10, [[60.9, 23.6, 53.0], [60.0, 20.3, 23.3], [37.0, 41.2, 5.5]]),
-    (6, OFF, 10, [[67.3, 18.8, 71.5], [67.6, 15.5, 32.1], [40.0, 37.0, 11.5]]),
-    (7, "RAPTOR", 20, [[53.9, 32.7, 53.0], [63.0, 18.5, 28.2], [34.2, 38.2, 1.8]]),
-    (8, "HippoRAG 2", 20, [[66.7, 19.7, 75.5], [63.9, 17.6, 38.5], [36.1, 38.8, 7.9]]),
+    (6, OFF, 10, [[67.3, 18.8, 71.5], [67.6, 15.5, 32.1], [39.4, 37.0, 11.5]]),
+    (7, "Agentic Hybrid RAG, picks + fill", 100, [[68.5, 18.2, 76.4], [69.1, 12.7, 63.0], [44.8, 31.5, 26.4]]),
+    (8, "RAPTOR", 20, [[53.9, 32.7, 53.0], [63.0, 18.5, 28.2], [34.2, 38.2, 1.8]]),
+    (9, "RAPTOR", 100, [[61.2, 25.5, 71.2], [68.8, 14.8, 57.0], [45.2, 29.4, 17.6]]),
+    (10, "HippoRAG 2", 20, [[66.7, 19.7, 75.5], [63.9, 17.6, 38.5], [36.1, 38.8, 7.9]]),
+    (11, "HippoRAG 2", 100, [[69.1, 16.4, 83.0], [70.6, 13.0, 64.2], [41.2, 32.4, 25.2]]),
 ]
 for line, method, k, by_depth in paper_musique:
     for d, vals in zip(("2hop", "3hop", "4hop"), by_depth):
@@ -1090,7 +1093,7 @@ paper_graph = [
     (2, "multihop_rag", "1000", "temporal", 71.2, 74.8, 3.6, -2.0, 9.2, "graph_off_10_vs_agent_10"),
     (3, "musique", "990", "2hop", 60.9, 67.3, 6.4, 2.1, 10.9, "graph_off_flex_vs_agent"),
     (4, "musique", "990", "3hop", 60.0, 67.6, 7.6, 3.0, 12.1, "graph_off_flex_vs_agent"),
-    (5, "musique", "990", "4hop", 37.0, 40.0, 3.0, -1.2, 7.3, "graph_off_flex_vs_agent"),
+    (5, "musique", "990", "4hop", 37.0, 39.4, 2.4, -1.8, 6.7, "graph_off_flex_vs_agent"),
 ]
 for line, ds, qs, t, agent, off, diff, lo, hi, comparison in paper_graph:
     base = dict(dataset=ds, model="gpt-6-luna", question_set=qs, type=t, passages=10, measure="answered_right")
@@ -1224,7 +1227,7 @@ forest_items = [
     (12, "multihop_rag", "1000", "graph_off_10_vs_agent_10", "temporal", 3.6, -2.0, 9.2),
     (13, "musique", "990", "graph_off_flex_vs_agent", "2hop", 6.4, 2.1, 10.9),
     (14, "musique", "990", "graph_off_flex_vs_agent", "3hop", 7.6, 3.0, 12.1),
-    (15, "musique", "990", "graph_off_flex_vs_agent", "4hop", 3.0, -1.2, 7.3),
+    (15, "musique", "990", "graph_off_flex_vs_agent", "4hop", 2.4, -1.8, 6.7),
 ]
 for pos, ds, qs, comparison, t, diff, lo, hi in forest_items:
     check_paired(3, f"generated/fig_forest.tex item {pos} {comparison} {t}", ds, qs, comparison, t, diff, lo, hi)

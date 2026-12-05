@@ -1,4 +1,4 @@
-stage: done
-progress: hipporag k20 retrieval, answers and judging complete
+stage: running
+progress: answered hipporag/k100 on flex: 990/990
 last error: none
-updated: 2026-12-04 18:11:07 UTC
+updated: 2026-12-05 16:41:58 UTC
