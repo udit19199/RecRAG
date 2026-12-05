@@ -137,8 +137,8 @@ def judge_commands():
             status_path = ROOT / "runs/answer_verdicts/other/status/judge.md"
             if attempt == 7 or not (status_path.exists() and "rate limit" in status_path.read_text().lower()):
                 raise
-            say("answer judge rate limited; waiting 10 minutes")
-            time.sleep(600)
+            say("answer judge rate limited; waiting 150 minutes")
+            time.sleep(9000)
     env3 = env.copy()
     env3["RECRAG_FACT_OUT"] = "runs/musique990/judge"
     run([".venv/bin/python", "runs/musique990/scripts/judge_cell.py"], log=RUN / "logs/judge.log", env=env3)
@@ -156,8 +156,8 @@ def judge_commands():
             status_path = ROOT / "runs/musique990/status/facts.md"
             if attempt == 7 or not (status_path.exists() and "rate limit" in status_path.read_text().lower()):
                 raise
-            say("gold-fact judge rate limited; waiting 10 minutes")
-            time.sleep(600)
+            say("gold-fact judge rate limited; waiting 150 minutes")
+            time.sleep(9000)
     run([".venv/bin/python", "runs/musique990/scripts/score_facts.py"], log=RUN / "logs/score-facts.log", env=env)
 
 
