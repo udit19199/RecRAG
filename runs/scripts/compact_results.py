@@ -54,7 +54,7 @@ def verdicts() -> dict[str, bool]:
             continue
         for path in sorted(folder.glob("verdicts-answers-*.json")):
             for row in json.loads(path.read_text()):
-                found[row["id"]] = bool(row["correct"])
+                found.setdefault(row["id"], bool(row["correct"]))
     return found
 
 
