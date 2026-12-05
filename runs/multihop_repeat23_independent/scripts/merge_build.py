@@ -22,7 +22,7 @@ def high_settings(k: int) -> str:
     benchmark.LLMSettings.model_rebuild(force=True)
     benchmark.Settings.model_rebuild(force=True)
     data = tomllib.loads((ROOT / "runs/fresh500/config.relay.toml").read_text())
-    data["llm"]["reasoning_effort"] = "high"
+    data["llm"]["reasoning_effort"] = "medium"
     data["retrieval"] = {"top_k": k, "rerank": False, "rerank_candidate_k": 20, "rerank_top_k": 10, "ircot": False, "max_steps": 2}
     return benchmark.Settings.model_validate(data).model_dump_json(indent=2)
 
@@ -38,7 +38,7 @@ def expected_ids(half: str, subset: str) -> list[str]:
 def merge_job(job: dict) -> Path:
     folder = work(job["half"], job["method"], job["k"], job["rep"], job["subset"])
     rows = {}
-    for shard in sorted(folder.glob("shard-*/retrieval.jsonl")):
+    for shard in sorted(folder.glob("medium-shard-*/retrieval.jsonl")):
         for line in shard.read_text().splitlines():
             if line.strip():
                 row = json.loads(line)

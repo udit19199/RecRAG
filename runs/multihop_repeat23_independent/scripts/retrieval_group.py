@@ -27,7 +27,7 @@ def main() -> None:
     status.parent.mkdir(parents=True, exist_ok=True)
     for number, job in enumerate(jobs, 1):
         folder = work(job["half"], job["method"], job["k"], job["rep"], job["subset"])
-        done = sum(1 for line in (folder / "shard-0/retrieval.jsonl").open()) if (folder / "shard-0/retrieval.jsonl").exists() else 0
+        done = sum(1 for line in (folder / "medium-shard-0/retrieval.jsonl").open()) if (folder / "medium-shard-0/retrieval.jsonl").exists() else 0
         expected = 500 if job["subset"] == "all" else 250
         if done >= expected:
             continue

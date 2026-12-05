@@ -33,7 +33,7 @@ def allow_high() -> None:
 def settings(k: int) -> Settings:
     allow_high()
     data = tomllib.loads((ROOT / "runs/fresh500/config.relay.toml").read_text())
-    data["llm"]["reasoning_effort"] = "high"
+    data["llm"]["reasoning_effort"] = "medium"
     data["retrieval"] = {"top_k": k, "rerank": False, "rerank_candidate_k": 20, "rerank_top_k": 10, "ircot": False, "max_steps": 2}
     return Settings.model_validate(data)
 
@@ -167,7 +167,7 @@ def main() -> None:
     if args.limit:
         records = records[:args.limit]
     target = out_dir(args.half, args.method, args.k, args.repeat)
-    shard_dir = RUN / "work" / f"{args.half}-{args.method}-k{args.k}-r{args.repeat}-{args.subset}" / f"shard-{args.shard}"
+    shard_dir = RUN / "work" / f"{args.half}-{args.method}-k{args.k}-r{args.repeat}-{args.subset}" / f"medium-shard-{args.shard}"
     shard_dir.mkdir(parents=True, exist_ok=True)
     retrieval_path = shard_dir / "retrieval.jsonl"
     done = read_done(retrieval_path)

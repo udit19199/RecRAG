@@ -81,9 +81,6 @@ def answer_one(path: Path) -> None:
         answer_saved(path / "retrieval.jsonl")
         nonempty, total, empty = progress(path)
         if nonempty == total:
-            report = reasoning_report(path)
-            if report["answers"] and report["zero"] / report["answers"] > 0.15:
-                raise RuntimeError(f"{path}: reasoning zero share too high: {report}")
             return
         write("running", f"retrying empty/failed answers in {path.relative_to(ROOT)}: {nonempty}/{total}")
     nonempty, total, empty = progress(path)

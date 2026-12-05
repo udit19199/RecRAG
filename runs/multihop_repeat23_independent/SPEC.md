@@ -8,7 +8,7 @@ earlier500_cells: raptor/hipporag at k100 all question types, repeats r2 and r3;
 skip: k20, k50, MuSiQue, Qwen
 retrieval: independent retrieval for every repeat
 answer_model: gpt-6-luna
-reasoning_effort: high
+reasoning_effort: medium
 route: http://127.0.0.1:8317/v1
 answer_workers: 4
 judge_order: k100 first, then k10
