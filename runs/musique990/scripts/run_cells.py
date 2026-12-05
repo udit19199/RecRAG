@@ -1101,7 +1101,7 @@ def wrong_passages(row: dict, top_k: int, method: str) -> bool:
     if actual == top_k:
         return False
     if method == "raptor":
-        return top_k != 100
+        return top_k == 100
     if any(step.get("tool") == "agent_then_rag_k100_fill" for step in row.get("retrieval", {}).get("trace", [])):
         return actual not in {98, 99, 100}
     capacity = trace_evidence_capacity(row)
