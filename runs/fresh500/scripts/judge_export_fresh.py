@@ -132,11 +132,16 @@ def covered_fact_tasks() -> set[str]:
 def fact_reuse_index() -> dict[str, dict]:
     if os.environ.get("RECRAG_FACT_NO_REUSE") == "1":
         return {}
-    cache = OUT / "fact-reuse-index.json"
+    musique_central = ROOT / "runs/musique990/judge/judge_pending"
+    use_musique = OUT.resolve() == (ROOT / "runs/musique990/judge").resolve()
+    cache = OUT / ("fact-reuse-index-v3.json" if use_musique else "fact-reuse-index.json")
     if cache.exists():
         return json.loads(cache.read_text())
     index: dict[str, dict] = {}
-    for source in FACT_SOURCES:
+    sources = list(FACT_SOURCES)
+    if use_musique:
+        sources.insert(0, musique_central)
+    for source in sources:
         if not source.exists():
             continue
         tasks: dict[str, JudgeTask] = {}

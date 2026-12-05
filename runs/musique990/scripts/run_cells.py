@@ -67,7 +67,10 @@ CELLS = [
     CellSpec("graphrag", "agent", 10),
     CellSpec("graphrag_nograph", "agent_flex", 10),
     CellSpec("raptor", "k20", 20),
+    CellSpec("raptor", "k100", 100),
     CellSpec("hipporag", "k20", 20),
+    CellSpec("hipporag", "k100", 100),
+    CellSpec("graphrag", "agent_fill100", 100),
 ]
 
 
@@ -1093,6 +1096,8 @@ def wrong_passages(row: dict, top_k: int, method: str) -> bool:
     if actual < 1 or actual > top_k:
         return True
     if actual == top_k or method == "raptor":
+        return False
+    if any(step.get("tool") == "agent_then_rag_k100_fill" for step in row.get("retrieval", {}).get("trace", [])):
         return False
     capacity = trace_evidence_capacity(row)
     return not capacity or actual != min(top_k, capacity)

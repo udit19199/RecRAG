@@ -20,7 +20,10 @@ CELLS = [
     MUSIQUE / "cells/graphrag_nograph/agent",
     MUSIQUE / "cells/graphrag_nograph/agent_flex",
     MUSIQUE / "cells/raptor/k20",
+    MUSIQUE / "cells/raptor/k100",
     MUSIQUE / "cells/hipporag/k20",
+    MUSIQUE / "cells/hipporag/k100",
+    MUSIQUE / "cells/graphrag/agent_fill100",
 ]
 
 

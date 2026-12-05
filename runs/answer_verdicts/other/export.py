@@ -54,6 +54,7 @@ def cells() -> list[str]:
         dirs += glob.glob(str(ROOT / f"runs/fresh500/cells/{dataset}/*/k*"))
         dirs += glob.glob(str(ROOT / f"runs/final500/{dataset}/*/2*"))
     dirs += glob.glob(str(ROOT / "runs/musique990/cells/*/k*"))
+    dirs.append(str(ROOT / "runs/musique990/cells/graphrag/agent_fill100"))
     return dirs
 
 

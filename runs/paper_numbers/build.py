@@ -577,7 +577,10 @@ MQ_CELLS = [
     ("Agentic Hybrid RAG, graph off", 10, "graphrag_nograph/agent_flex", "flex pass (reported)"),
     ("Agentic Hybrid RAG, graph off (relay pass)", 10, "graphrag_nograph/agent", "relay pass"),
     ("RAPTOR", 20, "raptor/k20", "20 tree items"),
+    ("RAPTOR", 100, "raptor/k100", "100 tree items"),
     ("HippoRAG 2", 20, "hipporag/k20", "20 passages"),
+    ("HippoRAG 2", 100, "hipporag/k100", "100 passages"),
+    ("Agentic Hybrid RAG, picks + fill", 100, "graphrag/agent_fill100", "agent picks, then Normal RAG fill"),
 ]
 
 
@@ -620,6 +623,12 @@ MQ_PAIRS = [
     ("raptor_vs_normal_rag_20", "raptor/k20", "rag/k20"),
     ("hipporag_vs_normal_rag_20", "hipporag/k20", "rag/k20"),
     ("hipporag_vs_raptor_20", "hipporag/k20", "raptor/k20"),
+    ("agent_fill100_vs_normal_rag_100", "graphrag/agent_fill100", "rag/k100"),
+    ("raptor100_vs_normal_rag_100", "raptor/k100", "rag/k100"),
+    ("hipporag100_vs_normal_rag_100", "hipporag/k100", "rag/k100"),
+    ("hipporag100_vs_raptor100", "hipporag/k100", "raptor/k100"),
+    ("hipporag100_vs_agent_fill100", "hipporag/k100", "graphrag/agent_fill100"),
+    ("raptor100_vs_agent_fill100", "raptor/k100", "graphrag/agent_fill100"),
 ]
 for name, a, b in MQ_PAIRS:
     for g in ["2hop", "3hop", "4hop", "all_depths"]:
