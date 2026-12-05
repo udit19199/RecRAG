@@ -187,11 +187,26 @@ def compact():
     run([".venv/bin/python", "runs/scripts/compact_results.py", *cells, "--table", "runs/musique990/results_by_hop.csv"], log=RUN / "logs/compact.log", env=env)
 
 
+def local_retrieval_complete():
+    for method, setup in CELLS:
+        path = ROOT / f"runs/musique990/cells/{method}/{setup}/retrieval.jsonl"
+        try:
+            rows = [json.loads(line) for line in path.open() if line.strip()]
+        except (OSError, json.JSONDecodeError):
+            return False
+        if len(rows) != 990 or len({row["record_id"] for row in rows}) != 990:
+            return False
+    return True
+
+
 def main():
     try:
         status("running", "finish chain started")
-        wait_retrieval()
-        pull_cells()
+        if local_retrieval_complete():
+            say("local retrieval already complete; skipping VM pull")
+        else:
+            wait_retrieval()
+            pull_cells()
         status("running", "answering k100 cells")
         wait_agent_answer()
         answer("raptor", "k100")
