@@ -90,14 +90,15 @@ def index_dir(method: str, template_row: SavedRetrieval) -> Path:
 
 
 def read_done(path: Path) -> set[str]:
-    if not path.exists():
-        return set()
     done = set()
-    for line in path.read_text().splitlines():
-        if line.strip():
-            row = json.loads(line)
-            if not row.get("retrieval_error"):
-                done.add(row["record_id"])
+    for source in sorted(path.parent.glob("medium-shard-*/retrieval.jsonl")) + ([path] if path.exists() else []):
+        if not source.exists():
+            continue
+        for line in source.read_text().splitlines():
+            if line.strip():
+                row = json.loads(line)
+                if not row.get("retrieval_error"):
+                    done.add(row["record_id"])
     return done
 
 

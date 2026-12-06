@@ -11,6 +11,17 @@ from common import RUN, retrieval_jobs, work
 PY = {True: ROOT / ".venv-hipporag/bin/python", False: ROOT / ".venv/bin/python"}
 
 
+def done_count(folder: Path) -> int:
+    ids = set()
+    for path in sorted(folder.glob("medium-shard-*/retrieval.jsonl")):
+        for line in path.read_text().splitlines():
+            if line.strip():
+                row = json.loads(line)
+                if not row.get("retrieval_error"):
+                    ids.add(row["record_id"])
+    return len(ids)
+
+
 def group_jobs(group: str):
     jobs = retrieval_jobs()
     if group == "graph":
@@ -29,7 +40,7 @@ def main() -> None:
     status.parent.mkdir(parents=True, exist_ok=True)
     for number, job in enumerate(jobs, 1):
         folder = work(job["half"], job["method"], job["k"], job["rep"], job["subset"])
-        done = sum(1 for line in (folder / "medium-shard-0/retrieval.jsonl").open()) if (folder / "medium-shard-0/retrieval.jsonl").exists() else 0
+        done = done_count(folder)
         expected = 500 if job["subset"] == "all" else 250
         if done >= expected:
             continue
@@ -41,12 +52,33 @@ def main() -> None:
             "--repeat", str(job["rep"]), "--subset", job["subset"], "--shard", "0", "--shards", "1",
             "--workers", "1",
         ]
-        log = RUN / "logs" / f"{args.group}-{number}.log"
-        with log.open("a") as out:
-            result = subprocess.run(cmd, cwd=ROOT, stdout=out, stderr=subprocess.STDOUT)
-        if result.returncode:
-            status.write_text(json.dumps({"stage": "failed", "progress": f"{number}/{len(jobs)} {job}", "error": f"exit {result.returncode}; see {log}", "updated": datetime.now(UTC).isoformat()}, indent=1))
-            raise SystemExit(result.returncode)
+        if job["method"] == "graphrag":
+            commands = []
+            for shard in [0, 1]:
+                shard_cmd = list(cmd)
+                shard_cmd[shard_cmd.index("--shard") + 1] = str(shard)
+                shard_cmd[shard_cmd.index("--shards") + 1] = "2"
+                commands.append((shard, shard_cmd))
+            logs = []
+            procs = []
+            for shard, shard_cmd in commands:
+                log = RUN / "logs" / f"{args.group}-{number}-s{shard}.log"
+                out = log.open("a")
+                logs.append((out, log))
+                procs.append(subprocess.Popen(shard_cmd, cwd=ROOT, stdout=out, stderr=subprocess.STDOUT))
+            codes = [proc.wait() for proc in procs]
+            for out, _ in logs:
+                out.close()
+            if any(codes):
+                status.write_text(json.dumps({"stage": "failed", "progress": f"{number}/{len(jobs)} {job}", "error": f"shard exits {codes}", "updated": datetime.now(UTC).isoformat()}, indent=1))
+                raise SystemExit(next(code for code in codes if code))
+        else:
+            log = RUN / "logs" / f"{args.group}-{number}.log"
+            with log.open("a") as out:
+                result = subprocess.run(cmd, cwd=ROOT, stdout=out, stderr=subprocess.STDOUT)
+            if result.returncode:
+                status.write_text(json.dumps({"stage": "failed", "progress": f"{number}/{len(jobs)} {job}", "error": f"exit {result.returncode}; see {log}", "updated": datetime.now(UTC).isoformat()}, indent=1))
+                raise SystemExit(result.returncode)
     status.write_text(json.dumps({"stage": "done", "progress": f"{len(jobs)}/{len(jobs)}", "updated": datetime.now(UTC).isoformat()}, indent=1))
 
 
