@@ -6,14 +6,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "runs/multihop_repeat23_independent/scripts"))
-from common import RUN, retrieval_jobs, work
+from common import RUN, retrieval_jobs, shard_prefix, work
 
 PY = {True: ROOT / ".venv-hipporag/bin/python", False: ROOT / ".venv/bin/python"}
 
 
-def done_count(folder: Path) -> int:
+def done_count(folder: Path, prefix: str) -> int:
     ids = set()
-    for path in sorted(folder.glob("medium-shard-*/retrieval.jsonl")):
+    for path in sorted(folder.glob(f"{prefix}-*/retrieval.jsonl")):
         for line in path.read_text().splitlines():
             if line.strip():
                 row = json.loads(line)
@@ -40,7 +40,7 @@ def main() -> None:
     status.parent.mkdir(parents=True, exist_ok=True)
     for number, job in enumerate(jobs, 1):
         folder = work(job["half"], job["method"], job["k"], job["rep"], job["subset"])
-        done = done_count(folder)
+        done = done_count(folder, shard_prefix(job["method"], job["k"]))
         expected = 500 if job["subset"] == "all" else 250
         if done >= expected:
             continue

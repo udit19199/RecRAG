@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "runs/budget_ladder/scripts"))
 
 import benchmark
 import ladder
-from common import RUN, cell, questions, retrieval_jobs, work
+from common import RUN, cell, questions, retrieval_jobs, shard_prefix, work
 from cost import QuestionCost
 from dataset import load_multihop_rag_record
 
@@ -38,7 +38,7 @@ def expected_ids(half: str, subset: str) -> list[str]:
 def merge_job(job: dict) -> Path:
     folder = work(job["half"], job["method"], job["k"], job["rep"], job["subset"])
     rows = {}
-    for shard in sorted(folder.glob("medium-shard-*/retrieval.jsonl")):
+    for shard in sorted(folder.glob(f"{shard_prefix(job['method'], job['k'])}-*/retrieval.jsonl")):
         for line in shard.read_text().splitlines():
             if line.strip():
                 row = json.loads(line)
@@ -115,10 +115,14 @@ def build_graph100() -> None:
 
 
 def main() -> None:
+    only = sys.argv[1:]
     written = []
     for job in retrieval_jobs():
+        if only and f"{job['method']}/k{job['k']}" not in only:
+            continue
         written.append(str(merge_job(job).relative_to(ROOT)))
-    build_graph100()
+    if not only:
+        build_graph100()
     print(json.dumps({"merged": len(written), "cells": written}, indent=1))
 
 

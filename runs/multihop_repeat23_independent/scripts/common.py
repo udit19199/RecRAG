@@ -23,6 +23,10 @@ def work(half: str, method: str, k: int, rep: int, subset: str) -> Path:
     return RUN / "work" / f"{half}-{method}-k{k}-r{rep}-{subset}"
 
 
+def shard_prefix(method: str, k: int) -> str:
+    return "medium-uncapped-shard" if method == "raptor" and k == 100 else "medium-shard"
+
+
 def retrieval_jobs() -> list[dict]:
     jobs = []
     for method in ["rag", "raptor", "hipporag"]:

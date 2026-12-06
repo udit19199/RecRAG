@@ -9,10 +9,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "runs/budget_ladder/scripts"))
+sys.path.insert(0, str(ROOT / "runs/multihop_repeat23_independent/scripts"))
 
 import benchmark
 import ladder
 from benchmark import FailedAttempt, SavedRetrieval, Settings, method_setup
+from common import shard_prefix
 from cost import measure, metering_builds
 from dataset import load_multihop_rag_record
 from dotenv import load_dotenv
@@ -89,9 +91,9 @@ def index_dir(method: str, template_row: SavedRetrieval) -> Path:
     return ladder.loc(template_row.index_dir)
 
 
-def read_done(path: Path) -> set[str]:
+def read_done(path: Path, prefix: str) -> set[str]:
     done = set()
-    for source in sorted(path.parent.parent.glob("medium-shard-*/retrieval.jsonl")):
+    for source in sorted(path.parent.parent.glob(f"{prefix}-*/retrieval.jsonl")):
         if not source.exists():
             continue
         for line in source.read_text().splitlines():
@@ -161,6 +163,7 @@ def main() -> None:
 
     load_dotenv(ROOT / ".env", override=True)
     ladder.relay_env()
+    os.environ["RECRAG_RAPTOR_TOKEN_CAP"] = "0"
     run_settings = settings(args.k)
     template_row = template(args.method)
     records = [load_multihop_rag_record(i) for i in record_indices(args.half, args.subset)]
@@ -168,10 +171,10 @@ def main() -> None:
     if args.limit:
         records = records[:args.limit]
     target = out_dir(args.half, args.method, args.k, args.repeat)
-    shard_dir = RUN / "work" / f"{args.half}-{args.method}-k{args.k}-r{args.repeat}-{args.subset}" / f"medium-shard-{args.shard}"
+    shard_dir = RUN / "work" / f"{args.half}-{args.method}-k{args.k}-r{args.repeat}-{args.subset}" / f"{shard_prefix(args.method, args.k)}-{args.shard}"
     shard_dir.mkdir(parents=True, exist_ok=True)
     retrieval_path = shard_dir / "retrieval.jsonl"
-    done = read_done(retrieval_path)
+    done = read_done(retrieval_path, shard_prefix(args.method, args.k))
     records = [r for r in records if r.id not in done]
     (shard_dir / "settings.json").write_text(run_settings.model_dump_json(indent=2))
     state = {"message": "starting"}
