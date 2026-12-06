@@ -5,6 +5,10 @@ Usage (repo root):
 
 Each cell gets results_compact.csv with the question, the gold answers, the answer
 given and its scores. The prompt, retrieved text, timings and costs are left out.
+answered_right follows runs/paper_numbers/build.py: a question whose only gold answer is
+"No answer" or "Insufficient information." takes its verdict from
+runs/answer_verdicts/no_answer_gold only; every other row takes the first verdict in
+GENERAL_SOURCES order. A row with no output is 0; a row without a verdict is blank.
 Also writes runs/musique990/results_by_hop.csv for every cell passed in.
 """
 
@@ -32,33 +36,40 @@ def rows(path: Path):
                 yield json.loads(line)
 
 
-VERDICT_SOURCES = [
+GENERAL_SOURCES = [
     "runs/final500/judge/answers",
     "runs/budget_ladder/judge/answers",
     "runs/nograph/judge/answers",
     "runs/fresh500/judge/answers",
-    "runs/qwen/judge/answers",
-    "runs/qwen/judge_fair/answers",
+    "runs/judge_paper/answers",
     "runs/answer_verdicts/multihop/answers",
     "runs/answer_verdicts/other/answers",
     "runs/answer_verdicts/paper_backfill/answers",
-    "runs/answer_verdicts/no_answer_gold/answers",
+    "runs/qwen/judge/answers",
+    "runs/qwen/judge_fair/answers",
 ]
+NO_ANSWER_SOURCE = "runs/answer_verdicts/no_answer_gold/answers"
 
 
-def verdicts() -> dict[str, bool]:
+def load(sources: list[str]) -> dict[str, bool]:
     found: dict[str, bool] = {}
-    for source in VERDICT_SOURCES:
-        folder = ROOT / source
-        if not folder.is_dir():
-            continue
-        for path in sorted(folder.glob("verdicts-answers-*.json")):
+    for source in sources:
+        for path in sorted((ROOT / source).glob("verdicts-answers-*.json")):
             for row in json.loads(path.read_text()):
-                found.setdefault(row["id"], bool(row["correct"]))
+                if type(row.get("correct")) is bool:
+                    found.setdefault(row["id"], row["correct"])
     return found
 
 
-def compact(cell: Path, judged: dict[str, bool]) -> dict:
+def verdicts() -> tuple[dict[str, bool], dict[str, bool]]:
+    return load(GENERAL_SOURCES), load([NO_ANSWER_SOURCE])
+
+
+def is_no_answer_gold(gold: list[str]) -> bool:
+    return [g.strip() for g in gold] in (["No answer"], ["Insufficient information."])
+
+
+def compact(cell: Path, judged: tuple[dict[str, bool], dict[str, bool]]) -> dict:
     out = cell / "results_compact.csv"
     by_hop: dict[str, list[float]] = {}
     count = 0
@@ -67,14 +78,15 @@ def compact(cell: Path, judged: dict[str, bool]) -> dict:
         writer.writeheader()
         for row in rows(cell):
             answer = row.get("answer") or ""
-            key = answer_key(row["question"], answer) if answer.strip() else None
-            right = judged.get(key) if key else False
+            gold = row.get("expected_answers") or []
+            store = judged[1] if is_no_answer_gold(gold) else judged[0]
+            right = store.get(answer_key(row["question"], answer)) if answer.strip() else False
             writer.writerow(
                 {
                     "record_id": row["record_id"],
                     "question_type": row["question_type"],
                     "question": row["question"],
-                    "expected_answers": "; ".join(row.get("expected_answers") or []),
+                    "expected_answers": "; ".join(gold),
                     "answer": answer,
                     "answered_right": "" if right is None else int(right),
                 }
