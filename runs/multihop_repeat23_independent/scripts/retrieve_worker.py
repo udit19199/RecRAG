@@ -91,7 +91,7 @@ def index_dir(method: str, template_row: SavedRetrieval) -> Path:
 
 def read_done(path: Path) -> set[str]:
     done = set()
-    for source in sorted(path.parent.glob("medium-shard-*/retrieval.jsonl")) + ([path] if path.exists() else []):
+    for source in sorted(path.parent.parent.glob("medium-shard-*/retrieval.jsonl")):
         if not source.exists():
             continue
         for line in source.read_text().splitlines():
