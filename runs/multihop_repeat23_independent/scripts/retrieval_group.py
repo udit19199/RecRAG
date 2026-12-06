@@ -54,10 +54,10 @@ def main() -> None:
         ]
         if job["method"] == "graphrag":
             commands = []
-            for shard in [0, 1]:
+            for shard in [0, 1, 2]:
                 shard_cmd = list(cmd)
                 shard_cmd[shard_cmd.index("--shard") + 1] = str(shard)
-                shard_cmd[shard_cmd.index("--shards") + 1] = "2"
+                shard_cmd[shard_cmd.index("--shards") + 1] = "3"
                 commands.append((shard, shard_cmd))
             logs = []
             procs = []

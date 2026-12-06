@@ -2,6 +2,7 @@
 > We need to fix this, we need to re run them
 > The mac is running hot, I told you to use less processes even if it takes time
 > Add 1 more worker.
+> Can we add another work?
 
 questions_new500: 500
 questions_earlier500: 500
@@ -15,4 +16,4 @@ route: http://127.0.0.1:8317/v1
 answer_workers: 4
 judge_order: k100 first, then k10
 judge: Claude Haiku through the existing fresh500 judge pipeline
-retrieval_processes: 2
+retrieval_processes: 3
