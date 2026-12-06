@@ -88,7 +88,7 @@ def answer_one(path: Path) -> None:
 
 
 def export_and_judge(k: int) -> None:
-    cells = [p for p in answer_cells() if p.parent.parent.name == f"k{k}"]
+    cells = [p for p in answer_cells() if p.parent.name == f"k{k}"]
     for command in ["answers", "facts"]:
         subprocess.run([".venv/bin/python", "runs/fresh500/scripts/judge_export_fresh.py", command, *map(str, cells)], cwd=ROOT, check=True)
     write("running", f"judging k{k} answers")
@@ -108,7 +108,7 @@ def main() -> None:
     cells = answer_cells()
     try:
         for k in [100, 10]:
-            for path in [p for p in cells if p.parent.parent.name == f"k{k}"]:
+            for path in [p for p in cells if p.parent.name == f"k{k}"]:
                 nonempty, total, _ = progress(path)
                 if nonempty == total:
                     continue
