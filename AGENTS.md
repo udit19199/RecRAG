@@ -348,6 +348,12 @@ search remain internal tools for agentic retrieval. Construction writes chunk
 vectors to Neo4j; agentic retrieval searches Neo4j.
 Benchmark scoring is optional and sits outside the normal Agentic Hybrid RAG path.
 
+The benchmark architectures are final. Agentic Hybrid RAG at any passage budget
+sends the agent's picks first, then the best-scoring passages up to that budget;
+this fill is part of the architecture. Treat a different retrieval construction
+as a new method that needs Udit's explicit instruction, not as a repair or
+replacement for the benchmark architecture.
+
 HippoRAG installs from a pinned upstream Git commit into `.venv-hipporag`; its
 source files are not in this working tree. `hipporag_retrieval.py` runs its
 native retrieval and `rag_retrieval.py` runs dense Normal RAG. Both share the
