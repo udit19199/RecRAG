@@ -827,6 +827,75 @@ for c in SEL_COVERAGE:
          no_output_scored_wrong=c["no_output_scored_wrong"], without_verdict=c["without_verdict"],
          status="ok" if c["without_verdict"] == 0 and c["rows"] == c["expected"] else "missing", source=c["source"])
 
+# ---- 1,000 set, 10 and 100 passages, 3 repeats, with the independent repeats 2 and 3
+# (runs/multihop_repeat23_independent; runs/multihop_repeat23 reused repeat 1's retrieval and is not used)
+IND = R / "multihop_repeat23_independent"
+
+
+def ind_repeats(half: str, method: str, k: int, t: str) -> tuple[list[tuple], str]:
+    """(answer verdicts, fact shares, answer source, fact source) per repeat, and a provenance note."""
+    if half == "new":
+        reps = [(FRESH / method / f"k{k}")] + [IND / "new500" / method / f"k{k}" / f"r{r}" for r in (2, 3)]
+        note_ = "new half: repeat 1 fresh500, repeats 2-3 independent"
+    elif k == 10:
+        out = []
+        for rep in "123":
+            rows, src = mh_cell_rows(method, 10, "earlier", rep)
+            shares, fsrc = mh_fact_shares(method, 10, "earlier", rep)
+            out.append((judged(rows, src), shares, src, fsrc))
+        return out, "earlier half: final500 repeats 1-3"
+    elif method in ("rag", "graphrag") and t in ("comparison_query", "temporal_query"):
+        key = "B4_100" if method == "rag" else "AGENT_FILL100"
+        out = []
+        for rep in "123":
+            rows, src = read_cells([Path(d) for d in J[key][rep]])
+            out.append((judged(rows, src), sel_shares(key, "paper" if key == "B4_100" else "fill", rep, J[key][rep]),
+                        src, f"{key} repeat {rep} facts"))
+        return out, f"earlier half: runs/selection {key} repeats 1-3 (not repeated by the independent run" + (
+            "; every repeat filled from B4_100 repeat 1)" if key == "AGENT_FILL100" else ")")
+    else:
+        reps = [(BUDGET / method / "k100")] + [IND / "earlier500" / method / "k100" / f"r{r}" for r in (2, 3)]
+        note_ = "earlier half: repeat 1 budget_ladder, repeats 2-3 independent"
+    out = []
+    for path in reps:
+        rows, src = read_cell(path)
+        out.append((judged(rows, src), facts_by_run("fresh500", {rel(path)}), src,
+                    rel(FACT_FILES["fresh500"]) + f" (run {rel(path)})"))
+    return out, note_
+
+
+for k in (10, 100):
+    for method, label in METHODS.items():
+        for t in MH_TYPES:
+            ids = {i for i in EARLIER | NEW if ID_TYPE.get(i) == t}
+            parts = [ind_repeats(half, method, k, t) for half in ("earlier", "new")]
+            reps = [({**parts[0][0][r][0], **parts[1][0][r][0]}, {**parts[0][0][r][1], **parts[1][0][r][1]}) for r in range(3)]
+            notes = [parts[0][1], parts[1][1]]
+            if method == "graphrag" and k == 100:
+                notes.append("agent picks of that repeat filled to 100 with that repeat's Normal RAG top 100, not a 100-passage agent search")
+            for measure in ["answered_right", *LEVELS] if t != "null_query" else ["answered_right"]:
+                base = dict(dataset="multihop_rag", model="gpt-6-luna", question_set="1000_3rep", type=t.replace("_query", ""),
+                            method=label, passages=k, repeats="3", measure=measure, note="; ".join(notes),
+                            source=" | ".join(f"rep {r + 1}: " + " + ".join(p[0][r][2 if measure == "answered_right" else 3] for p in parts)
+                                              for r in range(3)))
+                counts = []
+                for verdicts, shares in reps:
+                    if measure == "answered_right":
+                        right, n, mr, gaps, _ = answer_stat(verdicts, ids)
+                        if mr or gaps:
+                            break
+                        counts.append(right)
+                    else:
+                        if not ids <= set(shares):
+                            break
+                        counts.append(sum(1 for i in ids if shares[i] >= LEVELS[measure] - 1e-9))
+                if len(counts) < 3:
+                    emit(**base, value=None, n=len(ids), status="missing", reason="a repeat is incomplete or unjudged")
+                    continue
+                vals = [pct(c, len(ids)) for c in counts]
+                emit(**base, value=round(mean(vals), 1), min=min(vals), max=max(vals), per_repeat=vals,
+                     counts=counts, n=len(ids), status="ok")
+
 # ---- floors and answer split on the 1,000 set (and the earlier 250 for comparison with the paper)
 YES, NO = normalize_answer("Yes"), normalize_answer("No")
 for qname, pool in (("1000", EARLIER | NEW), ("earlier250_selection", SEL_CT)):
