@@ -1,0 +1,546 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "f8fc7210a314aa5b",
+   "kind": "answer",
+   "question": "Did both the Sporting News report and the CBSSports.com report state that Tyreek Hill's chances of achieving 2,000-plus receiving yards before December 5, 2023, remained unchanged in their reporting of his progress towards his season goal?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "71f9f15177e149cb",
+   "kind": "answer",
+   "question": "Between the report from 'The Age' on Taylor Swift's NFL takeover published on September 26, 2023, and the report from 'The Independent - Life and Style' on Taylor Swift's relationship with Travis Kelce published on December 6, 2023, was there a change in the reporting of Taylor Swift's interactions with Travis Kelce?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes. The Age described their relationship as unconfirmed, while The Independent reported Swift’s confirmation that they were a couple."
+  },
+  {
+   "id": "d7f61274088e281a",
+   "kind": "answer",
+   "question": "Which AI-powered chatbot, developed by OpenAI and featured in TechCrunch articles, can assist with tasks ranging from debugging code to composing music, and also generates text based on user prompts?",
+   "gold_answers": [
+    "ChatGPT"
+   ],
+   "model_answer": "ChatGPT"
+  },
+  {
+   "id": "66d87b74d4b6e292",
+   "kind": "answer",
+   "question": "After Sporting News reported on Najee Harris being the preferred goal-line back for the Steelers with touchdowns in three recent games on December 7, 2023, did Rivals report any touchdowns by Jonah Coleman for the Wildcats in the game against Utah before that date?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes."
+  },
+  {
+   "id": "43b00abc5de6d1f5",
+   "kind": "answer",
+   "question": "Which person, who is the subject of an article in 'The Independent - Life and Style' regarding a rumored relationship and is also mentioned in 'The Age' for receiving a symbolic item during a concert in Kansas City, has a tour scheduled that includes a performance at a venue where she has previously attended a game, as reported by 'CBSSports.com'?",
+   "gold_answers": [
+    "Taylor Swift"
+   ],
+   "model_answer": "Taylor Swift"
+  },
+  {
+   "id": "014dbfaf43fe26bd",
+   "kind": "answer",
+   "question": "Do the Polygon article discussing Jess and Bill Walker and the FOX News - Lifestyle article about the holidays both suggest that their respective subjects emphasize the importance of maintaining family connections?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes"
+  },
+  {
+   "id": "c65ea514f0d05f8c",
+   "kind": "answer",
+   "question": "Considering the information from a Forbes article detailing the latest product launch of Beats by Dre and a Wall Street Journal report on the company's financial performance in the last quarter, which single character from the Forbes article's mentioned product name is also used to denote the percentage increase in revenue highlighted in the Wall Street Journal article?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "c8a2f9d2601b6f7b",
+   "kind": "answer",
+   "question": "Does the TechCrunch article suggest that Amazon's large language model (LLM) is trained on kids' responses, while The Age article raises concerns about TikTok's pixel collecting data without consent?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No."
+  },
+  {
+   "id": "e53ba280b781f803",
+   "kind": "answer",
+   "question": "Who is the individual associated with the rise of artificial intelligence according to 'The Age', whose surprising departure from OpenAI was discussed in 'Fortune', and was speculated by 'TechCrunch' to have had issues with transparency with the board?",
+   "gold_answers": [
+    "Sam Altman"
+   ],
+   "model_answer": "Sam Altman"
+  },
+  {
+   "id": "0c174d09409defed",
+   "kind": "answer",
+   "question": "Does the 'Fortune' article claim that Sam Bankman-Fried used Caroline Ellison as a front for misusing customer funds at Alameda Research align with the 'TechCrunch' article's allegation that he committed fraud for personal gain, and do both of these claims contrast with 'The Verge' article's portrayal of Sam Bankman-Fried as a trustworthy figure in the cryptocurrency industry?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes."
+  },
+  {
+   "id": "387d91b3ef5c6c50",
+   "kind": "answer",
+   "question": "Who is the individual implicated in instructing Caroline Ellison to use $14 billion of customer funds to repay debts, as reported by TechCrunch, and is also alleged by the prosecution to have committed fraud for personal gain, according to another article from TechCrunch?",
+   "gold_answers": [
+    "Sam Bankman-Fried"
+   ],
+   "model_answer": "Sam Bankman-Fried"
+  },
+  {
+   "id": "ba4a3b81a4dc5db4",
+   "kind": "answer",
+   "question": "Was the performance of the Chicago Bears' defense reported as worsened by Yardbarker after Sporting News highlighted a sack by the Bears' defense on Joshua Dobbs during the NFL 'Monday Night Football' game?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No"
+  },
+  {
+   "id": "a4aac67e72e1446e",
+   "kind": "answer",
+   "question": "Does the article from 'The Independent - Life and Style' suggest that 'Taylor Swift' is open about her relationship with a specific individual, while the article from 'The Age' only confirms her presence at a sporting event without mentioning her openness about personal relationships?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes"
+  },
+  {
+   "id": "a2f523fa072b824c",
+   "kind": "answer",
+   "question": "Who is the individual facing a criminal trial for fraud and conspiracy, who previously persuaded a colleague from Jane Street to join his ventures at Alameda and FTX, is accused of misusing a billion dollars of customer funds to settle with Binance, and whose alleged fraudulent activities were aimed at gaining wealth, power, and influence, as reported by TechCrunch, Fortune, The Verge, and again by TechCrunch?",
+   "gold_answers": [
+    "Sam Bankman-Fried"
+   ],
+   "model_answer": "Sam Bankman-Fried"
+  },
+  {
+   "id": "fe2a3b3dc3c7b919",
+   "kind": "answer",
+   "question": "Did the Sporting News article about Chuba Hubbard and Miles Sanders suggest they had a similar limitation in touches against Dallas as the Sporting News article indicated about The Diamondbacks' offense's limited hits up to the bottom of the sixth inning?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes"
+  },
+  {
+   "id": "5513d7315c9c56bb",
+   "kind": "answer",
+   "question": "Between the TechCrunch report on Sam Bankman-Fried's legal situation published after October 2, 2023, and The Verge's coverage of Sam Bankman-Fried's testimony, was there a change in the narrative regarding his ability to manage FTX and Alameda Research?",
+   "gold_answers": [
+    "No"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "7145a7ce13973262",
+   "kind": "answer",
+   "question": "Does the Polygon article suggest that Valve has made multiple physical upgrades to the Steam Deck, while The Verge article indicates that Valve's focus is solely on games for their store, and does the Engadget article confirm that Valve will launch the Steam Deck OLED on a specific date with immediate availability, unlike the other two sources which do not mention a launch date?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "c46eac2dc9325599",
+   "kind": "answer",
+   "question": "Between the TechCrunch report on OpenAI's launch of GPT-4 with vision and the TechCrunch report on OpenAI's push for an \"app store for AI\" as the primary platform for obtaining AI tools, was there a change in OpenAI's strategic focus as reported by TechCrunch?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes—from advancing multimodal technology toward building a commercial AI platform and marketplace."
+  },
+  {
+   "id": "e12f3d7b074bd230",
+   "kind": "answer",
+   "question": "Considering the information from an article by The Verge and another by Search Engine Land on Danny Sullivan, which letter represents both the first initial of the search engine company he joined after retiring from his publication and the first letter of the feature he helped to introduce that allows public figures to post directly on the search results page?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "f72ca9b53968180f",
+   "kind": "answer",
+   "question": "Considering the information from an article in The Economic Times about the recent infrastructure developments in Koramangala and another from The Hindu reporting on the new traffic management system implemented in the same area, which letter of the alphabet is the starting character of the name of the company that has been awarded the contract for both projects?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "f38104f197103a69",
+   "kind": "answer",
+   "question": "Between the report from 'The Age' on Taylor Swift's NFL takeover published on September 26, 2023, and the report from 'The Independent - Life and Style' on Taylor Swift's relationship with Travis Kelce published on December 6, 2023, was there a change in the reporting of Taylor Swift's interactions with Travis Kelce?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes."
+  },
+  {
+   "id": "33c99a02a9adfe27",
+   "kind": "answer",
+   "question": "Does the article from Fortune suggest that the Federal Reserve's interest rate hikes are a response to past conditions, such as booming home prices, while The Sydney Morning Herald article indicates that the Federal Reserve's future interest rate decisions will be based on incoming economic data?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes"
+  },
+  {
+   "id": "6697a7962a4a5ca3",
+   "kind": "answer",
+   "question": "Does the 'Essentially Sports' article suggest that Canelo Alvarez's wealth accumulation is on a different trajectory than Floyd Mayweather's, while the 'TechCrunch' article discusses Sam Bankman-Fried's wealth in the context of his altruistic intentions, without comparing it to another individual's wealth trajectory?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No"
+  },
+  {
+   "id": "babbc51ed1b403f6",
+   "kind": "answer",
+   "question": "Does the 'Music Business Worldwide' article suggest that \"YouTube's Content ID system\" ensures payment to copyright owners for uploaded content, while the 'TechCrunch' article implies that 'Online creators' often do not make money on platforms like YouTube?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "a24e15c2f1366132",
+   "kind": "answer",
+   "question": "Considering the information from an article in The Guardian and another in The New York Times on Ralf-Peter Schäfer, what is the first letter of the city where Schäfer's company is planning to expand its traffic management solutions, as mentioned in both articles?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "94df0bcfafbfec42",
+   "kind": "answer",
+   "question": "Considering the information from an article in The Wall Street Journal about the recent surge in Open Interest for tech stocks and a report by Bloomberg on the unusual spike in Open Interest for a specific tech company following a major product announcement, which letter represents the stock symbol of the company that is common to both articles?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "1dd587a400391d40",
+   "kind": "answer",
+   "question": "Considering the information from a BBC News article and a Reuters report on the Global Fund, which country, identified as a major recipient of malaria aid in the BBC article, also announced a significant increase in its financial contribution to the Global Fund according to Reuters?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "5be5276b211d8404",
+   "kind": "answer",
+   "question": "After the Sporting News report on Caesars Sportsbook's expected offer for new sign-ups in Vermont published on September 26, 2023, and the Sporting News report on Caesars Sportsbook's range of bets for the PGA Tour and other major events published on October 13, 2023, was the coverage of Caesars Sportsbook's betting options consistent?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "94e7f74bd6beb4dd",
+   "kind": "answer",
+   "question": "Which company spent $26.3 billion to ensure its position as the default search engine, while being accused of manipulating search results to maximize ad revenue and siphoning off content and ad revenue from news publishers, as reported by TechCrunch and The Age?",
+   "gold_answers": [
+    "Google."
+   ],
+   "model_answer": "Google"
+  },
+  {
+   "id": "c4b4f077e3ee145b",
+   "kind": "answer",
+   "question": "Has the focus of Taylor Swift coverage by 'The Independent - Life and Style' and 'FOX News - Lifestyle' changed from the National Football League's (NFL) perspective to personal fan experiences involving individuals like Annika?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes"
+  },
+  {
+   "id": "b3237771238e8bcc",
+   "kind": "answer",
+   "question": "Was TechCrunch's perspective on the role of technologists in product design, published on December 21, 2023, at odds with the notion of interconnections between technologies as suggested by the U2 project's collaborative effort, which was not reported by The Sydney Morning Herald on October 19, 2023?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "b60beabcd6a4b978",
+   "kind": "answer",
+   "question": "Does \"The Sydney Morning Herald\" attribute the recommendation of \"Prisoner's Daughter\" to a different basis than \"The New York Times\" attributes the ranking of \"The Crimson Tide college football team,\" with both recommendations being based on talent involved?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No"
+  },
+  {
+   "id": "6e5c7c5494d793c5",
+   "kind": "answer",
+   "question": "Do the articles from The Verge and TechCrunch both suggest that interactive activities, such as dressing up for parents of children interested in Pokémon and conversing with Alexa, are methods to engage with children, or do they propose different engagement strategies?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Both suggest interactive engagement with children, though through different activities."
+  },
+  {
+   "id": "b1c25f4ec400719d",
+   "kind": "answer",
+   "question": "Has the status of Richelle Cranston's AFLW career as reported by 'The Age' remained the same between the article published on 2023-10-20 and the one on 2023-11-03?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No"
+  },
+  {
+   "id": "aaae1ce5bcc85440",
+   "kind": "answer",
+   "question": "Between the TechCrunch report on Sam Bankman-Fried's legal situation published after October 2, 2023, and The Verge's coverage of Sam Bankman-Fried's testimony, was there a change in the narrative regarding his ability to manage FTX and Alameda Research?",
+   "gold_answers": [
+    "No"
+   ],
+   "model_answer": "Yes. The narrative shifted from his legal situation to his testimony portraying himself as overworked and largely unaware of Alameda’s finances."
+  },
+  {
+   "id": "93d4f7dcedbb2833",
+   "kind": "answer",
+   "question": "Between the report by The Verge on Apple's defense of its Google Search deal published on September 26, 2023, and the TechCrunch report on the class action antitrust suit against Google published on December 15, 2023, was there no change in the portrayal of Google's business practices from a perspective of exclusivity to anticompetitive concerns?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No"
+  },
+  {
+   "id": "1507c714af6d7dde",
+   "kind": "answer",
+   "question": "Between the report from The Independent - Life and Style on Travis Kelce's attendance at a Taylor Swift concert published on November 25, 2023, and the Yardbarker report on Travis Kelce's potential performance against the Raiders published on December 24, 2023, was there a change in the type of events and activities involving Travis Kelce covered by the news sources?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes. Coverage shifted from a Taylor Swift concert to Kelce’s NFL game performance."
+  },
+  {
+   "id": "0741ada2fbc9c02c",
+   "kind": "answer",
+   "question": "What company, reported by TechCrunch, has been involved in antitrust controversies for its financial investments to maintain default search engine status and for affecting news publishers' revenues, while also releasing a limited version of an AI model named Gemini Pro instead of the full Gemini Ultra?",
+   "gold_answers": [
+    "Google"
+   ],
+   "model_answer": "Google"
+  },
+  {
+   "id": "0545185e9f73c5d0",
+   "kind": "answer",
+   "question": "Does the article from 'Science News For Students' suggest that 'MXenes or MBenes' have a different role in addressing climate change compared to the lifestyle changes 'Peter Kalmus' made according to 'Yahoo News'?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes"
+  },
+  {
+   "id": "f3b01e0bfa6d171a",
+   "kind": "answer",
+   "question": "Considering the information from a CNET article discussing the latest Chromebook security features and a separate Engadget article reviewing the performance of the newest Chromebook model, which letter represents the shared key feature highlighted for its importance in both security and performance?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "1ed45b0bec06050c",
+   "kind": "answer",
+   "question": "Considering the updates from an article on The Verge about new app policies and another on CNET discussing security features, which single letter represents the first initial of the Google executive who is responsible for overseeing changes in both app policies and security enhancements on the Google Play Store?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "5bedbff67afd348c",
+   "kind": "answer",
+   "question": "Does the Polygon article suggest that Oliver's behavior is a reason for his refusal to play, while The New York Times article implies that the Norway national football team's recent performances are a factor in their potential difficulty in succeeding in the play-offs?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "e55e8ac1af2bb6de",
+   "kind": "answer",
+   "question": "Who is the individual that has become a prominent voice in Silicon Valley, especially regarding artificial intelligence, and has been associated with generative AI technology, whose departure from OpenAI was considered shocking and is also speculated by a prevailing theory to have had issues with truthfulness with the board, as reported by both Fortune and TechCrunch?",
+   "gold_answers": [
+    "Sam Altman"
+   ],
+   "model_answer": "Sam Altman"
+  },
+  {
+   "id": "fac9eff4255cc44c",
+   "kind": "answer",
+   "question": "Between the report from The Age on the Sydney Swans' position in the AFLW standings published on October 20, 2023, and the subsequent report from The Age on the Sydney Swans' standings published on November 3, 2023, was there a change in the Sydney Swans' ranking in the AFLW?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes—Sydney moved from challenging for a top-eight spot to eighth."
+  },
+  {
+   "id": "4d092b267432d304",
+   "kind": "answer",
+   "question": "Between the Polygon article published on September 28, 2023, discussing \"Hellraiser (film)\" and the FOX News - Lifestyle article published on October 30, 2023, mentioning \"The Exorcist (book and movie),\" is there consistency in reporting the adaptation sequence of the original works into films?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes"
+  },
+  {
+   "id": "fb8b6d881498d5ae",
+   "kind": "answer",
+   "question": "Which company, reported by both The Verge and TechCrunch, uses relevance, distance, and prominence to rank local search results, has spent billions to be the default search engine on multiple platforms, and has been accused of anticompetitive practices affecting news publishers' revenues?",
+   "gold_answers": [
+    "Google"
+   ],
+   "model_answer": "Google"
+  },
+  {
+   "id": "ab0bba1f5e865af6",
+   "kind": "answer",
+   "question": "Does the TechCrunch article suggest that Google's actions towards news publishers are supportive, while The Age article implies that users are accepting of potential misconduct by Google, and another TechCrunch article reports on Google's hardware event, indicating different contexts of Google's activities in each source?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No"
+  },
+  {
+   "id": "edff1c15bf4aad58",
+   "kind": "answer",
+   "question": "Between the TechCrunch report on the SBF trial published on October 6, 2023, and the TechCrunch report on Sam Bankman-Fried's prosecution allegations published on October 7, 2023, was there consistency in the portrayal of Sam Bankman-Fried's actions related to the FTX collapse?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes."
+  },
+  {
+   "id": "a7370114dfc4b1a4",
+   "kind": "answer",
+   "question": "Was the reporting of Taylor Swift and Travis Kelce's relationship status consistent between the report from CBSSports.com published on October 12, 2023, and the report from The Independent - Life and Style published on December 6, 2023?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No"
+  },
+  {
+   "id": "0ee3e55973a76252",
+   "kind": "answer",
+   "question": "Between the Engadget report on the Valve Steam Deck OLED published on November 9, 2023, at 18:00:32, and the Engadget review of the Valve Steam Deck OLED published on November 9, 2023, at 18:00:38, was the reporting on the release date of the new Steam Deck OLED inconsistent?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No"
+  },
+  {
+   "id": "82f9ee71d6fa6d35",
+   "kind": "answer",
+   "question": "Did the article from Globes English | Israel Business Arena report the same percentage change in market capitalization for Group Psagot for Finance and Investments as the percentage changes in the Dow Jones Industrial Average and Nasdaq composite reported by The Age?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No"
+  },
+  {
+   "id": "3ecedd8b02e1028b",
+   "kind": "answer",
+   "question": "What team was eliminated from European competitions after a loss at Old Trafford, as reported by both 'The Independent - Sports' and 'Sporting News'?",
+   "gold_answers": [
+    "Manchester United"
+   ],
+   "model_answer": "Manchester United"
+  },
+  {
+   "id": "b210311940231954",
+   "kind": "answer",
+   "question": "Do the articles from The Roar | Sports Writers Blog discussing The All Blacks' actions in the Rugby World Cup final and their previous encounters with Argentina both present The All Blacks as having effortlessly dominated in their gameplay, or do they portray different situations regarding The All Blacks' performance?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "They portray different situations; the All Blacks struggled in the final rather than effortlessly dominating."
+  },
+  {
+   "id": "fad13ec8eb32655b",
+   "kind": "answer",
+   "question": "Considering the information from an ESPN article and a BBC Sports report on Georgia Wareham, which single character represents the cricket format she was playing when she sustained an injury according to ESPN, and is also the format of the tournament where BBC Sports highlighted her potential return?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "a9239741e49e37bf",
+   "kind": "answer",
+   "question": "After TechCrunch reported on Biden's AI Executive Order as broad but lacking depth without corresponding legislation on October 31, 2023, and Music Business Worldwide shared concerns from the National Music Publishers Association about generative AI being a significant risk to the human creative class on November 30, 2023, is the stance of these two news sources on the need for regulatory measures for AI consistent or inconsistent?",
+   "gold_answers": [
+    "Consistent"
+   ],
+   "model_answer": "Consistent"
+  },
+  {
+   "id": "0cfbd7d74e2a9ae5",
+   "kind": "answer",
+   "question": "Does the TechCrunch article suggest that Google's actions towards news publishers are anticompetitive, while The Age article implies that users are accepting of potential misconduct by Google, and another TechCrunch article reports on Google's hardware event, indicating different contexts of Google's activities in each source?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes"
+  },
+  {
+   "id": "c87df496d15ec200",
+   "kind": "answer",
+   "question": "Between the report from 'The Age' on September 26, 2023, regarding Taylor Swift's interaction with Travis Kelce and the report from 'The Independent - Life and Style' on December 6, 2023, was there no change in the reporting of their relationship status?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No"
+  },
+  {
+   "id": "ed89c614d9304be4",
+   "kind": "answer",
+   "question": "Who, according to articles from The New York Times and The Washington Post, was the 44th President of the United States and also won the Nobel Peace Prize in 2009?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "7bf2a76ddef294e0",
+   "kind": "answer",
+   "question": "Has the focus of the European Commission's involvement reported by TechCrunch changed from addressing competition concerns in Amazon's iRobot purchase to facilitating dialogue and assessing issues with Meta's ad-free subscription service to probing Elon Musk's X over illegal content risks and moderation practices?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes."
+  },
+  {
+   "id": "1e7b85e75719d262",
+   "kind": "answer",
+   "question": "Who is the individual under 30, once compared to Warren Buffet and facing a criminal trial on charges of fraud and conspiracy, who was also reported by TechCrunch to have planned to use his wealth to prevent humanity's extinction and is now alleged by the prosecution to have committed fraud to gain wealth, power, and influence?",
+   "gold_answers": [
+    "Sam Bankman-Fried"
+   ],
+   "model_answer": "Sam Bankman-Fried"
+  }
+ ],
+ "evidence": []
+}

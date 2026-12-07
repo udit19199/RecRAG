@@ -1,0 +1,546 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "1baa9a97abdd9417",
+   "kind": "answer",
+   "question": "After the TechCrunch report on Google's expenditure to be the default search engine published on November 13, 2023, and the TechCrunch report on the class action antitrust suit against Google published on December 15, 2023, was there a change in the portrayal of Google's competitive practices?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes. The portrayal shifted from Google’s default-search deals to allegations that it used publishers’ content and AI products in anticompetitive ways."
+  },
+  {
+   "id": "2cb7449a2037a5ca",
+   "kind": "answer",
+   "question": "Between the TechCrunch report on Sam Bankman-Fried's intentions with his wealth published on October 2, 2023, and the TechCrunch report on the allegations against Sam Bankman-Fried published on October 7, 2023, was there a change in the portrayal of Sam Bankman-Fried's financial actions?\n\nBetween the TechCrunch report on allegations against Sam Bankman-Fried and The Verge report on Sam Bankman-Fried's knowledge of financial discrepancies, is the reporting on Sam Bankman-Fried's awareness of financial issues consistent?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes. Yes."
+  },
+  {
+   "id": "5618fd87900316ed",
+   "kind": "answer",
+   "question": "Does the TechCrunch article suggest that Alameda Research misused FTX customer funds for unauthorized purposes, while the Fortune article claims that Alameda Research's business practices with FTX were legal, and how does this compare to The Verge's assertion that Alameda was managing losses to maintain FTX's balance sheet?",
+   "gold_answers": [
+    "Contradictory"
+   ],
+   "model_answer": "Yes. TechCrunch describes customer funds being diverted, Fortune’s defense account calls Alameda’s dealings legal, while The Verge says Alameda absorbed FTX losses to keep its balance sheet looking healthy."
+  },
+  {
+   "id": "509c89cbbf27729b",
+   "kind": "answer",
+   "question": "Between the TechCrunch report on Sam Bankman-Fried's intentions with his wealth published on October 2, 2023, and the TechCrunch report on the allegations against Sam Bankman-Fried published on October 7, 2023, was there a change in the portrayal of Sam Bankman-Fried's financial actions?\n\nBetween the TechCrunch report on allegations against Sam Bankman-Fried and The Verge report on Sam Bankman-Fried's knowledge of financial discrepancies, is the reporting on Sam Bankman-Fried's awareness of financial issues consistent?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes. TechCrunch’s October 7 report portrayed him as allegedly knowingly involved in fraud, while The Verge reported his claim that he was unaware of key financial discrepancies."
+  },
+  {
+   "id": "efced9141dfd3883",
+   "kind": "answer",
+   "question": "Did the Sporting News report a defeat for the Dallas Cowboys against the Seattle Seahawks in Week 13 of the NFL season, and did the same source also report a win for the Philadelphia Eagles against the Miami Dolphins on \"Sunday Night Football\"?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Yes."
+  },
+  {
+   "id": "107ad835283813cc",
+   "kind": "answer",
+   "question": "Do the articles from The Roar | Sports Writers Blog discussing The All Blacks' actions in the Rugby World Cup final and their previous encounters with Argentina both present The All Blacks as having faced challenges in their gameplay, or do they portray different situations regarding The All Blacks' performance?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "They portray different situations: the final highlights gameplay difficulties, while the Argentina article focuses on past results and preparation."
+  },
+  {
+   "id": "b85afbb58a49d9e5",
+   "kind": "answer",
+   "question": "Between the Sporting News report on the best NBA betting sites and apps for the 2023-24 season published on October 2, 2023, and the Sporting News report on NBA Rookie of the Year odds with Wembanyama as the early favorite published on October 4, 2023, was there agreement in how Sportsbooks approach their offerings and adjustments in betting lines?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes. Both describe broad NBA betting offerings and lines that adjust as new information and betting activity emerge."
+  },
+  {
+   "id": "fa87d7d427e9f531",
+   "kind": "answer",
+   "question": "Between the 'Fortune' report on Donald Trump's real estate valuations published on September 26, 2023, and the 'The Age' report alleging Donald Trump increased the value of his penthouse apartment, is there agreement on the matter of inflating property values?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes. Both reports describe allegations that Trump inflated property values."
+  },
+  {
+   "id": "358189dbb53766e2",
+   "kind": "answer",
+   "question": "Between the Sporting News report on the worst NBA betting sites and apps for the 2023-24 season published on October 2, 2023, and the Sporting News report on NBA Rookie of the Year odds with Wembanyama as the early favorite published on October 4, 2023, was there agreement in how Sportsbooks approach their offerings and adjustments in betting lines?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Yes. Both describe sportsbooks offering varied betting markets and adjusting lines as new information becomes available."
+  },
+  {
+   "id": "141ae61324ddca43",
+   "kind": "answer",
+   "question": "After the TechCrunch report on Google's expenditure to be the default search engine published on November 13, 2023, and the TechCrunch report on the class action antitrust suit against Google published on December 15, 2023, was there a change in the portrayal of Google's competitive practices?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes—coverage shifted from Google’s default-search deals to allegations that its AI and search practices harmed news publishers."
+  },
+  {
+   "id": "adc59c5110e60ec6",
+   "kind": "answer",
+   "question": "Do the TechCrunch articles suggest that European AI startups and Ylva Johansson's proposal both incorporate a focus on compliance with existing regulations, or do they present different approaches to regulatory adherence?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "They present different approaches: European AI startups consider regulation and compliance from day one, while Johansson’s proposal faced scrutiny over whether it complied with existing rules."
+  },
+  {
+   "id": "e2c27988d65ebbee",
+   "kind": "answer",
+   "question": "Who, according to various articles from Sporting News, can make money by engaging in activities such as placing prop bets on the performance of a team at a specific point in a game, deciding on the outcome of individual matches or the winning team in golf events, and taking advantage of bonus offers when their selected team wins on moneyline bets?",
+   "gold_answers": [
+    "Bettors"
+   ],
+   "model_answer": "Bettors who place sports bets\n"
+  },
+  {
+   "id": "d299dfc1838e623a",
+   "kind": "answer",
+   "question": "Did the portrayal of Sam Bankman-Fried's financial actions remain the same in the TechCrunch report on his intentions with his wealth published on October 2, 2023, and the TechCrunch report on the allegations against him published on October 7, 2023, and is the reporting on Sam Bankman-Fried's awareness of financial issues inconsistent between the TechCrunch report on allegations against him and The Verge report on his knowledge of financial discrepancies?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No, and yes."
+  },
+  {
+   "id": "72a43eee9ed5c322",
+   "kind": "answer",
+   "question": "Between the TechCrunch report on OpenAI's launch of GPT-4 with vision and the TechCrunch report on OpenAI's push for an \"app store for AI\" as the primary platform for obtaining AI tools, was there a change in OpenAI's strategic focus as reported by TechCrunch?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes. OpenAI shifted from launching multimodal models toward prioritizing a product and marketplace platform."
+  },
+  {
+   "id": "bfee1c4129ff81e0",
+   "kind": "answer",
+   "question": "After The Verge reported on September 26, 2023, that Apple defended its Google Search deal due to a lack of valid alternatives, did TechCrunch's December 15, 2023, report on a class action antitrust suit against Google show a consistent or inconsistent portrayal of Google's market dominance and competitive practices?",
+   "gold_answers": [
+    "Consistent"
+   ],
+   "model_answer": "Consistent portrayal."
+  },
+  {
+   "id": "ce44a9330bfdbbd9",
+   "kind": "answer",
+   "question": "Between the report from The Age on Google's manipulation of Search to maximize ad revenue published on October 22, 2023, and the report from TechCrunch on the class action antitrust suit against Google citing AI’s harms to news publishers' bottom line published on December 15, 2023, was there consistency in the portrayal of Google's business practices affecting other companies' revenues?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes. Both reports portrayed Google’s practices as potentially prioritizing its ad revenue at the expense of other companies’ interests."
+  },
+  {
+   "id": "05a60d3e5e8c1875",
+   "kind": "answer",
+   "question": "Between the Sporting News report on the Minnesota Vikings' offensive performance published on November 13, 2023, and the Sporting News report on the Minnesota Vikings' performance against the Chicago Bears published on November 27, 2023, was there a change in the effectiveness of the Vikings' offense as reported?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes, it declined; the Vikings’ offense struggled against the Bears."
+  },
+  {
+   "id": "1188aa924e064968",
+   "kind": "answer",
+   "question": "Has the news source TechCrunch reported any change in the development of AI-powered chatbots after introducing ChatGPT as a general-purpose chatbot by OpenAI, with the expectation of DeepMind's next-generation chatbot Gemini?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes—competitors developed ChatGPT-like chatbots, and DeepMind was expected to launch its next-generation chatbot, Gemini."
+  },
+  {
+   "id": "9342f645ee39b7d7",
+   "kind": "answer",
+   "question": "Do the articles from The Verge and TechCrunch both suggest that interactive activities, such as dressing up for parents of children interested in Pokémon and conversing with Alexa, are methods to engage with children, or do they propose different engagement strategies?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Both suggest interactive engagement strategies for children."
+  },
+  {
+   "id": "51c4319f37837fb9",
+   "kind": "answer",
+   "question": "Considering the economic forecast from The Wall Street Journal's first article and the impact of tech industry layoffs from the second article, which CEO, whose company is headquartered in a city starting with the letter 'S', is facing the most significant challenge in balancing growth and cost-cutting measures?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Spotify CEO Daniel Ek"
+  },
+  {
+   "id": "a0a6cc8daa8354c6",
+   "kind": "answer",
+   "question": "Based on the financial performance report from The Australian and the strategic partnership developments reported by The Sydney Morning Herald, which single letter represents the ASX ticker symbol for Seven West Media?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "M"
+  },
+  {
+   "id": "6100b2bef546f9e5",
+   "kind": "answer",
+   "question": "Has the news source TechCrunch reported any change in the development of AI-powered chatbots after introducing ChatGPT as a general-purpose chatbot by OpenAI, with the expectation of DeepMind's next-generation chatbot Gemini?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes. ChatGPT shifted other AI developers toward general-purpose chatbots, and DeepMind’s Gemini was expected to rival or surpass it."
+  },
+  {
+   "id": "5ee5c1e1eeaafb85",
+   "kind": "answer",
+   "question": "Does the 'Fortune' article suggest that the foundation of FTX's success was based on dishonest practices in a similar way to how 'TechCrunch' alleges Sam Bankman-Fried sought personal gain through fraudulent means, or do these articles present different reasons for the controversy surrounding Sam Bankman-Fried?",
+   "gold_answers": [
+    "Similar"
+   ],
+   "model_answer": "Yes—both suggest dishonest practices, while emphasizing different aspects."
+  },
+  {
+   "id": "4bb9565fcfbd099a",
+   "kind": "answer",
+   "question": "Does the 'Fortune' article suggest that the foundation of FTX's success was based on dishonest practices in a similar way to how 'TechCrunch' alleges Sam Bankman-Fried sought personal gain through fraudulent means, or do these articles present different reasons for the controversy surrounding Sam Bankman-Fried?",
+   "gold_answers": [
+    "Similar"
+   ],
+   "model_answer": "Yes. Both describe allegations that FTX’s success involved dishonest practices and fraud for Bankman-Fried’s benefit."
+  },
+  {
+   "id": "21487414f589f96a",
+   "kind": "answer",
+   "question": "After the Sporting News report on Tyreek Hill's chances of achieving 2,000-plus receiving yards published on December 5, 2023, and the Sporting News report on Tyreek Hill being the league's leading receiver published on December 7, 2023, was there a change in the portrayal of Tyreek Hill's performance?",
+   "gold_answers": [
+    "No"
+   ],
+   "model_answer": "Yes—his chances of reaching 2,000 yards were portrayed more cautiously."
+  },
+  {
+   "id": "f58d31558f2a35b4",
+   "kind": "answer",
+   "question": "After The Verge reported on September 26, 2023, that Apple defended its Google Search deal due to a lack of valid alternatives, did TechCrunch's December 15, 2023, report on a class action antitrust suit against Google show a consistent or inconsistent portrayal of Google's market dominance and competitive practices?",
+   "gold_answers": [
+    "Consistent"
+   ],
+   "model_answer": "Consistent—both portray Google as dominant and accused of anticompetitive practices."
+  },
+  {
+   "id": "cb59fda05ee955fc",
+   "kind": "answer",
+   "question": "Do the articles from The Roar | Sports Writers Blog discussing The All Blacks' actions in the Rugby World Cup final and their previous encounters with Argentina both present The All Blacks as having effortlessly dominated in their gameplay, or do they portray different situations regarding The All Blacks' performance?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "They portray different situations: the All Blacks struggled in the final but were described as favourites against Argentina."
+  },
+  {
+   "id": "2e7a6fd2b30e15ad",
+   "kind": "answer",
+   "question": "Has the perspective on the US economy's risk of entering a recession as reported by The Sydney Morning Herald changed between the article published on October 1, 2023, and the one published on December 5, 2023?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes, the outlook shifted from stronger recession concerns on October 1 to hopes of avoiding a recession by December 5."
+  },
+  {
+   "id": "db2fbe03eaf104cf",
+   "kind": "answer",
+   "question": "Was there no change in the portrayal of Google's impact on competitors and partners between the report from The Age on Google's perceived fairness in search results published on October 22, 2023, and the report from TechCrunch on the class action antitrust suit against Google published later?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No. The Age discussed questions about Google’s search fairness and impact on competitors, while TechCrunch reported publishers’ allegations that Google’s practices harmed their businesses."
+  },
+  {
+   "id": "584f6a34b489d6dc",
+   "kind": "answer",
+   "question": "Has the news source TechCrunch reported any change in the development of AI-powered chatbots after introducing ChatGPT as a general-purpose chatbot by OpenAI, with the expectation of DeepMind's next-generation chatbot Gemini?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes. TechCrunch reported that chatbot development shifted toward more general-purpose, prompt-driven systems, with DeepMind developing Gemini to rival ChatGPT."
+  },
+  {
+   "id": "960c1d30661b9b10",
+   "kind": "answer",
+   "question": "Was there no change in the portrayal of Google's impact on competitors and partners between the report from The Age on Google's perceived fairness in search results published on October 22, 2023, and the report from TechCrunch on the class action antitrust suit against Google published later?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No. The Age questioned whether Google’s dominance and practices were fair; TechCrunch later reported allegations that Google’s conduct harmed competitors and publishers."
+  },
+  {
+   "id": "5e338caebfc0b60b",
+   "kind": "answer",
+   "question": "Does the TechCrunch article suggest that Alameda Research misused FTX customer funds for unauthorized purposes, while the Fortune article claims that Alameda Research's business practices with FTX were legal, and how does this compare to The Verge's assertion that Alameda was managing losses to maintain FTX's balance sheet?",
+   "gold_answers": [
+    "Contradictory"
+   ],
+   "model_answer": "Yes. TechCrunch reports customer funds were used for purposes such as repaying lenders and investments; Fortune presents the defense’s claim that the practices were legal; The Verge says Alameda absorbed FTX losses to keep its balance sheet looking better."
+  },
+  {
+   "id": "93867d9c0c1b1f87",
+   "kind": "answer",
+   "question": "Between the TechCrunch report on Google's expenditures to become the default search engine published on October 31, 2023, and the TechCrunch report on the class action antitrust suit against Google published on December 15, 2023, was there consistency in portraying Google's influence on various platforms and its impact on competitors' revenues?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes, both portrayed Google’s influence as harming competitors’ ability to reach users and earn revenue."
+  },
+  {
+   "id": "e4ef27009e4c8be9",
+   "kind": "answer",
+   "question": "Did 'The Verge' article imply that Alameda Research was treated the same as other accounts at FTX without any special financial privileges, while the 'Fortune' article claims that Alameda Research's business practices with FTX were illegal, suggesting an undue advantage?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No. The Verge described Alameda as having special privileges, and Fortune characterized its access to customer funds as secret."
+  },
+  {
+   "id": "a195e88f3ec62355",
+   "kind": "answer",
+   "question": "Do the TechCrunch articles suggest that European AI startups and Ylva Johansson's proposal both incorporate a focus on compliance with existing regulations, or do they present different approaches to regulatory adherence?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Different approaches: European AI startups emphasize compliance from the outset, while Johansson’s proposal claimed to follow existing rules but faced scrutiny over possible violations."
+  },
+  {
+   "id": "fee06962962f2b56",
+   "kind": "answer",
+   "question": "Do the articles from The Verge and TechCrunch both suggest that interactive activities, such as dressing up for parents of children interested in Pokémon and conversing with Alexa, are methods to engage with children, or do they propose different engagement strategies?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Both suggest interactive ways to engage children: Pokémon-themed dress-up and conversational Q&A with Alexa."
+  },
+  {
+   "id": "11f4735ec5aa82c4",
+   "kind": "answer",
+   "question": "Between the Sporting News report on the worst NBA betting sites and apps for the 2023-24 season published on October 2, 2023, and the Sporting News report on NBA Rookie of the Year odds with Wembanyama as the early favorite published on October 4, 2023, was there agreement in how Sportsbooks approach their offerings and adjustments in betting lines?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Yes. Both indicate sportsbooks offer varied betting markets and adjust lines as new information becomes available."
+  },
+  {
+   "id": "7274d133c123aac2",
+   "kind": "answer",
+   "question": "Between the TechCrunch report on Sam Bankman-Fried's intentions published on October 2, 2023, and the TechCrunch report on allegations against Sam Bankman-Fried published on October 7, 2023, was there a change in the portrayal of Sam Bankman-Fried's use of wealth and influence?\n\nBetween the TechCrunch report on allegations against Sam Bankman-Fried published on October 7, 2023, and The Verge report on Sam Bankman-Fried's financial decisions published on October 10, 2023, was the consistency in reporting Sam Bankman-Fried's financial conduct maintained?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes. Both reports portrayed him as using wealth and influence for political ends; The Verge also described customer funds financing investments and other spending."
+  },
+  {
+   "id": "df5cbc49576fb37b",
+   "kind": "answer",
+   "question": "Between the report from The Independent - Life and Style on Travis Kelce's attendance at a Taylor Swift concert published on November 25, 2023, and the Yardbarker report on Travis Kelce's potential performance against the Raiders published on December 24, 2023, was there a change in the type of events and activities involving Travis Kelce covered by the news sources?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes. The coverage shifted from Kelce attending Swift’s concert to his football performance against the Raiders."
+  },
+  {
+   "id": "34ef779b0730cb3b",
+   "kind": "answer",
+   "question": "Between the report from The Age before September 26, 2023, mentioning Travis Kelce's activities and the Yardbarker report before December 24, 2023, discussing Travis Kelce's performance expectations, was there a change in the focus of Travis Kelce's professional commitments?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes, from his relationship-related activities to his on-field performance expectations."
+  },
+  {
+   "id": "7742147bae20a0f5",
+   "kind": "answer",
+   "question": "Considering the information from an article in The New York Times about Ron Wyden's stance on privacy issues and a piece from The Washington Post detailing his involvement in tax reform, what single letter represents the state that Ron Wyden represents in the U.S. Senate?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Oregon’s state abbreviation is OR."
+  },
+  {
+   "id": "5a74db8dd956d821",
+   "kind": "answer",
+   "question": "What are the entities that, according to Sporting News, not only offer welcome bonuses with specific requirements but also modify their betting lines in response to events like injuries or roster changes, and tighten NBA Rookie of the Year odds, all while adjusting odds to manage their liability when heavy betting occurs on a particular team or individual?",
+   "gold_answers": [
+    "Sportsbooks"
+   ],
+   "model_answer": "Sportsbooks (online sportsbooks and betting sites)"
+  },
+  {
+   "id": "1749082fe8c573e8",
+   "kind": "answer",
+   "question": "Between the report by Business Today | Latest Stock Market And Economy News India on an event involving Israel published on October 7, 2023, and the reports by Fortune on the situation in Gaza involving Israel published on October 13, 2023, was there a change in the status of Israel's actions regarding Gaza?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes—Israel had moved from declaring war to imposing a blockade on Gaza and preparing for a ground invasion."
+  },
+  {
+   "id": "4619ead8f3bdfe5b",
+   "kind": "answer",
+   "question": "Between the TechCrunch report on Google's expenditures to become the default search engine published on October 31, 2023, and the TechCrunch report on the class action antitrust suit against Google published on December 15, 2023, was there consistency in portraying Google's influence on various platforms and its impact on competitors' revenues?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes. Both reports portrayed Google’s influence as harming competitors’ ability to compete and earn revenue."
+  },
+  {
+   "id": "1c06bdff5b9866d0",
+   "kind": "answer",
+   "question": "Do the articles from The Roar | Sports Writers Blog discussing The All Blacks' actions in the Rugby World Cup final and their previous encounters with Argentina both present The All Blacks as having effortlessly dominated in their gameplay, or do they portray different situations regarding The All Blacks' performance?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "They portray different situations: the All Blacks struggled in the final, while Argentina were described as underdogs despite past wins over them."
+  },
+  {
+   "id": "6cfe0dfbfec7e7e6",
+   "kind": "answer",
+   "question": "Between the TechCrunch report on Sam Bankman-Fried's intentions published on October 2, 2023, and the Verge report about Sam Bankman-Fried published on October 28, 2023, does these reports mention Sam Bankman-Fried's plan to use his wealth to save humanity, as well as his inability to run both companies simultaneously and the defense's argument that he was not a fraudulent actor?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes, all three are mentioned."
+  },
+  {
+   "id": "781406babfb7c7f5",
+   "kind": "answer",
+   "question": "Does the Queensland Rugby Union's stance on maintaining control over their high-performance model, as reported by The Roar | Sports Writers Blog, align with Rugby Australia's efforts to centralize high-performance programs across Super Rugby teams, or are their approaches different?",
+   "gold_answers": [
+    "Different"
+   ],
+   "model_answer": "They align on centralising high performance, but the QRU wants to retain control of its commercial and corporate functions."
+  },
+  {
+   "id": "75ae945bbbcc4ba4",
+   "kind": "answer",
+   "question": "Has the compatibility of the Google Nest Thermostat with major smart home platforms as reported by The Verge on October 10, 2023, remained consistent with previous reports from The Verge regarding its integration with the Matter standard, or has there been a change in its compatibility status?",
+   "gold_answers": [
+    "Consistent"
+   ],
+   "model_answer": "The context doesn’t establish a change in compatibility status."
+  },
+  {
+   "id": "92945ca68589e6fb",
+   "kind": "answer",
+   "question": "What are the entities that, according to Sporting News, not only offer welcome bonuses with specific requirements but also modify their betting lines in response to events like injuries or roster changes, and tighten NBA Rookie of the Year odds, all while adjusting odds to manage their liability when heavy betting occurs on a particular team or individual?",
+   "gold_answers": [
+    "Sportsbooks"
+   ],
+   "model_answer": "Sportsbooks (online sportsbooks and betting apps)"
+  },
+  {
+   "id": "1965bd5de4be38e6",
+   "kind": "answer",
+   "question": "Between the TechCrunch report on Sam Bankman-Fried's intentions with his wealth published on October 2, 2023, and the TechCrunch report on the allegations against Sam Bankman-Fried published on October 7, 2023, was there a change in the portrayal of Sam Bankman-Fried's financial actions?\n\nBetween the TechCrunch report on allegations against Sam Bankman-Fried and The Verge report on Sam Bankman-Fried's knowledge of financial discrepancies, is the reporting on Sam Bankman-Fried's awareness of financial issues consistent?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes. TechCrunch portrayed him as intending to give away his wealth, while The Verge reported claims that he knew of financial discrepancies and customer-fund misuse."
+  },
+  {
+   "id": "0cbf34e078512f80",
+   "kind": "answer",
+   "question": "After the TechCrunch report on Google's expenditure to be the default search engine published on November 13, 2023, and the TechCrunch report on the class action antitrust suit against Google published on December 15, 2023, was there a change in the portrayal of Google's competitive practices?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes. The focus shifted from Google’s default-search and partner deals to allegations that it used its search and AI products to harm publishers and competition."
+  },
+  {
+   "id": "7f1782e235e6dd5f",
+   "kind": "answer",
+   "question": "Does 'The Verge' article suggest that Alameda Research had special financial privileges at FTX that other accounts did not, while the 'Fortune' article claims that Alameda Research's business practices with FTX were legal, implying no undue advantage?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "No"
+  },
+  {
+   "id": "f46f20be9afde468",
+   "kind": "answer",
+   "question": "Between the report from The Independent - Life and Style on Travis Kelce's attendance at a Taylor Swift concert published on November 25, 2023, and the Yardbarker report on Travis Kelce's potential performance against the Raiders published on December 24, 2023, was there a change in the type of events and activities involving Travis Kelce covered by the news sources?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes. Coverage shifted from his concert attendance to his football performance."
+  },
+  {
+   "id": "57f4e03fe25b0e8b",
+   "kind": "answer",
+   "question": "Do the articles from The Verge and TechCrunch both suggest that interactive activities, such as dressing up for parents of children interested in Pokémon and conversing with Alexa, are methods to engage with children, or do they propose different engagement strategies?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "They suggest different strategies: dressing up as a family and having interactive conversations with Alexa."
+  },
+  {
+   "id": "8866f4ac9a53e7fb",
+   "kind": "answer",
+   "question": "Between the report from The Age before September 26, 2023, mentioning Travis Kelce's activities and the Yardbarker report before December 24, 2023, discussing Travis Kelce's performance expectations, was there a change in the focus of Travis Kelce's professional commitments?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes—from off-field activities to football performance expectations."
+  },
+  {
+   "id": "1326f36e84c19993",
+   "kind": "answer",
+   "question": "Has the news source TechCrunch reported any change in the development of AI-powered chatbots after introducing ChatGPT as a general-purpose chatbot by OpenAI, with the expectation of DeepMind's next-generation chatbot Gemini?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes—TechCrunch reported that ChatGPT shifted other AI firms’ focus, and DeepMind was expected to launch Gemini as a next-generation rival."
+  },
+  {
+   "id": "b7a941b84236c770",
+   "kind": "answer",
+   "question": "What are the entities that, according to Sporting News, not only offer welcome bonuses with specific requirements but also modify their betting lines in response to events like injuries or roster changes, and tighten NBA Rookie of the Year odds, all while adjusting odds to manage their liability when heavy betting occurs on a particular team or individual?",
+   "gold_answers": [
+    "Sportsbooks"
+   ],
+   "model_answer": "Online sportsbooks—such as DraftKings, FanDuel, BetMGM, and Caesars."
+  },
+  {
+   "id": "5eedb79999225920",
+   "kind": "answer",
+   "question": "Does the TalkSport article suggest a higher sale price expectation for Manchester United compared to the amount invested by Todd Boehly for Chelsea, and does the Sporting News article confirm Manchester United's elimination from European competitions after a defeat by Bayern?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes. Yes."
+  },
+  {
+   "id": "4d249cb21290fd2e",
+   "kind": "answer",
+   "question": "Between the TechCrunch report on OpenAI's launch of GPT-4 with vision and the TechCrunch report on OpenAI's push for an \"app store for AI\" as the primary platform for obtaining AI tools, was there a change in OpenAI's strategic focus as reported by TechCrunch?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes—TechCrunch described a shift toward a more commercial, product- and marketplace-focused strategy."
+  },
+  {
+   "id": "dc578f56985bb87a",
+   "kind": "answer",
+   "question": "Between the TechCrunch report on Sam Bankman-Fried's intentions published on October 2, 2023, and the TechCrunch report on allegations against Sam Bankman-Fried published on October 7, 2023, was there a change in the portrayal of Sam Bankman-Fried's use of wealth and influence?\n\nBetween the TechCrunch report on allegations against Sam Bankman-Fried published on October 7, 2023, and The Verge report on Sam Bankman-Fried's financial decisions published on October 10, 2023, was the consistency in reporting Sam Bankman-Fried's financial conduct maintained?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes. TechCrunch’s October 2 report described an alleged offer to use wealth to influence Trump; by October 7, its coverage highlighted allegations that he used customer funds and political influence. The Verge’s October 10 report consistently described alleged misuse of customer funds for financial decisions."
+  }
+ ],
+ "evidence": []
+}

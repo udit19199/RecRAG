@@ -1,5 +1,5 @@
 stage: done
 phase: judge_pending
-progress: 7490/7490 valid, 0 running, 0 pending, 0 failed
-last error: judge_pending 7108 attempt 1: JSONDecodeError("Expecting ',' delimiter: line 1 column 1036 (char 1035)")
-updated: 2026-12-02T23:02:46+00:00
+progress: 10731/10731 valid, 0 running, 0 pending, 0 failed
+last error: none
+updated: 2026-12-07T00:07:09+00:00

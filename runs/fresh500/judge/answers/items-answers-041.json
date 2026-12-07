@@ -1,0 +1,546 @@
+{
+ "guide": "You are grading a question-answering benchmark. Judge each item on its own.\n\nFor an \"answer\" item: is the model answer the same answer as any gold answer?\nCount it correct when it names the same entity, value or yes/no decision, even\nwith different wording, extra title words, or a short explanation. Count it\nwrong when it is a different entity, hedges between options, says it cannot\nanswer, or adds a claim that contradicts the gold answer.\n\nFor an \"evidence\" item: list the indexes of the gold sentences whose fact is\nstated by the evidence text. A fact is stated when a reader of the evidence\nalone would learn it (same entity, same claim, same date or number when the\nsentence has one). Be strict: topic overlap or a generic description of the\nsame subject is not enough. Return an empty list when none.\n\nWrite verdicts.json as a JSON array with one object per item, in any order:\n{\"id\": \"...\", \"correct\": true}             for answer items\n{\"id\": \"...\", \"supported\": [0, 2]}          for evidence items\nUse only ids from items.json and do not skip any item.",
+ "answers": [
+  {
+   "id": "2d91297f8b7ac1e6",
+   "kind": "answer",
+   "question": "Does the article from Cnbc | World Business News Leader claim that selling on Amazon is a terrible business decision, while the article from The Sydney Morning Herald reports a stock price fall due to an antitrust lawsuit, indicating differing impacts of Amazon's business practices on sellers and stockholders?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "3fd87c2540405d9c",
+   "kind": "answer",
+   "question": "Between the report by The Verge on Apple's defense of its Google Search deal published before September 26, 2023, and the report by TechCrunch on the class action antitrust suit against Google published after that date, was there a change in the portrayal of Google's business practices from a perspective of necessity to one of alleged anticompetitive behavior?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes. The portrayal shifted from Apple saying Google was necessary for lack of a valid alternative to allegations that Google used anticompetitive practices to block competition."
+  },
+  {
+   "id": "99da5f15f2e76cbc",
+   "kind": "answer",
+   "question": "Between the report from 'The Age' on Taylor Swift's NFL takeover published on September 26, 2023, and the report from 'The Independent - Life and Style' on Taylor Swift's relationship with Travis Kelce published on December 6, 2023, was there a change in the reporting of Taylor Swift's interactions with Travis Kelce?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes. The Age said their relationship wasn’t confirmed; The Independent later reported that Swift said they connected in July."
+  },
+  {
+   "id": "ec0ecc79bc436770",
+   "kind": "answer",
+   "question": "Has the focus of holiday-related reporting shifted from products like Govee's colorful LED light strips featured by 'The Verge' before Halloween to relationship advice such as the introduction of a significant other to family during the holidays featured by 'The Independent - Life and Style'?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "4052f360d0edbd1b",
+   "kind": "answer",
+   "question": "After TechCrunch reported on September 28, 2023, that OpenAI would make GPT-4 with vision available alongside the launch of GPT-4 Turbo API, did the same news source maintain consistency in its view of OpenAI's strategy when reporting on December 19, 2023, about OpenAI pushing an \"app store for AI\" as the primary platform for obtaining AI tools and toys?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "2a45eb6289ca3433",
+   "kind": "answer",
+   "question": "Do the articles from The Roar | Sports Writers Blog discussing The All Blacks' actions in the Rugby World Cup final and their previous encounters with Argentina both present The All Blacks as having effortlessly dominated in their gameplay, or do they portray different situations regarding The All Blacks' performance?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "They portray different situations: the All Blacks struggled in the final, while they were considered favorites against Argentina."
+  },
+  {
+   "id": "d8f5b36d9ffec43c",
+   "kind": "answer",
+   "question": "Do the TechCrunch articles suggest that European AI startups and Ylva Johansson's proposal both incorporate a focus on compliance with existing regulations, or do they present different approaches to regulatory adherence?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "They present different approaches: European AI startups emphasize compliance from the outset, while Johansson’s proposal faced questions about compliance with the DSA."
+  },
+  {
+   "id": "663a32ea4a277819",
+   "kind": "answer",
+   "question": "Does the TechCrunch article report a specific figure for Uber's operating and net income in Q3, while the Seeking Alpha article discusses the frequency with which 'The company' has surpassed earnings per share and revenue expectations without specifying the financial figures?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "534c616d34a2c552",
+   "kind": "answer",
+   "question": "Do the articles from The Roar | Sports Writers Blog discussing The All Blacks' actions in the Rugby World Cup final and their previous encounters with Argentina both present The All Blacks as having effortlessly dominated in their gameplay, or do they portray different situations regarding The All Blacks' performance?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "They portray different situations: the All Blacks struggled in the final and had mixed results against Argentina."
+  },
+  {
+   "id": "9d1e047fd5451f5b",
+   "kind": "answer",
+   "question": "After The Age reported on October 22, 2023, that Google manipulates Search to maximize ad revenue, and The Verge noted changes in the internet's appearance due to Google's efforts to make it easier to navigate, did TechCrunch's December 15, 2023, article on a class action antitrust suit against Google suggest a consistent or inconsistent portrayal of Google's influence on the internet and its stakeholders?",
+   "gold_answers": [
+    "Consistent"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "917290a6210e2002",
+   "kind": "answer",
+   "question": "Does 'The Guardian' article attribute Shai Hope's success in the run-chase to his ability to hit a massive six, while the 'Sporting News' discusses the San Francisco 49ers' assessment of Chase Young's market value without mentioning his on-field actions?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "55ca972f1566cedc",
+   "kind": "answer",
+   "question": "Was there no change in the portrayal of Google's impact on competitors and partners between the report from The Age on Google's perceived fairness in search results published on October 22, 2023, and the report from TechCrunch on the class action antitrust suit against Google published later?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No. The later report portrayed Google’s impact on publishers as more explicitly harmful and anticompetitive."
+  },
+  {
+   "id": "5cb6a1cd15460276",
+   "kind": "answer",
+   "question": "Does the Sporting News article suggest that T.J. Hockenson is expected to participate in Week 10's game, while the CBSSports.com article indicates that Dak Prescott did not participate in the final minutes of his game?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "c8251e4cda9685d1",
+   "kind": "answer",
+   "question": "Does the 'Essentially Sports' article suggest that Canelo Alvarez's wealth accumulation is on a different trajectory than Floyd Mayweather's, while the 'TechCrunch' article discusses Sam Bankman-Fried's wealth in the context of his altruistic intentions, without comparing it to another individual's wealth trajectory?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "b90a98efc69d670a",
+   "kind": "answer",
+   "question": "Does the 'Fortune' article suggest a different perspective on Sam Bankman-Fried's legal situation compared to the 'TechCrunch' articles, with 'Fortune' focusing on the jury's determination of truthfulness and 'TechCrunch' alleging fraudulent intentions for personal gain?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "No"
+  },
+  {
+   "id": "0b8b979cb6905725",
+   "kind": "answer",
+   "question": "Do the TechCrunch articles suggest that European AI startups and Ylva Johansson's proposal both incorporate a focus on compliance with existing regulations, or do they present different approaches to regulatory adherence?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Both incorporate a focus on compliance with existing regulations."
+  },
+  {
+   "id": "6702cab5eb3fa1d1",
+   "kind": "answer",
+   "question": "Does the Fortune article claim that Alameda Research's business practices with FTX were legal, in contrast to the TechCrunch article which claims that Alameda Research misused FTX customer funds?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "25134555fef32fe0",
+   "kind": "answer",
+   "question": "Who is the individual implicated in the FTX trial, as reported by The Verge and TechCrunch, who is facing charges for instructing a trader to withdraw funds not exceeding the company's total revenue, and is accused of directing a $14 billion customer fund misappropriation while also facing allegations of committing fraud for personal gain?",
+   "gold_answers": [
+    "Sam Bankman-Fried"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "2775a804f1c4abde",
+   "kind": "answer",
+   "question": "Which company, recently highlighted by TechCrunch, is facing scrutiny for its content moderation practices during the Israel-Hamas conflict, alleged violations of children's online privacy, a lack of clarity on user tracking in the EU/EEA, and accusations of bias against Palestinian voices?",
+   "gold_answers": [
+    "Meta"
+   ],
+   "model_answer": "Meta, the company behind Facebook and Instagram."
+  },
+  {
+   "id": "9080f592bca87bbc",
+   "kind": "answer",
+   "question": "Does 'The Guardian' article suggest that the efficiency of the press and command of space are essential measures for the team's functioning in a similar way to how 'Sporting News' advises bettors of team golf events to consider each team's strengths and weaknesses?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "58b7a112fe4243b3",
+   "kind": "answer",
+   "question": "Between the TechCrunch report on OpenAI's launch of GPT-4 with vision published on September 28, 2023, and the TechCrunch report on OpenAI's push for an \"app store for AI\" as the primary platform for AI tools published on December 19, 2023, was there a change in the company's strategic focus as reported by the same news source?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes. OpenAI’s focus shifted toward aggressively marketing products and attracting customers."
+  },
+  {
+   "id": "7ef359ee3d06fe84",
+   "kind": "answer",
+   "question": "After the TechCrunch report on Google's expenditure to be the default search engine published on November 13, 2023, and the TechCrunch report on the class action antitrust suit against Google published on December 15, 2023, was there a change in the portrayal of Google's competitive practices?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes. The later report focused on publishers’ concerns that Google’s AI search could reduce website traffic, rather than on default-search deals."
+  },
+  {
+   "id": "e43b2bb63fc1f0d3",
+   "kind": "answer",
+   "question": "Does the article from Cnbc | World Business News Leader suggest that businesses selling on Amazon are setting non-competitive prices, while the Engadget article indicates a price reduction for the second-gen AirPods on Amazon?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "c9610e7516beb4ea",
+   "kind": "answer",
+   "question": "Does 'The Guardian' article suggest that Manchester United's recent performances in the Champions League have been unconvincing, while the 'Sporting News' article states that Manchester United are out of European competitions after a loss to Bayern, indicating a specific outcome in a European competition?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "b9a98f6864784608",
+   "kind": "answer",
+   "question": "Does the 'Sporting News' article stating Lionel Messi returned to play for Inter Miami after an injury align with the 'Sporting News' claim that he is likely to be back for Inter Miami's match, and does the same source suggest a youth movement in Argentina's forward line involving Messi, Alvarez, and Garnacho?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes; insufficient information about a youth movement involving Messi, Alvarez, and Garnacho."
+  },
+  {
+   "id": "aeb454d82db38487",
+   "kind": "answer",
+   "question": "Has the news source TechCrunch reported any change in the development of AI-powered chatbots after introducing ChatGPT as a general-purpose chatbot by OpenAI, with the expectation of DeepMind's next-generation chatbot Gemini?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes—TechCrunch reported that ChatGPT inspired others to mimic and study it, while chatbot competitors and derivatives emerged, including the anticipated Gemini."
+  },
+  {
+   "id": "4bf4f8fcb3c34b6b",
+   "kind": "answer",
+   "question": "Considering the excerpts from TechCrunch, does the report on the UK's policy inconsistency published on October 13th, 2023, agree or disagree with the importance of government support for technology as highlighted by the growth of the tech industry in Palestine before it was impacted by conflict, as reported on October 14th, 2023?",
+   "gold_answers": [
+    "Agree"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "9a01fb057d646789",
+   "kind": "answer",
+   "question": "Does 'The Guardian' article suggest that Manchester United's progression in the Champions League was hindered by a draw, while the 'Sporting News' article indicates that Manchester United's elimination from European competitions was due to a defeat?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "7547829b59b50816",
+   "kind": "answer",
+   "question": "Who is the individual implicated in a legal case covered by The Verge for allowing a trader to withdraw funds from an account under certain conditions, and is also accused by the prosecution, as reported by TechCrunch, of committing fraud for personal gains?",
+   "gold_answers": [
+    "Sam Bankman-Fried"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "ae982c7640618f4d",
+   "kind": "answer",
+   "question": "Which Major League Baseball team, covered by both 'Essentially Sports' for a sign-stealing controversy during a period of success and 'The New York Times' for its home field adjustment that led to a 1-5 performance, is known for undermining the values of the sport?",
+   "gold_answers": [
+    "Houston Astros"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "1815150ea5d8a416",
+   "kind": "answer",
+   "question": "Has the perspective on the US economy's risk of entering a recession as reported by The Sydney Morning Herald changed between the article published on October 1, 2023, and the one published on December 5, 2023?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes, it shifted from concern about recession risk to hope for a “perfect landing” that avoids one."
+  },
+  {
+   "id": "818bd5b43ea138b1",
+   "kind": "answer",
+   "question": "Did 'TechCrunch' report a situation involving Paul Denino not obtaining consent for filming after 'The Independent - Life and Style' reported on Kevin Federline posting videos without consent?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "9b156e25685cdeae",
+   "kind": "answer",
+   "question": "Between the TechCrunch report on Sam Bankman-Fried's intentions with his wealth published on October 2, 2023, and the TechCrunch report on the allegations against Sam Bankman-Fried published on October 7, 2023, was there a change in the portrayal of Sam Bankman-Fried's financial actions?\n\nBetween the TechCrunch report on allegations against Sam Bankman-Fried and The Verge report on Sam Bankman-Fried's knowledge of financial discrepancies, is the reporting on Sam Bankman-Fried's awareness of financial issues consistent?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "No. The October 2 report portrayed him as intending to give away his wealth, while the October 7 report described allegations of financial wrongdoing. The Verge report portrayed him as claiming he was unaware of major financial discrepancies, so the accounts are not fully consistent."
+  },
+  {
+   "id": "7a9513b085f76758",
+   "kind": "answer",
+   "question": "Does the article from The Verge suggest that Google's influence on the internet's appearance is the same aspect of its impact as the financial influence on platforms described in the TechCrunch article about Google's spending, and is the anticompetitive behavior towards news publishers mentioned in another TechCrunch article a separate issue from these influences?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "142e66c6ba42f9b8",
+   "kind": "answer",
+   "question": "Did 'The Verge' article imply that Alameda Research was treated the same as other accounts at FTX without any special financial privileges, while the 'Fortune' article claims that Alameda Research's business practices with FTX were illegal, suggesting an undue advantage?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "No. The Verge says Alameda had special privileges that other FTX customers did not. Insufficient Information about the Fortune article."
+  },
+  {
+   "id": "3d6071d7b7229b01",
+   "kind": "answer",
+   "question": "Does the TechCrunch article suggest that Alameda Research misused FTX customer funds for unauthorized purposes, while the Fortune article claims that Alameda Research's business practices with FTX were legal, and how does this compare to The Verge's assertion that Alameda was managing losses to maintain FTX's balance sheet?",
+   "gold_answers": [
+    "Contradictory"
+   ],
+   "model_answer": "Yes. TechCrunch describes customer funds being used to repay Alameda’s lenders, Fortune says Alameda’s practices were legal, and The Verge reports Alameda absorbed FTX’s losses to make its balance sheets look better."
+  },
+  {
+   "id": "359fab9005f33251",
+   "kind": "answer",
+   "question": "What group of people can utilize the options provided by team golf events to place bets on outcomes or engage in prop betting, and also capitalize on the hype generated around events to potentially profit, as reported by Sporting News?",
+   "gold_answers": [
+    "Bettors"
+   ],
+   "model_answer": "Bettors who enjoy team golf events"
+  },
+  {
+   "id": "92b765a81de83e2e",
+   "kind": "answer",
+   "question": "Is the reporting on the Northern Lights visibility in the UK by 'The Independent - Travel' consistent with the observations of the aurora borealis reported by 'Live Science: The Most Interesting Articles' between November 9, 2023, and December 21, 2023?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "33192ba93fcb25fe",
+   "kind": "answer",
+   "question": "Between the report from 'The Age' on Taylor Swift's NFL takeover published on September 26, 2023, and the report from 'The Independent - Life and Style' on Taylor Swift's relationship with Travis Kelce published on December 6, 2023, was there a change in the reporting of Taylor Swift's interactions with Travis Kelce?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes. The Age described their connection as speculation, while The Independent later reported they were a couple."
+  },
+  {
+   "id": "e629114454925dd2",
+   "kind": "answer",
+   "question": "Does the article from 'The Independent - Life and Style' suggest that 'Taylor Swift' is open about her relationship with a specific individual, while the article from 'The Age' only confirms her presence at a sporting event without mentioning her openness about personal relationships?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "13b85949542509fa",
+   "kind": "answer",
+   "question": "Which NFL team, featured in both CBSSports.com and Sporting News articles, has recently adjusted their offensive strategy by decreasing their passing play percentage and has seen similar offensive results with a new quarterback as they did with their previous one, thanks to contributions from their running game and defense?",
+   "gold_answers": [
+    "Minnesota Vikings"
+   ],
+   "model_answer": "Chicago Bears"
+  },
+  {
+   "id": "1674ceed8f72cb45",
+   "kind": "answer",
+   "question": "Does the 'Sporting News' article stating Lionel Messi returned to play for Inter Miami after an injury align with the 'Sporting News' claim that he is likely to be back for Inter Miami's match, and does the same source suggest a youth movement in Argentina's forward line involving Messi, Alvarez, and Garnacho?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "4af5c015636f56fa",
+   "kind": "answer",
+   "question": "Does the 'Fortune' article suggest that 'Fifth Third 1.67% Card' holders can redeem points for statement credits in the same way that 'Fortune' indicates 'American Express Cash Magnet® cardholders' can redeem cash back rewards for statement credits?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "e0849719a42354f1",
+   "kind": "answer",
+   "question": "Did the TechCrunch article suggest that Sam Bankman-Fried offered a financial incentive to influence political decisions, while the Fortune article alleges he used a proxy for authorized access to funds, and does the second TechCrunch piece claim that his motivation for alleged fraud was personal gain, thus presenting different aspects of his actions?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "9bbefc407260d11b",
+   "kind": "answer",
+   "question": "After The Age reported on October 22, 2023, that Google manipulates Search to maximize ad revenue, and The Verge noted changes in the internet's appearance due to Google's efforts to make it easier to navigate, did TechCrunch's December 15, 2023, article on a class action antitrust suit against Google suggest a consistent or inconsistent portrayal of Google's influence on the internet and its stakeholders?",
+   "gold_answers": [
+    "Consistent"
+   ],
+   "model_answer": "Consistent portrayal of Google’s influence and alleged harms to internet stakeholders."
+  },
+  {
+   "id": "4a4733a52cc27f06",
+   "kind": "answer",
+   "question": "Between the report from The Age on Google's manipulation of Search to maximize ad revenue published on October 22, 2023, and the report from TechCrunch on the class action antitrust suit against Google citing AI’s harms to news publishers' bottom line published on December 15, 2023, was there consistency in the portrayal of Google's business practices affecting other companies' revenues?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes. Both reports described allegations that Google’s practices could increase its own revenue at the expense of other companies."
+  },
+  {
+   "id": "ef2d7f6abf993c38",
+   "kind": "answer",
+   "question": "Who, according to various articles from Sporting News, can make money by engaging in activities such as placing prop bets on the performance of a team at a specific point in a game, deciding on the outcome of individual matches or the winning team in golf events, and taking advantage of bonus offers when their selected team wins on moneyline bets?",
+   "gold_answers": [
+    "Bettors"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "93f885661e4985e9",
+   "kind": "answer",
+   "question": "Between the report from 'The Age' on Taylor Swift's NFL takeover published on September 26, 2023, and the report from 'The Independent - Life and Style' on Taylor Swift's relationship with Travis Kelce published on December 6, 2023, was there a change in the reporting of Taylor Swift's interactions with Travis Kelce?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Yes. The Age described their early connection and Kelce’s failed attempt to give Swift his number; The Independent later reported that they were already a couple by her first Chiefs game."
+  },
+  {
+   "id": "ea7669ab29fc19a4",
+   "kind": "answer",
+   "question": "Based on the information from two separate articles on Click, which company, known for its innovative technology solutions and mentioned as a key player in the European market expansion, also faced scrutiny in a second article for potential data privacy issues with its latest product release?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "0c02756b4fb13a45",
+   "kind": "answer",
+   "question": "After The Sydney Morning Herald reported on October 1, 2023, that the Federal Reserve's main interest rate is at its highest since 2001 with potential smaller cuts next year, did the Fortune article published on October 20, 2023, regarding the impact of the Federal Reserve's interest rate policy on housing sales indicate a consistent or inconsistent understanding of the Federal Reserve's interest rate policy?",
+   "gold_answers": [
+    "Consistent"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "e921d7f445411534",
+   "kind": "answer",
+   "question": "Considering the strategic developments reported by The New York Times and the military aid details provided by The Washington Post regarding the Armed Forces of Ukraine, which single letter of the NATO phonetic alphabet corresponds to the first letter of the European country that was mentioned as increasing its support in the former source and is also the primary origin of the defense system discussed in the latter?",
+   "gold_answers": [
+    "Insufficient information."
+   ],
+   "model_answer": "Golf"
+  },
+  {
+   "id": "d885c49835f9173b",
+   "kind": "answer",
+   "question": "Do the articles from The Roar | Sports Writers Blog discussing The All Blacks' actions in the Rugby World Cup final and their previous encounters with Argentina both present The All Blacks as having effortlessly dominated in their gameplay, or do they portray different situations regarding The All Blacks' performance?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "They portray different situations regarding the All Blacks’ performance."
+  },
+  {
+   "id": "a4b5bd1b03583476",
+   "kind": "answer",
+   "question": "Does the TechCrunch article claim that Google's anticompetitive behavior affects the app distribution and payment processing markets for Android, while The Verge article focuses on the market definition in an antitrust case involving Google, and another TechCrunch article alleges Google's anticompetitive actions impact news publishers' content, readers, and ad revenue?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "a299c61ad69ff135",
+   "kind": "answer",
+   "question": "Do the TechCrunch articles suggest that European AI startups and Ylva Johansson's proposal both incorporate a focus on compliance with existing regulations, or do they present different approaches to regulatory adherence?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "49b79020d66f0c40",
+   "kind": "answer",
+   "question": "Which NFL team, featured in both CBSSports.com and Sporting News articles, has recently adjusted their offensive strategy by decreasing their passing play percentage and has seen similar offensive results with a new quarterback as they did with their previous one, thanks to contributions from their running game and defense?",
+   "gold_answers": [
+    "Minnesota Vikings"
+   ],
+   "model_answer": "Green Bay Packers"
+  },
+  {
+   "id": "63ed23aafad54a80",
+   "kind": "answer",
+   "question": "After the Sporting News report on Tyreek Hill's chances of achieving 2,000-plus receiving yards published on December 5, 2023, and the Sporting News report on Tyreek Hill being the league's leading receiver published on December 7, 2023, was there a change in the portrayal of Tyreek Hill's performance?",
+   "gold_answers": [
+    "No"
+   ],
+   "model_answer": "Yes. The December 5 report emphasized his pace toward 2,000 yards; the December 7 report highlighted his recent five-catch, 157-yard, two-touchdown game."
+  },
+  {
+   "id": "fd5d2d0ea561f2ba",
+   "kind": "answer",
+   "question": "Did the emphasis on the role of faith and personal practices in maintaining a positive outlook, as reported by FOX News - Lifestyle, change between the article discussing the effectiveness of positive thinking on October 28, 2023, and the one highlighting the importance of the habit of prayer on December 5, 2023?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Yes. It shifted from faith-guided positive thinking to prayer as a daily practice."
+  },
+  {
+   "id": "11302790984ca786",
+   "kind": "answer",
+   "question": "Between the Sporting News report on the best NBA betting sites and apps for the 2023-24 season published on October 2, 2023, and the Sporting News report on NBA Rookie of the Year odds with Wembanyama as the early favorite published on October 4, 2023, was there agreement in how Sportsbooks approach their offerings and adjustments in betting lines?",
+   "gold_answers": [
+    "Yes"
+   ],
+   "model_answer": "Insufficient Information"
+  },
+  {
+   "id": "872cee77e2852084",
+   "kind": "answer",
+   "question": "Did the emphasis on the role of faith and personal practices in maintaining a positive outlook, as reported by FOX News - Lifestyle, change between the article discussing the effectiveness of positive thinking on October 28, 2023, and the one highlighting the importance of the habit of prayer on December 5, 2023?",
+   "gold_answers": [
+    "no"
+   ],
+   "model_answer": "Yes. The October article emphasized scripture and choosing constructive thoughts; the December article highlighted daily prayer and meditation."
+  },
+  {
+   "id": "e15242ad412df545",
+   "kind": "answer",
+   "question": "Has the compatibility of the Google Nest Thermostat with major smart home platforms as reported by The Verge on October 10, 2023, remained consistent with previous reports from The Verge regarding its integration with the Matter standard, or has there been a change in its compatibility status?",
+   "gold_answers": [
+    "Consistent"
+   ],
+   "model_answer": "No."
+  }
+ ],
+ "evidence": []
+}

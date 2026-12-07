@@ -45,12 +45,43 @@ Split every result by question type. The older-500 and new-500 split is retired
 - Agent's picks filled to 100: the agent's k100 cell in the two cell trees above.
 - Qwen cells, both halves: `runs/qwen/cells/multihop_rag/earlier_*` and
   `fresh_*`; per-question answers in `*/results_compact.csv`.
-- Answer verdicts: `runs/answer_verdicts/multihop/answers` now holds a verdict for
-  **every answer row** of both models. The per-run stores it was built from are
+- Answer verdicts: `runs/answer_verdicts/multihop/answers` holds a verdict for
+  every answer row of both models outside the independent repeats below. The per-run stores it was built from are
   `runs/final500/judge/answers`, `runs/budget_ladder/judge/answers`,
   `runs/nograph/judge/answers` and `runs/fresh500/judge/answers`.
 - Gold-fact verdicts: `runs/final500/judge/per_question.jsonl` (older cells,
-  partial at 20/50/100 passages) and `runs/fresh500/judge` (new cells, running).
+  partial at 20/50/100 passages) and `runs/fresh500/judge/per_question.jsonl`
+  (new cells, the budget_ladder 100-passage cells and the independent repeats).
+
+### Three repeats at 10 and 100 passages: `runs/multihop_repeat23_independent`
+
+- What it adds: repeats 2 and 3, each with its own new retrieval, for the new 500
+  (all four methods at 10 and 100), the older 500 at 100 for RAPTOR and HippoRAG 2
+  (all types), and the older 500 at 100 for Normal RAG and Agentic Hybrid RAG
+  (inference and null only). 24 cells, 9,500 new retrieval rows, 11,000 answers,
+  gpt-6-luna at medium reasoning effort (`SPEC.md`).
+- Repeat 1: the fresh500 cells (new 500), the budget_ladder cells (older 500 at
+  100). The older 500 at 10 already had three repeats in final500. The older 500
+  at 100, Normal RAG and Agentic Hybrid RAG on comparison and temporal, were not
+  repeated here: their three repeats are `runs/selection` `B4_100` and
+  `AGENT_FILL100`, where every repeat is filled from `B4_100` repeat 1.
+- Agentic Hybrid RAG at 100 is not a 100-passage agent search: it is that
+  repeat's live agent picks at 10 filled to 100 with that repeat's Normal RAG top
+  100 (older 500: final500 agent repeat 2 or 3 picks).
+- Judged: every answer by Claude Haiku (`runs/fresh500/judge/answers`; null
+  questions through `runs/answer_verdicts/no_answer_gold`), every gold fact in
+  `runs/fresh500/judge/per_question.jsonl`. Each cell has `results_compact.csv`;
+  raw rows stay on disk.
+- Checks and results: `validation.json` (`scripts/validate.py`), `analysis.json`
+  and `SUMMARY.md` (`scripts/analyse.py`), and the `1000_3rep` rows of
+  `runs/paper_numbers/numbers.json`.
+- Caveats: RAPTOR at 100 repeats 2-3 were retrieved again after the first pass
+  kept only 14-23 items per question (a token cap left on); the capped answers
+  are not results. `runs/multihop_repeat23` reused repeat 1's retrieval and is
+  not a result. The answer export sent 1,297 already-judged answers to Haiku
+  again; 13 verdicts disagree with the older store (12 null-question abstentions,
+  scored by no_answer_gold instead; one forced closed-book temporal answer, which
+  under first-store-wins moves that cell from 78.7 to 78.9).
 
 ## HotpotQA — 500 questions, 20 passages
 
@@ -92,7 +123,7 @@ Split every result by question type. The older-500 and new-500 split is retired
 
 - Answers: `runs/answer_verdicts/multihop` (done) and `runs/answer_verdicts/other`
   (HotpotQA, Natural Questions, MuSiQue; done).
-- Facts: `runs/fresh500/judge` (running), `runs/final500/judge`,
+- Facts: `runs/fresh500/judge`, `runs/final500/judge`,
   `runs/budget_ladder/judge`, `runs/musique990/judge` (done).
 - Same runner, prompt, guide and model everywhere:
   `runs/fresh500/scripts/haiku_claude_runner.py`, model `claude-haiku-5-5`.
@@ -117,11 +148,12 @@ whose only gold answer is that there is no answer, the verdicts in
 guide line: saying the question cannot be answered is correct, naming an answer
 is wrong. A row with no model output counts as wrong.
 
-## Status, 5 Dec 2026
+## Status, 7 Dec 2026
 
 | Dataset | Answers | Answer judging | Gold facts |
 |---|---|---|---|
 | MultiHop-RAG, gpt-6-luna | 20,750 | done | done |
+| MultiHop-RAG, gpt-6-luna, independent repeats 2-3 at 10 and 100 | 11,000 | done | done |
 | MultiHop-RAG, Qwen | 6,500 | done | same passages as gpt-6-luna |
 | HotpotQA, all four architectures | done | done | done |
 | Natural Questions, all four architectures | done | done | done |
