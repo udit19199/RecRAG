@@ -166,6 +166,7 @@ def judged(rows: dict[str, dict], label: str) -> dict[str, tuple[bool | None, st
     ROWS_JUDGED[label] = len(rows)
     STATUS_BY_CELL[label] = Counter()
     NULL_ABSTAIN_WRONG.pop(label, None)
+    disagreements = 0
     for rid, row in rows.items():
         value, status = judge(row)
         out[rid] = (value, status)
@@ -175,7 +176,11 @@ def judged(rows: dict[str, dict], label: str) -> dict[str, tuple[bool | None, st
             NULL_ABSTAIN_WRONG[label] = NULL_ABSTAIN_WRONG.get(label, 0) + 1
         cr = row.get("compact_right")
         if cr is not None and value is not None and cr != "" and int(cr) != int(value):
-            compact_disagree[label] += 1
+            disagreements += 1
+    if disagreements:
+        compact_disagree[label] = disagreements
+    else:
+        compact_disagree.pop(label, None)
     return out
 
 

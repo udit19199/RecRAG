@@ -78,10 +78,9 @@ Split every result by question type. The older-500 and new-500 split is retired
 - Caveats: RAPTOR at 100 repeats 2-3 were retrieved again after the first pass
   kept only 14-23 items per question (a token cap left on); the capped answers
   are not results. `runs/multihop_repeat23` reused repeat 1's retrieval and is
-  not a result. The answer export sent 1,297 already-judged answers to Haiku
-  again; 13 verdicts disagree with the older store (12 null-question abstentions,
-  scored by no_answer_gold instead; one forced closed-book temporal answer, which
-  under first-store-wins moves that cell from 78.7 to 78.9).
+  not a result. The first answer export sent 1,297 already-judged answers to
+  Haiku again; those duplicate verdicts were removed, so the original verdicts
+  and paper numbers stand.
 
 ## HotpotQA — 500 questions, 20 passages
 

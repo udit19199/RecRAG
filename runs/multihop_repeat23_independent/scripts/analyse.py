@@ -293,7 +293,7 @@ def write_summary(rows: list[dict], noise_rows: list[dict]) -> None:
         "Repeat 1 against repeats 2 and 3 is in `analysis.json` (`retrieval_noise`, pairs `r1_vs_r2`, `r1_vs_r3`).",
         "",
         "Files: `scripts/validate.py` → `validation.json`; `scripts/analyse.py` → `analysis.json` and this file;",
-        "`scripts/export_no_answer.py` queued the 15 null-question answers that lacked a no-answer verdict.",
+        "`scripts/export_no_answer.py` queued the 19 null-question answers that lacked a no-answer verdict.",
         "",
     ]
     (RUN / "SUMMARY.md").write_text("\n".join(lines))

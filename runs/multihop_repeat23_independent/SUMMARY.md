@@ -36,7 +36,7 @@ Where the three repeats come from:
 | 10 | HippoRAG 2 | 50.4 (49.2–51.2) | 54.5 (54.0–55.6) | 95.9 (94.8–97.2) | 94.1 (93.6–94.8) |
 | 100 | Normal RAG | 82.7 (82.4–83.2) | 80.1 (77.6–83.6) | 98.9 (98.4–99.6) | 92.7 (91.2–94.0) |
 | 100 | Agentic Hybrid RAG | 84.1 (82.8–85.6) | 81.5 (80.0–82.8) | 99.2 (99.2–99.2) | 92.5 (92.0–93.2) |
-| 100 | RAPTOR | 80.4 (76.4–84.0) | 77.6 (74.4–81.6) | 98.9 (98.4–99.6) | 91.7 (90.0–93.2) |
+| 100 | RAPTOR | 80.4 (76.4–84.0) | 77.5 (74.0–81.6) | 98.9 (98.4–99.6) | 91.7 (90.0–93.2) |
 | 100 | HippoRAG 2 | 80.8 (79.2–82.4) | 79.3 (77.6–80.8) | 98.1 (97.6–98.8) | 92.7 (92.4–93.2) |
 
 ## Gold facts found ≥50% (%)
@@ -126,4 +126,4 @@ Agentic Hybrid RAG at 100 inherits both sources of noise: the agent's picks and 
 Repeat 1 against repeats 2 and 3 is in `analysis.json` (`retrieval_noise`, pairs `r1_vs_r2`, `r1_vs_r3`).
 
 Files: `scripts/validate.py` → `validation.json`; `scripts/analyse.py` → `analysis.json` and this file;
-`scripts/export_no_answer.py` queued the 15 null-question answers that lacked a no-answer verdict.
+`scripts/export_no_answer.py` queued the 19 null-question answers that lacked a no-answer verdict.
