@@ -39,6 +39,12 @@ ANSWER_SOURCES = [
     ROOT / "runs/final500/judge/answers",
     ROOT / "runs/budget_ladder/judge/answers",
     ROOT / "runs/nograph/judge/answers",
+    ROOT / "runs/judge_paper/answers",
+    ROOT / "runs/answer_verdicts/multihop/answers",
+    ROOT / "runs/answer_verdicts/other/answers",
+    ROOT / "runs/answer_verdicts/paper_backfill/answers",
+    ROOT / "runs/qwen/judge/answers",
+    ROOT / "runs/qwen/judge_fair/answers",
 ]
 
 
