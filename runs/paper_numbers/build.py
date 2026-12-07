@@ -386,8 +386,8 @@ for i in EARLIER | NEW:
     if i not in ID_TYPE:
         note("MultiHop-RAG question with no type (absent from every cell)", record_id=i)
 type_counts = Counter(ID_TYPE[i] for i in EARLIER | NEW if i in ID_TYPE)
-note("MultiHop-RAG 1,000 questions per type", counts=dict(type_counts), earlier=len(EARLIER), new=len(NEW),
-     overlap=len(EARLIER & NEW))
+note("MultiHop-RAG 1,000 questions per type", counts={t: type_counts[t] for t in MH_TYPES if type_counts[t]},
+     earlier=len(EARLIER), new=len(NEW), overlap=len(EARLIER & NEW))
 
 # ---- earlier half, 10 passages, 3 repeats: mean / min / max (repeat noise)
 EARLIER_3REP: dict[str, dict[str, float]] = {}
