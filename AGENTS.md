@@ -298,6 +298,13 @@ The draft is `~/Workspace/HPE/work/paper/main.tex`, on the standard IEEE templat
 5. Compile, render every page to an image and look at each for alignment and font size. Look up LaTeX behaviour in its docs.
 6. A separate reviewer checks that every new finding reached the paper and that the text has plain punctuation and no filler. Then show Udit the compiled PDF.
 
+Before quoting a comparison:
+
+- Match the question set, passage budget, and repeat count across the paper and deck. Label one-repeat results; use the saved mean when the comparison is meant to cover three repeats.
+- Report the configured reasoning effort separately from observed reasoning tokens. The Relay and direct API runs were not verified to give the same effective effort, and a recorded zero can also mean missing usage.
+- Recompute answer scores from the verdict stores using `runs/paper_numbers/build.py`. Some committed compact CSVs carry older answers-right flags, and some general verdict stores disagree.
+- Check that a clean checkout can rebuild any changed table. For budget-ladder cells with only settings and a summary tracked, commit compact results before relying on those cells in a reproducible table.
+
 ## Setup
 
 There is no Makefile. Run from repository root:
